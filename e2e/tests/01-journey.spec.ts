@@ -144,7 +144,10 @@ test("sign in → card → LEGO example → practice → fail → retry → unlo
     expect(today.due).toBe(0);
     expect(today.tracked).toBeGreaterThan(0);
 
-    await advanceClock(page, 25 * 3600);
+    // Exactly one day: everything learned today is due (interval 24 h), and the
+    // calendar date moves on by exactly one whatever the time of day. Any more
+    // than 24 h would skip a date when the suite runs late in the evening.
+    await advanceClock(page, 24 * 3600);
     await page.goto("/review");
     const due = await apiGet<Review>(page, "/review");
     expect(due.due).toBeGreaterThan(0);
@@ -165,7 +168,7 @@ test("sign in → card → LEGO example → practice → fail → retry → unlo
   await test.step("delayed recall: three days later the same targets are due again; recalling them marks them “retained”", async () => {
     type Review = { due: number; retained: number };
     expect((await apiGet<Review>(page, "/review")).retained).toBe(0);
-    await advanceClock(page, 73 * 3600);
+    await advanceClock(page, 72 * 3600);
     await page.goto("/review");
     await page.getByTestId("start-review").click();
     await expect(page).toHaveURL(/\/session\//);
