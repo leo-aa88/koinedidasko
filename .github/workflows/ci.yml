@@ -1,16 +1,22 @@
-name: CI
+name: CI and deploy
 
+# Every pull request: all checks. Every push to main: all checks, then an
+# automatic deploy to Fly.io (job `deploy` at the end). A deploy can also be
+# started by hand from the Actions tab ("Run workflow" on main).
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# A newer push replaces a running pull-request check. Runs on main are never
+# cancelled, so a deploy is not interrupted half-way.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   NODE_VERSION: "24.13.1"
@@ -147,9 +153,10 @@ jobs:
           cache-to: type=gha,mode=max
 
   release-gate:
-    # Reported on every run, and REQUIRED to pass before any production deploy
-    # (docs/RELEASE_CHECKLIST.md). It fails until every editorial review unit
-    # is approved by a named reviewer and no linguistic question is open.
+    # Reported on every run; it does not block the deploy. It fails until every
+    # editorial review unit is approved by a named reviewer and no linguistic
+    # question is open (docs/RELEASE_CHECKLIST.md). While it fails, the deployed
+    # server only starts in preview mode: see the `deploy` job.
     name: Production content gate (editorial review)
     runs-on: ubuntu-24.04
     continue-on-error: true
@@ -159,3 +166,74 @@ jobs:
         with:
           go-version-file: go.mod
       - run: go run ./cmd/content validate --release
+
+  deploy:
+    # Automatic deploy of main to Fly.io, only after every check above passed.
+    # One-time setup by the owner is in docs/DEPLOYMENT.md; the only thing this
+    # job needs from GitHub is the repository secret FLY_API_TOKEN.
+    name: Deploy to Fly.io
+    runs-on: ubuntu-24.04
+    needs: [go, content, frontend, e2e, docker]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    concurrency:
+      group: deploy-fly
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://koinedidasko.com
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is deployment set up?
+        id: setup
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "::warning title=Deploy skipped::The repository secret FLY_API_TOKEN is not set, so nothing was deployed. See docs/DEPLOYMENT.md, "Setting up from scratch"."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: superfly/flyctl-actions/setup-flyctl@1.5
+        if: steps.setup.outputs.ready == 'true'
+      - name: Fly secrets and content mode (preview or released)
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          status="$(jq -r .releaseStatus content/bundle/manifest.json)"
+          version="$(jq -r .contentVersion content/bundle/manifest.json)"
+          echo "Content $version is \"$status\"."
+          if ! names="$(flyctl secrets list 2>/dev/null)"; then
+            echo "::warning::Could not list the app's secrets; skipping the pre-deploy check."
+            exit 0
+          fi
+          missing=""
+          for name in DATABASE_URL APP_SECRET RESEND_API_KEY; do
+            echo "$names" | grep -qw "$name" || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error title=Fly secrets missing::The server refuses to start without:$missing. Set them with fly secrets set (docs/DEPLOYMENT.md), then re-run this job."
+            exit 1
+          fi
+          preview=false
+          if echo "$names" | grep -qw KOINE_STAGING; then preview=true; fi
+          if [ "$status" != "released" ] && [ "$preview" = "false" ]; then
+            echo "::error title=Server would refuse to start::The content has not passed editorial review, and a production server refuses to serve it. To publish it as a clearly labelled preview, run: fly secrets set KOINE_STAGING=1   (docs/DEPLOYMENT.md, \"Preview mode\")"
+            exit 1
+          fi
+          if [ "$status" = "released" ] && [ "$preview" = "true" ]; then
+            echo "::warning title=Preview flag still set::The content is released; remove the preview flag with: fly secrets unset KOINE_STAGING"
+          fi
+          if [ "$preview" = "true" ]; then
+            echo "::notice title=Preview deploy::Deploying unreviewed content in preview mode; the site shows the \"not yet reviewed\" banner."
+          fi
+      - name: Deploy (runs the migration release command, then a rolling restart)
+        if: steps.setup.outputs.ready == 'true'
+        # --ha=false: one machine, as designed; without it the first deploy creates two.
+        run: flyctl deploy --remote-only --ha=false
+      - name: The deployed app answers
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          app="$(sed -n 's/^app *= *"\(.*\)"/\1/p' fly.toml)"
+          curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors \
+            --output /dev/null "https://${app}.fly.dev/readyz"
+          echo "https://${app}.fly.dev/readyz is 200"

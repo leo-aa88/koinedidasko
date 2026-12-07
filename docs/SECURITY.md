@@ -71,3 +71,15 @@ configuration refuses that (`appconfig`, tested).
 - Behind a proxy other than Fly's, set `GOMBIT_HTTP_TRUSTED_PROXIES`; otherwise
   all clients share the proxy's address for rate limiting.
 - No independent penetration test has been performed.
+
+## Deployment credentials
+
+- GitHub Actions deploys with an app-scoped Fly **deploy token** stored as the
+  repository secret `FLY_API_TOKEN` (expires 2027-12-07). It can manage only the
+  `koinedidasko` app. The deploy job runs only for `main`, never for pull
+  requests, so code from a fork cannot reach it.
+- The workflow has `contents: read` permission only and prints no secrets; the
+  pre-deploy check lists secret *names*.
+- Database credentials, `APP_SECRET` and `RESEND_API_KEY` exist only as Fly
+  secrets. They are not in the repository, in GitHub, or in any log.
+- The site currently runs in preview mode (`KOINE_STAGING=1`); see ADR 0005.

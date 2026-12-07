@@ -59,18 +59,20 @@ the rest. Requirement-level traceability is in
 - [x] README, attribution, content-authoring guide, security notes, release
       checklist.
 - [ ] Manual content QA by a qualified Koine reader. **Blocked: external.**
-- [ ] Staging deployment and smoke test. **Blocked: needs Fly and Resend
-      credentials and the owner's approval to create paid resources.**
-- [ ] Production launch. **Blocked by the two items above.**
+- [x] Fly app and database provisioned in São Paulo; automatic deploy of `main`
+      wired in CI (2026-12-07, with the owner's approval).
+- [ ] First preview deploy live. **Blocked: the owner's Resend key and
+      Cloudflare DNS records** ([`DEPLOYMENT.md`](DEPLOYMENT.md), steps 1–2).
+- [ ] Production launch with released content. **Blocked by the review.**
 
 ## Blockers, by kind
 
 | Kind | Blocker | Who can clear it |
 | --- | --- | --- |
 | Linguistic review | 793 review units unapproved; 16 open questions | a qualified Koine Greek reviewer, appointed by the owner |
-| Owner decision | Fly organisation/region/plan; sender address; privacy notice and terms; code and content licences | owner |
-| External access | Fly.io, Resend and Cloudflare accounts | owner |
-| Verification still owed | CI has never run on GitHub; no real email sent; no restore drill; no screen-reader pass; no learner trial | after push / after provisioning |
+| Owner decision | privacy notice and terms; code and content licences | owner |
+| External access | Resend account and API key; Cloudflare DNS records | owner |
+| Verification still owed | no real email sent; no restore drill; no screen-reader pass; no learner trial | after the first deploy |
 
 ## Decision log
 
@@ -80,5 +82,5 @@ the rest. Requirement-level traceability is in
 | Own magic-link adapter; framework CSRF reused; no JWT | ADR 0002 |
 | Authored paradigms proven by assembly; a paradigm is included only if at least one of its cells is attested in the NT (one flagged exception: λύω present middle/passive) | ADR 0003 |
 | LXX: one text per book, Odes excluded | ADR 0004 |
-| Candidate content cannot be served in production | ADR 0005 |
+| Candidate content cannot be served in production without the explicit preview flag; the owner publishes a labelled preview | ADR 0005 and its amendment |
 | Review targets per verb, paradigm cell, tense, voice and rule | ADR 0006 |

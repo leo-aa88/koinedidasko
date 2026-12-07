@@ -1,0 +1,153 @@
+# AGENTS.md
+
+Guidance for AI coding agents (and new contributors) working in this
+repository. Read this first; then [`README.md`](README.md) for the overview and
+[`TDD.md`](TDD.md) for the product contract.
+
+## What this is
+
+Koine Didasko teaches the indicative verbs of New Testament Greek: 60 verbs,
+6 tense sections, 88 lessons. **It is a teaching engine, not a conjugation
+engine.** When pedagogy and implementation convenience conflict, pedagogy wins;
+after that, prefer the simpler implementation.
+
+Go modular monolith on Gombit v0.10.0 + PostgreSQL, React + TypeScript frontend,
+one binary with the frontend and the curriculum embedded. Deployed to Fly.io
+automatically from `main`.
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| First-time setup (database, migrations, packages) | `make setup` |
+| Run API + frontend with reload | `make dev` (sign-in links are shown in the app; no email is sent) |
+| Format / lint | `make fmt` / `make lint` |
+| Go unit + PostgreSQL integration tests (race) | `make test-go` |
+| Frontend typecheck, lint, unit tests | `make test-frontend` |
+| Build the single binary | `make build` |
+| Browser end-to-end tests (needs `make build` first) | `make e2e` |
+| Rebuild the content bundle | `make content-build` |
+| Validate the content | `make content-validate` |
+| Preview a lesson's practice session | `go run ./cmd/content preview --seed 1 s1-act-1` (flags before the lesson id) |
+| Regenerate `openapi.json` and the TypeScript client (server must be running) | `make api-generate` |
+| New migration from changed GORM models | `gombit db makemigrations <name> --driver postgres --model <pkg>.<Model>…`, then `make migrate` |
+
+Before you call a change done, run the checks that cover it and report the real
+result. A change to Go code: `make lint test-go`. To the frontend:
+`make test-frontend`. To anything a learner sees end to end: `make build e2e`.
+To content: `make content-build content-validate`. Never say a test passed that
+you did not run.
+
+## Where things are
+
+```
+cmd/server, cmd/gombit, cmd/content   server · management CLI (/app/manage) · content pipeline
+content/authoring/    hand-authored curriculum sources            ← edit these
+content/corpus/       derived from the pinned corpora             ← generated, never edit
+content/bundle/       compiled, embedded in the server            ← generated, never edit
+internal/greek        Unicode normalisation and comparison of Greek
+internal/authoring    builds the bundle; proves every form from its pieces
+internal/validate     the content validator and the release gate
+internal/exercise     12 exercise kinds, grading, session planner
+internal/mastery      review scheduler · internal/gamify  XP, streaks
+internal/learning     sessions, checkpoints, progress (transactions)
+internal/authn        magic-link sign-in, sessions, rate limits, mail
+internal/api          HTTP routes (Huma handlers on Gombit)
+internal/store        GORM models · database/migrations  versioned SQL
+frontend/             React app; frontend/src/api/generated is generated
+e2e/                  Playwright suite
+docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHECKLIST, ACCEPTANCE_MATRIX
+```
+
+## Rules that are easy to break
+
+### Greek content
+
+- **Never invent Greek.** No made-up verses, forms or morphology. Every passage
+  is checked token by token against the SBLGNT extract; every paradigm is
+  cross-checked against the corpus. If the corpus does not attest something,
+  say so in the content (there is a documented-exception mechanism), do not
+  smooth it over.
+- **Never type a frequency count.** Counts come from `make content-import` and
+  are recounted by the validator.
+- **Never mark anything as reviewed.** `content/authoring/editorial-review.json`
+  records approvals by a named human reviewer. An agent must not add approval
+  entries, remove open questions, or set `releaseStatus` to `released`. If you
+  are unsure about a point of Greek, add an open question there instead of
+  guessing.
+- Do not copy a published modern Bible translation. Passage translations are
+  original.
+- Edit only `content/authoring/`. After any change run `make content-build
+  content-validate` and commit the regenerated `content/bundle/` with it; CI
+  fails if the committed bundle differs from a rebuild.
+- Details: [`docs/CONTENT_AUTHORING.md`](docs/CONTENT_AUTHORING.md).
+
+### Learning engine
+
+- Nothing is tested before it is taught. The planner and the validator enforce
+  this; do not work around either.
+- The server is the authority. The answer key never reaches the browser before
+  an answer is submitted; option ids are opaque. A new field on a question
+  payload must not reveal the answer (`TestQuestionPayloadHidesTheAnswerKey`,
+  e2e "carries no answer key").
+- Grading, evidence, XP and progress for one answer happen in one database
+  transaction and are idempotent. Keep it that way.
+- Gamification is supportive only: it never blocks content or punishes.
+
+### Security
+
+- Sign-in tokens are stored hashed, expire in 15 minutes, work once, and are
+  consumed only by an explicit POST. A GET must never consume a link.
+- Never log email addresses, tokens or answers. Never commit secrets; `.env` is
+  git-ignored and `.env.example` holds only marked development values.
+- State-changing routes need the CSRF token and an allowed `Origin`.
+- Production configuration fails closed (`internal/appconfig`). Do not add a
+  default that makes an unsafe setting start quietly.
+- Every control and its test: [`docs/SECURITY.md`](docs/SECURITY.md).
+
+### API and database
+
+- Handlers are Huma-typed and registered on `app.API()`. After changing a
+  request or response type, run `make api-generate` with the server running and
+  commit `openapi.json` and `frontend/src/api/generated/`. Never edit the
+  generated client by hand; the e2e suite fails on drift.
+- The server never auto-migrates. Schema changes are versioned SQL made with
+  `gombit db makemigrations`. Migrations only roll forward: expand first,
+  contract in a later release.
+- Use the pinned Gombit API as it is in the module cache
+  (`$(go env GOMODCACHE)/github.com/gombit-dev/gombit@v0.10.0`), not from memory.
+
+### Scope
+
+No microservices, Redis, queues, runtime LLM calls, plugin systems or a
+universal conjugator. Indicative mood only. Static content stays separate from
+learner state.
+
+## Deployment
+
+- **Pushing to `main` deploys to production** (`.github/workflows/ci.yml`, job
+  `deploy`), after all checks pass. Treat a push or merge to `main` as a
+  production release: do it only when the owner asks.
+- Work on a branch and open a pull request; pull requests run every check and
+  never deploy.
+- Do not run `fly deploy`, change Fly secrets, or create Fly resources unless
+  the owner asks. Never print a secret, token or database URL.
+- The site currently runs in **preview mode** (`KOINE_STAGING=1` on Fly)
+  because the content is unreviewed. Do not remove the preview banner or the
+  production content gate.
+- Runbook and current state: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+
+## Practical notes
+
+- Integration tests need PostgreSQL: `make test-go` sets `TEST_DATABASE_URL`
+  and wipes that database. Plain `go test ./...` skips them and says so.
+- The e2e suite starts `bin/server` on port 8099 with a fake clock and a test
+  answer-key endpoint (`KOINE_TEST_HOOKS=1`, refused in production). It wipes
+  the `koinedidasko_e2e` database.
+- After a UI action that calls the API, e2e tests must wait for the visible
+  result before reading server state; several early failures were exactly this
+  race.
+- Greek text is compared through `internal/greek` (NFC, accent-insensitive and
+  letter-only keys). Do not compare Greek strings with `==` in new code.
+- Mark Greek in the UI with `lang="grc"`.
+- Record a decision that departs from `TDD.md` as an ADR in `docs/adr/`.

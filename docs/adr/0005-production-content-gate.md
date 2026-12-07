@@ -18,3 +18,14 @@ Three independent mechanisms keep it from being presented as finished:
 
 An approval entry without a reviewer name and date is a validation **error**,
 so the gate cannot be satisfied by flipping flags.
+
+## Amendment, 2026-12-07: public preview mode
+
+The owner decided to publish the candidate content at `koinedidasko.com` as a
+labelled preview while the editorial review is outstanding, so that pushes to
+`main` can deploy automatically. `KOINE_STAGING=1` is therefore set as a secret
+on the production Fly app. Nothing else changes: the bundle is still
+`candidate`, the release gate still fails, the banner is on every page, and the
+flag is removed when the review passes (`docs/DEPLOYMENT.md`, "Preview mode").
+The deploy job refuses to deploy unreviewed content when the flag is absent and
+warns when released content is deployed with the flag still present.

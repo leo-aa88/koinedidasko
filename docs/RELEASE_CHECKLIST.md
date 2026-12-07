@@ -2,8 +2,9 @@
 
 A public launch needs every box below ticked. Boxes are ticked only by the
 person who did the work, with a date. **As of 2026-12-07 the release is blocked
-at sections 1 and 4**: no qualified reviewer has read the content and nothing
-has been provisioned.
+at section 1**: no qualified reviewer has read the content. The site may run in
+*preview mode* in the meantime (banner on every page; see
+[`DEPLOYMENT.md`](DEPLOYMENT.md)); a preview is not a release.
 
 Status key: `[x]` done and verified · `[ ]` not done.
 
@@ -69,37 +70,42 @@ sixteen questions, and the six unanchored λύω forms) and exits 1.
 - [x] `make content-build` reproduces the committed bundle byte for byte.
 - [x] `make build && make e2e` passes (includes the OpenAPI/client drift check).
 - [x] `make docker` builds the image.
-- [ ] The same checks are green in GitHub Actions on the release commit (the
-      workflow exists; it has never run because nothing has been pushed).
+- [ ] The same checks are green in GitHub Actions on the release commit.
 
 ## 3. Owner decisions
 
-- [ ] Fly organisation, app name, region and Managed Postgres plan, with the
-      cost checked against Fly's current price list.
-- [ ] Sender address and Resend account; DMARC reporting address.
+- [x] Fly organisation `personal`, app `koinedidasko`, region `gru`, Managed
+      Postgres Developer plan (owner, 2026-12-07).
+- [x] Publish the unreviewed content as a labelled preview (owner, 2026-12-07).
+- [ ] Resend account; DMARC reporting address.
 - [ ] A privacy notice (what is stored: email address, learning history; backup
       retention; how to delete an account) and terms, linked from the footer.
 - [ ] A licence for the application code and for the authored content.
 - [ ] Whether Cloudflare stays DNS-only (the runbook's default) or proxies.
 
-## 4. Provisioning and staging (not started; needs credentials and approval)
+## 4. Provisioning and preview deploy
 
-Follow [`DEPLOYMENT.md`](DEPLOYMENT.md). Nothing in it has been executed.
+Follow [`DEPLOYMENT.md`](DEPLOYMENT.md), "What you must do".
 
-- [ ] Fly app and Managed Postgres created; `DATABASE_URL` attached.
-- [ ] `APP_SECRET` and `RESEND_API_KEY` set as Fly secrets.
+- [x] Fly app and Managed Postgres created in `gru`; `DATABASE_URL` attached
+      (2026-12-07).
+- [x] `APP_SECRET` set; IPs allocated; certificate requested; deploy token
+      stored as the GitHub secret `FLY_API_TOKEN` (2026-12-07).
 - [ ] Resend domain verified (SPF, DKIM), DMARC published, **click and open
-      tracking disabled**.
-- [ ] Staging app deployed with `KOINE_STAGING=1`; the staging smoke checklist
-      in the runbook completed, including a real sign-in email.
+      tracking disabled**; `RESEND_API_KEY` set as a Fly secret.
+- [ ] Cloudflare `A`/`AAAA` records created (DNS only); certificate issued.
+- [ ] First automatic deploy green; the live-site check in the runbook
+      completed, including a real sign-in email.
+- [ ] Move the database from the Developer plan to Basic or larger (the
+      Developer plan keeps one daily backup for one day).
 - [ ] Backup listed and a restore drill completed; date recorded.
 
 ## 5. Production launch
 
 - [ ] Sections 1–4 complete.
-- [ ] `KOINE_STAGING` is **not** set on the production app.
+- [ ] The preview flag is removed: `fly secrets unset KOINE_STAGING --app koinedidasko`.
 - [ ] `CONTENT_EXPECTED_HASH` in `fly.toml` equals the released bundle's hash.
-- [ ] `fly deploy`; release migration succeeded; logs show `content loaded` with
+- [ ] Push to `main`; the deploy job is green; logs show `content loaded` with
       the released version.
 - [ ] Certificate issued for `koinedidasko.com`; `http://` redirects to
       `https://`; `/readyz` is 200.

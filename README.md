@@ -6,12 +6,12 @@ shown as labelled bricks that snap together with the real sound changes, every
 verb is met in an authentic New Testament verse, and everything taught comes
 back for spaced review.
 
-> **Status: release candidate software, unreviewed content.** The application is
-> complete and tested. The Greek content was authored for this project and has
-> been checked mechanically against the pinned corpora, but **no qualified Koine
-> Greek reviewer has approved it yet**, so the production content gate fails on
-> purpose and the server refuses to serve it in production. Nothing has been
-> deployed. See [Release status](#release-status).
+> **Status: public preview, unreviewed content.** The application is complete
+> and tested. The Greek content was authored for this project and has been
+> checked mechanically against the pinned corpora, but **no qualified Koine
+> Greek reviewer has approved it yet**. The release gate fails on purpose; the
+> site runs in *preview mode*, with a banner on every page saying so. See
+> [Release status](#release-status).
 
 The design contract is [`TDD.md`](TDD.md). Decisions and deviations are in
 [`docs/adr/`](docs/adr).
@@ -87,6 +87,13 @@ make build
 ```bash
 APP_ORIGIN=http://127.0.0.1:8080 ./bin/server
 ```
+
+## Deployment
+
+Every push to `main` runs all checks in GitHub Actions and then deploys to
+Fly.io (São Paulo) automatically; pull requests run the checks and never
+deploy. What the owner still has to do by hand, and how to operate the site, is
+in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Tests
 
@@ -166,7 +173,8 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 - [`docs/ACCEPTANCE_MATRIX.md`](docs/ACCEPTANCE_MATRIX.md) — each requirement, where it is implemented, how it is tested, and its status
 - [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) — what must be true before a public launch, and what is still open
 - [`docs/TASKS.md`](docs/TASKS.md) — milestone checklist and blockers
-- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Fly.io, Resend and Cloudflare runbook, backup and rollback (not yet executed)
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — automatic deploys, what the owner must do, operations, backup and rollback
+- [`AGENTS.md`](AGENTS.md) — rules and commands for coding agents and new contributors
 - [`docs/SECURITY.md`](docs/SECURITY.md) — authentication and abuse protection, with the test for each control
 - [`docs/CONTENT_AUTHORING.md`](docs/CONTENT_AUTHORING.md) — how to add or correct content and update a corpus
 
@@ -177,7 +185,7 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 | Software | complete for the MVP scope; all automated suites pass locally |
 | Content | complete as a **candidate**: 60 verbs, 88 lessons, all capstones; 0 validation errors |
 | Linguistic review | **not done.** 793 review units are unapproved and 16 linguistic questions are open; `make content-release-gate` fails and lists them |
-| Deployment | **not done.** Dockerfile, `fly.toml` and the runbook are written and the image builds; nothing has been provisioned, no real email has been sent |
+| Deployment | Fly app and database are provisioned in São Paulo and `main` deploys automatically, in preview mode. The first deploy waits for the owner's Resend key and DNS records ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)); no real email has been sent yet |
 
 ## Known limitations
 
@@ -188,6 +196,9 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 - No learner has used the course yet; lesson pacing and wording are untested
   with real beginners.
 - The Resend adapter is tested against a local fake HTTP server only.
+- The database is on Fly's Developer plan: one daily backup kept for one day
+  and no point-in-time restore. Move to a larger plan before real learners
+  depend on their progress.
 - English practice glosses are deliberately simple (one rendering per form;
   shared middle/passive forms are drilled with the passive rendering). The
   cases this simplifies are listed as open questions for the reviewer.

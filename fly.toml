@@ -1,9 +1,8 @@
 # Fly.io configuration. Nothing here is a secret.
 #
-# Owner decisions still to confirm before the first deploy (docs/DEPLOYMENT.md):
-#   app             the Fly app name you create
-#   primary_region  one region close to your learners that also offers Fly
-#                   Managed Postgres; app and database must share it
+# The app `koinedidasko` and the Managed Postgres cluster `koinedidasko-db` both
+# live in São Paulo (gru); they must share a region. Deploys happen from GitHub
+# Actions on every push to main (docs/DEPLOYMENT.md).
 app = "koinedidasko"
 primary_region = "gru"
 
@@ -35,6 +34,7 @@ primary_region = "gru"
   #   MIGRATION_DATABASE_URL  (optional: direct, unpooled URL for the release command)
   #   APP_SECRET              (>= 32 random characters)
   #   RESEND_API_KEY
+  #   KOINE_STAGING=1         (preview mode: only while the content is unreviewed)
 
 [http_service]
   internal_port = 8080

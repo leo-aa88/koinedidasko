@@ -90,11 +90,11 @@ Test locations: Go tests are `internal/<package>/*_test.go`; integration tests
 | F3 | Static content separate from learner state; immutable bundle verified at start | `content/bundle` embedded; manifest hash | `TestTamperedBundleDoesNotLoad` | ✅ |
 | F4 | Production refuses unreviewed content | `app.CheckContent`; `validate --release` | `TestUnreviewedContentIsRefusedInProduction`; `make content-release-gate` exits 1 today | ✅ |
 | F5 | Docker image: multi-stage, non-root, no network at start | `Dockerfile` | `make docker`; container started against local PostgreSQL | ✅ |
-| F6 | Fly configuration with release migration and health checks | `fly.toml` | **not executed against Fly** | 🟡 |
+| F6 | Fly configuration with release migration and health checks | `fly.toml`; app `koinedidasko` and Managed Postgres `koinedidasko-db` created in `gru` | `fly config validate`; **no deploy has completed yet** (waits for the Resend key) | 🟡 |
 | F7 | Real email adapter and local fake | `ResendMailer`, `DevMailer` | adapter tested against a fake HTTP server; **no real email sent** | 🟡 |
-| F8 | CI workflow | `.github/workflows/ci.yml` | **never run** (nothing pushed); each job's commands were run locally | 🟡 |
+| F8 | CI workflow with automatic deploy of `main` | `.github/workflows/ci.yml` | Go and content jobs rehearsed on a clean clone; see the Actions tab for runs | 🟡 |
 | F9 | Health, readiness, metrics, structured logs without PII | Gombit `/livez`, `/readyz`, `/metrics`; `/healthz` alias | e2e `05-contract` | ✅ |
-| F10 | Live deployment on `koinedidasko.com` | runbook `docs/DEPLOYMENT.md` | **not performed** (needs credentials and approval) | ⛔ |
+| F10 | Live deployment on `koinedidasko.com` | automatic from `main`, preview mode (`docs/DEPLOYMENT.md`) | **not live yet**: needs the owner's Resend key and DNS records | 🟡 |
 | F11 | Backup and restore drill | runbook | **not performed** | ⛔ |
 
 ## TDD §14 automated-test list, item by item
