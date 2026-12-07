@@ -152,20 +152,37 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  release-gate:
-    # Reported on every run; it does not block the deploy. It fails until every
-    # editorial review unit is approved by a named reviewer and no linguistic
-    # question is open (docs/RELEASE_CHECKLIST.md). While it fails, the deployed
-    # server only starts in preview mode: see the `deploy` job.
-    name: Production content gate (editorial review)
+  review-status:
+    # A report, not a check: it never fails the run. It says whether the Greek
+    # content has passed editorial review (docs/RELEASE_CHECKLIST.md) and lists
+    # what is outstanding in the run summary. Real content errors fail the
+    # `content` job above. While the review is outstanding the deployed server
+    # only starts in preview mode: see the `deploy` job.
+    name: Content review status (report only)
     runs-on: ubuntu-24.04
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - run: go run ./cmd/content validate --release
+      - name: Editorial review gate
+        run: |
+          if go run ./cmd/content validate --release > gate.log 2>&1; then
+            echo "::notice title=Content review::The content has passed editorial review and is release-ready."
+            echo "### Content review: passed" >> "$GITHUB_STEP_SUMMARY"
+          else
+            count="$(grep -c 'RELEASE BLOCKER' gate.log || true)"
+            echo "::warning title=Content not yet reviewed::$count release blockers remain (editorial review by a Koine Greek specialist). The site can run in preview mode only. This does not fail the run."
+            {
+              echo "### Content review: $count release blockers remain"
+              echo
+              echo "The site can run in preview mode only. See docs/RELEASE_CHECKLIST.md."
+              echo
+              echo '```'
+              grep 'RELEASE BLOCKER' gate.log | cut -c1-240
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   deploy:
     # Automatic deploy of main to Fly.io, only after every check above passed.

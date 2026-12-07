@@ -7,7 +7,7 @@ Three independent mechanisms keep it from being presented as finished:
 
 1. `content/authoring/release.json` marks the bundle `"releaseStatus": "candidate"`.
    Only a human edit, made after review, changes it to `released`.
-2. `content validate --release` (CI job *Production content gate*, and step 1 of
+2. `content validate --release` (CI job *Content review status*, which reports without failing the run, and step 1 of
    `docs/RELEASE_CHECKLIST.md`) fails while any of the 793 review units is not
    `approved` with a named reviewer and date, while any open question is not
    `closed`, or while the status is not `released`.
