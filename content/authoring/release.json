@@ -1,0 +1,12 @@
+{
+  "contentVersion": "0.1.0-candidate",
+  "releaseStatus": "candidate",
+  "conventions": [
+    "Segmentation: a form is shown as prefix + augment + reduplication + stem + tense marker + connecting vowel + personal ending. Where a connecting vowel and ending have fused on the surface (e.g. -ω, -εις, -ει, -ουσι(ν), -ῃ, -ου) they are shown as one piece and the underlying pair is given in a step, never as separable surface letters.",
+    "First aorist and perfect: σ and κ are shown as the tense markers and α as part of the ending set (-α, -ας, -ε(ν), -αμεν, -ατε, -αν). The alternative analysis with markers σα / κα and bare secondary endings is equally defensible; this one was chosen so that sigmatic, liquid, kappa and second-perfect forms share one ending set.",
+    "Voice: forms whose middle and passive are spelled alike (present, imperfect, perfect, pluperfect) carry the single morphological label middle/passive. A token in a passage additionally carries the corpus's contextual voice.",
+    "Movable ν: forms that take it are displayed with ν (the usual New Testament spelling) and cited as -σι(ν), -ε(ν); both spellings are accepted.",
+    "Accents and breathings are part of the displayed word. Typed answers that differ only in accents or breathings are accepted with corrective feedback; iota subscript and letters are never ignored.",
+    "Form inventory: a paradigm is included only when at least one of its cells is attested for that verb in the pinned SBLGNT (exceptions carry a written justification). Cells that are not themselves attested are regular members of the pattern and are labelled as such."
+  ]
+}

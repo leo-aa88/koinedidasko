@@ -1,0 +1,2500 @@
+[
+  {
+    "lexemeId": "pisteuo",
+    "lemma": "πιστεύω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "πιστεύω",
+      "count": 241,
+      "byMood": {
+        "imperative": 13,
+        "indicative": 113,
+        "infinitive": 12,
+        "participle": 77,
+        "subjunctive": 26
+      },
+      "independentCount": 241,
+      "strongNumbers": {
+        "4100": 241
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "πιστεύω"
+      ],
+      "count": 81,
+      "byPos": {
+        "participle": 15,
+        "verb": 66
+      },
+      "byConfidence": {
+        "high": 66,
+        "medium": 15
+      },
+      "excludedVariantTokens": 7,
+      "booksCounted": 52,
+      "booksWithLemma": 25,
+      "independentCount": 81,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "lyo",
+    "lemma": "λύω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "λύω",
+      "count": 42,
+      "byMood": {
+        "imperative": 5,
+        "indicative": 13,
+        "infinitive": 7,
+        "participle": 11,
+        "subjunctive": 6
+      },
+      "independentCount": 42,
+      "strongNumbers": {
+        "3089": 42
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "λύω"
+      ],
+      "count": 29,
+      "byPos": {
+        "participle": 7,
+        "verb": 22
+      },
+      "byConfidence": {
+        "high": 18,
+        "medium": 11
+      },
+      "excludedVariantTokens": 3,
+      "booksCounted": 52,
+      "booksWithLemma": 13,
+      "independentCount": 29,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "akouo",
+    "lemma": "ἀκούω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀκούω",
+      "count": 428,
+      "byMood": {
+        "imperative": 32,
+        "indicative": 196,
+        "infinitive": 37,
+        "participle": 136,
+        "subjunctive": 27
+      },
+      "independentCount": 428,
+      "strongNumbers": {
+        "191": 428
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀκούω"
+      ],
+      "count": 1009,
+      "byPos": {
+        "participle": 89,
+        "verb": 920
+      },
+      "byConfidence": {
+        "high": 880,
+        "medium": 129
+      },
+      "excludedVariantTokens": 58,
+      "booksCounted": 52,
+      "booksWithLemma": 49,
+      "independentCount": 1009,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "grapho",
+    "lemma": "γράφω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "γράφω",
+      "count": 192,
+      "byMood": {
+        "imperative": 15,
+        "indicative": 121,
+        "infinitive": 13,
+        "participle": 40,
+        "subjunctive": 3
+      },
+      "independentCount": 192,
+      "strongNumbers": {
+        "1125": 192
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "γράφω"
+      ],
+      "count": 291,
+      "byPos": {
+        "participle": 109,
+        "verb": 182
+      },
+      "byConfidence": {
+        "high": 259,
+        "medium": 32
+      },
+      "excludedVariantTokens": 13,
+      "booksCounted": 52,
+      "booksWithLemma": 30,
+      "independentCount": 291,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "blepo",
+    "lemma": "βλέπω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "βλέπω",
+      "count": 133,
+      "byMood": {
+        "imperative": 27,
+        "indicative": 50,
+        "infinitive": 10,
+        "participle": 37,
+        "subjunctive": 9
+      },
+      "independentCount": 133,
+      "strongNumbers": {
+        "991": 133
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "βλέπω"
+      ],
+      "count": 121,
+      "byPos": {
+        "participle": 70,
+        "verb": 51
+      },
+      "byConfidence": {
+        "high": 105,
+        "medium": 16
+      },
+      "excludedVariantTokens": 12,
+      "booksCounted": 52,
+      "booksWithLemma": 34,
+      "independentCount": 121,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "pempo",
+    "lemma": "πέμπω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "πέμπω",
+      "count": 79,
+      "byMood": {
+        "imperative": 7,
+        "indicative": 23,
+        "infinitive": 9,
+        "participle": 37,
+        "subjunctive": 3
+      },
+      "independentCount": 79,
+      "strongNumbers": {
+        "3992": 79
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "πέμπω"
+      ],
+      "count": 22,
+      "byPos": {
+        "participle": 4,
+        "verb": 18
+      },
+      "byConfidence": {
+        "high": 17,
+        "medium": 5
+      },
+      "excludedVariantTokens": 0,
+      "booksCounted": 52,
+      "booksWithLemma": 8,
+      "independentCount": 22,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "meno",
+    "lemma": "μένω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "μένω",
+      "count": 118,
+      "byMood": {
+        "imperative": 17,
+        "indicative": 57,
+        "infinitive": 11,
+        "participle": 17,
+        "subjunctive": 16
+      },
+      "independentCount": 118,
+      "strongNumbers": {
+        "3306": 118
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "μένω"
+      ],
+      "count": 77,
+      "byPos": {
+        "participle": 8,
+        "verb": 69
+      },
+      "byConfidence": {
+        "high": 67,
+        "medium": 10
+      },
+      "excludedVariantTokens": 12,
+      "booksCounted": 52,
+      "booksWithLemma": 25,
+      "independentCount": 77,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "laleo",
+    "lemma": "λαλέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "λαλέω",
+      "count": 297,
+      "byMood": {
+        "imperative": 9,
+        "indicative": 161,
+        "infinitive": 46,
+        "participle": 71,
+        "subjunctive": 10
+      },
+      "independentCount": 297,
+      "strongNumbers": {
+        "2980": 297
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "λαλέω"
+      ],
+      "count": 1122,
+      "byPos": {
+        "participle": 111,
+        "verb": 1011
+      },
+      "byConfidence": {
+        "high": 1055,
+        "low": 12,
+        "medium": 55
+      },
+      "excludedVariantTokens": 67,
+      "booksCounted": 52,
+      "booksWithLemma": 48,
+      "independentCount": 1122,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "agapao",
+    "lemma": "ἀγαπάω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀγαπάω",
+      "count": 143,
+      "byMood": {
+        "imperative": 9,
+        "indicative": 73,
+        "infinitive": 8,
+        "participle": 37,
+        "subjunctive": 16
+      },
+      "independentCount": 143,
+      "strongNumbers": {
+        "25": 143
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀγαπάω"
+      ],
+      "count": 267,
+      "byPos": {
+        "participle": 85,
+        "verb": 182
+      },
+      "byConfidence": {
+        "high": 229,
+        "low": 11,
+        "medium": 27
+      },
+      "excludedVariantTokens": 17,
+      "booksCounted": 52,
+      "booksWithLemma": 40,
+      "independentCount": 267,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "eimi",
+    "lemma": "εἰμί",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "εἰμί",
+      "count": 2458,
+      "byMood": {
+        "imperative": 21,
+        "indicative": 2069,
+        "infinitive": 128,
+        "optative": 12,
+        "participle": 159,
+        "subjunctive": 69
+      },
+      "independentCount": 2458,
+      "strongNumbers": {
+        "1488": 92,
+        "1498": 12,
+        "1510": 138,
+        "1511": 124,
+        "1526": 157,
+        "2070": 52,
+        "2071": 191,
+        "2075": 93,
+        "2076": 896,
+        "2077": 14,
+        "2252": 28,
+        "2258": 427,
+        "2277": 2,
+        "2468": 5,
+        "5600": 69,
+        "5607": 158
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "εἰμί"
+      ],
+      "count": 6421,
+      "byPos": {
+        "participle": 270,
+        "verb": 6151
+      },
+      "byConfidence": {
+        "high": 4627,
+        "low": 2,
+        "medium": 1792
+      },
+      "otherPos": {
+        "interjection": 1
+      },
+      "excludedVariantTokens": 416,
+      "booksCounted": 52,
+      "booksWithLemma": 52,
+      "independentCount": 6421,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "echo",
+    "lemma": "ἔχω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἔχω",
+      "count": 707,
+      "byMood": {
+        "imperative": 11,
+        "indicative": 379,
+        "infinitive": 30,
+        "optative": 3,
+        "participle": 240,
+        "subjunctive": 44
+      },
+      "independentCount": 707,
+      "strongNumbers": {
+        "2192": 707
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἔχω"
+      ],
+      "count": 468,
+      "byPos": {
+        "participle": 214,
+        "verb": 254
+      },
+      "byConfidence": {
+        "high": 407,
+        "medium": 61
+      },
+      "excludedVariantTokens": 35,
+      "booksCounted": 52,
+      "booksWithLemma": 44,
+      "independentCount": 468,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "thelo",
+    "lemma": "θέλω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "θέλω",
+      "count": 208,
+      "byMood": {
+        "indicative": 146,
+        "infinitive": 4,
+        "optative": 3,
+        "participle": 30,
+        "subjunctive": 25
+      },
+      "independentCount": 208,
+      "strongNumbers": {
+        "2309": 208
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "θέλω"
+      ],
+      "count": 152,
+      "byPos": {
+        "participle": 14,
+        "verb": 138
+      },
+      "byConfidence": {
+        "high": 134,
+        "medium": 18
+      },
+      "excludedVariantTokens": 11,
+      "booksCounted": 52,
+      "booksWithLemma": 34,
+      "independentCount": 152,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "poieo",
+    "lemma": "ποιέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ποιέω",
+      "count": 568,
+      "byMood": {
+        "imperative": 44,
+        "indicative": 286,
+        "infinitive": 76,
+        "optative": 1,
+        "participle": 100,
+        "subjunctive": 61
+      },
+      "independentCount": 568,
+      "strongNumbers": {
+        "4160": 566,
+        "4610": 2
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ποιέω"
+      ],
+      "count": 3174,
+      "byPos": {
+        "participle": 271,
+        "verb": 2903
+      },
+      "byConfidence": {
+        "high": 2823,
+        "low": 48,
+        "medium": 303
+      },
+      "excludedVariantTokens": 217,
+      "booksCounted": 52,
+      "booksWithLemma": 52,
+      "independentCount": 3174,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "zeteo",
+    "lemma": "ζητέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ζητέω",
+      "count": 117,
+      "byMood": {
+        "imperative": 12,
+        "indicative": 75,
+        "infinitive": 3,
+        "participle": 26,
+        "subjunctive": 1
+      },
+      "independentCount": 117,
+      "strongNumbers": {
+        "2212": 117
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ζητέω"
+      ],
+      "count": 301,
+      "byPos": {
+        "participle": 63,
+        "verb": 238
+      },
+      "byConfidence": {
+        "high": 271,
+        "low": 6,
+        "medium": 24
+      },
+      "excludedVariantTokens": 19,
+      "booksCounted": 52,
+      "booksWithLemma": 40,
+      "independentCount": 301,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "akoloutheo",
+    "lemma": "ἀκολουθέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀκολουθέω",
+      "count": 89,
+      "byMood": {
+        "imperative": 18,
+        "indicative": 56,
+        "infinitive": 2,
+        "participle": 13
+      },
+      "independentCount": 89,
+      "strongNumbers": {
+        "190": 89
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀκολουθέω"
+      ],
+      "count": 13,
+      "byPos": {
+        "participle": 2,
+        "verb": 11
+      },
+      "byConfidence": {
+        "high": 13
+      },
+      "excludedVariantTokens": 0,
+      "booksCounted": 52,
+      "booksWithLemma": 10,
+      "independentCount": 13,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "tereo",
+    "lemma": "τηρέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "τηρέω",
+      "count": 71,
+      "byMood": {
+        "imperative": 6,
+        "indicative": 25,
+        "infinitive": 12,
+        "optative": 1,
+        "participle": 17,
+        "subjunctive": 10
+      },
+      "independentCount": 71,
+      "strongNumbers": {
+        "5083": 71
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "τηρέω"
+      ],
+      "count": 36,
+      "byPos": {
+        "participle": 7,
+        "verb": 29
+      },
+      "byConfidence": {
+        "high": 30,
+        "low": 2,
+        "medium": 4
+      },
+      "excludedVariantTokens": 1,
+      "booksCounted": 52,
+      "booksWithLemma": 15,
+      "independentCount": 36,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "doxazo",
+    "lemma": "δοξάζω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "δοξάζω",
+      "count": 61,
+      "byMood": {
+        "imperative": 5,
+        "indicative": 34,
+        "infinitive": 2,
+        "participle": 9,
+        "subjunctive": 11
+      },
+      "independentCount": 61,
+      "strongNumbers": {
+        "1392": 61
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "δοξάζω"
+      ],
+      "count": 130,
+      "byPos": {
+        "participle": 23,
+        "verb": 107
+      },
+      "byConfidence": {
+        "high": 118,
+        "medium": 12
+      },
+      "excludedVariantTokens": 16,
+      "booksCounted": 52,
+      "booksWithLemma": 25,
+      "independentCount": 130,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "kaleo",
+    "lemma": "καλέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "καλέω",
+      "count": 148,
+      "byMood": {
+        "imperative": 3,
+        "indicative": 64,
+        "infinitive": 11,
+        "participle": 64,
+        "subjunctive": 6
+      },
+      "independentCount": 148,
+      "strongNumbers": {
+        "2564": 148
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "καλέω"
+      ],
+      "count": 464,
+      "byPos": {
+        "participle": 29,
+        "verb": 435
+      },
+      "byConfidence": {
+        "high": 367,
+        "low": 42,
+        "medium": 55
+      },
+      "excludedVariantTokens": 46,
+      "booksCounted": 52,
+      "booksWithLemma": 42,
+      "independentCount": 464,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "peripateo",
+    "lemma": "περιπατέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "περιπατέω",
+      "count": 95,
+      "byMood": {
+        "imperative": 14,
+        "indicative": 30,
+        "infinitive": 12,
+        "participle": 27,
+        "subjunctive": 12
+      },
+      "independentCount": 95,
+      "strongNumbers": {
+        "4043": 95
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "περιπατέω"
+      ],
+      "count": 34,
+      "byPos": {
+        "participle": 9,
+        "verb": 25
+      },
+      "byConfidence": {
+        "high": 18,
+        "low": 2,
+        "medium": 14
+      },
+      "excludedVariantTokens": 7,
+      "booksCounted": 52,
+      "booksWithLemma": 15,
+      "independentCount": 34,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "didasko",
+    "lemma": "διδάσκω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "διδάσκω",
+      "count": 97,
+      "byMood": {
+        "imperative": 3,
+        "indicative": 40,
+        "infinitive": 16,
+        "participle": 34,
+        "subjunctive": 4
+      },
+      "independentCount": 97,
+      "strongNumbers": {
+        "1321": 97
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "διδάσκω"
+      ],
+      "count": 99,
+      "byPos": {
+        "participle": 22,
+        "verb": 77
+      },
+      "byConfidence": {
+        "high": 71,
+        "medium": 28
+      },
+      "excludedVariantTokens": 8,
+      "booksCounted": 52,
+      "booksWithLemma": 20,
+      "independentCount": 99,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "lego",
+    "lemma": "λέγω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "λέγω",
+      "count": 2342,
+      "byMood": {
+        "imperative": 43,
+        "indicative": 1656,
+        "infinitive": 61,
+        "participle": 514,
+        "subjunctive": 68
+      },
+      "independentCount": 2342,
+      "strongNumbers": {
+        "2036": 922,
+        "2046": 72,
+        "3004": 1348
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "λέγω"
+      ],
+      "count": 6253,
+      "byPos": {
+        "participle": 1187,
+        "verb": 5066
+      },
+      "byConfidence": {
+        "high": 5071,
+        "medium": 1182
+      },
+      "excludedVariantTokens": 536,
+      "booksCounted": 52,
+      "booksWithLemma": 52,
+      "independentCount": 6253,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "erchomai",
+    "lemma": "ἔρχομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἔρχομαι",
+      "count": 630,
+      "byMood": {
+        "imperative": 20,
+        "indicative": 354,
+        "infinitive": 51,
+        "participle": 158,
+        "subjunctive": 47
+      },
+      "independentCount": 630,
+      "strongNumbers": {
+        "2064": 630
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἔρχομαι"
+      ],
+      "count": 976,
+      "byPos": {
+        "participle": 122,
+        "verb": 854
+      },
+      "byConfidence": {
+        "high": 719,
+        "medium": 257
+      },
+      "excludedVariantTokens": 105,
+      "booksCounted": 52,
+      "booksWithLemma": 46,
+      "independentCount": 976,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "ginomai",
+    "lemma": "γίνομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "γίνομαι",
+      "count": 667,
+      "byMood": {
+        "imperative": 45,
+        "indicative": 353,
+        "infinitive": 53,
+        "optative": 17,
+        "participle": 134,
+        "subjunctive": 65
+      },
+      "independentCount": 667,
+      "strongNumbers": {
+        "1096": 667
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "γίνομαι"
+      ],
+      "count": 2073,
+      "byPos": {
+        "participle": 181,
+        "verb": 1892
+      },
+      "byConfidence": {
+        "high": 1909,
+        "medium": 164
+      },
+      "excludedVariantTokens": 149,
+      "booksCounted": 52,
+      "booksWithLemma": 51,
+      "independentCount": 2073,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "lambano",
+    "lemma": "λαμβάνω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "λαμβάνω",
+      "count": 258,
+      "byMood": {
+        "imperative": 12,
+        "indicative": 124,
+        "infinitive": 26,
+        "optative": 1,
+        "participle": 79,
+        "subjunctive": 16
+      },
+      "independentCount": 258,
+      "strongNumbers": {
+        "2983": 258
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "λαμβάνω"
+      ],
+      "count": 1256,
+      "byPos": {
+        "participle": 114,
+        "verb": 1142
+      },
+      "byConfidence": {
+        "high": 625,
+        "medium": 631
+      },
+      "excludedVariantTokens": 80,
+      "booksCounted": 52,
+      "booksWithLemma": 48,
+      "independentCount": 1256,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "horao",
+    "lemma": "ὁράω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ὁράω",
+      "count": 476,
+      "byMood": {
+        "imperative": 25,
+        "indicative": 236,
+        "infinitive": 39,
+        "participle": 140,
+        "subjunctive": 36
+      },
+      "independentCount": 476,
+      "strongNumbers": {
+        "1492": 1,
+        "3708": 475
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ὁράω"
+      ],
+      "count": 1392,
+      "byPos": {
+        "participle": 147,
+        "verb": 1245
+      },
+      "byConfidence": {
+        "high": 881,
+        "low": 340,
+        "medium": 171
+      },
+      "excludedVariantTokens": 123,
+      "booksCounted": 52,
+      "booksWithLemma": 51,
+      "independentCount": 1392,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "didomi",
+    "lemma": "δίδωμι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "δίδωμι",
+      "count": 415,
+      "byMood": {
+        "imperative": 35,
+        "indicative": 260,
+        "infinitive": 44,
+        "optative": 4,
+        "participle": 48,
+        "subjunctive": 24
+      },
+      "independentCount": 415,
+      "strongNumbers": {
+        "1325": 415
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "δίδωμι"
+      ],
+      "count": 1982,
+      "byPos": {
+        "participle": 94,
+        "verb": 1888
+      },
+      "byConfidence": {
+        "high": 1584,
+        "medium": 398
+      },
+      "excludedVariantTokens": 147,
+      "booksCounted": 52,
+      "booksWithLemma": 51,
+      "independentCount": 1982,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "sozo",
+    "lemma": "σῴζω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "σῴζω",
+      "count": 106,
+      "byMood": {
+        "imperative": 10,
+        "indicative": 51,
+        "infinitive": 26,
+        "participle": 9,
+        "subjunctive": 10
+      },
+      "independentCount": 106,
+      "strongNumbers": {
+        "4982": 106
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "σῴζω"
+      ],
+      "count": 338,
+      "byPos": {
+        "participle": 51,
+        "verb": 287
+      },
+      "byConfidence": {
+        "high": 277,
+        "medium": 61
+      },
+      "excludedVariantTokens": 27,
+      "booksCounted": 52,
+      "booksWithLemma": 40,
+      "independentCount": 338,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "krino",
+    "lemma": "κρίνω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "κρίνω",
+      "count": 115,
+      "byMood": {
+        "imperative": 12,
+        "indicative": 59,
+        "infinitive": 13,
+        "participle": 22,
+        "subjunctive": 9
+      },
+      "independentCount": 115,
+      "strongNumbers": {
+        "2919": 115
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "κρίνω"
+      ],
+      "count": 244,
+      "byPos": {
+        "participle": 40,
+        "verb": 204
+      },
+      "byConfidence": {
+        "high": 39,
+        "medium": 205
+      },
+      "excludedVariantTokens": 24,
+      "booksCounted": 52,
+      "booksWithLemma": 37,
+      "independentCount": 244,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "egeiro",
+    "lemma": "ἐγείρω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἐγείρω",
+      "count": 143,
+      "byMood": {
+        "imperative": 19,
+        "indicative": 86,
+        "infinitive": 9,
+        "participle": 26,
+        "subjunctive": 3
+      },
+      "independentCount": 143,
+      "strongNumbers": {
+        "1453": 143
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἐγείρω"
+      ],
+      "count": 68,
+      "byPos": {
+        "participle": 6,
+        "verb": 62
+      },
+      "byConfidence": {
+        "high": 62,
+        "medium": 6
+      },
+      "excludedVariantTokens": 11,
+      "booksCounted": 52,
+      "booksWithLemma": 22,
+      "independentCount": 68,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "apostello",
+    "lemma": "ἀποστέλλω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀποστέλλω",
+      "count": 132,
+      "byMood": {
+        "imperative": 2,
+        "indicative": 98,
+        "infinitive": 2,
+        "participle": 25,
+        "subjunctive": 5
+      },
+      "independentCount": 132,
+      "strongNumbers": {
+        "649": 132
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀποστέλλω"
+      ],
+      "count": 648,
+      "byPos": {
+        "participle": 52,
+        "verb": 596
+      },
+      "byConfidence": {
+        "high": 533,
+        "medium": 115
+      },
+      "excludedVariantTokens": 42,
+      "booksCounted": 52,
+      "booksWithLemma": 41,
+      "independentCount": 648,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "ginosko",
+    "lemma": "γινώσκω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "γινώσκω",
+      "count": 221,
+      "byMood": {
+        "imperative": 14,
+        "indicative": 140,
+        "infinitive": 18,
+        "participle": 30,
+        "subjunctive": 19
+      },
+      "independentCount": 221,
+      "strongNumbers": {
+        "1097": 221
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "γινώσκω"
+      ],
+      "count": 684,
+      "byPos": {
+        "participle": 43,
+        "verb": 641
+      },
+      "byConfidence": {
+        "high": 640,
+        "medium": 44
+      },
+      "excludedVariantTokens": 70,
+      "booksCounted": 52,
+      "booksWithLemma": 47,
+      "independentCount": 684,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "heurisko",
+    "lemma": "εὑρίσκω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "εὑρίσκω",
+      "count": 176,
+      "byMood": {
+        "indicative": 123,
+        "infinitive": 7,
+        "optative": 1,
+        "participle": 25,
+        "subjunctive": 20
+      },
+      "independentCount": 176,
+      "strongNumbers": {
+        "2147": 176
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "εὑρίσκω"
+      ],
+      "count": 571,
+      "byPos": {
+        "participle": 78,
+        "verb": 493
+      },
+      "byConfidence": {
+        "high": 465,
+        "medium": 106
+      },
+      "excludedVariantTokens": 40,
+      "booksCounted": 52,
+      "booksWithLemma": 44,
+      "independentCount": 571,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "ballo",
+    "lemma": "βάλλω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "βάλλω",
+      "count": 122,
+      "byMood": {
+        "imperative": 13,
+        "indicative": 68,
+        "infinitive": 13,
+        "participle": 20,
+        "subjunctive": 8
+      },
+      "independentCount": 122,
+      "strongNumbers": {
+        "906": 122
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "βάλλω"
+      ],
+      "count": 53,
+      "byPos": {
+        "participle": 13,
+        "verb": 40
+      },
+      "byConfidence": {
+        "high": 45,
+        "medium": 8
+      },
+      "excludedVariantTokens": 6,
+      "booksCounted": 52,
+      "booksWithLemma": 30,
+      "independentCount": 53,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "esthio",
+    "lemma": "ἐσθίω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἐσθίω",
+      "count": 157,
+      "byMood": {
+        "imperative": 12,
+        "indicative": 49,
+        "infinitive": 40,
+        "optative": 1,
+        "participle": 23,
+        "subjunctive": 32
+      },
+      "independentCount": 157,
+      "strongNumbers": {
+        "2068": 64,
+        "5315": 93
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἐσθίω"
+      ],
+      "count": 636,
+      "byPos": {
+        "participle": 60,
+        "verb": 576
+      },
+      "byConfidence": {
+        "high": 590,
+        "medium": 46
+      },
+      "excludedVariantTokens": 43,
+      "booksCounted": 52,
+      "booksWithLemma": 43,
+      "independentCount": 636,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "pino",
+    "lemma": "πίνω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "πίνω",
+      "count": 72,
+      "byMood": {
+        "imperative": 4,
+        "indicative": 19,
+        "infinitive": 17,
+        "participle": 12,
+        "subjunctive": 20
+      },
+      "independentCount": 72,
+      "strongNumbers": {
+        "4095": 72
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "πίνω"
+      ],
+      "count": 268,
+      "byPos": {
+        "participle": 33,
+        "verb": 235
+      },
+      "byConfidence": {
+        "high": 171,
+        "medium": 97
+      },
+      "excludedVariantTokens": 26,
+      "booksCounted": 52,
+      "booksWithLemma": 40,
+      "independentCount": 268,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "apothnesko",
+    "lemma": "ἀποθνῄσκω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀποθνῄσκω",
+      "count": 111,
+      "byMood": {
+        "indicative": 62,
+        "infinitive": 21,
+        "participle": 12,
+        "subjunctive": 16
+      },
+      "independentCount": 111,
+      "strongNumbers": {
+        "599": 111
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀποθνήσκω"
+      ],
+      "count": 545,
+      "byPos": {
+        "participle": 23,
+        "verb": 522
+      },
+      "byConfidence": {
+        "high": 505,
+        "medium": 40
+      },
+      "excludedVariantTokens": 57,
+      "booksCounted": 52,
+      "booksWithLemma": 36,
+      "independentCount": 545,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "phero",
+    "lemma": "φέρω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "φέρω",
+      "count": 66,
+      "byMood": {
+        "imperative": 11,
+        "indicative": 30,
+        "infinitive": 4,
+        "participle": 17,
+        "subjunctive": 4
+      },
+      "independentCount": 66,
+      "strongNumbers": {
+        "5342": 66
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "φέρω"
+      ],
+      "count": 273,
+      "byPos": {
+        "participle": 53,
+        "verb": 220
+      },
+      "byConfidence": {
+        "high": 237,
+        "medium": 36
+      },
+      "excludedVariantTokens": 18,
+      "booksCounted": 52,
+      "booksWithLemma": 41,
+      "independentCount": 273,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "ago",
+    "lemma": "ἄγω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἄγω",
+      "count": 67,
+      "byMood": {
+        "imperative": 4,
+        "indicative": 40,
+        "infinitive": 8,
+        "participle": 5,
+        "subjunctive": 10
+      },
+      "independentCount": 67,
+      "strongNumbers": {
+        "71": 67
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἄγω"
+      ],
+      "count": 253,
+      "byPos": {
+        "participle": 27,
+        "verb": 226
+      },
+      "byConfidence": {
+        "high": 189,
+        "medium": 64
+      },
+      "excludedVariantTokens": 18,
+      "booksCounted": 52,
+      "booksWithLemma": 40,
+      "independentCount": 253,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "apokrinomai",
+    "lemma": "ἀποκρίνομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀποκρίνομαι",
+      "count": 232,
+      "byMood": {
+        "imperative": 2,
+        "indicative": 121,
+        "infinitive": 2,
+        "participle": 104,
+        "subjunctive": 3
+      },
+      "independentCount": 232,
+      "strongNumbers": {
+        "611": 232
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀποκρίνομαι"
+      ],
+      "count": 246,
+      "byPos": {
+        "participle": 43,
+        "verb": 203
+      },
+      "byConfidence": {
+        "medium": 246
+      },
+      "excludedVariantTokens": 31,
+      "booksCounted": 52,
+      "booksWithLemma": 38,
+      "independentCount": 246,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "aphiemi",
+    "lemma": "ἀφίημι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀφίημι",
+      "count": 143,
+      "byMood": {
+        "imperative": 28,
+        "indicative": 76,
+        "infinitive": 7,
+        "participle": 20,
+        "subjunctive": 12
+      },
+      "independentCount": 143,
+      "strongNumbers": {
+        "863": 143
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀφίημι"
+      ],
+      "count": 125,
+      "byPos": {
+        "participle": 10,
+        "verb": 115
+      },
+      "byConfidence": {
+        "high": 102,
+        "medium": 23
+      },
+      "excludedVariantTokens": 12,
+      "booksCounted": 52,
+      "booksWithLemma": 31,
+      "independentCount": 125,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "oida",
+    "lemma": "οἶδα",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "οἶδα",
+      "count": 296,
+      "byMood": {
+        "imperative": 2,
+        "indicative": 245,
+        "infinitive": 11,
+        "participle": 28,
+        "subjunctive": 10
+      },
+      "independentCount": 296,
+      "strongNumbers": {
+        "1492": 292,
+        "2467": 4
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "οἶδα"
+      ],
+      "count": 284,
+      "byPos": {
+        "participle": 51,
+        "verb": 233
+      },
+      "byConfidence": {
+        "high": 203,
+        "medium": 81
+      },
+      "excludedVariantTokens": 13,
+      "booksCounted": 52,
+      "booksWithLemma": 38,
+      "independentCount": 284,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "histemi",
+    "lemma": "ἵστημι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἵστημι",
+      "count": 154,
+      "byMood": {
+        "imperative": 5,
+        "indicative": 73,
+        "infinitive": 14,
+        "participle": 58,
+        "subjunctive": 4
+      },
+      "independentCount": 154,
+      "strongNumbers": {
+        "2476": 154
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἵστημι"
+      ],
+      "count": 700,
+      "byPos": {
+        "participle": 83,
+        "verb": 617
+      },
+      "byConfidence": {
+        "high": 571,
+        "medium": 129
+      },
+      "excludedVariantTokens": 72,
+      "booksCounted": 52,
+      "booksWithLemma": 46,
+      "independentCount": 700,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "tithemi",
+    "lemma": "τίθημι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "τίθημι",
+      "count": 100,
+      "byMood": {
+        "imperative": 3,
+        "indicative": 66,
+        "infinitive": 7,
+        "participle": 12,
+        "subjunctive": 12
+      },
+      "independentCount": 100,
+      "strongNumbers": {
+        "5087": 100
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "τίθημι"
+      ],
+      "count": 523,
+      "byPos": {
+        "participle": 20,
+        "verb": 503
+      },
+      "byConfidence": {
+        "high": 471,
+        "medium": 52
+      },
+      "excludedVariantTokens": 35,
+      "booksCounted": 52,
+      "booksWithLemma": 49,
+      "independentCount": 523,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "pleroo",
+    "lemma": "πληρόω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "πληρόω",
+      "count": 86,
+      "byMood": {
+        "imperative": 3,
+        "indicative": 30,
+        "infinitive": 7,
+        "optative": 1,
+        "participle": 14,
+        "subjunctive": 31
+      },
+      "independentCount": 86,
+      "strongNumbers": {
+        "4137": 86
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "πληρόω"
+      ],
+      "count": 104,
+      "byPos": {
+        "participle": 14,
+        "verb": 90
+      },
+      "byConfidence": {
+        "high": 87,
+        "low": 10,
+        "medium": 7
+      },
+      "excludedVariantTokens": 6,
+      "booksCounted": 52,
+      "booksWithLemma": 29,
+      "independentCount": 104,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "gennao",
+    "lemma": "γεννάω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "γεννάω",
+      "count": 97,
+      "byMood": {
+        "indicative": 71,
+        "infinitive": 3,
+        "participle": 19,
+        "subjunctive": 4
+      },
+      "independentCount": 97,
+      "strongNumbers": {
+        "1080": 97
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "γεννάω"
+      ],
+      "count": 249,
+      "byPos": {
+        "participle": 17,
+        "verb": 232
+      },
+      "byConfidence": {
+        "high": 222,
+        "low": 9,
+        "medium": 18
+      },
+      "excludedVariantTokens": 4,
+      "booksCounted": 52,
+      "booksWithLemma": 29,
+      "independentCount": 249,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "martyreo",
+    "lemma": "μαρτυρέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "μαρτυρέω",
+      "count": 76,
+      "byMood": {
+        "imperative": 1,
+        "indicative": 46,
+        "infinitive": 3,
+        "participle": 20,
+        "subjunctive": 6
+      },
+      "independentCount": 76,
+      "strongNumbers": {
+        "3140": 76
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "μαρτυρέω"
+      ],
+      "count": 12,
+      "byPos": {
+        "participle": 1,
+        "verb": 11
+      },
+      "byConfidence": {
+        "high": 11,
+        "medium": 1
+      },
+      "excludedVariantTokens": 1,
+      "booksCounted": 52,
+      "booksWithLemma": 7,
+      "independentCount": 12,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "dechomai",
+    "lemma": "δέχομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "δέχομαι",
+      "count": 56,
+      "byMood": {
+        "imperative": 7,
+        "indicative": 23,
+        "infinitive": 3,
+        "participle": 9,
+        "subjunctive": 14
+      },
+      "independentCount": 56,
+      "strongNumbers": {
+        "1209": 56
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "δέχομαι"
+      ],
+      "count": 61,
+      "byPos": {
+        "participle": 5,
+        "verb": 56
+      },
+      "byConfidence": {
+        "high": 59,
+        "medium": 2
+      },
+      "excludedVariantTokens": 1,
+      "booksCounted": 52,
+      "booksWithLemma": 21,
+      "independentCount": 61,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "dokeo",
+    "lemma": "δοκέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "δοκέω",
+      "count": 62,
+      "byMood": {
+        "imperative": 1,
+        "indicative": 44,
+        "infinitive": 1,
+        "participle": 11,
+        "subjunctive": 5
+      },
+      "independentCount": 62,
+      "strongNumbers": {
+        "1380": 62
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "δοκέω"
+      ],
+      "count": 54,
+      "byPos": {
+        "participle": 14,
+        "verb": 40
+      },
+      "byConfidence": {
+        "high": 46,
+        "low": 4,
+        "medium": 4
+      },
+      "excludedVariantTokens": 7,
+      "booksCounted": 52,
+      "booksWithLemma": 15,
+      "independentCount": 54,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "paradidomi",
+    "lemma": "παραδίδωμι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "παραδίδωμι",
+      "count": 119,
+      "byMood": {
+        "indicative": 74,
+        "infinitive": 9,
+        "participle": 25,
+        "subjunctive": 11
+      },
+      "independentCount": 119,
+      "strongNumbers": {
+        "3860": 119
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "παραδίδωμι"
+      ],
+      "count": 244,
+      "byPos": {
+        "participle": 4,
+        "verb": 240
+      },
+      "byConfidence": {
+        "high": 213,
+        "medium": 31
+      },
+      "excludedVariantTokens": 33,
+      "booksCounted": 52,
+      "booksWithLemma": 34,
+      "independentCount": 244,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "anoigo",
+    "lemma": "ἀνοίγω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀνοίγω",
+      "count": 77,
+      "byMood": {
+        "imperative": 2,
+        "indicative": 42,
+        "infinitive": 9,
+        "participle": 20,
+        "subjunctive": 4
+      },
+      "independentCount": 77,
+      "strongNumbers": {
+        "455": 77
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀνοίγω"
+      ],
+      "count": 164,
+      "byPos": {
+        "participle": 32,
+        "verb": 132
+      },
+      "byConfidence": {
+        "high": 135,
+        "medium": 29
+      },
+      "excludedVariantTokens": 19,
+      "booksCounted": 52,
+      "booksWithLemma": 34,
+      "independentCount": 164,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "anabaino",
+    "lemma": "ἀναβαίνω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀναβαίνω",
+      "count": 81,
+      "byMood": {
+        "imperative": 3,
+        "indicative": 50,
+        "infinitive": 3,
+        "participle": 25
+      },
+      "independentCount": 81,
+      "strongNumbers": {
+        "305": 81
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀναβαίνω"
+      ],
+      "count": 609,
+      "byPos": {
+        "participle": 62,
+        "verb": 547
+      },
+      "byConfidence": {
+        "high": 571,
+        "medium": 38
+      },
+      "excludedVariantTokens": 75,
+      "booksCounted": 52,
+      "booksWithLemma": 46,
+      "independentCount": 609,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "katabaino",
+    "lemma": "καταβαίνω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "καταβαίνω",
+      "count": 81,
+      "byMood": {
+        "imperative": 9,
+        "indicative": 29,
+        "infinitive": 3,
+        "participle": 38,
+        "subjunctive": 2
+      },
+      "independentCount": 81,
+      "strongNumbers": {
+        "2597": 81
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "καταβαίνω"
+      ],
+      "count": 316,
+      "byPos": {
+        "participle": 47,
+        "verb": 269
+      },
+      "byConfidence": {
+        "high": 297,
+        "medium": 19
+      },
+      "excludedVariantTokens": 36,
+      "booksCounted": 52,
+      "booksWithLemma": 36,
+      "independentCount": 316,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "eiserchomai",
+    "lemma": "εἰσέρχομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "εἰσέρχομαι",
+      "count": 193,
+      "byMood": {
+        "imperative": 7,
+        "indicative": 74,
+        "infinitive": 37,
+        "participle": 48,
+        "subjunctive": 27
+      },
+      "independentCount": 193,
+      "strongNumbers": {
+        "1525": 193
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "εἰσέρχομαι"
+      ],
+      "count": 650,
+      "byPos": {
+        "participle": 46,
+        "verb": 604
+      },
+      "byConfidence": {
+        "high": 539,
+        "medium": 111
+      },
+      "excludedVariantTokens": 60,
+      "booksCounted": 52,
+      "booksWithLemma": 46,
+      "independentCount": 650,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "exerchomai",
+    "lemma": "ἐξέρχομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἐξέρχομαι",
+      "count": 217,
+      "byMood": {
+        "imperative": 14,
+        "indicative": 121,
+        "infinitive": 9,
+        "participle": 64,
+        "subjunctive": 9
+      },
+      "independentCount": 217,
+      "strongNumbers": {
+        "1831": 217
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἐξέρχομαι"
+      ],
+      "count": 664,
+      "byPos": {
+        "participle": 54,
+        "verb": 610
+      },
+      "byConfidence": {
+        "high": 516,
+        "medium": 148
+      },
+      "excludedVariantTokens": 78,
+      "booksCounted": 52,
+      "booksWithLemma": 45,
+      "independentCount": 664,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "aperchomai",
+    "lemma": "ἀπέρχομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "ἀπέρχομαι",
+      "count": 117,
+      "byMood": {
+        "indicative": 66,
+        "infinitive": 12,
+        "participle": 31,
+        "subjunctive": 8
+      },
+      "independentCount": 117,
+      "strongNumbers": {
+        "565": 117
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "ἀπέρχομαι"
+      ],
+      "count": 216,
+      "byPos": {
+        "participle": 11,
+        "verb": 205
+      },
+      "byConfidence": {
+        "high": 187,
+        "medium": 29
+      },
+      "excludedVariantTokens": 13,
+      "booksCounted": 52,
+      "booksWithLemma": 28,
+      "independentCount": 216,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "proserchomai",
+    "lemma": "προσέρχομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "προσέρχομαι",
+      "count": 86,
+      "byMood": {
+        "imperative": 1,
+        "indicative": 31,
+        "infinitive": 1,
+        "participle": 51,
+        "subjunctive": 2
+      },
+      "independentCount": 86,
+      "strongNumbers": {
+        "4334": 86
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "προσέρχομαι"
+      ],
+      "count": 107,
+      "byPos": {
+        "participle": 20,
+        "verb": 87
+      },
+      "byConfidence": {
+        "high": 80,
+        "medium": 27
+      },
+      "excludedVariantTokens": 5,
+      "booksCounted": 52,
+      "booksWithLemma": 27,
+      "independentCount": 107,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "poreuomai",
+    "lemma": "πορεύομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "πορεύομαι",
+      "count": 153,
+      "byMood": {
+        "imperative": 27,
+        "indicative": 50,
+        "infinitive": 19,
+        "participle": 50,
+        "subjunctive": 7
+      },
+      "independentCount": 153,
+      "strongNumbers": {
+        "4198": 153
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "πορεύομαι"
+      ],
+      "count": 1112,
+      "byPos": {
+        "participle": 114,
+        "verb": 998
+      },
+      "byConfidence": {
+        "high": 1064,
+        "medium": 48
+      },
+      "excludedVariantTokens": 148,
+      "booksCounted": 52,
+      "booksWithLemma": 46,
+      "independentCount": 1112,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "dynamai",
+    "lemma": "δύναμαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "δύναμαι",
+      "count": 209,
+      "byMood": {
+        "indicative": 171,
+        "infinitive": 8,
+        "optative": 3,
+        "participle": 24,
+        "subjunctive": 3
+      },
+      "independentCount": 209,
+      "strongNumbers": {
+        "1410": 209
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "δύναμαι"
+      ],
+      "count": 304,
+      "byPos": {
+        "participle": 20,
+        "verb": 284
+      },
+      "byConfidence": {
+        "high": 253,
+        "medium": 51
+      },
+      "excludedVariantTokens": 31,
+      "booksCounted": 52,
+      "booksWithLemma": 44,
+      "independentCount": 304,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "proseuchomai",
+    "lemma": "προσεύχομαι",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "προσεύχομαι",
+      "count": 85,
+      "byMood": {
+        "imperative": 17,
+        "indicative": 21,
+        "infinitive": 12,
+        "participle": 27,
+        "subjunctive": 8
+      },
+      "independentCount": 85,
+      "strongNumbers": {
+        "4336": 85
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "προσεύχομαι"
+      ],
+      "count": 100,
+      "byPos": {
+        "participle": 13,
+        "verb": 87
+      },
+      "byConfidence": {
+        "high": 93,
+        "medium": 7
+      },
+      "excludedVariantTokens": 10,
+      "booksCounted": 52,
+      "booksWithLemma": 25,
+      "independentCount": 100,
+      "complete": true
+    }
+  },
+  {
+    "lexemeId": "proskyneo",
+    "lemma": "προσκυνέω",
+    "nt": {
+      "sourceId": "macula-greek-sblgnt",
+      "lemma": "προσκυνέω",
+      "count": 60,
+      "byMood": {
+        "imperative": 4,
+        "indicative": 35,
+        "infinitive": 6,
+        "participle": 10,
+        "subjunctive": 5
+      },
+      "independentCount": 60,
+      "strongNumbers": {
+        "4352": 60
+      },
+      "complete": true
+    },
+    "lxx": {
+      "sourceId": "lxx-morph-rahlfs1935",
+      "lemmas": [
+        "προσκυνέω"
+      ],
+      "count": 203,
+      "byPos": {
+        "participle": 12,
+        "verb": 191
+      },
+      "byConfidence": {
+        "high": 167,
+        "low": 4,
+        "medium": 32
+      },
+      "excludedVariantTokens": 24,
+      "booksCounted": 52,
+      "booksWithLemma": 33,
+      "independentCount": 203,
+      "complete": true
+    }
+  }
+]

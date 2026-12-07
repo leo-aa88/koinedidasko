@@ -1,0 +1,467 @@
+package exercise_test
+
+import (
+	"encoding/json"
+	"errors"
+	"math/rand"
+	"sort"
+	"strings"
+	"testing"
+
+	contentfs "github.com/leo-aa88/koinedidasko/content"
+	"github.com/leo-aa88/koinedidasko/internal/content"
+	"github.com/leo-aa88/koinedidasko/internal/exercise"
+)
+
+var (
+	b   *content.Bundle
+	eng *exercise.Engine
+)
+
+func load(t *testing.T) {
+	t.Helper()
+	if b != nil {
+		return
+	}
+	var err error
+	if b, err = content.Load(contentfs.Bundle()); err != nil {
+		t.Fatal(err)
+	}
+	eng = &exercise.Engine{B: b}
+}
+
+// scopeAt is what a learner has been taught after passing the given lesson.
+func scopeAt(t *testing.T, lessonID string) exercise.Scope {
+	t.Helper()
+	load(t)
+	ref := b.Lesson(lessonID)
+	if ref == nil {
+		t.Fatalf("no lesson %s", lessonID)
+	}
+	lex, con := b.TaughtThrough(ref.Index)
+	return exercise.Scope{Lexemes: lex, Concepts: con}
+}
+
+func gen(t *testing.T, sc exercise.Scope, req exercise.Request) *exercise.Item {
+	t.Helper()
+	it, ok := eng.Generate(req, sc, rand.New(rand.NewSource(7)))
+	if !ok {
+		t.Fatalf("could not generate %+v", req)
+	}
+	return it
+}
+
+func optionID(it *exercise.Item, text string) string {
+	for _, o := range it.Prompt.Options {
+		if o.Text == text {
+			return o.ID
+		}
+	}
+	return ""
+}
+
+func texts(it *exercise.Item) []string {
+	var out []string
+	for _, o := range it.Prompt.Options {
+		out = append(out, o.Text)
+	}
+	return out
+}
+
+func TestNothingIsTestedBeforeItIsTaught(t *testing.T) {
+	sc := scopeAt(t, "s1-act-1") // πιστεύω, λύω; singular present active only
+	for _, f := range eng.EligibleForms(sc) {
+		if f.Features.Number != "singular" || f.Features.Tense != "pres" || f.Features.Voice != "act" || (f.LexemeID != "pisteuo" && f.LexemeID != "lyo") {
+			t.Fatalf("%s is eligible after lesson 1", f.ID)
+		}
+	}
+	for _, req := range []exercise.Request{
+		{Kind: exercise.KindG2E, FormID: "lyo.pres.act.1pl"}, {Kind: exercise.KindConjugate, FormID: "akouo.pres.act.1sg"},
+		{Kind: exercise.KindParse, FormID: "lyo.impf.act.1sg"}, {Kind: exercise.KindLexical, LexemeID: "grapho", Variant: "g2e"},
+	} {
+		if _, ok := eng.Generate(req, sc, rand.New(rand.NewSource(1))); ok {
+			t.Errorf("generated an item for untaught material: %+v", req)
+		}
+	}
+	// Headwords of untaught verbs are never offered as options.
+	if _, ok := eng.Generate(exercise.Request{Kind: exercise.KindLexical, LexemeID: "lyo", Variant: "e2g"}, sc, rand.New(rand.NewSource(1))); ok {
+		t.Error("English→Greek lexical item offered with only two verbs introduced")
+	}
+	// A contract verb's forms wait for the contraction rule, even once the verb is known.
+	sc5 := scopeAt(t, "s1-act-5")
+	sc5.Lexemes["laleo"] = true
+	if _, ok := eng.Generate(exercise.Request{Kind: exercise.KindG2E, FormID: "laleo.pres.act.1pl"}, sc5, rand.New(rand.NewSource(1))); ok {
+		t.Error("λαλοῦμεν was testable before contraction was taught")
+	}
+}
+
+func TestChoiceGradingAndDiagnostics(t *testing.T) {
+	sc := scopeAt(t, "s1-act-2")
+	it := gen(t, sc, exercise.Request{Kind: exercise.KindG2E, FormID: "lyo.pres.act.1pl"})
+	if len(it.Prompt.Options) != 4 || it.Prompt.Greek != "λύομεν" {
+		t.Fatalf("prompt: %+v", it.Prompt)
+	}
+	right := exercise.Grade(it, exercise.Response{OptionID: it.Answer.Options[0]})
+	if !right.Correct || len(right.Outcomes) != 2 || !right.Outcomes[0].Correct {
+		t.Fatalf("correct answer: %+v", right)
+	}
+	for _, o := range it.Prompt.Options {
+		if o.ID == it.Answer.Options[0] {
+			continue
+		}
+		res := exercise.Grade(it, exercise.Response{OptionID: o.ID})
+		if res.Correct || res.Diagnostic == "" || !strings.Contains(res.Diagnostic, "would be") {
+			t.Fatalf("distractor %q: %+v", o.Text, res)
+		}
+	}
+	// Shape errors are format errors, not wrong answers.
+	for _, bad := range []exercise.Response{{}, {OptionID: "nope"}, {OptionID: it.Answer.Options[0], Text: "x"}, {PieceIDs: []string{"a"}}, {Fields: map[string]string{"tense": "x"}}} {
+		if err := exercise.Validate(it, bad); !errors.Is(err, exercise.ErrFormat) {
+			t.Errorf("Validate(%+v) = %v", bad, err)
+		}
+	}
+}
+
+func TestHomographsAreNeverUnfair(t *testing.T) {
+	sc := scopeAt(t, "s2-act-2") // imperfect active taught
+	// ἔλυον is both “I was loosing” and “they were loosing”.
+	it := gen(t, sc, exercise.Request{Kind: exercise.KindG2E, FormID: "lyo.impf.act.1sg"})
+	for _, tx := range texts(it) {
+		if tx == "they were loosing" {
+			t.Fatalf("the other true meaning of ἔλυον is offered as a wrong option: %v", texts(it))
+		}
+	}
+	// Person/number cannot be asked of ἔλυον on its own.
+	if _, ok := eng.Generate(exercise.Request{Kind: exercise.KindGrammar, FormID: "lyo.impf.act.1sg", Variant: "pn"}, sc, rand.New(rand.NewSource(1))); ok {
+		t.Fatal("asked for the person of an ambiguous spelling")
+	}
+	// A full parse accepts either complete analysis and nothing else.
+	p := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "lyo.impf.act.1sg"})
+	if len(p.Answer.Analyses) != 2 {
+		t.Fatalf("ἔλυον should have two accepted analyses, has %d", len(p.Answer.Analyses))
+	}
+	for _, a := range p.Answer.Analyses {
+		if !exercise.Grade(p, exercise.Response{Fields: a}).Correct {
+			t.Fatal("an accepted analysis was graded wrong")
+		}
+	}
+	mixed := map[string]string{}
+	for k, v := range p.Answer.Analyses[0] {
+		mixed[k] = v
+	}
+	mixed["number"] = p.Answer.Analyses[1]["number"] // 1st person + plural: not a reading of ἔλυον
+	if p.Answer.Analyses[0]["number"] != p.Answer.Analyses[1]["number"] && exercise.Grade(p, exercise.Response{Fields: mixed}).Correct {
+		t.Fatal("a mixture of two analyses was accepted")
+	}
+	// ἵστημι: ἔστησαν is “they stood” as well as “they made stand”.
+	all := scopeAt(t, "s6-challenge")
+	e := gen(t, all, exercise.Request{Kind: exercise.KindE2G, FormID: "histemi.aor.pas.3pl"})
+	for _, tx := range texts(e) {
+		if tx == "ἔστησαν" {
+			t.Fatalf("ἔστησαν offered as a wrong answer for “they stood”: %v", texts(e))
+		}
+	}
+}
+
+func TestParseScoresEachFieldSeparately(t *testing.T) {
+	sc := scopeAt(t, "s2-act-3")
+	it := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "akouo.impf.act.1pl"})
+	if it.Prompt.Mood != "indicative" || len(it.Prompt.Fields) != 5 {
+		t.Fatalf("parse prompt: %+v", it.Prompt)
+	}
+	resp := map[string]string{}
+	for k, v := range it.Answer.Analyses[0] {
+		resp[k] = v
+	}
+	// Get only the tense wrong.
+	right := resp["tense"]
+	for _, f := range it.Prompt.Fields {
+		if f.Name == "tense" {
+			for _, o := range f.Options {
+				if o.ID != right {
+					resp["tense"] = o.ID
+				}
+			}
+		}
+	}
+	res := exercise.Grade(it, exercise.Response{Fields: resp})
+	if res.Correct || res.Fields["tense"] || !res.Fields["lemma"] || !res.Fields["voice"] || !res.Fields["person"] || !res.Fields["number"] {
+		t.Fatalf("per-field result: %+v", res.Fields)
+	}
+	got := map[string]bool{}
+	for _, o := range res.Outcomes {
+		got[o.Target] = o.Correct
+	}
+	want := map[string]bool{"lex:akouo": true, "tense:impf": false, "voice:act": true, "cell:impf.act.1pl": true}
+	for k, v := range want {
+		if c, ok := got[k]; !ok || c != v {
+			t.Errorf("evidence %s = %v (present %v), want %v: one wrong field must not erase the others", k, c, ok, v)
+		}
+	}
+	if err := exercise.Validate(it, exercise.Response{Fields: map[string]string{"tense": resp["tense"]}}); !errors.Is(err, exercise.ErrFormat) {
+		t.Error("a parse with missing fields must be a format error")
+	}
+}
+
+func TestSharedMiddlePassiveAcceptsEveryDefensibleVoice(t *testing.T) {
+	sc := scopeAt(t, "s4-pas-1") // by now middle and passive exist as separate labels
+	it := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "pisteuo.pres.mp.3sg"})
+	var voice exercise.Field
+	for _, f := range it.Prompt.Fields {
+		if f.Name == "voice" {
+			voice = f
+		}
+	}
+	accepted := map[string]bool{}
+	for _, o := range voice.Options {
+		resp := map[string]string{}
+		for k, v := range it.Answer.Analyses[0] {
+			resp[k] = v
+		}
+		resp["voice"] = o.ID
+		accepted[o.Text] = exercise.Grade(it, exercise.Response{Fields: resp}).Correct
+	}
+	if !accepted["middle/passive"] || !accepted["middle"] || !accepted["passive"] || accepted["active"] {
+		t.Fatalf("voice acceptance for a shared form: %v", accepted)
+	}
+	// A truly distinct form does not get the same latitude.
+	aor := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "lyo.aor.pas.3sg"})
+	if len(aor.Answer.Analyses) != 1 {
+		t.Fatalf("ἐλύθη has %d accepted analyses, want 1", len(aor.Answer.Analyses))
+	}
+}
+
+func TestTypedAnswersFollowTheAccentPolicy(t *testing.T) {
+	sc := scopeAt(t, "s2-act-2")
+	it := gen(t, sc, exercise.Request{Kind: exercise.KindConjugate, FormID: "lyo.impf.act.3sg"})
+	cases := map[string]struct{ correct, accentOnly bool }{
+		"ἔλυεν": {true, false}, "ἔλυε": {true, false}, "  Ἔλυεν ": {true, false},
+		"ελυεν": {true, true}, "ἐλύεν": {true, true},
+		"ἔλυες": {false, false}, "λύει": {false, false}, "elyen": {false, false},
+	}
+	for in, want := range cases {
+		if err := exercise.Validate(it, exercise.Response{Text: in}); err != nil {
+			t.Fatalf("%q rejected as malformed: %v", in, err)
+		}
+		res := exercise.Grade(it, exercise.Response{Text: in})
+		if res.Correct != want.correct || res.AccentOnly != want.accentOnly {
+			t.Errorf("%q: correct=%v accentOnly=%v, want %v/%v", in, res.Correct, res.AccentOnly, want.correct, want.accentOnly)
+		}
+		if res.AccentOnly && res.Diagnostic == "" {
+			t.Errorf("%q: an accent-only match needs corrective feedback", in)
+		}
+	}
+	// Typing another real form of the verb is diagnosed as that form.
+	if d := exercise.Grade(it, exercise.Response{Text: "ἔλυες"}).Diagnostic; !strings.Contains(d, "2nd person singular") {
+		t.Errorf("diagnostic for a different real form: %q", d)
+	}
+	for _, bad := range []string{"", strings.Repeat("α", 41)} {
+		if err := exercise.Validate(it, exercise.Response{Text: bad}); !errors.Is(err, exercise.ErrFormat) {
+			t.Errorf("Validate(%q) = %v", bad, err)
+		}
+	}
+	// The dictionary form is never asked back when the cue shows it.
+	if _, ok := eng.Generate(exercise.Request{Kind: exercise.KindConjugate, FormID: "lyo.pres.act.1sg"}, sc, rand.New(rand.NewSource(1))); ok {
+		t.Error("asked to type the headword that the cue displays")
+	}
+}
+
+func TestAssembleNeedsTheRightPiecesInOrder(t *testing.T) {
+	sc := scopeAt(t, "s4-act-2")
+	it := gen(t, sc, exercise.Request{Kind: exercise.KindAssemble, FormID: "grapho.aor.act.1pl"})
+	seq := it.Answer.Sequence
+	if len(seq) != 4 || len(it.Prompt.Pieces) <= len(seq) {
+		t.Fatalf("ἐγράψαμεν should be augment + stem + marker + ending with distractors: %d pieces, %d in tray", len(seq), len(it.Prompt.Pieces))
+	}
+	if !exercise.Grade(it, exercise.Response{PieceIDs: seq}).Correct {
+		t.Fatal("the right pieces in order were graded wrong")
+	}
+	rev := []string{seq[1], seq[0], seq[2], seq[3]}
+	if r := exercise.Grade(it, exercise.Response{PieceIDs: rev}); r.Correct || r.Diagnostic == "" {
+		t.Fatalf("wrong order: %+v", r)
+	}
+	if exercise.Grade(it, exercise.Response{PieceIDs: seq[:3]}).Correct {
+		t.Fatal("an incomplete build was accepted")
+	}
+	if err := exercise.Validate(it, exercise.Response{PieceIDs: []string{seq[0], seq[0]}}); !errors.Is(err, exercise.ErrFormat) {
+		t.Fatal("a repeated piece must be a format error")
+	}
+	raw, _ := json.Marshal(it.Prompt)
+	for _, label := range []string{"augment", "stem", "tense marker"} {
+		if !strings.Contains(string(raw), label) {
+			t.Errorf("tray pieces should be labelled (%s)", label)
+		}
+	}
+}
+
+func TestPromptNeverCarriesTheKey(t *testing.T) {
+	sc := scopeAt(t, "s3-challenge")
+	for _, req := range []exercise.Request{
+		{Kind: exercise.KindG2E, FormID: "grapho.fut.act.1sg"}, {Kind: exercise.KindE2G, FormID: "grapho.fut.act.1sg"},
+		{Kind: exercise.KindEnding, FormID: "lyo.impf.mp.3pl"}, {Kind: exercise.KindTransform, FormID: "lyo.pres.act.3sg"},
+		{Kind: exercise.KindStem, FormID: "didasko.fut.act.3sg"}, {Kind: exercise.KindDecompose, FormID: "lyo.impf.act.1pl"},
+		{Kind: exercise.KindParse, FormID: "lambano.fut.mid.3sg"}, {Kind: exercise.KindConjugate, FormID: "meno.fut.act.3sg"},
+		{Kind: exercise.KindNTParse, PassageID: "cap-s3-pas-1", TokenID: b.Passage("cap-s3-pas-1").TargetTokenIDs[0]},
+	} {
+		it := gen(t, sc, req)
+		raw, _ := json.Marshal(it.Prompt)
+		s := string(raw)
+		for _, w := range it.Answer.Diagnostics {
+			if strings.Contains(s, w) {
+				t.Errorf("%s: prompt contains a diagnostic", it.Key)
+			}
+		}
+		if it.Feedback.Translation != "" && strings.Contains(s, it.Feedback.Translation) {
+			t.Errorf("%s: the translation is visible before answering", it.Key)
+		}
+		if it.Prompt.TypedInput && strings.Contains(s, it.Answer.Texts[0]) {
+			t.Errorf("%s: the typed answer is in the prompt", it.Key)
+		}
+		if strings.Contains(s, it.Feedback.Explanation) {
+			t.Errorf("%s: the explanation is in the prompt", it.Key)
+		}
+	}
+}
+
+func TestContextualParseIsBoundToTheToken(t *testing.T) {
+	sc := scopeAt(t, "s1-challenge")
+	p := b.Passage("cap-s1-mp-1") // Romans 10:10, πιστεύεται
+	it := gen(t, sc, exercise.Request{Kind: exercise.KindNTParse, PassageID: p.ID, TokenID: p.TargetTokenIDs[0]})
+	marked := 0
+	for _, tok := range it.Prompt.Passage.Tokens {
+		if tok.Target {
+			marked++
+			if tok.Surface != "πιστεύεται" {
+				t.Fatalf("highlighted %q", tok.Surface)
+			}
+		}
+	}
+	if marked != 1 || it.Prompt.Passage.Reference != "Romans 10:10" || it.Feedback.Translation == "" {
+		t.Fatalf("passage prompt: %d highlighted, ref %q", marked, it.Prompt.Passage.Reference)
+	}
+	// A token that is not the passage's studied target cannot be asked.
+	if _, ok := eng.Generate(exercise.Request{Kind: exercise.KindNTParse, PassageID: p.ID, TokenID: p.Tokens[0].ID}, sc, rand.New(rand.NewSource(1))); ok {
+		t.Fatal("generated a contextual parse for a non-target token")
+	}
+}
+
+func keys(plan []exercise.Planned) []string {
+	var out []string
+	for _, p := range plan {
+		out = append(out, p.Item.Key)
+	}
+	return out
+}
+
+func TestPlansAreDeterministicAndVaried(t *testing.T) {
+	sc := scopeAt(t, "s2-act-5")
+	ref := b.Lesson("s2-act-5")
+	in := exercise.PlanInput{Lesson: ref, Scope: sc, Seed: 42, Due: []string{"lex:pisteuo", "cell:pres.act.3pl"}}
+	a, err := eng.Plan(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	again, _ := eng.Plan(in)
+	if strings.Join(keys(a), "|") != strings.Join(keys(again), "|") {
+		t.Fatal("the same input produced a different plan")
+	}
+	ja, _ := json.Marshal(a)
+	jb, _ := json.Marshal(again)
+	if string(ja) != string(jb) {
+		t.Fatal("the same input produced different option ids or order")
+	}
+	in.Seed = 43
+	other, _ := eng.Plan(in)
+	if strings.Join(keys(a), "|") == strings.Join(keys(other), "|") {
+		t.Fatal("a different seed produced the identical session")
+	}
+	seen := map[string]bool{}
+	slots := map[string]int{}
+	for _, p := range a {
+		if seen[p.Item.Key] {
+			t.Fatalf("item %s repeated in one session", p.Item.Key)
+		}
+		seen[p.Item.Key] = true
+		slots[p.Slot]++
+	}
+	if slots["due"] == 0 || slots["warmup"] == 0 || slots["current"] == 0 || slots["integration"] != 1 {
+		t.Fatalf("composition by slot: %v", slots)
+	}
+	if len(a) != ref.Lesson.Practice.Items {
+		t.Fatalf("%d items, lesson asks for %d", len(a), ref.Lesson.Practice.Items)
+	}
+}
+
+func TestReviewPlanTargetsDueItemsAndRespectsFilters(t *testing.T) {
+	sc := scopeAt(t, "s2-challenge")
+	plan, err := eng.Plan(exercise.PlanInput{Scope: sc, Seed: 5, Due: []string{"lex:echo", "cell:impf.act.3sg", "tense:impf", "rule:contract-e"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	hit := map[string]bool{}
+	for _, p := range plan {
+		for _, ev := range p.Item.Evidence {
+			hit[ev.Target] = true
+		}
+	}
+	for _, target := range []string{"lex:echo", "cell:impf.act.3sg", "tense:impf", "rule:contract-e"} {
+		if !hit[target] {
+			t.Errorf("due target %s is not tested by the review", target)
+		}
+	}
+	filtered, err := eng.Plan(exercise.PlanInput{Scope: sc, Seed: 5, Filter: exercise.Filter{Tense: "impf", LexemeID: "echo"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range filtered {
+		if f := b.Form(p.Item.FormID); f == nil || f.LexemeID != "echo" || f.Features.Tense != "impf" {
+			t.Fatalf("filter leaked %s", p.Item.Key)
+		}
+	}
+	if _, err := eng.Plan(exercise.PlanInput{Scope: sc, Seed: 5, Filter: exercise.Filter{Tense: "plup"}}); err == nil {
+		t.Fatal("a filter for an untaught tense should yield nothing")
+	}
+}
+
+func TestRemedialIsAParallelItem(t *testing.T) {
+	sc := scopeAt(t, "s1-act-5")
+	missed := gen(t, sc, exercise.Request{Kind: exercise.KindE2G, FormID: "lyo.pres.act.3pl"})
+	rem, ok := eng.Remedial(missed, []string{"cell:pres.act.3pl"}, sc, 99, []string{missed.Key})
+	if !ok {
+		t.Fatal("no remedial item")
+	}
+	if rem.Key == missed.Key || rem.FormID == missed.FormID {
+		t.Fatalf("the remedial item repeats the missed question: %s", rem.Key)
+	}
+	tested := false
+	for _, ev := range rem.Evidence {
+		tested = tested || ev.Target == "cell:pres.act.3pl"
+	}
+	if !tested {
+		t.Fatalf("the remedial item does not test the missed target: %+v", rem.Evidence)
+	}
+}
+
+func TestEveryKindIsReachable(t *testing.T) {
+	sc := scopeAt(t, "s6-challenge")
+	view := eng.View(sc)
+	seen := map[string]bool{}
+	for _, f := range view.Forms()[:400] {
+		for _, req := range []exercise.Request{{Kind: exercise.KindG2E}, {Kind: exercise.KindE2G}, {Kind: exercise.KindEnding}, {Kind: exercise.KindAssemble},
+			{Kind: exercise.KindDecompose}, {Kind: exercise.KindStem}, {Kind: exercise.KindTransform}, {Kind: exercise.KindConjugate}, {Kind: exercise.KindParse},
+			{Kind: exercise.KindGrammar, Variant: "tense"}} {
+			req.FormID = f.ID
+			if it, ok := view.Generate(req, rand.New(rand.NewSource(3))); ok {
+				seen[it.Kind] = true
+			}
+		}
+	}
+	var kinds []string
+	for k := range seen {
+		kinds = append(kinds, k)
+	}
+	sort.Strings(kinds)
+	if len(kinds) != 10 {
+		t.Fatalf("form-based kinds generated: %v", kinds)
+	}
+}

@@ -1,0 +1,204 @@
+[
+  {
+    "id": "pisteuo",
+    "glosses": ["to believe", "to trust", "to have faith (in)"],
+    "firstPerson": "I believe",
+    "morphClass": "ω-verb, regular vowel stem",
+    "english": {"base": "believe", "s": "believes", "past": "believed", "pp": "believed", "ing": "believing", "style": "simple"},
+    "senseNote": "In the passive it can mean “to be entrusted (with something)”, as in πεπίστευμαι, “I have been entrusted”.",
+    "intro": {"passage": "intro-pisteuo", "worked": "pisteuo.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "πιστευ", "forms": "πιστεύω πιστεύεις πιστεύει πιστεύομεν πιστεύετε πιστεύουσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "πιστευ", "forms": "πιστεύομαι πιστεύῃ πιστεύεται πιστευόμεθα πιστεύεσθε πιστεύονται"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "πιστευ", "forms": "ἐπίστευον ἐπίστευες ἐπίστευε(ν) ἐπιστεύομεν ἐπιστεύετε ἐπίστευον"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "πιστευ", "forms": "πιστεύσω πιστεύσεις πιστεύσει πιστεύσομεν πιστεύσετε πιστεύσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "πιστευ", "forms": "ἐπίστευσα ἐπίστευσας ἐπίστευσε(ν) ἐπιστεύσαμεν ἐπιστεύσατε ἐπίστευσαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "πιστευ", "forms": "ἐπιστεύθην ἐπιστεύθης ἐπιστεύθη ἐπιστεύθημεν ἐπιστεύθητε ἐπιστεύθησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "πε", "stem": "πιστευ", "forms": "πεπίστευκα πεπίστευκας πεπίστευκε(ν) πεπιστεύκαμεν πεπιστεύκατε πεπιστεύκασι(ν)"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "πε", "stem": "πιστευ", "forms": "πεπίστευμαι πεπίστευσαι πεπίστευται πεπιστεύμεθα πεπίστευσθε πεπίστευνται"},
+      {"key": "plup.act", "pattern": "plup.act", "redup": "πε", "stem": "πιστευ", "forms": "πεπιστεύκειν πεπιστεύκεις πεπιστεύκει πεπιστεύκειμεν πεπιστεύκειτε πεπιστεύκεισαν",
+       "note": "In the New Testament the pluperfect often appears without an augment, as here: πεπιστεύκεισαν, not ἐπεπιστεύκεισαν."}
+    ]
+  },
+  {
+    "id": "lyo",
+    "glosses": ["to loose", "to untie", "to release", "to destroy"],
+    "firstPerson": "I loose",
+    "morphClass": "ω-verb, regular vowel stem (the classic model verb)",
+    "english": {"base": "loose", "s": "looses", "past": "loosed", "pp": "loosed", "ing": "loosing"},
+    "intro": {
+      "passage": "intro-lyo", "worked": "lyo.pres.act.2pl",
+      "difference": "The passage shows λύετε, “you (pl.) are untying”, the 2nd person plural, not the dictionary form λύω, “I loose”.",
+      "explanation": "The first-person form λύω happens not to occur in the New Testament, so the card shows a real sister form built on the same stem λυ-. Only the ending differs: -ετε says “you (plural)” where -ω says “I”."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "λυ", "forms": "λύω λύεις λύει λύομεν λύετε λύουσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "λυ", "forms": "λύομαι λύῃ λύεται λυόμεθα λύεσθε λύονται",
+       "unanchored": "No present middle/passive token of λύω occurs in the SBLGNT. The paradigm is kept because λύω is the standard model verb and its middle/passive present stem is attested in the imperfect ἐλύετο (Acts 27:41); the six cells are regular. Needs reviewer confirmation."},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "λυ", "forms": "ἔλυον ἔλυες ἔλυε(ν) ἐλύομεν ἐλύετε ἔλυον"},
+      {"key": "impf.mp", "pattern": "impf.mp", "aug": "ἐ", "stem": "λυ", "forms": "ἐλυόμην ἐλύου ἐλύετο ἐλυόμεθα ἐλύεσθε ἐλύοντο"},
+      {"key": "fut.pas", "pattern": "fut.pas", "stem": "λυ", "forms": "λυθήσομαι λυθήσῃ λυθήσεται λυθησόμεθα λυθήσεσθε λυθήσονται"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "λυ", "forms": "ἔλυσα ἔλυσας ἔλυσε(ν) ἐλύσαμεν ἐλύσατε ἔλυσαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "λυ", "forms": "ἐλύθην ἐλύθης ἐλύθη ἐλύθημεν ἐλύθητε ἐλύθησαν"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "λε", "stem": "λυ", "forms": "λέλυμαι λέλυσαι λέλυται λελύμεθα λέλυσθε λέλυνται"}
+    ]
+  },
+  {
+    "id": "akouo",
+    "glosses": ["to hear", "to listen (to)", "to obey"],
+    "firstPerson": "I hear",
+    "morphClass": "ω-verb, vowel stem; begins with a vowel",
+    "english": {"base": "hear", "s": "hears", "past": "heard", "pp": "heard", "ing": "hearing", "style": "simple"},
+    "senseNote": "The future appears both as active ἀκούσω and as middle ἀκούσομαι; both mean “I will hear”.",
+    "intro": {"passage": "intro-akouo", "worked": "akouo.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "ἀκου", "forms": "ἀκούω ἀκούεις ἀκούει ἀκούομεν ἀκούετε ἀκούουσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "ἀκου", "forms": "ἀκούομαι ἀκούῃ ἀκούεται ἀκουόμεθα ἀκούεσθε ἀκούονται"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "ἀκου", "head": "ἠκου", "forms": "ἤκουον ἤκουες ἤκουε(ν) ἠκούομεν ἠκούετε ἤκουον"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "ἀκου", "forms": "ἀκούσω ἀκούσεις ἀκούσει ἀκούσομεν ἀκούσετε ἀκούσουσι(ν)"},
+      {"key": "fut.mid", "pattern": "fut.mid", "stem": "ἀκου", "forms": "ἀκούσομαι ἀκούσῃ ἀκούσεται ἀκουσόμεθα ἀκούσεσθε ἀκούσονται",
+       "note": "A middle form with active meaning: ἀκούσομαι means “I will hear”, just like ἀκούσω."},
+      {"key": "fut.pas", "pattern": "fut.pas", "stem": "ἀκουσ", "stemFrom": "ἀκου", "stemNote": "ἀκούω inserts σ before the passive marker θη.", "forms": "ἀκουσθήσομαι ἀκουσθήσῃ ἀκουσθήσεται ἀκουσθησόμεθα ἀκουσθήσεσθε ἀκουσθήσονται"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "ἀκου", "head": "ἠκου", "forms": "ἤκουσα ἤκουσας ἤκουσε(ν) ἠκούσαμεν ἠκούσατε ἤκουσαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "ἀκουσ", "head": "ἠκουσ", "stemFrom": "ἀκου", "stemNote": "ἀκούω inserts σ before the passive marker θη.", "forms": "ἠκούσθην ἠκούσθης ἠκούσθη ἠκούσθημεν ἠκούσθητε ἠκούσθησαν"},
+      {"key": "perf.act", "pattern": "perf2.act", "redup": "ἀκ", "stem": "ηκο", "stemConcept": "stem:akouo.perf", "forms": "ἀκήκοα ἀκήκοας ἀκήκοε(ν) ἀκηκόαμεν ἀκηκόατε ἀκηκόασι(ν)",
+       "note": "An unusual perfect: the first syllable ἀκ- is repeated and the stem vowel is lengthened (ἀκ-ήκο-α), with no κ. Learn ἀκήκοα with the verb."}
+    ]
+  },
+  {
+    "id": "grapho",
+    "glosses": ["to write"],
+    "firstPerson": "I write",
+    "morphClass": "ω-verb, stem ending in the labial φ",
+    "english": {"base": "write", "s": "writes", "past": "wrote", "pp": "written", "ing": "writing"},
+    "intro": {"passage": "intro-grapho", "worked": "grapho.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "γραφ", "forms": "γράφω γράφεις γράφει γράφομεν γράφετε γράφουσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "γραφ", "forms": "ἔγραφον ἔγραφες ἔγραφε(ν) ἐγράφομεν ἐγράφετε ἔγραφον"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "γραφ", "forms": "γράψω γράψεις γράψει γράψομεν γράψετε γράψουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "γραφ", "forms": "ἔγραψα ἔγραψας ἔγραψε(ν) ἐγράψαμεν ἐγράψατε ἔγραψαν"},
+      {"key": "aor.pas", "pattern": "aor2.pas", "aug": "ἐ", "stem": "γραφ", "forms": "ἐγράφην ἐγράφης ἐγράφη ἐγράφημεν ἐγράφητε ἐγράφησαν",
+       "note": "A “second” aorist passive: the marker is η alone, without θ."},
+      {"key": "perf.act", "pattern": "perf2.act", "redup": "γε", "stem": "γραφ", "forms": "γέγραφα γέγραφας γέγραφε(ν) γεγράφαμεν γεγράφατε γεγράφασι(ν)",
+       "note": "A “second” perfect: reduplication and perfect endings, but no κ."},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "γε", "stem": "γραφ", "forms": "γέγραμμαι γέγραψαι γέγραπται γεγράμμεθα γέγραφθε -",
+       "gaps": {"3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"}}
+    ]
+  },
+  {
+    "id": "blepo",
+    "glosses": ["to see", "to look (at)", "to watch out"],
+    "firstPerson": "I see",
+    "morphClass": "ω-verb, stem ending in the labial π",
+    "english": {"base": "see", "s": "sees", "past": "saw", "pp": "seen", "ing": "seeing", "style": "simple"},
+    "intro": {"passage": "intro-blepo", "worked": "blepo.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "βλεπ", "forms": "βλέπω βλέπεις βλέπει βλέπομεν βλέπετε βλέπουσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "βλεπ", "forms": "ἔβλεπον ἔβλεπες ἔβλεπε(ν) ἐβλέπομεν ἐβλέπετε ἔβλεπον"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "βλεπ", "forms": "βλέψω βλέψεις βλέψει βλέψομεν βλέψετε βλέψουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "βλεπ", "forms": "ἔβλεψα ἔβλεψας ἔβλεψε(ν) ἐβλέψαμεν ἐβλέψατε ἔβλεψαν"}
+    ]
+  },
+  {
+    "id": "pempo",
+    "glosses": ["to send"],
+    "firstPerson": "I send",
+    "morphClass": "ω-verb, stem ending in the labial π",
+    "english": {"base": "send", "s": "sends", "past": "sent", "pp": "sent", "ing": "sending"},
+    "intro": {"passage": "intro-pempo", "worked": "pempo.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "πεμπ", "forms": "πέμπω πέμπεις πέμπει πέμπομεν πέμπετε πέμπουσι(ν)"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "πεμπ", "forms": "πέμψω πέμψεις πέμψει πέμψομεν πέμψετε πέμψουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "πεμπ", "forms": "ἔπεμψα ἔπεμψας ἔπεμψε(ν) ἐπέμψαμεν ἐπέμψατε ἔπεμψαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "πεμπ", "forms": "ἐπέμφθην ἐπέμφθης ἐπέμφθη ἐπέμφθημεν ἐπέμφθητε ἐπέμφθησαν"}
+    ]
+  },
+  {
+    "id": "meno",
+    "glosses": ["to remain", "to stay", "to abide"],
+    "firstPerson": "I remain",
+    "morphClass": "ω-verb, liquid stem (ends in the nasal ν)",
+    "english": {"base": "remain", "s": "remains", "past": "remained", "pp": "remained", "ing": "remaining", "style": "simple"},
+    "senseNote": "Watch the accent: μένει is present, “he remains”; μενεῖ is future, “he will remain”.",
+    "intro": {"passage": "intro-meno", "worked": "meno.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "μεν", "forms": "μένω μένεις μένει μένομεν μένετε μένουσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "μεν", "forms": "ἔμενον ἔμενες ἔμενε(ν) ἐμένομεν ἐμένετε ἔμενον"},
+      {"key": "fut.act", "pattern": "fut.liq.act", "stem": "μεν", "forms": "μενῶ μενεῖς μενεῖ μενοῦμεν μενεῖτε μενοῦσι(ν)"},
+      {"key": "aor.act", "pattern": "aor.liq.act", "aug": "ἐ", "stem": "μειν", "stemFrom": "μεν", "stemRule": "liquid-aorist",
+       "stemNote": "A liquid stem takes no σ in the aorist; instead the stem vowel lengthens (ε → ει) to make up for it.",
+       "forms": "ἔμεινα ἔμεινας ἔμεινε(ν) ἐμείναμεν ἐμείνατε ἔμειναν"},
+      {"key": "plup.act", "pattern": "plup.act", "redup": "με", "stem": "μενη", "stemFrom": "μεν",
+       "stemNote": "The perfect system of μένω adds η to the stem (perfect μεμένηκα).",
+       "stemConcept": "stem:meno.perf",
+       "forms": "μεμενήκειν μεμενήκεις μεμενήκει μεμενήκειμεν μεμενήκειτε μεμενήκεισαν",
+       "note": "Without augment, as often in the New Testament: μεμενήκεισαν (1 John 2:19)."}
+    ]
+  },
+  {
+    "id": "laleo",
+    "glosses": ["to speak", "to say", "to talk"],
+    "firstPerson": "I speak",
+    "headwordNote": "Dictionaries list this verb uncontracted, λαλέω, so that you can see the stem vowel ε. In real texts ε always contracts with the ending: you will read λαλῶ, never λαλέω.",
+    "morphClass": "contract verb in -έω",
+    "english": {"base": "speak", "s": "speaks", "past": "spoke", "pp": "spoken", "ing": "speaking"},
+    "intro": {
+      "passage": "intro-laleo", "worked": "laleo.pres.act.1sg",
+      "difference": "The passage shows λαλῶ, the same “I speak” as the dictionary form, but in its real, contracted spelling.",
+      "explanation": "The uncontracted spelling λαλέω is a dictionary convention and never occurs in the New Testament. Stem λαλε- plus the ending -ω contract: ε + ω → ῶ, giving λαλῶ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "λαλε", "forms": "λαλῶ λαλεῖς λαλεῖ λαλοῦμεν λαλεῖτε λαλοῦσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "λαλε", "forms": "ἐλάλουν ἐλάλεις ἐλάλει ἐλαλοῦμεν ἐλαλεῖτε ἐλάλουν"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "λαλη", "stemFrom": "λαλε", "stemRule": "contract-lengthening", "forms": "λαλήσω λαλήσεις λαλήσει λαλήσομεν λαλήσετε λαλήσουσι(ν)"},
+      {"key": "fut.pas", "pattern": "fut.pas", "stem": "λαλη", "stemFrom": "λαλε", "stemRule": "contract-lengthening", "forms": "λαληθήσομαι λαληθήσῃ λαληθήσεται λαληθησόμεθα λαληθήσεσθε λαληθήσονται"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "λαλη", "stemFrom": "λαλε", "stemRule": "contract-lengthening", "forms": "ἐλάλησα ἐλάλησας ἐλάλησε(ν) ἐλαλήσαμεν ἐλαλήσατε ἐλάλησαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "λαλη", "stemFrom": "λαλε", "stemRule": "contract-lengthening", "forms": "ἐλαλήθην ἐλαλήθης ἐλαλήθη ἐλαλήθημεν ἐλαλήθητε ἐλαλήθησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "λε", "stem": "λαλη", "stemFrom": "λαλε", "stemRule": "contract-lengthening", "forms": "λελάληκα λελάληκας λελάληκε(ν) λελαλήκαμεν λελαλήκατε λελαλήκασι(ν)"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "λε", "stem": "λαλη", "stemFrom": "λαλε", "stemRule": "contract-lengthening", "forms": "λελάλημαι λελάλησαι λελάληται λελαλήμεθα λελάλησθε λελάληνται"}
+    ]
+  },
+  {
+    "id": "agapao",
+    "glosses": ["to love"],
+    "firstPerson": "I love",
+    "headwordNote": "Dictionaries list this verb uncontracted, ἀγαπάω, so that you can see the stem vowel α. In real texts α always contracts with the ending: you will read ἀγαπῶ, never ἀγαπάω.",
+    "morphClass": "contract verb in -άω; begins with a vowel",
+    "english": {"base": "love", "s": "loves", "past": "loved", "pp": "loved", "ing": "loving", "style": "simple"},
+    "intro": {
+      "passage": "intro-agapao", "worked": "agapao.pres.act.1sg",
+      "difference": "The passage shows ἀγαπῶ, the same “I love” as the dictionary form, but in its real, contracted spelling.",
+      "explanation": "The uncontracted spelling ἀγαπάω is a dictionary convention and never occurs in the New Testament. Stem ἀγαπα- plus the ending -ω contract: α + ω → ῶ, giving ἀγαπῶ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "ἀγαπα", "forms": "ἀγαπῶ ἀγαπᾷς ἀγαπᾷ ἀγαπῶμεν ἀγαπᾶτε ἀγαπῶσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "ἀγαπα", "forms": "ἀγαπῶμαι ἀγαπᾷ ἀγαπᾶται ἀγαπώμεθα ἀγαπᾶσθε ἀγαπῶνται"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "ἀγαπα", "head": "ἠγαπα", "forms": "ἠγάπων ἠγάπας ἠγάπα ἠγαπῶμεν ἠγαπᾶτε ἠγάπων"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "ἀγαπη", "stemFrom": "ἀγαπα", "stemRule": "contract-lengthening", "forms": "ἀγαπήσω ἀγαπήσεις ἀγαπήσει ἀγαπήσομεν ἀγαπήσετε ἀγαπήσουσι(ν)"},
+      {"key": "fut.pas", "pattern": "fut.pas", "stem": "ἀγαπη", "stemFrom": "ἀγαπα", "stemRule": "contract-lengthening", "forms": "ἀγαπηθήσομαι ἀγαπηθήσῃ ἀγαπηθήσεται ἀγαπηθησόμεθα ἀγαπηθήσεσθε ἀγαπηθήσονται"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "ἀγαπη", "head": "ἠγαπη", "stemFrom": "ἀγαπα", "stemRule": "contract-lengthening", "forms": "ἠγάπησα ἠγάπησας ἠγάπησε(ν) ἠγαπήσαμεν ἠγαπήσατε ἠγάπησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "ἐ", "stem": "ἀγαπη", "head": "ἠγαπη", "stemFrom": "ἀγαπα", "stemRule": "contract-lengthening", "forms": "ἠγάπηκα ἠγάπηκας ἠγάπηκε(ν) ἠγαπήκαμεν ἠγαπήκατε ἠγαπήκασι(ν)"}
+    ]
+  },
+  {
+    "id": "eimi",
+    "glosses": ["to be", "to exist"],
+    "firstPerson": "I am",
+    "headwordNote": "εἰμί is not an ω-verb: it does not use the connecting vowel and endings you learn first. Its handful of forms are so common that they are best learned whole.",
+    "morphClass": "irregular μι-verb",
+    "english": {"base": "be", "s": "is", "past": "was", "pp": "been", "ing": "being", "style": "be"},
+    "senseNote": "Most present forms are enclitic: they lean on the word before them and are often printed without an accent of their own (ἐγώ εἰμι).",
+    "intro": {"passage": "intro-eimi", "worked": "eimi.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "whole.pres.act", "stemConcept": "irr:eimi.pres", "enclitic": true,
+       "forms": "εἰμί εἶ ἐστί(ν) ἐσμέν ἐστέ εἰσί(ν)",
+       "note": "εἰμί does not follow the ω-verb pattern. Learn its six present forms as whole words."},
+      {"key": "impf.act", "pattern": "whole.impf.act", "stemConcept": "irr:eimi.impf", "corpusVoices": ["act", "mid"],
+       "forms": "ἤμην ἦς/ἦσθα ἦν ἦμεν/ἤμεθα ἦτε ἦσαν",
+       "note": "The past of εἰμί. It has no aorist: the imperfect ἦν simply means “was”."},
+      {"key": "fut.mid", "pattern": "whole.fut.mid", "stemConcept": "irr:eimi.fut",
+       "forms": "ἔσομαι ἔσῃ ἔσται ἐσόμεθα ἔσεσθε ἔσονται",
+       "note": "The future of εἰμί uses middle endings on the stem ἐσ-, with active meaning: ἔσομαι, “I will be”. The 3rd singular is the short form ἔσται."}
+    ]
+  }
+]

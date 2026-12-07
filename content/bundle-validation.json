@@ -1,0 +1,178 @@
+{
+  "contentVersion": "0.1.0-candidate",
+  "hash": "35ff06f5c56a6e0afda1c71e358151a2fea3e020f79d7fb08a8fc1be3af11559",
+  "valid": true,
+  "releaseReady": false,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "counts",
+      "subject": "horao",
+      "message": "340 of 1392 LXX tokens carry low tagging confidence"
+    },
+    {
+      "code": "mapping",
+      "subject": "import",
+      "message": "NT βάλλω: Strong's 906 is shared with lemma ἀμφιβάλλω (1 tokens, not counted)"
+    },
+    {
+      "code": "mapping",
+      "subject": "import",
+      "message": "NT οἶδα: Strong's 1492 is shared with lemma ὁράω (1 tokens, not counted)"
+    },
+    {
+      "code": "mapping",
+      "subject": "import",
+      "message": "NT ἐξέρχομαι: Strong's 1831 is shared with lemma ἐκβαίνω (1 tokens, not counted)"
+    },
+    {
+      "code": "mapping",
+      "subject": "import",
+      "message": "NT ἐσθίω: Strong's 2068 is shared with lemma ἔσθω (1 tokens, not counted)"
+    },
+    {
+      "code": "mapping",
+      "subject": "import",
+      "message": "NT ὁράω: Strong's 1492 is shared with lemma οἶδα (292 tokens, not counted)"
+    }
+  ],
+  "releaseBlockers": [
+    {
+      "code": "status",
+      "subject": "manifest",
+      "message": "bundle is marked \"candidate\", not released"
+    },
+    {
+      "code": "editorial-review",
+      "subject": "concept",
+      "message": "145 concept unit(s) not approved by a qualified reviewer: concept:orient:verb, concept:tense:pres, concept:voice:act, concept:pat:pres.act:sg, concept:pat:pres.act:pl, concept:rule:contract-e, concept:rule:contract-a, concept:rule:contract-o, concept:irr:eimi.pres, concept:voice:mp, concept:pat:pres.mp:sg, concept:pat:pres.mp:pl, concept:tense:impf, concept:rule:augment-syllabic, concept:rule:augment-temporal, concept:rule:compound-augment, concept:pat:impf.act:sg, concept:pat:impf.act:pl, concept:pat:impf.mp:sg, concept:pat:impf.mp:pl, concept:irr:eimi.impf, concept:tense:fut, concept:pat:fut.act:sg, concept:pat:fut.act:pl, concept:rule:stop-sigma, concept:rule:contract-lengthening, concept:rule:liquid-future, concept:pat:fut.liq.act:sg, concept:pat:fut.liq.act:pl, concept:pat:fut.liq.mid:sg, concept:pat:fut.liq.mid:pl, concept:voice:deponent, concept:pat:fut.mid:sg, concept:pat:fut.mid:pl, concept:irr:eimi.fut, concept:rule:stop-theta, concept:pat:fut.pas:sg, concept:pat:fut.pas:pl, concept:pat:fut2.pas:sg, concept:pat:fut2.pas:pl, concept:tense:aor, concept:pat:aor1.act:sg, concept:pat:aor1.act:pl, concept:rule:liquid-aorist, concept:pat:aor.liq.act:sg, concept:pat:aor.liq.act:pl, concept:pat:aor.liq.mid:sg, concept:pat:aor.liq.mid:pl, concept:pat:aor.k.act:sg, concept:pat:aor.k.act:pl, concept:pat:aor2.act:sg, concept:pat:aor2.act:pl, concept:rule:aor2-alpha, concept:pat:aor.root.act:sg, concept:pat:aor.root.act:pl, concept:pat:aor1.mid:sg, concept:pat:aor1.mid:pl, concept:pat:aor2.mid:sg, concept:pat:aor2.mid:pl, concept:pat:aor.pas:sg, concept:pat:aor.pas:pl, concept:pat:aor2.pas:sg, concept:pat:aor2.pas:pl, concept:tense:perf, concept:rule:reduplication, concept:rule:reduplication-vocalic, concept:pat:perf.act:sg, concept:pat:perf.act:pl, concept:pat:perf2.act:sg, concept:pat:perf2.act:pl, concept:pat:perf.mp:sg, concept:pat:perf.mp:pl, concept:rule:stop-assimilation, concept:tense:plup, concept:pat:plup.act:sg, concept:pat:plup.act:pl, concept:pat:plup2.act:sg, concept:pat:plup2.act:pl, concept:pat:plup.mp:sg, concept:pat:plup.mp:pl, concept:pat:pres.mi.act:sg, concept:pat:pres.mi.act:pl, concept:pat:pres.mi.mp:sg, concept:pat:pres.mi.mp:pl, concept:pat:impf.mi.mp:sg, concept:pat:impf.mi.mp:pl, concept:stem:akouo.perf, concept:stem:meno.perf, concept:stem:echo.impf, concept:stem:echo.fut, concept:stem:echo.aor, concept:stem:echo.perf, concept:stem:thelo.past, concept:stem:kaleo.short, concept:stem:kaleo.kle, concept:stem:didasko.didak, concept:stem:lego.fut, concept:stem:lego.aor, concept:stem:lego.perf, concept:stem:erchomai.fut, concept:stem:erchomai.aor, concept:stem:erchomai.perf, concept:stem:ginomai.gen, concept:stem:ginomai.perf, concept:stem:lambano.fut, concept:stem:lambano.aor, concept:stem:lambano.perf, concept:stem:horao.op, concept:stem:horao.aor, concept:stem:horao.perf, concept:stem:didomi.impf, concept:stem:didomi.do, concept:stem:sozo.so, concept:stem:krino.kri, concept:stem:egeiro.eger, concept:stem:egeiro.perf, concept:stem:apostello.stel, concept:stem:apostello.stal, concept:stem:ginosko.gno, concept:stem:ginosko.perf, concept:stem:heurisko.heur, concept:stem:ballo.bal, concept:stem:ballo.ble, concept:stem:esthio.phag, concept:stem:pino.pi, concept:stem:apothnesko.than, concept:stem:phero.fut, concept:stem:phero.aor, concept:stem:ago.aor, concept:stem:aphiemi.pres, concept:stem:aphiemi.he, concept:stem:aphiemi.perf, concept:irr:oida.perf, concept:irr:oida.plup, concept:stem:histemi.sta, concept:stem:histemi.perf, concept:stem:tithemi.impf, concept:stem:tithemi.the, concept:stem:tithemi.mid, concept:stem:tithemi.perf, concept:stem:dokeo.dok, concept:stem:anoigo.pas, concept:stem:anoigo.perf, concept:stem:baino.be, concept:stem:dynamai.aor"
+    },
+    {
+      "code": "editorial-review",
+      "subject": "lesson",
+      "message": "88 lesson unit(s) not approved by a qualified reviewer: lesson:s1-act-1, lesson:s1-act-2, lesson:s1-act-3, lesson:s1-act-4, lesson:s1-act-5, lesson:s1-act-6, lesson:s1-act-7, lesson:s1-act-8, lesson:s1-act-9, lesson:s1-mp-1, lesson:s1-mp-2, lesson:s1-mp-3, lesson:s1-challenge, lesson:s2-act-1, lesson:s2-act-2, lesson:s2-act-3, lesson:s2-act-4, lesson:s2-act-5, lesson:s2-act-6, lesson:s2-act-7, lesson:s2-act-8, lesson:s2-act-9, lesson:s2-act-10, lesson:s2-mp-1, lesson:s2-mp-2, lesson:s2-mp-3, lesson:s2-challenge, lesson:s3-act-1, lesson:s3-act-2, lesson:s3-act-3, lesson:s3-act-4, lesson:s3-act-5, lesson:s3-act-6, lesson:s3-act-7, lesson:s3-act-8, lesson:s3-act-9, lesson:s3-mid-1, lesson:s3-mid-2, lesson:s3-mid-3, lesson:s3-mid-4, lesson:s3-pas-1, lesson:s3-pas-2, lesson:s3-challenge, lesson:s4-act-1, lesson:s4-act-2, lesson:s4-act-3, lesson:s4-act-4, lesson:s4-act-5, lesson:s4-act-6, lesson:s4-act-7, lesson:s4-act-8, lesson:s4-act-9, lesson:s4-act-10, lesson:s4-act-11, lesson:s4-act-12, lesson:s4-mid-1, lesson:s4-mid-2, lesson:s4-pas-1, lesson:s4-pas-2, lesson:s4-pas-3, lesson:s4-challenge, lesson:s5-act-1, lesson:s5-act-2, lesson:s5-act-3, lesson:s5-act-4, lesson:s5-act-5, lesson:s5-act-6, lesson:s5-act-7, lesson:s5-act-8, lesson:s5-act-9, lesson:s5-act-10, lesson:s5-mp-1, lesson:s5-mp-2, lesson:s5-mp-3, lesson:s5-mp-4, lesson:s5-challenge, lesson:s6-act-1, lesson:s6-act-2, lesson:s6-act-3, lesson:s6-act-4, lesson:s6-act-5, lesson:s6-act-6, lesson:s6-act-7, lesson:s6-mp-1, lesson:s6-mp-2, lesson:s6-mp-3, lesson:s6-mp-4, lesson:s6-challenge"
+    },
+    {
+      "code": "editorial-review",
+      "subject": "lexeme",
+      "message": "60 lexeme unit(s) not approved by a qualified reviewer: lexeme:pisteuo, lexeme:lyo, lexeme:akouo, lexeme:grapho, lexeme:blepo, lexeme:pempo, lexeme:meno, lexeme:laleo, lexeme:agapao, lexeme:eimi, lexeme:echo, lexeme:thelo, lexeme:poieo, lexeme:zeteo, lexeme:akoloutheo, lexeme:tereo, lexeme:doxazo, lexeme:kaleo, lexeme:peripateo, lexeme:didasko, lexeme:lego, lexeme:erchomai, lexeme:ginomai, lexeme:lambano, lexeme:horao, lexeme:didomi, lexeme:sozo, lexeme:krino, lexeme:egeiro, lexeme:apostello, lexeme:ginosko, lexeme:heurisko, lexeme:ballo, lexeme:esthio, lexeme:pino, lexeme:apothnesko, lexeme:phero, lexeme:ago, lexeme:apokrinomai, lexeme:aphiemi, lexeme:oida, lexeme:histemi, lexeme:tithemi, lexeme:pleroo, lexeme:gennao, lexeme:martyreo, lexeme:dechomai, lexeme:dokeo, lexeme:paradidomi, lexeme:anoigo, lexeme:anabaino, lexeme:katabaino, lexeme:eiserchomai, lexeme:exerchomai, lexeme:aperchomai, lexeme:proserchomai, lexeme:poreuomai, lexeme:dynamai, lexeme:proseuchomai, lexeme:proskyneo"
+    },
+    {
+      "code": "editorial-review",
+      "subject": "paradigm",
+      "message": "369 paradigm unit(s) not approved by a qualified reviewer: paradigm:pisteuo.pres.act, paradigm:pisteuo.pres.mp, paradigm:pisteuo.impf.act, paradigm:pisteuo.fut.act, paradigm:pisteuo.aor.act, paradigm:pisteuo.aor.pas, paradigm:pisteuo.perf.act, paradigm:pisteuo.perf.mp, paradigm:pisteuo.plup.act, paradigm:lyo.pres.act, paradigm:lyo.pres.mp, paradigm:lyo.impf.act, paradigm:lyo.impf.mp, paradigm:lyo.fut.pas, paradigm:lyo.aor.act, paradigm:lyo.aor.pas, paradigm:lyo.perf.mp, paradigm:akouo.pres.act, paradigm:akouo.pres.mp, paradigm:akouo.impf.act, paradigm:akouo.fut.act, paradigm:akouo.fut.mid, paradigm:akouo.fut.pas, paradigm:akouo.aor.act, paradigm:akouo.aor.pas, paradigm:akouo.perf.act, paradigm:grapho.pres.act, paradigm:grapho.impf.act, paradigm:grapho.fut.act, paradigm:grapho.aor.act, paradigm:grapho.aor.pas, paradigm:grapho.perf.act, paradigm:grapho.perf.mp, paradigm:blepo.pres.act, paradigm:blepo.impf.act, paradigm:blepo.fut.act, paradigm:blepo.aor.act, paradigm:pempo.pres.act, paradigm:pempo.fut.act, paradigm:pempo.aor.act, paradigm:pempo.aor.pas, paradigm:meno.pres.act, paradigm:meno.impf.act, paradigm:meno.fut.act, paradigm:meno.aor.act, paradigm:meno.plup.act, paradigm:laleo.pres.act, paradigm:laleo.impf.act, paradigm:laleo.fut.act, paradigm:laleo.fut.pas, paradigm:laleo.aor.act, paradigm:laleo.aor.pas, paradigm:laleo.perf.act, paradigm:laleo.perf.mp, paradigm:agapao.pres.act, paradigm:agapao.pres.mp, paradigm:agapao.impf.act, paradigm:agapao.fut.act, paradigm:agapao.fut.pas, paradigm:agapao.aor.act, paradigm:agapao.perf.act, paradigm:eimi.pres.act, paradigm:eimi.impf.act, paradigm:eimi.fut.mid, paradigm:echo.pres.act, paradigm:echo.impf.act, paradigm:echo.fut.act, paradigm:echo.aor.act, paradigm:echo.perf.act, paradigm:thelo.pres.act, paradigm:thelo.impf.act, paradigm:thelo.aor.act, paradigm:poieo.pres.act, paradigm:poieo.pres.mp, paradigm:poieo.impf.act, paradigm:poieo.impf.mp, paradigm:poieo.fut.act, paradigm:poieo.aor.act, paradigm:poieo.perf.act, paradigm:poieo.plup.act, paradigm:zeteo.pres.act, paradigm:zeteo.pres.mp, paradigm:zeteo.impf.act, paradigm:zeteo.impf.mp, paradigm:zeteo.fut.act, paradigm:zeteo.fut.pas, paradigm:zeteo.aor.act, paradigm:akoloutheo.pres.act, paradigm:akoloutheo.impf.act, paradigm:akoloutheo.fut.act, paradigm:akoloutheo.aor.act, paradigm:akoloutheo.perf.act, paradigm:tereo.pres.act, paradigm:tereo.impf.act, paradigm:tereo.impf.mp, paradigm:tereo.fut.act, paradigm:tereo.aor.act, paradigm:tereo.perf.act, paradigm:tereo.perf.mp, paradigm:doxazo.pres.act, paradigm:doxazo.pres.mp, paradigm:doxazo.impf.act, paradigm:doxazo.fut.act, paradigm:doxazo.aor.act, paradigm:doxazo.aor.pas, paradigm:doxazo.perf.mp, paradigm:kaleo.pres.act, paradigm:kaleo.pres.mp, paradigm:kaleo.impf.act, paradigm:kaleo.fut.act, paradigm:kaleo.fut.pas, paradigm:kaleo.aor.act, paradigm:kaleo.aor.pas, paradigm:kaleo.perf.act, paradigm:kaleo.perf.mp, paradigm:peripateo.pres.act, paradigm:peripateo.impf.act, paradigm:peripateo.fut.act, paradigm:peripateo.aor.act, paradigm:didasko.pres.act, paradigm:didasko.impf.act, paradigm:didasko.fut.act, paradigm:didasko.aor.act, paradigm:didasko.aor.pas, paradigm:lego.pres.act, paradigm:lego.pres.mp, paradigm:lego.impf.act, paradigm:lego.fut.act, paradigm:lego.aor.act, paradigm:lego.perf.act, paradigm:lego.perf.mp, paradigm:lego.plup.act, paradigm:erchomai.pres.mp, paradigm:erchomai.impf.mp, paradigm:erchomai.fut.mid, paradigm:erchomai.aor.act, paradigm:erchomai.perf.act, paradigm:erchomai.plup.act, paradigm:ginomai.pres.mp, paradigm:ginomai.impf.mp, paradigm:ginomai.fut.mid, paradigm:ginomai.aor.mid, paradigm:ginomai.aor.pas, paradigm:ginomai.perf.act, paradigm:ginomai.plup.act, paradigm:lambano.pres.act, paradigm:lambano.impf.act, paradigm:lambano.fut.mid, paradigm:lambano.aor.act, paradigm:lambano.perf.act, paradigm:horao.pres.act, paradigm:horao.fut.mid, paradigm:horao.fut.pas, paradigm:horao.aor.act, paradigm:horao.aor.pas, paradigm:horao.perf.act, paradigm:horao.plup.act, paradigm:didomi.pres.act, paradigm:didomi.pres.mp, paradigm:didomi.impf.act, paradigm:didomi.fut.act, paradigm:didomi.fut.pas, paradigm:didomi.aor.act, paradigm:didomi.aor.pas, paradigm:didomi.perf.act, paradigm:didomi.perf.mp, paradigm:didomi.plup.act, paradigm:sozo.pres.act, paradigm:sozo.pres.mp, paradigm:sozo.impf.mp, paradigm:sozo.fut.act, paradigm:sozo.fut.pas, paradigm:sozo.aor.act, paradigm:sozo.aor.pas, paradigm:sozo.perf.act, paradigm:sozo.perf.mp, paradigm:krino.pres.act, paradigm:krino.pres.mp, paradigm:krino.impf.mp, paradigm:krino.fut.act, paradigm:krino.fut.pas, paradigm:krino.aor.act, paradigm:krino.aor.pas, paradigm:krino.perf.act, paradigm:krino.perf.mp, paradigm:krino.plup.act, paradigm:egeiro.pres.act, paradigm:egeiro.pres.mp, paradigm:egeiro.fut.act, paradigm:egeiro.fut.pas, paradigm:egeiro.aor.act, paradigm:egeiro.aor.pas, paradigm:egeiro.perf.mp, paradigm:apostello.pres.act, paradigm:apostello.fut.act, paradigm:apostello.aor.act, paradigm:apostello.aor.pas, paradigm:apostello.perf.act, paradigm:ginosko.pres.act, paradigm:ginosko.pres.mp, paradigm:ginosko.impf.act, paradigm:ginosko.fut.mid, paradigm:ginosko.fut.pas, paradigm:ginosko.aor.act, paradigm:ginosko.aor.pas, paradigm:ginosko.perf.act, paradigm:ginosko.perf.mp, paradigm:ginosko.plup.act, paradigm:heurisko.pres.act, paradigm:heurisko.pres.mp, paradigm:heurisko.impf.act, paradigm:heurisko.impf.mp, paradigm:heurisko.fut.act, paradigm:heurisko.fut.pas, paradigm:heurisko.aor.act, paradigm:heurisko.aor.pas, paradigm:heurisko.perf.act, paradigm:ballo.pres.act, paradigm:ballo.pres.mp, paradigm:ballo.impf.act, paradigm:ballo.fut.act, paradigm:ballo.fut.pas, paradigm:ballo.aor.act, paradigm:ballo.aor.pas, paradigm:ballo.perf.mp, paradigm:ballo.plup.mp, paradigm:esthio.pres.act, paradigm:esthio.impf.act, paradigm:esthio.fut.mid, paradigm:esthio.aor.act, paradigm:pino.pres.act, paradigm:pino.impf.act, paradigm:pino.fut.mid, paradigm:pino.aor.act, paradigm:apothnesko.pres.act, paradigm:apothnesko.impf.act, paradigm:apothnesko.fut.mid, paradigm:apothnesko.aor.act, paradigm:phero.pres.act, paradigm:phero.impf.act, paradigm:phero.impf.mp, paradigm:phero.fut.act, paradigm:phero.aor.act, paradigm:phero.aor.pas, paradigm:ago.pres.act, paradigm:ago.pres.mp, paradigm:ago.impf.mp, paradigm:ago.fut.act, paradigm:ago.fut.pas, paradigm:ago.aor.act, paradigm:ago.aor.pas, paradigm:apokrinomai.pres.mp, paradigm:apokrinomai.fut.pas, paradigm:apokrinomai.aor.mid, paradigm:apokrinomai.aor.pas, paradigm:aphiemi.pres.act, paradigm:aphiemi.pres.mp, paradigm:aphiemi.fut.act, paradigm:aphiemi.fut.pas, paradigm:aphiemi.aor.act, paradigm:aphiemi.aor.pas, paradigm:aphiemi.perf.mp, paradigm:oida.perf.act, paradigm:oida.plup.act, paradigm:histemi.fut.act, paradigm:histemi.fut.mid, paradigm:histemi.fut.pas, paradigm:histemi.aor.act, paradigm:histemi.aor.act~root, paradigm:histemi.aor.pas, paradigm:histemi.perf.act, paradigm:histemi.plup.act, paradigm:tithemi.pres.act, paradigm:tithemi.impf.act, paradigm:tithemi.fut.act, paradigm:tithemi.aor.act, paradigm:tithemi.aor.mid, paradigm:tithemi.aor.pas, paradigm:tithemi.perf.act, paradigm:tithemi.perf.mp, paradigm:pleroo.impf.act, paradigm:pleroo.impf.mp, paradigm:pleroo.fut.act, paradigm:pleroo.fut.pas, paradigm:pleroo.aor.act, paradigm:pleroo.aor.pas, paradigm:pleroo.perf.act, paradigm:pleroo.perf.mp, paradigm:gennao.pres.act, paradigm:gennao.pres.mp, paradigm:gennao.fut.act, paradigm:gennao.aor.act, paradigm:gennao.aor.pas, paradigm:gennao.perf.act, paradigm:gennao.perf.mp, paradigm:martyreo.pres.act, paradigm:martyreo.pres.mp, paradigm:martyreo.impf.act, paradigm:martyreo.impf.mp, paradigm:martyreo.fut.act, paradigm:martyreo.aor.act, paradigm:martyreo.aor.pas, paradigm:martyreo.perf.act, paradigm:martyreo.perf.mp, paradigm:dechomai.pres.mp, paradigm:dechomai.aor.mid, paradigm:dechomai.perf.mp, paradigm:dokeo.pres.act, paradigm:dokeo.impf.act, paradigm:dokeo.aor.act, paradigm:paradidomi.pres.act, paradigm:paradidomi.pres.mp, paradigm:paradidomi.impf.act, paradigm:paradidomi.fut.act, paradigm:paradidomi.fut.pas, paradigm:paradidomi.aor.act, paradigm:paradidomi.aor.pas, paradigm:paradidomi.perf.mp, paradigm:paradidomi.plup.act, paradigm:anoigo.pres.act, paradigm:anoigo.fut.act, paradigm:anoigo.fut.pas, paradigm:anoigo.aor.act, paradigm:anoigo.aor.pas, paradigm:anoigo.perf.act, paradigm:anabaino.pres.act, paradigm:anabaino.impf.act, paradigm:anabaino.fut.mid, paradigm:anabaino.aor.act, paradigm:anabaino.perf.act, paradigm:katabaino.pres.act, paradigm:katabaino.impf.act, paradigm:katabaino.fut.mid, paradigm:katabaino.aor.act, paradigm:katabaino.perf.act, paradigm:eiserchomai.pres.mp, paradigm:eiserchomai.fut.mid, paradigm:eiserchomai.aor.act, paradigm:eiserchomai.perf.act, paradigm:exerchomai.pres.mp, paradigm:exerchomai.impf.mp, paradigm:exerchomai.fut.mid, paradigm:exerchomai.aor.act, paradigm:exerchomai.perf.act, paradigm:exerchomai.plup.act, paradigm:aperchomai.fut.mid, paradigm:aperchomai.aor.act, paradigm:aperchomai.perf.act, paradigm:aperchomai.plup.act, paradigm:proserchomai.pres.mp, paradigm:proserchomai.impf.mp, paradigm:proserchomai.aor.act, paradigm:proserchomai.perf.act, paradigm:poreuomai.pres.mp, paradigm:poreuomai.impf.mp, paradigm:poreuomai.fut.mid, paradigm:poreuomai.aor.pas, paradigm:dynamai.pres.mp, paradigm:dynamai.impf.mp, paradigm:dynamai.fut.mid, paradigm:dynamai.aor.pas, paradigm:proseuchomai.pres.mp, paradigm:proseuchomai.impf.mp, paradigm:proseuchomai.fut.mid, paradigm:proseuchomai.aor.mid, paradigm:proskyneo.pres.act, paradigm:proskyneo.impf.act, paradigm:proskyneo.fut.act, paradigm:proskyneo.aor.act"
+    },
+    {
+      "code": "editorial-review",
+      "subject": "passage",
+      "message": "131 passage unit(s) not approved by a qualified reviewer: passage:intro-pisteuo, passage:intro-lyo, passage:intro-akouo, passage:intro-grapho, passage:intro-blepo, passage:intro-pempo, passage:intro-meno, passage:intro-laleo, passage:intro-agapao, passage:intro-eimi, passage:cap-s1-act-1, passage:cap-s1-act-2, passage:cap-s1-act-3, passage:cap-s1-act-4, passage:cap-s1-act-5, passage:cap-s1-mp-1, passage:cap-s1-mp-2, passage:cap-s1-mp-3, passage:intro-echo, passage:intro-thelo, passage:intro-poieo, passage:intro-zeteo, passage:intro-akoloutheo, passage:intro-tereo, passage:intro-doxazo, passage:intro-kaleo, passage:intro-peripateo, passage:intro-didasko, passage:cap-s2-act-1, passage:cap-s2-act-2, passage:cap-s2-act-3, passage:cap-s2-act-4, passage:cap-s2-act-5, passage:cap-s2-act-6, passage:cap-s2-mp-1, passage:cap-s2-mp-2, passage:cap-s2-mp-3, passage:cap-s2-mp-4, passage:intro-lego, passage:intro-erchomai, passage:intro-ginomai, passage:intro-lambano, passage:intro-horao, passage:intro-didomi, passage:intro-sozo, passage:intro-krino, passage:intro-egeiro, passage:intro-apostello, passage:cap-s3-act-1, passage:cap-s3-act-2, passage:cap-s3-act-3, passage:cap-s3-act-4, passage:cap-s3-act-5, passage:cap-s3-mid-1, passage:cap-s3-mid-2, passage:cap-s3-mid-3, passage:cap-s3-mid-4, passage:cap-s3-mid-5, passage:cap-s3-pas-1, passage:cap-s3-pas-2, passage:cap-s3-pas-3, passage:cap-s3-pas-4, passage:intro-ginosko, passage:intro-heurisko, passage:intro-ballo, passage:intro-esthio, passage:intro-pino, passage:intro-apothnesko, passage:intro-phero, passage:intro-ago, passage:intro-apokrinomai, passage:intro-aphiemi, passage:cap-s4-act-1, passage:cap-s4-act-2, passage:cap-s4-act-3, passage:cap-s4-act-4, passage:cap-s4-act-5, passage:cap-s4-act-6, passage:cap-s4-act-7, passage:cap-s4-mid-1, passage:cap-s4-mid-2, passage:cap-s4-mid-3, passage:cap-s4-mid-4, passage:cap-s4-pas-1, passage:cap-s4-pas-2, passage:cap-s4-pas-3, passage:cap-s4-pas-4, passage:cap-s4-pas-5, passage:intro-oida, passage:intro-histemi, passage:intro-tithemi, passage:intro-pleroo, passage:intro-gennao, passage:intro-martyreo, passage:intro-dechomai, passage:intro-dokeo, passage:intro-paradidomi, passage:intro-anoigo, passage:cap-s5-act-1, passage:cap-s5-act-2, passage:cap-s5-act-3, passage:cap-s5-act-4, passage:cap-s5-act-5, passage:cap-s5-act-6, passage:cap-s5-act-7, passage:cap-s5-mp-1, passage:cap-s5-mp-2, passage:cap-s5-mp-3, passage:cap-s5-mp-4, passage:cap-s5-mp-5, passage:intro-anabaino, passage:intro-katabaino, passage:intro-eiserchomai, passage:intro-exerchomai, passage:intro-aperchomai, passage:intro-proserchomai, passage:intro-poreuomai, passage:intro-dynamai, passage:intro-proseuchomai, passage:intro-proskyneo, passage:cap-s6-act-1, passage:cap-s6-act-2, passage:cap-s6-act-3, passage:cap-s6-act-4, passage:cap-s6-act-5, passage:cap-s6-act-6, passage:cap-s6-act-7, passage:cap-s6-mp-1, passage:cap-s6-mp-2, passage:cap-s6-mp-3, passage:cap-s6-mp-4"
+    },
+    {
+      "code": "open-question",
+      "subject": "q-segmentation-convention",
+      "message": "All regular paradigms: Confirm the editorial segmentation convention recorded in the manifest (σ/κ as marker with α endings; fused connecting-vowel-plus-ending pieces shown as one block)."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-lyo-pres-mp",
+      "message": "λύω present middle/passive: No present middle/passive token of λύω occurs in the SBLGNT; the paradigm is included as a model on the strength of imperfect ἐλύετο. Keep, or replace with an attested verb only?"
+    },
+    {
+      "code": "open-question",
+      "subject": "q-akouo-sigma",
+      "message": "ἀκούω aorist/future passive: The step text says ἀκούω “inserts σ before θη” (ἠκούσθην). Confirm this learner-level description is acceptable."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-passive-glosses",
+      "message": "Shared middle/passive practice glosses: Practice glosses for shared middle/passive forms use the passive rendering only. Confirm, verb by verb, that no taught verb is misrepresented by this (e.g. πιστεύομαι, “I am believed / entrusted”)."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-lxx-policy",
+      "message": "LXX counts: Counts use one text per book (B Joshua, A Judges, BA Tobit, OG Daniel/Susanna/Bel) and exclude the Odes. Confirm this policy and the wording shown to learners."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-unattested-accents",
+      "message": "All 1,208 unattested regular forms: The build proves letters and iota subscript of every form from its pieces, and checks attested forms against the corpus including accents. The accent and breathing of forms that do not occur in the New Testament are the author's and are not mechanically verified. Every such form needs to be read by the reviewer."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-s6-mp-capstones",
+      "message": "Section 6, pluperfect middle/passive: Among the sixty verbs the SBLGNT has one pluperfect middle/passive token (ἐβέβλητο, Luke 16:20). The subsection therefore uses perfect middle/passive passages as the parallel capstones for a retry. Accept this design, or change the roster to include a verb with more pluperfect middle/passive attestation?"
+    },
+    {
+      "code": "open-question",
+      "subject": "q-eipamen",
+      "message": "λέγω aorist 1st and 2nd plural: εἴπομεν / εἴπαμεν and εἴπετε are not attested in the SBLGNT (only εἴπατε is). εἴπομεν is displayed as the regular form with εἴπαμεν accepted as a typed alternative, and εἴπετε is accepted beside the displayed εἴπατε. Confirm or remove the unattested alternatives."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-histemi-glosses",
+      "message": "ἵστημι: Transitive forms are glossed “make stand” (στήσω, ἔστησα) and intransitive ones “stand” (ἔστην, ἐστάθην, στήσομαι, σταθήσομαι), with ἕστηκα “I stand” and εἱστήκειν “I was standing”. Confirm the split and the wording."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-practice-glosses",
+      "message": "English practice glosses: Several verbs need a single English word for drilling: γεννάω “father” (passive “be born”), ἀφίημι “forgive”, ἀποστέλλω “send out”, δύναμαι aorist “could”, τίθημι “place”, ἄγω “lead”, φέρω “bring”. Confirm each choice does not mislead."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-krino-luke-19-22",
+      "message": "κρίνω, Luke 19:22: The SBLGNT prints κρίνω (present accent) but the MACULA analysis tags the token future. The course teaches κρινῶ as the future and ignores this token. Confirm."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-pino-rev-18-3",
+      "message": "πίνω, Revelation 18:3: MACULA files the SBLGNT reading πέπτωκαν under the lemma πίνω (a known text-critical spot: πέπωκαν / πέπτωκαν). It counts toward the lemma total of πίνω in this edition and is not taught. Confirm the handling and whether the count should carry a note."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-katabaino-katabibazo",
+      "message": "καταβαίνω, Matthew 11:23 / Luke 10:15: MACULA files καταβιβασθήσῃ under καταβαίνω. It counts toward that lemma in this edition and is not taught. Confirm."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-histemi-john-8-44",
+      "message": "ἵστημι, John 8:44: ἔστηκεν (imperfect of στήκω by the SBLGNT breathing) is filed under ἵστημι as an imperfect; ἱστάνομεν (Romans 3:31) as its only present. Neither is taught. Confirm."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-exerchomai-voice-tag",
+      "message": "ἐξέρχομαι imperfect: One of the two ἐξήρχοντο tokens is tagged active and the other middle in MACULA. Both are treated as the one middle/passive form. Confirm."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-aspect-wording",
+      "message": "Tense explanations: Review the learner-level statements about aspect in the six tense explanations (present, imperfect, future, aorist, perfect, pluperfect) and in the practice cues (“past, simply stated”, “completed, with a lasting result” …)."
+    },
+    {
+      "code": "unverified-forms",
+      "subject": "forms",
+      "message": "6 taught form(s) belong to paradigms with no attested cell and need explicit reviewer sign-off"
+    }
+  ],
+  "stats": {
+    "concepts": 145,
+    "forms": 2193,
+    "forms.attested": 985,
+    "forms.unanchored": 6,
+    "forms.unattested": 1208,
+    "forms.unreachable": 0,
+    "intros.exactHeadword": 30,
+    "intros.exception": 30,
+    "items.checked": 478436,
+    "lessons": 88,
+    "lexemes": 60,
+    "passages": 131,
+    "plans.checked": 704,
+    "review.pending.concept": 145,
+    "review.pending.lesson": 88,
+    "review.pending.lexeme": 60,
+    "review.pending.paradigm": 369,
+    "review.pending.passage": 131,
+    "review.units": 793,
+    "sections": 6
+  }
+}

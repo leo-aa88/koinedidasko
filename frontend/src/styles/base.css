@@ -1,0 +1,464 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--c-marble);
+  color: var(--c-ink);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  color: var(--c-aegean-deep);
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin-top: 1.75rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-top: 1.25rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+  margin-top: 1rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--c-aegean);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--c-aegean-deep);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* Programmatic focus targets (headings, main) show no ring for pointer users. */
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/*
+ * Greek. A serif made for polytonic text, a little larger than the
+ * surrounding English, generous leading for stacked accents, and never any
+ * letter-spacing.
+ */
+[lang="grc"] {
+  font-family: var(--font-greek);
+  letter-spacing: normal;
+  font-variant-ligatures: none;
+}
+
+[lang="grc"] [lang="en"] {
+  font-family: var(--font-ui);
+}
+
+.greek {
+  font-size: 1.2em;
+  line-height: 1.5;
+}
+
+h1 .greek,
+h2 .greek,
+h3 .greek,
+h4 .greek {
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  flex: none;
+  vertical-align: -0.2em;
+}
+
+.muted {
+  color: var(--c-ink-soft);
+  font-size: 0.925rem;
+}
+
+.break-anywhere {
+  overflow-wrap: anywhere;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--c-ink-soft);
+  font-size: 0.85rem;
+}
+
+/* Shell ------------------------------------------------------------------ */
+
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--c-aegean-deep);
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+  color: #fff;
+  outline-color: var(--c-terracotta);
+}
+
+.candidate-banner {
+  margin: 0;
+  padding: 0.3rem var(--gutter);
+  background: var(--c-gold-tint);
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-ink);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.candidate-banner p {
+  margin: 0;
+}
+
+.candidate-banner a {
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.app-header,
+.public-header {
+  background: var(--c-paper);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.app-header__inner,
+.public-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.5rem var(--gutter);
+}
+
+.public-header__meander {
+  display: block;
+  color: var(--c-line-strong);
+}
+
+.public-header__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  font-weight: 600;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--c-aegean-deep);
+  text-decoration: none;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  background: var(--c-aegean);
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1;
+  border-bottom: 3px solid var(--c-terracotta);
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stats-chips {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-marble);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip__unit {
+  font-weight: 400;
+  color: var(--c-ink-soft);
+}
+
+.chip--xp .icon {
+  color: var(--c-gold);
+}
+
+.chip--streak .icon {
+  color: var(--c-terracotta);
+}
+
+/* Main navigation: a bottom tab bar on phones, part of the header on wide screens. */
+.main-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--c-paper);
+  border-top: 1px solid var(--c-line-strong);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.main-nav__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav__list > li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.main-nav__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  height: var(--tabbar-h);
+  padding: 0.25rem 0.1rem;
+  border-top: 3px solid transparent;
+  color: var(--c-ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.main-nav__link:focus-visible {
+  outline-offset: -3px;
+}
+
+.main-nav__link[aria-current="page"] {
+  border-top-color: var(--c-terracotta);
+  color: var(--c-aegean-deep);
+  background: var(--c-aegean-tint);
+}
+
+.main-nav__badge {
+  position: absolute;
+  top: 0.3rem;
+  left: calc(50% + 0.45rem);
+  min-width: 1.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--c-terracotta);
+  color: #fff;
+  font-size: 0.68rem;
+  line-height: 1.15rem;
+  text-align: center;
+}
+
+@media (max-width: 759.98px) {
+  .brand__name {
+    font-size: 1.05rem;
+  }
+}
+
+/* On phones the learner's header keeps the mark and the totals; the name
+   would crowd them once XP reaches four digits. */
+@media (max-width: 439.98px) {
+  .app-header .brand__name {
+    display: none;
+  }
+}
+
+@media (min-width: 760px) {
+  .main-nav {
+    position: static;
+    flex: 1;
+    border-top: 0;
+    background: transparent;
+    padding-bottom: 0;
+  }
+
+  .main-nav__list {
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .main-nav__list > li {
+    flex: none;
+  }
+
+  .main-nav__link {
+    flex-direction: row;
+    gap: 0.4rem;
+    height: 2.75rem;
+    padding: 0 0.8rem;
+    border-top: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: var(--radius-small) var(--radius-small) 0 0;
+    font-size: 0.95rem;
+  }
+
+  .main-nav__link[aria-current="page"] {
+    border-bottom-color: var(--c-terracotta);
+  }
+
+  .main-nav__badge {
+    position: static;
+  }
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter) 2rem;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.footer {
+  padding: 1rem var(--gutter) calc(1.25rem + var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.shell--public .footer {
+  padding-bottom: 1.25rem;
+}
+
+.boot {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+}
+
+.narrow {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.page-head {
+  margin-bottom: 1.25rem;
+}
+
+.page-head > p:last-child {
+  margin-bottom: 0;
+}
+
+.meander {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

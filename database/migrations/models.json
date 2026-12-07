@@ -1,0 +1,64 @@
+{
+  "models": [
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "Achievement"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "ActivityDay"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "Attempt"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "AuthRateLimit"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "AuthSession"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "LearningSession"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "LessonProgress"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "MagicLink"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "ReviewTarget"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "SessionItem"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "TargetEvidence"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "User"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "UserConcept"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "UserLexeme"
+    },
+    {
+      "import_path": "github.com/leo-aa88/koinedidasko/internal/store",
+      "type_name": "XPEvent"
+    }
+  ]
+}

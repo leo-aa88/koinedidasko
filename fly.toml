@@ -1,0 +1,72 @@
+# Fly.io configuration. Nothing here is a secret.
+#
+# Owner decisions still to confirm before the first deploy (docs/DEPLOYMENT.md):
+#   app             the Fly app name you create
+#   primary_region  one region close to your learners that also offers Fly
+#                   Managed Postgres; app and database must share it
+app = "koinedidasko"
+primary_region = "gru"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[deploy]
+  # Versioned SQL migrations are applied before the new version takes traffic.
+  # A failed migration aborts the deploy and leaves the old version serving.
+  release_command = "/app/manage db migrate"
+  strategy = "rolling"
+
+[env]
+  APP_ENV = "production"
+  PORT = "8080"
+  APP_ORIGIN = "https://koinedidasko.com"
+  MAIL_FROM = "Koine Didasko <login@koinedidasko.com>"
+  MAIL_DRIVER = "resend"
+  TRUST_FLY_CLIENT_IP = "true"
+  LOG_LEVEL = "info"
+  GOMBIT_DATABASE_DRIVER = "postgres"
+  GOMBIT_DATABASE_MAX_OPEN_CONNS = "10"
+  GOMBIT_DATABASE_MAX_IDLE_CONNS = "5"
+  GOMBIT_HTTP_REQUEST_TIMEOUT = "30s"
+  GOMBIT_DOCS_ENABLED = "false"
+  GOMBIT_COOKIE_SECURE = "true"
+  # Secrets, set with `fly secrets set` and never committed:
+  #   DATABASE_URL            (set by `fly mpg attach`)
+  #   MIGRATION_DATABASE_URL  (optional: direct, unpooled URL for the release command)
+  #   APP_SECRET              (>= 32 random characters)
+  #   RESEND_API_KEY
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/readyz"
+    interval = "15s"
+    timeout = "3s"
+    grace_period = "10s"
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/livez"
+    interval = "30s"
+    timeout = "2s"
+    grace_period = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+# Stop traffic first (readiness flips to 503), then allow in-flight requests to end.
+kill_signal = "SIGTERM"
+kill_timeout = "30s"

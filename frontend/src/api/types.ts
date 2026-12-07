@@ -1,0 +1,42 @@
+import type { components } from "./generated/schema";
+
+/** Short aliases for the generated API schema types. */
+type S = components["schemas"];
+
+export type MeView = S["MeView"];
+export type UserView = S["UserView"];
+export type CurriculumView = S["CurriculumView"];
+export type SectionView = S["SectionView"];
+export type SubsectionView = S["SubsectionView"];
+export type LessonSummary = S["LessonSummary"];
+export type LessonView = S["LessonView"];
+export type StepView = S["StepView"];
+export type GuidedView = S["GuidedView"];
+export type LexemeCard = S["LexemeCard"];
+export type CountView = S["CountView"];
+export type PassageCard = S["PassageCard"];
+export type TokenView = S["TokenView"];
+export type WorkedView = S["WorkedView"];
+export type BlockView = S["BlockView"];
+export type SessionView = S["SessionView"];
+export type ItemView = S["ItemView"];
+export type Prompt = S["Prompt"];
+export type PromptPassage = S["PromptPassage"];
+export type PromptOption = S["Option"];
+export type PromptField = S["Field"];
+export type FeedbackView = S["FeedbackView"];
+export type SummaryView = S["SummaryView"];
+export type AnswerResponse = S["ResponseStruct"];
+export type StartSessionBody = S["StartInBody"];
+export type ActiveSession = S["ActiveSession"];
+export type ReviewView = S["ReviewView"];
+export type TargetView = S["TargetView"];
+export type FilterOption = S["FilterOption"];
+export type ProgressView = S["ProgressView"];
+export type SectionProgress = S["SectionProgress"];
+export type VerbList = S["VerbList"];
+export type VerbDetail = S["VerbDetail"];
+export type ParadigmView = S["ParadigmView"];
+export type FormRow = S["FormRow"];
+export type SourcesView = S["SourcesView"];
+export type SourceView = S["SourceView"];

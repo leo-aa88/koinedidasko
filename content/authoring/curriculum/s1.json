@@ -1,0 +1,68 @@
+{
+  "id": "s1",
+  "title": "Present indicative",
+  "summary": "Ten verbs and the forms that say what is happening now: stem + ending, contract verbs, the shared middle/passive, and εἰμί.",
+  "subsections": [
+    {
+      "id": "s1-act", "title": "Present active", "voice": "act",
+      "lessons": [
+        {"id": "s1-act-1", "title": "I, you, he: your first two verbs", "summary": "Meet πιστεύω and λύω and build the three singular forms of the present active.",
+         "lexemes": ["pisteuo", "lyo"], "teaches": ["orient:verb", "tense:pres", "voice:act", "pat:pres.act:sg"],
+         "worked": ["lyo.pres.act.1sg", "pisteuo.pres.act.3sg"], "focus": ["pres.act"], "items": 8,
+         "guided": [
+           {"prompt": "πιστεύ-εις: who is believing?", "options": ["I", "you (one person)", "he, she or it"], "answer": 1, "why": "-εις is the ending for “you” (singular): πιστεύεις, “you believe”."}
+         ]},
+        {"id": "s1-act-2", "title": "We, you all, they", "summary": "Add the three plural endings and read all six persons.",
+         "teaches": ["pat:pres.act:pl"], "worked": ["lyo.pres.act.1pl", "pisteuo.pres.act.3pl"], "focus": ["pres.act"], "items": 10,
+         "guided": [
+           {"prompt": "Which form speaks to several people: “you (all) believe”?", "options": ["πιστεύεις", "πιστεύετε", "πιστεύομεν"], "answer": 1, "why": "-ετε is “you” plural. πιστεύεις speaks to one person; πιστεύομεν is “we believe”."}
+         ]},
+        {"id": "s1-act-3", "title": "Hearing and writing", "summary": "Two new verbs, ἀκούω and γράφω, with the endings you already know.",
+         "lexemes": ["akouo", "grapho"], "worked": ["akouo.pres.act.3pl"], "focus": ["pres.act"], "items": 10},
+        {"id": "s1-act-4", "title": "Seeing and sending", "summary": "βλέπω and πέμπω join your vocabulary.",
+         "lexemes": ["blepo", "pempo"], "worked": ["blepo.pres.act.2sg"], "focus": ["pres.act"], "items": 10},
+        {"id": "s1-act-5", "title": "Remaining: all six persons together", "summary": "Learn μένω and mix every person and number across seven verbs.",
+         "lexemes": ["meno"], "worked": ["meno.pres.act.3sg"], "focus": ["pres.act"], "items": 12},
+        {"id": "s1-act-6", "title": "When vowels meet: λαλέω", "summary": "A stem ending in ε contracts with the ending. Learn to see the familiar endings underneath.",
+         "lexemes": ["laleo"], "teaches": ["rule:contract-e"], "worked": ["laleo.pres.act.1sg", "laleo.pres.act.1pl"], "focus": ["pres.act"], "items": 10,
+         "guided": [
+           {"prompt": "λαλε- + -ομεν: what do ε + ο become?", "options": ["ει", "ου", "ω"], "answer": 1, "why": "ε + ο → ου: λαλοῦμεν, “we speak”."}
+         ]},
+        {"id": "s1-act-7", "title": "When vowels meet: ἀγαπάω", "summary": "A stem ending in α contracts differently: toward ω or toward long α.",
+         "lexemes": ["agapao"], "teaches": ["rule:contract-a"], "worked": ["agapao.pres.act.1sg", "agapao.pres.act.3sg"], "focus": ["pres.act"], "items": 10,
+         "guided": [
+           {"prompt": "ἀγαπα- + -ετε: what do α + ε become?", "options": ["long α", "ω", "ου"], "answer": 0, "why": "α + an e-sound → long α: ἀγαπᾶτε, “you (all) love”."}
+         ]},
+        {"id": "s1-act-8", "title": "To be: εἰμί", "summary": "The most common verb of all goes its own way. Learn its six present forms as whole words.",
+         "lexemes": ["eimi"], "teaches": ["irr:eimi.pres"], "worked": ["eimi.pres.act.1sg", "eimi.pres.act.3sg"], "focus": ["pres.act"], "items": 10},
+        {"id": "s1-act-9", "title": "Reading the present active in the New Testament", "summary": "Mixed practice across all ten verbs, ending with a verb to parse in a real verse.",
+         "focus": ["pres.act"], "items": 12,
+         "capstones": [{"passage": "cap-s1-act-1"}, {"passage": "cap-s1-act-2"}, {"passage": "cap-s1-act-3"}, {"passage": "cap-s1-act-4"}, {"passage": "cap-s1-act-5"}]}
+      ]
+    },
+    {
+      "id": "s1-mp", "title": "Present middle/passive", "voice": "mp",
+      "sharedNote": "In the present tense the middle and the passive are one and the same set of forms, so they are taught together. Context, not spelling, decides which is meant.",
+      "lessons": [
+        {"id": "s1-mp-1", "title": "A second set of endings: -μαι, -ῃ, -ται", "summary": "What middle and passive mean, why they share forms, and the three singular endings.",
+         "teaches": ["voice:mp", "pat:pres.mp:sg"], "worked": ["lyo.pres.mp.1sg", "pisteuo.pres.mp.3sg"], "focus": ["pres.mp"], "items": 8,
+         "guided": [
+           {"prompt": "λύεται on its own: middle or passive?", "options": ["It must be passive", "It must be middle", "Either: the form is shared and context decides"], "answer": 2, "why": "Present middle and passive are spelled alike. Never guess from the form alone."}
+         ]},
+        {"id": "s1-mp-2", "title": "-μεθα, -σθε, -νται", "summary": "The plural middle/passive endings, and telling active from middle/passive at a glance.",
+         "teaches": ["pat:pres.mp:pl"], "worked": ["lyo.pres.mp.1pl", "agapao.pres.mp.1sg"], "focus": ["pres.mp"], "items": 10},
+        {"id": "s1-mp-3", "title": "Reading the present middle/passive in the New Testament", "summary": "Active and middle/passive side by side, ending with a verb to parse in a real verse.",
+         "focus": ["pres.mp", "pres.act"], "items": 10,
+         "capstones": [{"passage": "cap-s1-mp-1"}, {"passage": "cap-s1-mp-2"}, {"passage": "cap-s1-mp-3"}]}
+      ]
+    },
+    {
+      "id": "s1-challenge", "title": "Section challenge", "voice": "challenge",
+      "lessons": [
+        {"id": "s1-challenge", "title": "Present indicative challenge", "summary": "Every verb, voice and person from this section, mixed. Pass it to open the imperfect.",
+         "focus": ["pres.act", "pres.mp"], "items": 14,
+         "capstones": [{"passage": "cap-s1-act-2"}, {"passage": "cap-s1-mp-1"}, {"passage": "cap-s1-act-3"}]}
+      ]
+    }
+  ]
+}

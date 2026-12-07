@@ -1,0 +1,1403 @@
+[
+  {
+    "id": "intro-pisteuo",
+    "use": "intro",
+    "reference": "John 9:38",
+    "verses": [
+      "JHN 9:38"
+    ],
+    "target": "JHN 9:38!4",
+    "translation": "And he said, “I believe, Lord”; and he worshiped him."
+  },
+  {
+    "id": "intro-lyo",
+    "use": "intro",
+    "reference": "Luke 19:33 (excerpt)",
+    "verses": [
+      "LUK 19:33"
+    ],
+    "from": "LUK 19:33!12",
+    "to": "LUK 19:33!15",
+    "target": "LUK 19:33!13",
+    "translation": "“Why are you untying the colt?”"
+  },
+  {
+    "id": "intro-akouo",
+    "use": "intro",
+    "reference": "Luke 16:2 (excerpt)",
+    "verses": [
+      "LUK 16:2"
+    ],
+    "from": "LUK 16:2!6",
+    "to": "LUK 16:2!10",
+    "target": "LUK 16:2!8",
+    "translation": "“What is this that I hear about you?”"
+  },
+  {
+    "id": "intro-grapho",
+    "use": "intro",
+    "reference": "1 Timothy 3:14",
+    "verses": [
+      "1TI 3:14"
+    ],
+    "target": "1TI 3:14!3",
+    "translation": "I am writing these things to you, hoping to come to you soon,"
+  },
+  {
+    "id": "intro-blepo",
+    "use": "intro",
+    "reference": "Mark 8:24",
+    "verses": [
+      "MRK 8:24"
+    ],
+    "target": "MRK 8:24!4",
+    "translation": "And looking up he said, “I see the people, for I see them like trees, walking about.”"
+  },
+  {
+    "id": "intro-pempo",
+    "use": "intro",
+    "reference": "John 20:21 (excerpt)",
+    "verses": [
+      "JHN 20:21"
+    ],
+    "from": "JHN 20:21!9",
+    "to": "JHN 20:21!16",
+    "target": "JHN 20:21!15",
+    "translation": "“Just as the Father has sent me, I also am sending you.”"
+  },
+  {
+    "id": "intro-meno",
+    "use": "intro",
+    "reference": "John 15:10 (excerpt)",
+    "verses": [
+      "JHN 15:10"
+    ],
+    "from": "JHN 15:10!11",
+    "to": "JHN 15:10!24",
+    "target": "JHN 15:10!20",
+    "translation": "“just as I have kept my Father’s commandments and remain in his love.”"
+  },
+  {
+    "id": "intro-laleo",
+    "use": "intro",
+    "reference": "1 Corinthians 14:18",
+    "verses": [
+      "1CO 14:18"
+    ],
+    "target": "1CO 14:18!8",
+    "translation": "I thank God that I speak in tongues more than all of you;",
+    "note": "Greek has no word for “that” here; it is supplied in English."
+  },
+  {
+    "id": "intro-agapao",
+    "use": "intro",
+    "reference": "2 Corinthians 11:11",
+    "verses": [
+      "2CO 11:11"
+    ],
+    "target": "2CO 11:11!5",
+    "translation": "Why? Because I do not love you? God knows."
+  },
+  {
+    "id": "intro-eimi",
+    "use": "intro",
+    "reference": "Luke 15:19 (excerpt)",
+    "verses": [
+      "LUK 15:19"
+    ],
+    "from": "LUK 15:19!1",
+    "to": "LUK 15:19!6",
+    "target": "LUK 15:19!2",
+    "translation": "“I am no longer worthy to be called your son;”",
+    "note": "In running text the final acute of εἰμί is written as a grave (εἰμὶ) because another word follows. It is the same form."
+  },
+  {
+    "id": "cap-s1-act-1",
+    "use": "capstone",
+    "reference": "John 10:27",
+    "verses": [
+      "JHN 10:27"
+    ],
+    "target": "JHN 10:27!8",
+    "translation": "“My sheep hear my voice, and I know them, and they follow me,”"
+  },
+  {
+    "id": "cap-s1-act-2",
+    "use": "capstone",
+    "reference": "2 Timothy 2:13",
+    "verses": [
+      "2TI 2:13"
+    ],
+    "target": "2TI 2:13!5",
+    "translation": "If we are faithless, he remains faithful; he cannot deny himself."
+  },
+  {
+    "id": "cap-s1-act-3",
+    "use": "capstone",
+    "reference": "Romans 6:8",
+    "verses": [
+      "ROM 6:8"
+    ],
+    "target": "ROM 6:8!6",
+    "translation": "Now if we died with Christ, we believe that we will also live with him;"
+  },
+  {
+    "id": "cap-s1-act-4",
+    "use": "capstone",
+    "reference": "John 3:35",
+    "verses": [
+      "JHN 3:35"
+    ],
+    "target": "JHN 3:35!3",
+    "translation": "The Father loves the Son and has given all things into his hand."
+  },
+  {
+    "id": "cap-s1-act-5",
+    "use": "capstone",
+    "reference": "Luke 24:48",
+    "verses": [
+      "LUK 24:48"
+    ],
+    "target": "LUK 24:48!2",
+    "translation": "“You are witnesses of these things.”"
+  },
+  {
+    "id": "cap-s1-mp-1",
+    "use": "capstone",
+    "reference": "Romans 10:10",
+    "verses": [
+      "ROM 10:10"
+    ],
+    "target": "ROM 10:10!3",
+    "translation": "For with the heart it is believed, leading to righteousness, and with the mouth it is confessed, leading to salvation;",
+    "note": "Greek uses an impersonal passive, “it is believed”; smoother English says “one believes”."
+  },
+  {
+    "id": "cap-s1-mp-2",
+    "use": "capstone",
+    "reference": "2 Corinthians 12:15 (excerpt)",
+    "verses": [
+      "2CO 12:15"
+    ],
+    "from": "2CO 12:15!10",
+    "to": "2CO 12:15!16",
+    "target": "2CO 12:15!16",
+    "translation": "If I love you more abundantly, am I loved the less?"
+  },
+  {
+    "id": "cap-s1-mp-3",
+    "use": "capstone",
+    "reference": "1 Corinthians 5:1 (excerpt)",
+    "verses": [
+      "1CO 5:1"
+    ],
+    "from": "1CO 5:1!1",
+    "to": "1CO 5:1!5",
+    "target": "1CO 5:1!2",
+    "translation": "Sexual immorality is actually reported among you,",
+    "note": "Literally “is heard”: ἀκούεται is the passive of ἀκούω."
+  },
+  {
+    "id": "intro-echo",
+    "use": "intro",
+    "reference": "John 16:12",
+    "verses": [
+      "JHN 16:12"
+    ],
+    "target": "JHN 16:12!3",
+    "translation": "“I still have many things to say to you, but you are not able to bear them now;”"
+  },
+  {
+    "id": "intro-thelo",
+    "use": "intro",
+    "reference": "Mark 1:41 (excerpt)",
+    "verses": [
+      "MRK 1:41"
+    ],
+    "from": "MRK 1:41!8",
+    "to": "MRK 1:41!12",
+    "target": "MRK 1:41!11",
+    "translation": "and he says to him, “I am willing; be made clean.”"
+  },
+  {
+    "id": "intro-poieo",
+    "use": "intro",
+    "reference": "1 Corinthians 9:23",
+    "verses": [
+      "1CO 9:23"
+    ],
+    "target": "1CO 9:23!3",
+    "translation": "And I do all things for the sake of the gospel, so that I may become a sharer in it."
+  },
+  {
+    "id": "intro-zeteo",
+    "use": "intro",
+    "reference": "John 8:50",
+    "verses": [
+      "JHN 8:50"
+    ],
+    "target": "JHN 8:50!4",
+    "translation": "“But I do not seek my own glory; there is one who seeks it and judges.”"
+  },
+  {
+    "id": "intro-akoloutheo",
+    "use": "intro",
+    "reference": "Matthew 10:38",
+    "verses": [
+      "MAT 10:38"
+    ],
+    "target": "MAT 10:38!9",
+    "translation": "“And whoever does not take his cross and follow after me is not worthy of me.”"
+  },
+  {
+    "id": "intro-tereo",
+    "use": "intro",
+    "reference": "John 8:55 (excerpt)",
+    "verses": [
+      "JHN 8:55"
+    ],
+    "from": "JHN 8:55!19",
+    "to": "JHN 8:55!26",
+    "target": "JHN 8:55!26",
+    "translation": "“but I do know him, and I keep his word.”"
+  },
+  {
+    "id": "intro-doxazo",
+    "use": "intro",
+    "reference": "Romans 11:13 (excerpt)",
+    "verses": [
+      "ROM 11:13"
+    ],
+    "from": "ROM 11:13!6",
+    "to": "ROM 11:13!17",
+    "target": "ROM 11:13!17",
+    "translation": "Inasmuch then as I am an apostle of the Gentiles, I glorify my ministry,"
+  },
+  {
+    "id": "intro-kaleo",
+    "use": "intro",
+    "reference": "Luke 20:44",
+    "verses": [
+      "LUK 20:44"
+    ],
+    "target": "LUK 20:44!5",
+    "translation": "“David therefore calls him ‘Lord’; so how is he his son?”"
+  },
+  {
+    "id": "intro-peripateo",
+    "use": "intro",
+    "reference": "2 Corinthians 5:7",
+    "verses": [
+      "2CO 5:7"
+    ],
+    "target": "2CO 5:7!4",
+    "translation": "for we walk by faith, not by sight"
+  },
+  {
+    "id": "intro-didasko",
+    "use": "intro",
+    "reference": "1 Corinthians 4:17 (excerpt)",
+    "verses": [
+      "1CO 4:17"
+    ],
+    "from": "1CO 4:17!25",
+    "to": "1CO 4:17!30",
+    "target": "1CO 4:17!30",
+    "translation": "just as I teach everywhere in every church."
+  },
+  {
+    "id": "cap-s2-act-1",
+    "use": "capstone",
+    "reference": "Luke 5:28",
+    "verses": [
+      "LUK 5:28"
+    ],
+    "target": "LUK 5:28!5",
+    "translation": "And leaving everything behind, he got up and was following him.",
+    "note": "The imperfect here is often understood as “began to follow”; the form itself simply shows the following as under way."
+  },
+  {
+    "id": "cap-s2-act-2",
+    "use": "capstone",
+    "reference": "Luke 15:11",
+    "verses": [
+      "LUK 15:11"
+    ],
+    "target": "LUK 15:11!5",
+    "translation": "And he said, “A certain man had two sons.”"
+  },
+  {
+    "id": "cap-s2-act-3",
+    "use": "capstone",
+    "reference": "Matthew 5:2",
+    "verses": [
+      "MAT 5:2"
+    ],
+    "target": "MAT 5:2!6",
+    "translation": "And opening his mouth he was teaching them, saying:"
+  },
+  {
+    "id": "cap-s2-act-4",
+    "use": "capstone",
+    "reference": "John 7:5",
+    "verses": [
+      "JHN 7:5"
+    ],
+    "target": "JHN 7:5!6",
+    "translation": "For not even his brothers were believing in him."
+  },
+  {
+    "id": "cap-s2-act-5",
+    "use": "capstone",
+    "reference": "John 10:23",
+    "verses": [
+      "JHN 10:23"
+    ],
+    "target": "JHN 10:23!2",
+    "translation": "and Jesus was walking in the temple, in the colonnade of Solomon."
+  },
+  {
+    "id": "cap-s2-act-6",
+    "use": "capstone",
+    "reference": "John 7:13",
+    "verses": [
+      "JHN 7:13"
+    ],
+    "target": "JHN 7:13!4",
+    "translation": "Yet no one was speaking openly about him, for fear of the Jews."
+  },
+  {
+    "id": "cap-s2-mp-1",
+    "use": "capstone",
+    "reference": "Acts 12:5 (excerpt)",
+    "verses": [
+      "ACT 12:5"
+    ],
+    "from": "ACT 12:5!1",
+    "to": "ACT 12:5!8",
+    "target": "ACT 12:5!5",
+    "translation": "So Peter was being kept in the prison;"
+  },
+  {
+    "id": "cap-s2-mp-2",
+    "use": "capstone",
+    "reference": "Hebrews 8:7",
+    "verses": [
+      "HEB 8:7"
+    ],
+    "target": "HEB 8:7!11",
+    "translation": "For if that first one had been faultless, a place would not have been sought for a second.",
+    "note": "With ἄν the imperfect states what would be the case; literally “would not be being sought”."
+  },
+  {
+    "id": "cap-s2-mp-3",
+    "use": "capstone",
+    "reference": "Acts 27:41 (excerpt)",
+    "verses": [
+      "ACT 27:41"
+    ],
+    "from": "ACT 27:41!16",
+    "to": "ACT 27:41!22",
+    "target": "ACT 27:41!19",
+    "translation": "but the stern was being broken up by the force (of the waves)."
+  },
+  {
+    "id": "cap-s2-mp-4",
+    "use": "capstone",
+    "reference": "Acts 27:18",
+    "verses": [
+      "ACT 27:18"
+    ],
+    "target": "ACT 27:18!8",
+    "translation": "And as we were being violently storm-tossed, on the next day they began throwing cargo overboard,",
+    "note": "Literally “they were making a throwing-out”: the middle ἐποιοῦντο with a noun expresses one action."
+  },
+  {
+    "id": "intro-lego",
+    "use": "intro",
+    "reference": "Mark 13:37",
+    "verses": [
+      "MRK 13:37"
+    ],
+    "target": "MRK 13:37!4",
+    "translation": "“And what I say to you I say to all: stay awake.”"
+  },
+  {
+    "id": "intro-erchomai",
+    "use": "intro",
+    "reference": "John 14:18",
+    "verses": [
+      "JHN 14:18"
+    ],
+    "target": "JHN 14:18!5",
+    "translation": "“I will not leave you orphans; I am coming to you.”"
+  },
+  {
+    "id": "intro-ginomai",
+    "use": "intro",
+    "reference": "Luke 12:55",
+    "verses": [
+      "LUK 12:55"
+    ],
+    "target": "LUK 12:55!10",
+    "translation": "“And when (you see) a south wind blowing, you say, ‘There will be scorching heat,’ and it happens.”",
+    "note": "The words “you see” are carried over from the previous verse."
+  },
+  {
+    "id": "intro-lambano",
+    "use": "intro",
+    "reference": "John 5:41",
+    "verses": [
+      "JHN 5:41"
+    ],
+    "target": "JHN 5:41!5",
+    "translation": "“I do not receive glory from people,”"
+  },
+  {
+    "id": "intro-horao",
+    "use": "intro",
+    "reference": "Acts 8:23",
+    "verses": [
+      "ACT 8:23"
+    ],
+    "target": "ACT 8:23!8",
+    "translation": "“For I see that you are in the gall of bitterness and the bond of unrighteousness.”"
+  },
+  {
+    "id": "intro-didomi",
+    "use": "intro",
+    "reference": "John 13:34 (excerpt)",
+    "verses": [
+      "JHN 13:34"
+    ],
+    "from": "JHN 13:34!1",
+    "to": "JHN 13:34!7",
+    "target": "JHN 13:34!3",
+    "translation": "“A new commandment I give to you, that you love one another,”"
+  },
+  {
+    "id": "intro-sozo",
+    "use": "intro",
+    "reference": "1 Peter 3:21 (excerpt)",
+    "verses": [
+      "1PE 3:21"
+    ],
+    "from": "1PE 3:21!1",
+    "to": "1PE 3:21!7",
+    "target": "1PE 3:21!6",
+    "translation": "which, as its counterpart, now saves you also: baptism,"
+  },
+  {
+    "id": "intro-krino",
+    "use": "intro",
+    "reference": "John 8:15",
+    "verses": [
+      "JHN 8:15"
+    ],
+    "target": "JHN 8:15!8",
+    "translation": "“You judge according to the flesh; I judge no one.”"
+  },
+  {
+    "id": "intro-egeiro",
+    "use": "intro",
+    "reference": "John 5:21",
+    "verses": [
+      "JHN 5:21"
+    ],
+    "target": "JHN 5:21!5",
+    "translation": "“For just as the Father raises the dead and gives them life, so also the Son gives life to whom he wishes.”"
+  },
+  {
+    "id": "intro-apostello",
+    "use": "intro",
+    "reference": "Luke 10:3",
+    "verses": [
+      "LUK 10:3"
+    ],
+    "target": "LUK 10:3!3",
+    "translation": "“Go; look, I am sending you out like lambs in the midst of wolves.”"
+  },
+  {
+    "id": "cap-s3-act-1",
+    "use": "capstone",
+    "reference": "Romans 14:12",
+    "verses": [
+      "ROM 14:12"
+    ],
+    "target": "ROM 14:12!7",
+    "translation": "So then each of us will give an account of himself."
+  },
+  {
+    "id": "cap-s3-act-2",
+    "use": "capstone",
+    "reference": "Matthew 22:39",
+    "verses": [
+      "MAT 22:39"
+    ],
+    "target": "MAT 22:39!5",
+    "translation": "“And a second is like it: ‘You shall love your neighbor as yourself.’”",
+    "note": "A future used as a command, as often in quotations of the Law."
+  },
+  {
+    "id": "cap-s3-act-3",
+    "use": "capstone",
+    "reference": "Romans 3:6",
+    "verses": [
+      "ROM 3:6"
+    ],
+    "target": "ROM 3:6!5",
+    "translation": "By no means! For then how will God judge the world?"
+  },
+  {
+    "id": "cap-s3-act-4",
+    "use": "capstone",
+    "reference": "John 14:14",
+    "verses": [
+      "JHN 14:14"
+    ],
+    "target": "JHN 14:14!10",
+    "translation": "“If you ask me anything in my name, I will do it.”"
+  },
+  {
+    "id": "cap-s3-act-5",
+    "use": "capstone",
+    "reference": "1 Corinthians 15:35",
+    "verses": [
+      "1CO 15:35"
+    ],
+    "target": "1CO 15:35!2",
+    "translation": "But someone will say, “How are the dead raised? And with what kind of body do they come?”"
+  },
+  {
+    "id": "cap-s3-mid-1",
+    "use": "capstone",
+    "reference": "Matthew 5:8",
+    "verses": [
+      "MAT 5:8"
+    ],
+    "target": "MAT 5:8!10",
+    "translation": "“Blessed are the pure in heart, for they will see God.”"
+  },
+  {
+    "id": "cap-s3-mid-2",
+    "use": "capstone",
+    "reference": "Matthew 21:22",
+    "verses": [
+      "MAT 21:22"
+    ],
+    "target": "MAT 21:22!10",
+    "translation": "“And all things, whatever you ask in prayer, believing, you will receive.”"
+  },
+  {
+    "id": "cap-s3-mid-3",
+    "use": "capstone",
+    "reference": "Matthew 23:11",
+    "verses": [
+      "MAT 23:11"
+    ],
+    "target": "MAT 23:11!5",
+    "translation": "“But the greatest among you will be your servant.”"
+  },
+  {
+    "id": "cap-s3-mid-4",
+    "use": "capstone",
+    "reference": "Acts 21:22",
+    "verses": [
+      "ACT 21:22"
+    ],
+    "target": "ACT 21:22!5",
+    "translation": "“What then is to be done? They will certainly hear that you have come.”"
+  },
+  {
+    "id": "cap-s3-mid-5",
+    "use": "capstone",
+    "reference": "Luke 20:16 (excerpt)",
+    "verses": [
+      "LUK 20:16"
+    ],
+    "from": "LUK 20:16!1",
+    "to": "LUK 20:16!11",
+    "target": "LUK 20:16!1",
+    "translation": "“He will come and destroy these tenants, and will give the vineyard to others.”"
+  },
+  {
+    "id": "cap-s3-pas-1",
+    "use": "capstone",
+    "reference": "Matthew 24:13",
+    "verses": [
+      "MAT 24:13"
+    ],
+    "target": "MAT 24:13!7",
+    "translation": "“But the one who endures to the end, this one will be saved.”"
+  },
+  {
+    "id": "cap-s3-pas-2",
+    "use": "capstone",
+    "reference": "Matthew 7:7",
+    "verses": [
+      "MAT 7:7"
+    ],
+    "target": "MAT 7:7!3",
+    "translation": "“Ask, and it will be given to you; seek, and you will find; knock, and it will be opened to you.”"
+  },
+  {
+    "id": "cap-s3-pas-3",
+    "use": "capstone",
+    "reference": "Matthew 5:9",
+    "verses": [
+      "MAT 5:9"
+    ],
+    "target": "MAT 5:9!8",
+    "translation": "“Blessed are the peacemakers, for they will be called sons of God.”"
+  },
+  {
+    "id": "cap-s3-pas-4",
+    "use": "capstone",
+    "reference": "Matthew 17:23 (excerpt)",
+    "verses": [
+      "MAT 17:23"
+    ],
+    "from": "MAT 17:23!1",
+    "to": "MAT 17:23!8",
+    "target": "MAT 17:23!8",
+    "translation": "“and they will kill him, and on the third day he will be raised.”"
+  },
+  {
+    "id": "intro-ginosko",
+    "use": "intro",
+    "reference": "John 10:14",
+    "verses": [
+      "JHN 10:14"
+    ],
+    "target": "JHN 10:14!8",
+    "translation": "“I am the good shepherd, and I know my own and my own know me,”"
+  },
+  {
+    "id": "intro-heurisko",
+    "use": "intro",
+    "reference": "Luke 23:4",
+    "verses": [
+      "LUK 23:4"
+    ],
+    "target": "LUK 23:4!12",
+    "translation": "And Pilate said to the chief priests and the crowds, “I find no guilt in this man.”"
+  },
+  {
+    "id": "intro-ballo",
+    "use": "intro",
+    "reference": "Revelation 2:24 (excerpt)",
+    "verses": [
+      "REV 2:24"
+    ],
+    "from": "REV 2:24!24",
+    "to": "REV 2:24!29",
+    "target": "REV 2:24!25",
+    "translation": "“I do not put on you any other burden;”"
+  },
+  {
+    "id": "intro-esthio",
+    "use": "intro",
+    "reference": "Romans 14:2",
+    "verses": [
+      "ROM 14:2"
+    ],
+    "target": "ROM 14:2!10",
+    "translation": "One person believes he may eat all things, but the one who is weak eats vegetables."
+  },
+  {
+    "id": "intro-pino",
+    "use": "intro",
+    "reference": "Mark 10:39 (excerpt)",
+    "verses": [
+      "MRK 10:39"
+    ],
+    "from": "MRK 10:39!11",
+    "to": "MRK 10:39!16",
+    "target": "MRK 10:39!15",
+    "translation": "“The cup that I drink you will drink”"
+  },
+  {
+    "id": "intro-apothnesko",
+    "use": "intro",
+    "reference": "1 Corinthians 15:31",
+    "verses": [
+      "1CO 15:31"
+    ],
+    "target": "1CO 15:31!3",
+    "translation": "I die every day, by the pride in you that I have in Christ Jesus our Lord.",
+    "note": "νή introduces an oath: “(I swear) by …”."
+  },
+  {
+    "id": "intro-phero",
+    "use": "intro",
+    "reference": "Mark 15:22",
+    "verses": [
+      "MRK 15:22"
+    ],
+    "target": "MRK 15:22!2",
+    "translation": "And they bring him to the place Golgotha, which is translated Place of a Skull."
+  },
+  {
+    "id": "intro-ago",
+    "use": "intro",
+    "reference": "John 19:4 (excerpt)",
+    "verses": [
+      "JHN 19:4"
+    ],
+    "from": "JHN 19:4!10",
+    "to": "JHN 19:4!14",
+    "target": "JHN 19:4!11",
+    "translation": "“Look, I am bringing him out to you,”",
+    "note": "ἄγω, “I lead”, with ἔξω, “out”: “I am leading (bringing) him out”."
+  },
+  {
+    "id": "intro-apokrinomai",
+    "use": "intro",
+    "reference": "John 12:23",
+    "verses": [
+      "JHN 12:23"
+    ],
+    "target": "JHN 12:23!4",
+    "translation": "And Jesus answers them, saying, “The hour has come for the Son of Man to be glorified.”"
+  },
+  {
+    "id": "intro-aphiemi",
+    "use": "intro",
+    "reference": "John 14:27 (excerpt)",
+    "verses": [
+      "JHN 14:27"
+    ],
+    "from": "JHN 14:27!1",
+    "to": "JHN 14:27!8",
+    "target": "JHN 14:27!2",
+    "translation": "“Peace I leave with you; my peace I give to you;”",
+    "note": "Here ἀφίημι has its sense “leave”."
+  },
+  {
+    "id": "cap-s4-act-1",
+    "use": "capstone",
+    "reference": "Galatians 3:6",
+    "verses": [
+      "GAL 3:6"
+    ],
+    "target": "GAL 3:6!3",
+    "translation": "just as Abraham believed God, and it was counted to him as righteousness."
+  },
+  {
+    "id": "cap-s4-act-2",
+    "use": "capstone",
+    "reference": "Matthew 12:9",
+    "verses": [
+      "MAT 12:9"
+    ],
+    "target": "MAT 12:9!4",
+    "translation": "And going on from there, he came into their synagogue;"
+  },
+  {
+    "id": "cap-s4-act-3",
+    "use": "capstone",
+    "reference": "John 5:27",
+    "verses": [
+      "JHN 5:27"
+    ],
+    "target": "JHN 5:27!3",
+    "translation": "“And he gave him authority to carry out judgment, because he is the Son of Man.”"
+  },
+  {
+    "id": "cap-s4-act-4",
+    "use": "capstone",
+    "reference": "Luke 20:32",
+    "verses": [
+      "LUK 20:32"
+    ],
+    "target": "LUK 20:32!5",
+    "translation": "“Last of all the woman also died.”"
+  },
+  {
+    "id": "cap-s4-act-5",
+    "use": "capstone",
+    "reference": "Luke 22:9",
+    "verses": [
+      "LUK 22:9"
+    ],
+    "target": "LUK 22:9!3",
+    "translation": "And they said to him, “Where do you want us to prepare it?”"
+  },
+  {
+    "id": "cap-s4-act-6",
+    "use": "capstone",
+    "reference": "John 13:28",
+    "verses": [
+      "JHN 13:28"
+    ],
+    "target": "JHN 13:28!4",
+    "translation": "Now none of those reclining at table knew why he said this to him;"
+  },
+  {
+    "id": "cap-s4-act-7",
+    "use": "capstone",
+    "reference": "Acts 10:8",
+    "verses": [
+      "ACT 10:8"
+    ],
+    "target": "ACT 10:8!5",
+    "translation": "and having explained everything to them, he sent them to Joppa."
+  },
+  {
+    "id": "cap-s4-mid-1",
+    "use": "capstone",
+    "reference": "John 1:6",
+    "verses": [
+      "JHN 1:6"
+    ],
+    "target": "JHN 1:6!1",
+    "translation": "There came a man sent from God, whose name was John;",
+    "note": "Literally “a man came to be … a name to him (was) John”."
+  },
+  {
+    "id": "cap-s4-mid-2",
+    "use": "capstone",
+    "reference": "John 5:17",
+    "verses": [
+      "JHN 5:17"
+    ],
+    "target": "JHN 5:17!3",
+    "translation": "But he answered them, “My Father is working until now, and I am working.”"
+  },
+  {
+    "id": "cap-s4-mid-3",
+    "use": "capstone",
+    "reference": "Acts 26:19",
+    "verses": [
+      "ACT 26:19"
+    ],
+    "target": "ACT 26:19!5",
+    "translation": "“Therefore, King Agrippa, I was not disobedient to the heavenly vision,”",
+    "note": "Literally “I did not become disobedient”."
+  },
+  {
+    "id": "cap-s4-mid-4",
+    "use": "capstone",
+    "reference": "John 7:43",
+    "verses": [
+      "JHN 7:43"
+    ],
+    "target": "JHN 7:43!3",
+    "translation": "So a division arose in the crowd because of him."
+  },
+  {
+    "id": "cap-s4-pas-1",
+    "use": "capstone",
+    "reference": "John 16:31",
+    "verses": [
+      "JHN 16:31"
+    ],
+    "target": "JHN 16:31!1",
+    "translation": "Jesus answered them, “Do you now believe?”",
+    "note": "ἀπεκρίθη is passive in form but means “he answered”."
+  },
+  {
+    "id": "cap-s4-pas-2",
+    "use": "capstone",
+    "reference": "Luke 24:34",
+    "verses": [
+      "LUK 24:34"
+    ],
+    "target": "LUK 24:34!4",
+    "translation": "saying, “The Lord has really been raised and has appeared to Simon.”",
+    "note": "Greek uses two aorists, “was raised … appeared”; English prefers “has been raised … has appeared”."
+  },
+  {
+    "id": "cap-s4-pas-3",
+    "use": "capstone",
+    "reference": "Ephesians 4:7",
+    "verses": [
+      "EPH 4:7"
+    ],
+    "target": "EPH 4:7!5",
+    "translation": "But to each one of us grace was given according to the measure of the gift of Christ."
+  },
+  {
+    "id": "cap-s4-pas-4",
+    "use": "capstone",
+    "reference": "Romans 4:23",
+    "verses": [
+      "ROM 4:23"
+    ],
+    "target": "ROM 4:23!2",
+    "translation": "Now it was not written for his sake alone that it was counted to him,"
+  },
+  {
+    "id": "cap-s4-pas-5",
+    "use": "capstone",
+    "reference": "1 Corinthians 15:5",
+    "verses": [
+      "1CO 15:5"
+    ],
+    "target": "1CO 15:5!3",
+    "translation": "and that he appeared to Cephas, then to the twelve;",
+    "note": "Literally “he was seen by Cephas”: the aorist passive of ὁράω."
+  },
+  {
+    "id": "intro-oida",
+    "use": "intro",
+    "reference": "Acts 26:27",
+    "verses": [
+      "ACT 26:27"
+    ],
+    "target": "ACT 26:27!6",
+    "translation": "“King Agrippa, do you believe the prophets? I know that you believe.”"
+  },
+  {
+    "id": "intro-histemi",
+    "use": "intro",
+    "reference": "Revelation 3:20 (excerpt)",
+    "verses": [
+      "REV 3:20"
+    ],
+    "from": "REV 3:20!1",
+    "to": "REV 3:20!7",
+    "target": "REV 3:20!2",
+    "translation": "“Look, I stand at the door and knock;”"
+  },
+  {
+    "id": "intro-tithemi",
+    "use": "intro",
+    "reference": "John 10:17",
+    "verses": [
+      "JHN 10:17"
+    ],
+    "target": "JHN 10:17!9",
+    "translation": "“For this reason the Father loves me, because I lay down my life, so that I may take it up again.”"
+  },
+  {
+    "id": "intro-pleroo",
+    "use": "intro",
+    "reference": "Luke 4:21",
+    "verses": [
+      "LUK 4:21"
+    ],
+    "target": "LUK 4:21!8",
+    "translation": "And he began to say to them, “Today this scripture has been fulfilled in your hearing.”"
+  },
+  {
+    "id": "intro-gennao",
+    "use": "intro",
+    "reference": "2 Timothy 2:23",
+    "verses": [
+      "2TI 2:23"
+    ],
+    "target": "2TI 2:23!10",
+    "translation": "But refuse foolish and ignorant controversies, knowing that they breed quarrels;",
+    "note": "γεννάω is used here in a figurative sense, “give rise to”."
+  },
+  {
+    "id": "intro-martyreo",
+    "use": "intro",
+    "reference": "Romans 10:2",
+    "verses": [
+      "ROM 10:2"
+    ],
+    "target": "ROM 10:2!1",
+    "translation": "For I testify about them that they have a zeal for God, but not according to knowledge,"
+  },
+  {
+    "id": "intro-dechomai",
+    "use": "intro",
+    "reference": "Matthew 10:40",
+    "verses": [
+      "MAT 10:40"
+    ],
+    "target": "MAT 10:40!5",
+    "translation": "“The one who receives you receives me, and the one who receives me receives the one who sent me.”"
+  },
+  {
+    "id": "intro-dokeo",
+    "use": "intro",
+    "reference": "1 Corinthians 7:40 (excerpt)",
+    "verses": [
+      "1CO 7:40"
+    ],
+    "from": "1CO 7:40!11",
+    "to": "1CO 7:40!16",
+    "target": "1CO 7:40!11",
+    "translation": "and I think that I too have the Spirit of God."
+  },
+  {
+    "id": "intro-paradidomi",
+    "use": "intro",
+    "reference": "Luke 22:48",
+    "verses": [
+      "LUK 22:48"
+    ],
+    "target": "LUK 22:48!11",
+    "translation": "But Jesus said to him, “Judas, are you handing over the Son of Man with a kiss?”"
+  },
+  {
+    "id": "intro-anoigo",
+    "use": "intro",
+    "reference": "John 10:3 (excerpt)",
+    "verses": [
+      "JHN 10:3"
+    ],
+    "from": "JHN 10:3!1",
+    "to": "JHN 10:3!4",
+    "target": "JHN 10:3!4",
+    "translation": "“To this one the gatekeeper opens,”"
+  },
+  {
+    "id": "cap-s5-act-1",
+    "use": "capstone",
+    "reference": "John 20:18",
+    "verses": [
+      "JHN 20:18"
+    ],
+    "target": "JHN 20:18!9",
+    "translation": "Mary Magdalene comes, announcing to the disciples, “I have seen the Lord,” and that he said these things to her."
+  },
+  {
+    "id": "cap-s5-act-2",
+    "use": "capstone",
+    "reference": "John 19:22",
+    "verses": [
+      "JHN 19:22"
+    ],
+    "target": "JHN 19:22!5",
+    "translation": "Pilate answered, “What I have written, I have written.”"
+  },
+  {
+    "id": "cap-s5-act-3",
+    "use": "capstone",
+    "reference": "John 12:23",
+    "verses": [
+      "JHN 12:23"
+    ],
+    "target": "JHN 12:23!7",
+    "translation": "And Jesus answers them, saying, “The hour has come for the Son of Man to be glorified.”"
+  },
+  {
+    "id": "cap-s5-act-4",
+    "use": "capstone",
+    "reference": "John 5:22",
+    "verses": [
+      "JHN 5:22"
+    ],
+    "target": "JHN 5:22!11",
+    "translation": "“For the Father judges no one, but has given all judgment to the Son,”"
+  },
+  {
+    "id": "cap-s5-act-5",
+    "use": "capstone",
+    "reference": "John 16:18",
+    "verses": [
+      "JHN 16:18"
+    ],
+    "target": "JHN 16:18!10",
+    "translation": "So they were saying, “What is this that he says, ‘a little while’? We do not know what he is talking about.”",
+    "note": "οἴδαμεν is perfect in form but present in meaning: “we know”."
+  },
+  {
+    "id": "cap-s5-act-6",
+    "use": "capstone",
+    "reference": "James 5:9 (excerpt)",
+    "verses": [
+      "JAS 5:9"
+    ],
+    "from": "JAS 5:9!9",
+    "to": "JAS 5:9!15",
+    "target": "JAS 5:9!15",
+    "translation": "Look, the Judge is standing before the doors.",
+    "note": "ἕστηκεν is perfect in form but present in meaning: “he stands”."
+  },
+  {
+    "id": "cap-s5-act-7",
+    "use": "capstone",
+    "reference": "John 11:27",
+    "verses": [
+      "JHN 11:27"
+    ],
+    "target": "JHN 11:27!6",
+    "translation": "She says to him, “Yes, Lord; I have believed that you are the Christ, the Son of God, who is coming into the world.”"
+  },
+  {
+    "id": "cap-s5-mp-1",
+    "use": "capstone",
+    "reference": "1 Peter 1:16",
+    "verses": [
+      "1PE 1:16"
+    ],
+    "target": "1PE 1:16!2",
+    "translation": "because it is written, “You shall be holy, because I am holy.”",
+    "note": "Literally “it has been written”, and so it stands written."
+  },
+  {
+    "id": "cap-s5-mp-2",
+    "use": "capstone",
+    "reference": "Galatians 5:14",
+    "verses": [
+      "GAL 5:14"
+    ],
+    "target": "GAL 5:14!8",
+    "translation": "For the whole law has been fulfilled in one word, in this: “You shall love your neighbor as yourself.”"
+  },
+  {
+    "id": "cap-s5-mp-3",
+    "use": "capstone",
+    "reference": "John 16:11",
+    "verses": [
+      "JHN 16:11"
+    ],
+    "target": "JHN 16:11!10",
+    "translation": "“and concerning judgment, because the ruler of this world has been judged.”"
+  },
+  {
+    "id": "cap-s5-mp-4",
+    "use": "capstone",
+    "reference": "1 Corinthians 15:13",
+    "verses": [
+      "1CO 15:13"
+    ],
+    "target": "1CO 15:13!9",
+    "translation": "But if there is no resurrection of the dead, then not even Christ has been raised;"
+  },
+  {
+    "id": "cap-s5-mp-5",
+    "use": "capstone",
+    "reference": "Matthew 19:11",
+    "verses": [
+      "MAT 19:11"
+    ],
+    "target": "MAT 19:11!13",
+    "translation": "But he said to them, “Not everyone can accept this saying, but only those to whom it has been given.”"
+  },
+  {
+    "id": "intro-anabaino",
+    "use": "intro",
+    "reference": "John 7:8 (excerpt)",
+    "verses": [
+      "JHN 7:8"
+    ],
+    "from": "JHN 7:8!6",
+    "to": "JHN 7:8!12",
+    "target": "JHN 7:8!8",
+    "translation": "“I am not going up to this feast,”"
+  },
+  {
+    "id": "intro-katabaino",
+    "use": "intro",
+    "reference": "John 5:7 (excerpt)",
+    "verses": [
+      "JHN 5:7"
+    ],
+    "from": "JHN 5:7!19",
+    "to": "JHN 5:7!27",
+    "target": "JHN 5:7!27",
+    "translation": "“and while I am coming, another goes down before me.”"
+  },
+  {
+    "id": "intro-eiserchomai",
+    "use": "intro",
+    "reference": "Hebrews 9:25 (excerpt)",
+    "verses": [
+      "HEB 9:25"
+    ],
+    "from": "HEB 9:25!6",
+    "to": "HEB 9:25!17",
+    "target": "HEB 9:25!9",
+    "translation": "just as the high priest enters the holy places year by year with blood not his own,"
+  },
+  {
+    "id": "intro-exerchomai",
+    "use": "intro",
+    "reference": "James 3:10 (excerpt)",
+    "verses": [
+      "JAS 3:10"
+    ],
+    "from": "JAS 3:10!1",
+    "to": "JAS 3:10!8",
+    "target": "JAS 3:10!5",
+    "translation": "From the same mouth come blessing and cursing.",
+    "note": "Greek uses a singular verb, “comes out”, with the two subjects."
+  },
+  {
+    "id": "intro-aperchomai",
+    "use": "intro",
+    "reference": "Galatians 1:17 (excerpt)",
+    "verses": [
+      "GAL 1:17"
+    ],
+    "from": "GAL 1:17!10",
+    "to": "GAL 1:17!13",
+    "target": "GAL 1:17!11",
+    "translation": "but I went away into Arabia,"
+  },
+  {
+    "id": "intro-proserchomai",
+    "use": "intro",
+    "reference": "Matthew 15:1",
+    "verses": [
+      "MAT 15:1"
+    ],
+    "target": "MAT 15:1!2",
+    "translation": "Then Pharisees and scribes come to Jesus from Jerusalem, saying,"
+  },
+  {
+    "id": "intro-poreuomai",
+    "use": "intro",
+    "reference": "Romans 15:25",
+    "verses": [
+      "ROM 15:25"
+    ],
+    "target": "ROM 15:25!3",
+    "translation": "But now I am going to Jerusalem, serving the saints."
+  },
+  {
+    "id": "intro-dynamai",
+    "use": "intro",
+    "reference": "Luke 14:20",
+    "verses": [
+      "LUK 14:20"
+    ],
+    "target": "LUK 14:20!10",
+    "translation": "And another said, “I have married a wife, and for this reason I am not able to come.”"
+  },
+  {
+    "id": "intro-proseuchomai",
+    "use": "intro",
+    "reference": "Philippians 1:9",
+    "verses": [
+      "PHP 1:9"
+    ],
+    "target": "PHP 1:9!3",
+    "translation": "And this I pray, that your love may abound still more and more in knowledge and all discernment,"
+  },
+  {
+    "id": "intro-proskyneo",
+    "use": "intro",
+    "reference": "John 4:22",
+    "verses": [
+      "JHN 4:22"
+    ],
+    "target": "JHN 4:22!7",
+    "translation": "“You worship what you do not know; we worship what we know, because salvation is from the Jews.”"
+  },
+  {
+    "id": "cap-s6-act-1",
+    "use": "capstone",
+    "reference": "Matthew 27:18",
+    "verses": [
+      "MAT 27:18"
+    ],
+    "target": "MAT 27:18!1",
+    "translation": "For he knew that they had handed him over out of envy.",
+    "note": "ᾔδει is pluperfect in form; it is the ordinary past of οἶδα, “he knew”."
+  },
+  {
+    "id": "cap-s6-act-2",
+    "use": "capstone",
+    "reference": "John 20:11 (excerpt)",
+    "verses": [
+      "JHN 20:11"
+    ],
+    "from": "JHN 20:11!1",
+    "to": "JHN 20:11!8",
+    "target": "JHN 20:11!3",
+    "translation": "But Mary was standing outside at the tomb, weeping.",
+    "note": "εἱστήκει is the past of ἕστηκα, “I stand”: “she was standing”."
+  },
+  {
+    "id": "cap-s6-act-3",
+    "use": "capstone",
+    "reference": "John 11:30",
+    "verses": [
+      "JHN 11:30"
+    ],
+    "target": "JHN 11:30!3",
+    "translation": "Now Jesus had not yet come into the village, but was still in the place where Martha had met him."
+  },
+  {
+    "id": "cap-s6-act-4",
+    "use": "capstone",
+    "reference": "Luke 22:13",
+    "verses": [
+      "LUK 22:13"
+    ],
+    "target": "LUK 22:13!5",
+    "translation": "And going off, they found it just as he had told them, and they prepared the Passover."
+  },
+  {
+    "id": "cap-s6-act-5",
+    "use": "capstone",
+    "reference": "Acts 14:23",
+    "verses": [
+      "ACT 14:23"
+    ],
+    "target": "ACT 14:23!16",
+    "translation": "And having appointed elders for them in every church, praying with fasting, they entrusted them to the Lord in whom they had believed."
+  },
+  {
+    "id": "cap-s6-act-6",
+    "use": "capstone",
+    "reference": "John 20:9",
+    "verses": [
+      "JHN 20:9"
+    ],
+    "target": "JHN 20:9!3",
+    "translation": "For they did not yet know the scripture, that he must rise from the dead."
+  },
+  {
+    "id": "cap-s6-act-7",
+    "use": "capstone",
+    "reference": "Mark 14:44 (excerpt)",
+    "verses": [
+      "MRK 14:44"
+    ],
+    "from": "MRK 14:44!1",
+    "to": "MRK 14:44!8",
+    "target": "MRK 14:44!1",
+    "translation": "Now the one handing him over had given them a signal, saying,"
+  },
+  {
+    "id": "cap-s6-mp-1",
+    "use": "capstone",
+    "reference": "Luke 16:20",
+    "verses": [
+      "LUK 16:20"
+    ],
+    "target": "LUK 16:20!6",
+    "translation": "And a certain poor man named Lazarus had been laid at his gate, covered with sores,"
+  },
+  {
+    "id": "cap-s6-mp-2",
+    "use": "capstone",
+    "reference": "1 Corinthians 1:31",
+    "verses": [
+      "1CO 1:31"
+    ],
+    "target": "1CO 1:31!3",
+    "translation": "so that, just as it is written, “Let the one who boasts boast in the Lord.”"
+  },
+  {
+    "id": "cap-s6-mp-3",
+    "use": "capstone",
+    "reference": "Galatians 4:23",
+    "verses": [
+      "GAL 4:23"
+    ],
+    "target": "GAL 4:23!9",
+    "translation": "But the one from the slave woman has been born according to the flesh, while the one from the free woman through a promise."
+  },
+  {
+    "id": "cap-s6-mp-4",
+    "use": "capstone",
+    "reference": "Revelation 19:13 (excerpt)",
+    "verses": [
+      "REV 19:13"
+    ],
+    "from": "REV 19:13!6",
+    "to": "REV 19:13!14",
+    "target": "REV 19:13!7",
+    "translation": "and his name is called The Word of God.",
+    "note": "Literally “has been called”: a perfect, for a name that stands."
+  }
+]

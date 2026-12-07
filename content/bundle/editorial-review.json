@@ -1,0 +1,4068 @@
+{
+  "policy": "Every review unit (verb card, paradigm, passage, concept, lesson) must be approved by a named, qualified Koine Greek reader before a production release. Passing the automated validator is necessary and not sufficient: it proves internal and corpus consistency, not pedagogical or linguistic adequacy. An entry here is added only by, or on written instruction of, the reviewer named in it.",
+  "units": [
+    {
+      "id": "lexeme:pisteuo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:lyo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:akouo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:grapho",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:blepo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:pempo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:meno",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:laleo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:agapao",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:eimi",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:echo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:thelo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:poieo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:zeteo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:akoloutheo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:tereo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:doxazo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:kaleo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:peripateo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:didasko",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:lego",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:erchomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:ginomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:lambano",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:horao",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:didomi",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:sozo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:krino",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:egeiro",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:apostello",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:ginosko",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:heurisko",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:ballo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:esthio",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:pino",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:apothnesko",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:phero",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:ago",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:apokrinomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:aphiemi",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:oida",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:histemi",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:tithemi",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:pleroo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:gennao",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:martyreo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:dechomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:dokeo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:paradidomi",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:anoigo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:anabaino",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:katabaino",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:eiserchomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:exerchomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:aperchomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:proserchomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:poreuomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:dynamai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:proseuchomai",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lexeme:proskyneo",
+      "kind": "lexeme",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pisteuo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pisteuo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pisteuo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pisteuo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pisteuo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pisteuo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pisteuo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pisteuo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pisteuo.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lyo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lyo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lyo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lyo.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lyo.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lyo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lyo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lyo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:grapho.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:grapho.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:grapho.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:grapho.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:grapho.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:grapho.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:grapho.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:blepo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:blepo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:blepo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:blepo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pempo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pempo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pempo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pempo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:meno.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:meno.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:meno.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:meno.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:meno.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:laleo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:laleo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:laleo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:laleo.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:laleo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:laleo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:laleo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:laleo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:agapao.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:agapao.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:agapao.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:agapao.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:agapao.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:agapao.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:agapao.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:eimi.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:eimi.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:eimi.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:echo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:echo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:echo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:echo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:echo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:thelo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:thelo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:thelo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poieo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poieo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poieo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poieo.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poieo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poieo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poieo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poieo.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:zeteo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:zeteo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:zeteo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:zeteo.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:zeteo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:zeteo.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:zeteo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akoloutheo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akoloutheo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akoloutheo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akoloutheo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akoloutheo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tereo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tereo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tereo.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tereo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tereo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tereo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tereo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:doxazo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:doxazo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:doxazo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:doxazo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:doxazo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:doxazo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:doxazo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:kaleo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:kaleo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:kaleo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:kaleo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:kaleo.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:kaleo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:kaleo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:kaleo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:kaleo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:peripateo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:peripateo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:peripateo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:peripateo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didasko.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didasko.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didasko.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didasko.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didasko.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lego.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lego.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lego.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lego.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lego.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lego.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lego.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lego.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:erchomai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:erchomai.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:erchomai.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:erchomai.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:erchomai.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:erchomai.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginomai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginomai.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginomai.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginomai.aor.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginomai.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginomai.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginomai.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lambano.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lambano.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lambano.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lambano.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lambano.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:horao.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:horao.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:horao.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:horao.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:horao.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:horao.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:horao.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didomi.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:sozo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:sozo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:sozo.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:sozo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:sozo.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:sozo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:sozo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:sozo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:sozo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:egeiro.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:egeiro.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:egeiro.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:egeiro.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:egeiro.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:egeiro.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:egeiro.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apostello.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apostello.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apostello.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apostello.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apostello.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.plup.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:esthio.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:esthio.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:esthio.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:esthio.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pino.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pino.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pino.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pino.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apothnesko.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apothnesko.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apothnesko.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apothnesko.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:phero.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:phero.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:phero.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:phero.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:phero.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:phero.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ago.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ago.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ago.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ago.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ago.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ago.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ago.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apokrinomai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apokrinomai.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apokrinomai.aor.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apokrinomai.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aphiemi.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aphiemi.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aphiemi.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aphiemi.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aphiemi.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aphiemi.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aphiemi.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:oida.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:oida.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:histemi.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:histemi.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:histemi.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:histemi.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:histemi.aor.act~root",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:histemi.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:histemi.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:histemi.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tithemi.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tithemi.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tithemi.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tithemi.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tithemi.aor.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tithemi.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tithemi.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:tithemi.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pleroo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pleroo.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pleroo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pleroo.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pleroo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pleroo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pleroo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pleroo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:gennao.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:gennao.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:gennao.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:gennao.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:gennao.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:gennao.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:gennao.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:martyreo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:martyreo.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:martyreo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:martyreo.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:martyreo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:martyreo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:martyreo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:martyreo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:martyreo.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dechomai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dechomai.aor.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dechomai.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dokeo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dokeo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dokeo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:paradidomi.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:paradidomi.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:paradidomi.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:paradidomi.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:paradidomi.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:paradidomi.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:paradidomi.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:paradidomi.perf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:paradidomi.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anoigo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anoigo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anoigo.fut.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anoigo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anoigo.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anoigo.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anabaino.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anabaino.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anabaino.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anabaino.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anabaino.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:katabaino.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:katabaino.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:katabaino.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:katabaino.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:katabaino.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:eiserchomai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:eiserchomai.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:eiserchomai.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:eiserchomai.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:exerchomai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:exerchomai.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:exerchomai.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:exerchomai.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:exerchomai.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:exerchomai.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aperchomai.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aperchomai.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aperchomai.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:aperchomai.plup.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proserchomai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proserchomai.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proserchomai.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proserchomai.perf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poreuomai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poreuomai.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poreuomai.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:poreuomai.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dynamai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dynamai.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dynamai.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:dynamai.aor.pas",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proseuchomai.pres.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proseuchomai.impf.mp",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proseuchomai.fut.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proseuchomai.aor.mid",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proskyneo.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proskyneo.impf.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proskyneo.fut.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:proskyneo.aor.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-pisteuo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-lyo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-akouo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-grapho",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-blepo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-pempo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-meno",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-laleo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-agapao",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-eimi",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s1-act-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s1-act-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s1-act-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s1-act-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s1-act-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s1-mp-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s1-mp-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s1-mp-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-echo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-thelo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-poieo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-zeteo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-akoloutheo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-tereo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-doxazo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-kaleo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-peripateo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-didasko",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-act-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-act-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-act-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-act-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-act-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-act-6",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-mp-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-mp-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-mp-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-mp-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-lego",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-erchomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-ginomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-lambano",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-horao",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-didomi",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-sozo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-krino",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-egeiro",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-apostello",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-act-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-act-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-act-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-act-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-act-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-mid-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-mid-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-mid-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-mid-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-mid-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-pas-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-pas-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-pas-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s3-pas-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-ginosko",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-heurisko",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-ballo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-esthio",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-pino",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-apothnesko",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-phero",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-ago",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-apokrinomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-aphiemi",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-act-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-act-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-act-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-act-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-act-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-act-6",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-act-7",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-mid-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-mid-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-mid-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-mid-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-pas-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-pas-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-pas-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-pas-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s4-pas-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-oida",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-histemi",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-tithemi",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-pleroo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-gennao",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-martyreo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-dechomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-dokeo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-paradidomi",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-anoigo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-act-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-act-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-act-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-act-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-act-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-act-6",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-act-7",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-mp-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-mp-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-mp-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-mp-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s5-mp-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-anabaino",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-katabaino",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-eiserchomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-exerchomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-aperchomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-proserchomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-poreuomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-dynamai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-proseuchomai",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:intro-proskyneo",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-act-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-act-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-act-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-act-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-act-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-act-6",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-act-7",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-mp-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-mp-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-mp-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s6-mp-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:orient:verb",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:tense:pres",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:voice:act",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:pres.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:pres.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:contract-e",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:contract-a",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:contract-o",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:irr:eimi.pres",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:voice:mp",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:pres.mp:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:pres.mp:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:tense:impf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:augment-syllabic",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:augment-temporal",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:compound-augment",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:impf.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:impf.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:impf.mp:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:impf.mp:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:irr:eimi.impf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:tense:fut",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:stop-sigma",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:contract-lengthening",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:liquid-future",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.liq.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.liq.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.liq.mid:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.liq.mid:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:voice:deponent",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.mid:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.mid:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:irr:eimi.fut",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:stop-theta",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.pas:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut.pas:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut2.pas:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:fut2.pas:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:tense:aor",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor1.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor1.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:liquid-aorist",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.liq.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.liq.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.liq.mid:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.liq.mid:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.k.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.k.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor2.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor2.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:aor2-alpha",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.root.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.root.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor1.mid:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor1.mid:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor2.mid:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor2.mid:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.pas:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor.pas:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor2.pas:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:aor2.pas:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:tense:perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:reduplication",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:reduplication-vocalic",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:perf.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:perf.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:perf2.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:perf2.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:perf.mp:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:perf.mp:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:rule:stop-assimilation",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:tense:plup",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:plup.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:plup.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:plup2.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:plup2.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:plup.mp:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:plup.mp:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:pres.mi.act:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:pres.mi.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:pres.mi.mp:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:pres.mi.mp:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:impf.mi.mp:sg",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:impf.mi.mp:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:akouo.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:meno.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:echo.impf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:echo.fut",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:echo.aor",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:echo.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:thelo.past",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:kaleo.short",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:kaleo.kle",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:didasko.didak",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:lego.fut",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:lego.aor",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:lego.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:erchomai.fut",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:erchomai.aor",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:erchomai.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:ginomai.gen",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:ginomai.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:lambano.fut",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:lambano.aor",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:lambano.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:horao.op",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:horao.aor",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:horao.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:didomi.impf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:didomi.do",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:sozo.so",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:krino.kri",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:egeiro.eger",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:egeiro.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:apostello.stel",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:apostello.stal",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:ginosko.gno",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:ginosko.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:heurisko.heur",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:ballo.bal",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:ballo.ble",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:esthio.phag",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:pino.pi",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:apothnesko.than",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:phero.fut",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:phero.aor",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:ago.aor",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:aphiemi.pres",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:aphiemi.he",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:aphiemi.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:irr:oida.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:irr:oida.plup",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:histemi.sta",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:histemi.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:tithemi.impf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:tithemi.the",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:tithemi.mid",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:tithemi.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:dokeo.dok",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:anoigo.pas",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:anoigo.perf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:baino.be",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:stem:dynamai.aor",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-act-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-act-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-act-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-act-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-act-5",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-act-6",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-act-7",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-act-8",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-act-9",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-mp-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-mp-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-mp-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s1-challenge",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-5",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-6",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-7",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-8",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-9",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-act-10",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-mp-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-mp-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-mp-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-challenge",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-act-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-act-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-act-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-act-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-act-5",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-act-6",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-act-7",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-act-8",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-act-9",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-mid-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-mid-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-mid-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-mid-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-pas-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-pas-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s3-challenge",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-5",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-6",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-7",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-8",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-9",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-10",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-11",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-act-12",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-mid-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-mid-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-pas-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-pas-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-pas-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s4-challenge",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-5",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-6",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-7",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-8",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-9",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-act-10",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-mp-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-mp-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-mp-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-mp-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s5-challenge",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-act-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-act-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-act-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-act-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-act-5",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-act-6",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-act-7",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-mp-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-mp-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-mp-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-mp-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s6-challenge",
+      "kind": "lesson",
+      "status": "unreviewed"
+    }
+  ],
+  "openQuestions": [
+    {
+      "id": "q-segmentation-convention",
+      "subject": "All regular paradigms",
+      "question": "Confirm the editorial segmentation convention recorded in the manifest (σ/κ as marker with α endings; fused connecting-vowel-plus-ending pieces shown as one block).",
+      "status": "open"
+    },
+    {
+      "id": "q-lyo-pres-mp",
+      "subject": "λύω present middle/passive",
+      "question": "No present middle/passive token of λύω occurs in the SBLGNT; the paradigm is included as a model on the strength of imperfect ἐλύετο. Keep, or replace with an attested verb only?",
+      "status": "open"
+    },
+    {
+      "id": "q-akouo-sigma",
+      "subject": "ἀκούω aorist/future passive",
+      "question": "The step text says ἀκούω “inserts σ before θη” (ἠκούσθην). Confirm this learner-level description is acceptable.",
+      "status": "open"
+    },
+    {
+      "id": "q-passive-glosses",
+      "subject": "Shared middle/passive practice glosses",
+      "question": "Practice glosses for shared middle/passive forms use the passive rendering only. Confirm, verb by verb, that no taught verb is misrepresented by this (e.g. πιστεύομαι, “I am believed / entrusted”).",
+      "status": "open"
+    },
+    {
+      "id": "q-lxx-policy",
+      "subject": "LXX counts",
+      "question": "Counts use one text per book (B Joshua, A Judges, BA Tobit, OG Daniel/Susanna/Bel) and exclude the Odes. Confirm this policy and the wording shown to learners.",
+      "status": "open"
+    },
+    {
+      "id": "q-unattested-accents",
+      "subject": "All 1,208 unattested regular forms",
+      "question": "The build proves letters and iota subscript of every form from its pieces, and checks attested forms against the corpus including accents. The accent and breathing of forms that do not occur in the New Testament are the author's and are not mechanically verified. Every such form needs to be read by the reviewer.",
+      "status": "open"
+    },
+    {
+      "id": "q-s6-mp-capstones",
+      "subject": "Section 6, pluperfect middle/passive",
+      "question": "Among the sixty verbs the SBLGNT has one pluperfect middle/passive token (ἐβέβλητο, Luke 16:20). The subsection therefore uses perfect middle/passive passages as the parallel capstones for a retry. Accept this design, or change the roster to include a verb with more pluperfect middle/passive attestation?",
+      "status": "open"
+    },
+    {
+      "id": "q-eipamen",
+      "subject": "λέγω aorist 1st and 2nd plural",
+      "question": "εἴπομεν / εἴπαμεν and εἴπετε are not attested in the SBLGNT (only εἴπατε is). εἴπομεν is displayed as the regular form with εἴπαμεν accepted as a typed alternative, and εἴπετε is accepted beside the displayed εἴπατε. Confirm or remove the unattested alternatives.",
+      "status": "open"
+    },
+    {
+      "id": "q-histemi-glosses",
+      "subject": "ἵστημι",
+      "question": "Transitive forms are glossed “make stand” (στήσω, ἔστησα) and intransitive ones “stand” (ἔστην, ἐστάθην, στήσομαι, σταθήσομαι), with ἕστηκα “I stand” and εἱστήκειν “I was standing”. Confirm the split and the wording.",
+      "status": "open"
+    },
+    {
+      "id": "q-practice-glosses",
+      "subject": "English practice glosses",
+      "question": "Several verbs need a single English word for drilling: γεννάω “father” (passive “be born”), ἀφίημι “forgive”, ἀποστέλλω “send out”, δύναμαι aorist “could”, τίθημι “place”, ἄγω “lead”, φέρω “bring”. Confirm each choice does not mislead.",
+      "status": "open"
+    },
+    {
+      "id": "q-krino-luke-19-22",
+      "subject": "κρίνω, Luke 19:22",
+      "question": "The SBLGNT prints κρίνω (present accent) but the MACULA analysis tags the token future. The course teaches κρινῶ as the future and ignores this token. Confirm.",
+      "status": "open"
+    },
+    {
+      "id": "q-pino-rev-18-3",
+      "subject": "πίνω, Revelation 18:3",
+      "question": "MACULA files the SBLGNT reading πέπτωκαν under the lemma πίνω (a known text-critical spot: πέπωκαν / πέπτωκαν). It counts toward the lemma total of πίνω in this edition and is not taught. Confirm the handling and whether the count should carry a note.",
+      "status": "open"
+    },
+    {
+      "id": "q-katabaino-katabibazo",
+      "subject": "καταβαίνω, Matthew 11:23 / Luke 10:15",
+      "question": "MACULA files καταβιβασθήσῃ under καταβαίνω. It counts toward that lemma in this edition and is not taught. Confirm.",
+      "status": "open"
+    },
+    {
+      "id": "q-histemi-john-8-44",
+      "subject": "ἵστημι, John 8:44",
+      "question": "ἔστηκεν (imperfect of στήκω by the SBLGNT breathing) is filed under ἵστημι as an imperfect; ἱστάνομεν (Romans 3:31) as its only present. Neither is taught. Confirm.",
+      "status": "open"
+    },
+    {
+      "id": "q-exerchomai-voice-tag",
+      "subject": "ἐξέρχομαι imperfect",
+      "question": "One of the two ἐξήρχοντο tokens is tagged active and the other middle in MACULA. Both are treated as the one middle/passive form. Confirm.",
+      "status": "open"
+    },
+    {
+      "id": "q-aspect-wording",
+      "subject": "Tense explanations",
+      "question": "Review the learner-level statements about aspect in the six tense explanations (present, imperfect, future, aorist, perfect, pluperfect) and in the practice cues (“past, simply stated”, “completed, with a lasting result” …).",
+      "status": "open"
+    }
+  ]
+}

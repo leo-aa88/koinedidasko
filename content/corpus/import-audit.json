@@ -1,0 +1,380 @@
+{
+  "mappingVersion": 1,
+  "nt": {
+    "sourceId": "macula-greek-sblgnt",
+    "revision": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+    "tokens": 137741,
+    "verses": 7939,
+    "books": 27,
+    "verbTokens": 28102,
+    "indicativeTokens": 15612,
+    "indicativeByTense": {
+      "aorist": 5877,
+      "future": 1605,
+      "imperfect": 1679,
+      "perfect": 836,
+      "pluperfect": 88,
+      "present": 5527
+    },
+    "nonNfcTokensNormalized": 105,
+    "nonNfcVerses": [
+      "LUK 14:29",
+      "JHN 7:53",
+      "JHN 8:1",
+      "JHN 8:2",
+      "JHN 8:3",
+      "JHN 8:4",
+      "JHN 8:5",
+      "JHN 8:6",
+      "JHN 8:7",
+      "JHN 8:8",
+      "JHN 8:9",
+      "JHN 8:10",
+      "JHN 8:11",
+      "EPH 2:20"
+    ],
+    "pericopeAdulteraeTokens": 187
+  },
+  "lxx": {
+    "sourceId": "lxx-morph-rahlfs1935",
+    "revision": "c91f6b1e8fb3ba37df701e6ae31f675ace71a2b2",
+    "countedBooks": [
+      {
+        "book": "1-chronicles",
+        "verses": 930,
+        "tokens": 16247
+      },
+      {
+        "book": "1-esdras",
+        "verses": 434,
+        "tokens": 8996
+      },
+      {
+        "book": "1-kings",
+        "verses": 825,
+        "tokens": 20803
+      },
+      {
+        "book": "1-maccabees",
+        "verses": 924,
+        "tokens": 18292
+      },
+      {
+        "book": "1-samuel",
+        "verses": 773,
+        "tokens": 20131
+      },
+      {
+        "book": "2-chronicles",
+        "verses": 833,
+        "tokens": 21355
+      },
+      {
+        "book": "2-esdras",
+        "verses": 672,
+        "tokens": 13266
+      },
+      {
+        "book": "2-kings",
+        "verses": 723,
+        "tokens": 18853
+      },
+      {
+        "book": "2-maccabees",
+        "verses": 555,
+        "tokens": 11917
+      },
+      {
+        "book": "2-samuel",
+        "verses": 696,
+        "tokens": 17927
+      },
+      {
+        "book": "3-maccabees",
+        "verses": 228,
+        "tokens": 5110
+      },
+      {
+        "book": "4-maccabees",
+        "verses": 479,
+        "tokens": 7859
+      },
+      {
+        "book": "amos",
+        "verses": 146,
+        "tokens": 3210
+      },
+      {
+        "book": "baruch",
+        "verses": 141,
+        "tokens": 2608
+      },
+      {
+        "book": "bel-and-the-dragon",
+        "verses": 36,
+        "tokens": 892
+      },
+      {
+        "book": "daniel",
+        "verses": 412,
+        "tokens": 10693
+      },
+      {
+        "book": "deuteronomy",
+        "verses": 959,
+        "tokens": 22990
+      },
+      {
+        "book": "ecclesiastes",
+        "verses": 222,
+        "tokens": 4546
+      },
+      {
+        "book": "esther-greek",
+        "verses": 252,
+        "tokens": 5843
+      },
+      {
+        "book": "exodus",
+        "verses": 1165,
+        "tokens": 24816
+      },
+      {
+        "book": "ezekiel",
+        "verses": 1267,
+        "tokens": 29658
+      },
+      {
+        "book": "genesis",
+        "verses": 1531,
+        "tokens": 32566
+      },
+      {
+        "book": "habakkuk",
+        "verses": 56,
+        "tokens": 1105
+      },
+      {
+        "book": "haggai",
+        "verses": 38,
+        "tokens": 947
+      },
+      {
+        "book": "hosea",
+        "verses": 197,
+        "tokens": 3933
+      },
+      {
+        "book": "isaiah",
+        "verses": 1289,
+        "tokens": 27076
+      },
+      {
+        "book": "jeremiah-lxx",
+        "verses": 1298,
+        "tokens": 28952
+      },
+      {
+        "book": "job-lxx",
+        "verses": 1083,
+        "tokens": 13561
+      },
+      {
+        "book": "joel",
+        "verses": 73,
+        "tokens": 1580
+      },
+      {
+        "book": "jonah",
+        "verses": 48,
+        "tokens": 1090
+      },
+      {
+        "book": "joshua-vaticanus-b",
+        "verses": 659,
+        "tokens": 14896
+      },
+      {
+        "book": "judges",
+        "verses": 618,
+        "tokens": 15947
+      },
+      {
+        "book": "judith",
+        "verses": 340,
+        "tokens": 9174
+      },
+      {
+        "book": "lamentations",
+        "verses": 150,
+        "tokens": 2369
+      },
+      {
+        "book": "letter-of-jeremiah",
+        "verses": 72,
+        "tokens": 1261
+      },
+      {
+        "book": "leviticus",
+        "verses": 859,
+        "tokens": 19082
+      },
+      {
+        "book": "malachi",
+        "verses": 55,
+        "tokens": 1416
+      },
+      {
+        "book": "micah",
+        "verses": 105,
+        "tokens": 2368
+      },
+      {
+        "book": "nahum",
+        "verses": 47,
+        "tokens": 937
+      },
+      {
+        "book": "numbers",
+        "verses": 1287,
+        "tokens": 25059
+      },
+      {
+        "book": "obadiah",
+        "verses": 21,
+        "tokens": 472
+      },
+      {
+        "book": "proverbs",
+        "verses": 939,
+        "tokens": 11164
+      },
+      {
+        "book": "psalms-lxx",
+        "verses": 2534,
+        "tokens": 34964
+      },
+      {
+        "book": "psalms-of-solomon",
+        "verses": 293,
+        "tokens": 4846
+      },
+      {
+        "book": "ruth",
+        "verses": 85,
+        "tokens": 2072
+      },
+      {
+        "book": "sirach",
+        "verses": 1402,
+        "tokens": 18658
+      },
+      {
+        "book": "song-of-solomon",
+        "verses": 117,
+        "tokens": 2025
+      },
+      {
+        "book": "susanna",
+        "verses": 37,
+        "tokens": 792
+      },
+      {
+        "book": "tobit",
+        "verses": 248,
+        "tokens": 5503
+      },
+      {
+        "book": "wisdom",
+        "verses": 435,
+        "tokens": 6943
+      },
+      {
+        "book": "zechariah",
+        "verses": 211,
+        "tokens": 4963
+      },
+      {
+        "book": "zephaniah",
+        "verses": 53,
+        "tokens": 1223
+      }
+    ],
+    "excludedBooks": [
+      {
+        "book": "bel-and-the-dragon-theodotion",
+        "verses": 42,
+        "tokens": 871,
+        "reason": "Parallel Theodotion recension of Bel and the Dragon; the Old Greek text is counted"
+      },
+      {
+        "book": "daniel-theodotion",
+        "verses": 424,
+        "tokens": 10453,
+        "reason": "Parallel Theodotion recension of Daniel; the Old Greek text (daniel) is counted"
+      },
+      {
+        "book": "joshua",
+        "verses": 96,
+        "tokens": 1064,
+        "reason": "Rahlfs' parallel A-text of Joshua 15:21-62; 18:22-19:45 only (96 verses); the same passages are already counted in the full B text (joshua-vaticanus-b)"
+      },
+      {
+        "book": "judges-vaticanus-b",
+        "verses": 617,
+        "tokens": 15580,
+        "reason": "Parallel B recension of Judges; the A text (judges) is counted so each verse is counted once"
+      },
+      {
+        "book": "odes",
+        "verses": 276,
+        "tokens": 4149,
+        "reason": "Odes re-print canticles already counted in their source books (and New Testament canticles from Luke); excluding them avoids double counting. Side effect: the Prayer of Manasseh (Ode 12) is not counted"
+      },
+      {
+        "book": "susanna-theodotion",
+        "verses": 64,
+        "tokens": 1134,
+        "reason": "Parallel Theodotion recension of Susanna; the Old Greek text (susanna) is counted"
+      },
+      {
+        "book": "tobit-sinaiticus",
+        "verses": 232,
+        "tokens": 7233,
+        "reason": "Parallel S (long) recension of Tobit; the BA text (tobit) is counted"
+      }
+    ],
+    "countedTokens": 582956,
+    "countedTokensByConfidence": {
+      "high": 365219,
+      "low": 1512,
+      "medium": 216225
+    }
+  },
+  "lemmaNeighbors": {
+    "εἰμί": [
+      "LXX εἶμι (3)"
+    ]
+  },
+  "flags": [
+    "LXX γεννάω: 9 of 249 tokens carry low tagging confidence",
+    "LXX δοκέω: 4 of 54 tokens carry low tagging confidence",
+    "LXX εἰμί: 1 tokens tagged pos=\"interjection\" are not counted",
+    "LXX εἰμί: 2 of 6421 tokens carry low tagging confidence",
+    "LXX ζητέω: 6 of 301 tokens carry low tagging confidence",
+    "LXX καλέω: 42 of 464 tokens carry low tagging confidence",
+    "LXX λαλέω: 12 of 1122 tokens carry low tagging confidence",
+    "LXX περιπατέω: 2 of 34 tokens carry low tagging confidence",
+    "LXX πληρόω: 10 of 104 tokens carry low tagging confidence",
+    "LXX ποιέω: 48 of 3174 tokens carry low tagging confidence",
+    "LXX προσκυνέω: 4 of 203 tokens carry low tagging confidence",
+    "LXX τηρέω: 2 of 36 tokens carry low tagging confidence",
+    "LXX ἀγαπάω: 11 of 267 tokens carry low tagging confidence",
+    "LXX ὁράω: 340 of 1392 tokens carry low tagging confidence",
+    "NT βάλλω: Strong's 906 is shared with lemma ἀμφιβάλλω (1 tokens, not counted)",
+    "NT οἶδα: Strong's 1492 is shared with lemma ὁράω (1 tokens, not counted)",
+    "NT ἐξέρχομαι: Strong's 1831 is shared with lemma ἐκβαίνω (1 tokens, not counted)",
+    "NT ἐσθίω: Strong's 2068 is shared with lemma ἔσθω (1 tokens, not counted)",
+    "NT ὁράω: Strong's 1492 is shared with lemma οἶδα (292 tokens, not counted)"
+  ]
+}

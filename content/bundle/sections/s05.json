@@ -1,0 +1,1596 @@
+{
+  "id": "s5",
+  "order": 5,
+  "tense": "perf",
+  "title": "Perfect indicative",
+  "summary": "Ten more verbs and the tense of the lasting result: reduplication, the marker κ, second perfects, οἶδα, and the perfect middle/passive.",
+  "introLexemeIds": [
+    "oida",
+    "histemi",
+    "tithemi",
+    "pleroo",
+    "gennao",
+    "martyreo",
+    "dechomai",
+    "dokeo",
+    "paradidomi",
+    "anoigo"
+  ],
+  "subsections": [
+    {
+      "id": "s5-act",
+      "title": "Perfect active",
+      "voice": "act",
+      "lessons": [
+        {
+          "id": "s5-act-1",
+          "position": 1,
+          "kind": "lesson",
+          "title": "Done, and still so: the perfect",
+          "summary": "Reduplication + stem + κ + α endings: πεπίστευκα, “I have believed”.",
+          "teachesConceptIds": [
+            "tense:perf",
+            "rule:reduplication",
+            "pat:perf.act:sg"
+          ],
+          "steps": [
+            {
+              "id": "s5-act-1:concept:tense:perf",
+              "kind": "explain",
+              "title": "The perfect tense",
+              "body": [
+                "The perfect describes a present state that results from a completed action: γέγραπται, “it has been written” and therefore stands written.",
+                "English “I have loosed” is the usual gloss, but the Greek perfect leans more on the lasting result than the English one does. How much weight to give the past action and how much the present state is decided by the verb and the context.",
+                "Its sign is reduplication: the first consonant of the stem is repeated with ε in front of the stem, λυ- → λε-λυ-. The perfect is not a past tense in form, so it has no augment."
+              ],
+              "conceptId": "tense:perf"
+            },
+            {
+              "id": "s5-act-1:concept:rule:reduplication",
+              "kind": "explain",
+              "title": "Reduplication",
+              "body": [
+                "To reduplicate, repeat the first consonant of the stem and add ε: λυ- → λελυ-, πιστευ- → πεπιστευ-, γραφ- → γεγραφ-.",
+                "A breathy consonant is repeated as its plain partner: φ → πε-φ…, θ → τε-θ…, χ → κε-χ…",
+                "Reduplication stays in every form of the perfect and pluperfect. It is the quickest way to spot them."
+              ],
+              "conceptId": "rule:reduplication"
+            },
+            {
+              "id": "s5-act-1:concept:pat:perf.act:sg",
+              "kind": "explain",
+              "title": "Perfect active — singular",
+              "body": [
+                "Perfect active = reduplication + stem + κ + α endings: πε-πιστευ-κ-α → πεπίστευκα, “I have believed”; πεπίστευκας; πεπίστευκε(ν).",
+                "The endings are those of the first aorist, with κ in place of σ.",
+                "Singular endings: -κα (I), -κας (you (sg.)), -κε(ν) (he/she/it)."
+              ],
+              "conceptId": "pat:perf.act:sg"
+            },
+            {
+              "id": "s5-act-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: πεπίστευκα",
+              "body": [
+                "πεπίστευκα — “I have believed”"
+              ],
+              "formId": "pisteuo.perf.act.1sg"
+            },
+            {
+              "id": "s5-act-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.perf.act.1sg",
+              "guided": {
+                "prompt": "In πεπίστευκα, which piece is the personal ending?",
+                "options": [
+                  "πε",
+                  "πιστευ",
+                  "κ",
+                  "α"
+                ],
+                "answer": 3,
+                "why": "α is the personal ending; with it the form means “I have believed”."
+              }
+            },
+            {
+              "id": "s5-act-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: λελάληκα",
+              "body": [
+                "λελάληκα — “I have spoken”"
+              ],
+              "formId": "laleo.perf.act.1sg"
+            },
+            {
+              "id": "s5-act-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "laleo.perf.act.1sg",
+              "guided": {
+                "prompt": "In λελάληκα, which piece is the personal ending?",
+                "options": [
+                  "λε",
+                  "λαλη",
+                  "κ",
+                  "α"
+                ],
+                "answer": 3,
+                "why": "α is the personal ending; with it the form means “I have spoken”."
+              }
+            },
+            {
+              "id": "s5-act-1:worked:2",
+              "kind": "worked",
+              "title": "Worked example: δέδωκεν",
+              "body": [
+                "δέδωκεν — “he/she/it has given”"
+              ],
+              "formId": "didomi.perf.act.3sg"
+            },
+            {
+              "id": "s5-act-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "ἐπίστευσα / πεπίστευκα. Which has reduplication?",
+                "options": [
+                  "ἐπίστευσα",
+                  "πεπίστευκα"
+                ],
+                "answer": 1,
+                "why": "πε- repeats the first consonant of the stem: that is reduplication, the sign of the perfect. ἐ- in ἐπίστευσα is the augment of the aorist."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "rule:reduplication",
+              "pat:perf.act:sg"
+            ],
+            "focusParadigms": [
+              "perf.act"
+            ]
+          }
+        },
+        {
+          "id": "s5-act-2",
+          "position": 2,
+          "kind": "lesson",
+          "title": "We have, you have, they have; and verbs that begin with a vowel",
+          "summary": "The plural of the perfect, and ἠγάπηκα: reduplication by lengthening.",
+          "teachesConceptIds": [
+            "pat:perf.act:pl",
+            "rule:reduplication-vocalic"
+          ],
+          "steps": [
+            {
+              "id": "s5-act-2:concept:pat:perf.act:pl",
+              "kind": "explain",
+              "title": "Perfect active — plural",
+              "body": [
+                "Plural: πεπιστεύκαμεν, πεπιστεύκατε, πεπιστεύκασι(ν). Only the “they” form differs from the aorist: -κασι(ν), not -σαν.",
+                "Plural endings: -καμεν (we), -κατε (you (pl.)), -κασι(ν) (they)."
+              ],
+              "conceptId": "pat:perf.act:pl"
+            },
+            {
+              "id": "s5-act-2:concept:rule:reduplication-vocalic",
+              "kind": "explain",
+              "title": "Reduplication of a stem that begins with a vowel",
+              "body": [
+                "A stem that begins with a vowel has no consonant to repeat. Its first vowel lengthens instead, exactly as for the augment: ἀγαπα- → ἠγαπη-: ἠγάπηκα, “I have loved”.",
+                "So a perfect of such a verb can look like an aorist at the front. Look at the other end of the word: κα marks a perfect, σα an aorist (ἠγάπηκα / ἠγάπησα)."
+              ],
+              "conceptId": "rule:reduplication-vocalic"
+            },
+            {
+              "id": "s5-act-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: πεπιστεύκαμεν",
+              "body": [
+                "πεπιστεύκαμεν — “we have believed”"
+              ],
+              "formId": "pisteuo.perf.act.1pl"
+            },
+            {
+              "id": "s5-act-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.perf.act.1pl",
+              "guided": {
+                "prompt": "In πεπιστεύκαμεν, which piece is the personal ending?",
+                "options": [
+                  "πε",
+                  "πιστευ",
+                  "κ",
+                  "αμεν"
+                ],
+                "answer": 3,
+                "why": "αμεν is the personal ending; with it the form means “we have believed”."
+              }
+            },
+            {
+              "id": "s5-act-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἠγαπήκαμεν",
+              "body": [
+                "ἠγαπήκαμεν — “we have loved”"
+              ],
+              "formId": "agapao.perf.act.1pl"
+            },
+            {
+              "id": "s5-act-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "agapao.perf.act.1pl",
+              "guided": {
+                "prompt": "In ἠγαπήκαμεν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "ἀγαπη",
+                  "κ",
+                  "αμεν"
+                ],
+                "answer": 3,
+                "why": "αμεν is the personal ending; with it the form means “we have loved”."
+              }
+            },
+            {
+              "id": "s5-act-2:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἠκολουθήκαμεν",
+              "body": [
+                "ἠκολουθήκαμεν — “we have followed”"
+              ],
+              "formId": "akoloutheo.perf.act.1pl"
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "pat:perf.act:pl",
+              "rule:reduplication-vocalic"
+            ],
+            "focusParadigms": [
+              "perf.act",
+              "aor.act"
+            ]
+          }
+        },
+        {
+          "id": "s5-act-3",
+          "position": 3,
+          "kind": "lesson",
+          "title": "Four perfects to know by sight",
+          "summary": "ἔσχηκα, εἴρηκα, ἑώρακα, ἔγνωκα: the perfects of ἔχω, λέγω, ὁράω and γινώσκω.",
+          "teachesConceptIds": [
+            "stem:echo.perf",
+            "stem:lego.perf",
+            "stem:horao.perf",
+            "stem:ginosko.perf"
+          ],
+          "steps": [
+            {
+              "id": "s5-act-3:concept:stem:echo.perf",
+              "kind": "explain",
+              "title": "ἔχω: perfect ἔσχηκα",
+              "body": [
+                "The perfect is built on σχη-, with ἐ- standing in for reduplication: ἔσχηκα, “I have had”."
+              ],
+              "conceptId": "stem:echo.perf"
+            },
+            {
+              "id": "s5-act-3:concept:stem:lego.perf",
+              "kind": "explain",
+              "title": "λέγω: perfect εἴρηκα",
+              "body": [
+                "The perfect of λέγω uses the stem εἰρη-, with no visible reduplication: εἴρηκα, “I have said”; passive εἴρηται, “it has been said”."
+              ],
+              "conceptId": "stem:lego.perf"
+            },
+            {
+              "id": "s5-act-3:concept:stem:horao.perf",
+              "kind": "explain",
+              "title": "ὁράω: perfect ἑώρακα",
+              "body": [
+                "The perfect of ὁράω is ἑώρακα, “I have seen”: ἑ- in place of reduplication and a lengthened stem. It is also spelled ἑόρακα."
+              ],
+              "conceptId": "stem:horao.perf"
+            },
+            {
+              "id": "s5-act-3:concept:stem:ginosko.perf",
+              "kind": "explain",
+              "title": "γινώσκω: perfect ἔγνωκα",
+              "body": [
+                "A stem beginning with two consonants (γν) takes ἐ- instead of repeating a consonant: ἔγνωκα, “I have come to know”."
+              ],
+              "conceptId": "stem:ginosko.perf"
+            },
+            {
+              "id": "s5-act-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἑώρακα",
+              "body": [
+                "ἑώρακα — “I have seen”"
+              ],
+              "formId": "horao.perf.act.1sg"
+            },
+            {
+              "id": "s5-act-3:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "horao.perf.act.1sg",
+              "guided": {
+                "prompt": "In ἑώρακα, which piece is the personal ending?",
+                "options": [
+                  "ἑ",
+                  "ωρα",
+                  "κ",
+                  "α"
+                ],
+                "answer": 3,
+                "why": "α is the personal ending; with it the form means “I have seen”."
+              }
+            },
+            {
+              "id": "s5-act-3:worked:1",
+              "kind": "worked",
+              "title": "Worked example: εἴρηκεν",
+              "body": [
+                "εἴρηκεν — “he/she/it has said”"
+              ],
+              "formId": "lego.perf.act.3sg"
+            },
+            {
+              "id": "s5-act-3:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lego.perf.act.3sg",
+              "guided": {
+                "prompt": "In εἴρηκεν, which piece is the personal ending?",
+                "options": [
+                  "εἰρη",
+                  "κ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it has said”."
+              }
+            },
+            {
+              "id": "s5-act-3:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἐγνώκαμεν",
+              "body": [
+                "ἐγνώκαμεν — “we have known”"
+              ],
+              "formId": "ginosko.perf.act.1pl"
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "perf.act"
+            ]
+          }
+        },
+        {
+          "id": "s5-act-4",
+          "position": 4,
+          "kind": "lesson",
+          "title": "Second perfects: no κ",
+          "summary": "γέγραφα, γέγονα, ἐλήλυθα, ἀκήκοα, εἴληφα: reduplication and perfect endings without the κ.",
+          "teachesConceptIds": [
+            "pat:perf2.act:sg",
+            "pat:perf2.act:pl",
+            "stem:akouo.perf",
+            "stem:erchomai.perf",
+            "stem:ginomai.perf",
+            "stem:lambano.perf"
+          ],
+          "steps": [
+            {
+              "id": "s5-act-4:concept:pat:perf2.act:sg",
+              "kind": "explain",
+              "title": "Second perfect active — singular",
+              "body": [
+                "Some verbs form the perfect active without κ: γέγραφα, “I have written”; γέγονα, “I have become”; ἐλήλυθα, “I have come”.",
+                "The endings are the same α endings. Second perfects often change the vowel of the stem, so they are listed on the verb cards.",
+                "Singular endings: -α (I), -ας (you (sg.)), -ε(ν) (he/she/it)."
+              ],
+              "conceptId": "pat:perf2.act:sg"
+            },
+            {
+              "id": "s5-act-4:concept:pat:perf2.act:pl",
+              "kind": "explain",
+              "title": "Second perfect active — plural",
+              "body": [
+                "Plural: -αμεν, -ατε, -ασι(ν).",
+                "Plural endings: -αμεν (we), -ατε (you (pl.)), -ασι(ν) (they)."
+              ],
+              "conceptId": "pat:perf2.act:pl"
+            },
+            {
+              "id": "s5-act-4:concept:stem:akouo.perf",
+              "kind": "explain",
+              "title": "ἀκούω: perfect ἀκήκοα",
+              "body": [
+                "An unusual perfect: the first syllable ἀκ- is repeated and the stem vowel is lengthened (ἀκ-ήκο-α), with no κ. Learn ἀκήκοα with the verb."
+              ],
+              "conceptId": "stem:akouo.perf"
+            },
+            {
+              "id": "s5-act-4:concept:stem:erchomai.perf",
+              "kind": "explain",
+              "title": "ἔρχομαι: perfect ἐλήλυθα",
+              "body": [
+                "A second perfect with the first syllable repeated: ἐλ-ήλυθ-α, ἐλήλυθα, “I have come”. No κ."
+              ],
+              "conceptId": "stem:erchomai.perf"
+            },
+            {
+              "id": "s5-act-4:concept:stem:ginomai.perf",
+              "kind": "explain",
+              "title": "γίνομαι: perfect γέγονα",
+              "body": [
+                "The perfect of γίνομαι is active in form, a second perfect with the vowel ο: γέγονα, “I have become”."
+              ],
+              "conceptId": "stem:ginomai.perf"
+            },
+            {
+              "id": "s5-act-4:concept:stem:lambano.perf",
+              "kind": "explain",
+              "title": "λαμβάνω: perfect εἴληφα",
+              "body": [
+                "An irregular perfect: εἰ- stands where reduplication would be, on the stem ληφ-, with no κ: εἴληφα, “I have taken”."
+              ],
+              "conceptId": "stem:lambano.perf"
+            },
+            {
+              "id": "s5-act-4:worked:0",
+              "kind": "worked",
+              "title": "Worked example: γέγραφα",
+              "body": [
+                "γέγραφα — “I have written”"
+              ],
+              "formId": "grapho.perf.act.1sg"
+            },
+            {
+              "id": "s5-act-4:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "grapho.perf.act.1sg",
+              "guided": {
+                "prompt": "In γέγραφα, which piece is the personal ending?",
+                "options": [
+                  "γε",
+                  "γραφ",
+                  "α"
+                ],
+                "answer": 2,
+                "why": "α is the personal ending; with it the form means “I have written”."
+              }
+            },
+            {
+              "id": "s5-act-4:worked:1",
+              "kind": "worked",
+              "title": "Worked example: γέγονεν",
+              "body": [
+                "γέγονεν — “he/she/it has become”"
+              ],
+              "formId": "ginomai.perf.act.3sg"
+            },
+            {
+              "id": "s5-act-4:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "ginomai.perf.act.3sg",
+              "guided": {
+                "prompt": "In γέγονεν, which piece is the personal ending?",
+                "options": [
+                  "γε",
+                  "γον",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it has become”."
+              }
+            },
+            {
+              "id": "s5-act-4:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἐλήλυθεν",
+              "body": [
+                "ἐλήλυθεν — “he/she/it has come”"
+              ],
+              "formId": "erchomai.perf.act.3sg"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:perf2.act:sg",
+              "pat:perf2.act:pl"
+            ],
+            "focusParadigms": [
+              "perf.act"
+            ]
+          }
+        },
+        {
+          "id": "s5-act-5",
+          "position": 5,
+          "kind": "lesson",
+          "title": "οἶδα: a perfect that means “I know”",
+          "summary": "Perfect in form, present in meaning, and one of the most frequent verbs in the New Testament.",
+          "introLexemeIds": [
+            "oida"
+          ],
+          "teachesConceptIds": [
+            "irr:oida.perf"
+          ],
+          "steps": [
+            {
+              "id": "s5-act-5:lex:oida",
+              "kind": "lexeme",
+              "title": "New verb: οἶδα",
+              "lexemeId": "oida"
+            },
+            {
+              "id": "s5-act-5:concept:irr:oida.perf",
+              "kind": "explain",
+              "title": "οἶδα: perfect οἶδα",
+              "body": [
+                "οἶδα uses perfect endings without reduplication and without κ, and means “I know”. Learn its six forms whole. Two older forms also occur once each: ἴστε, “you know”, and ἴσασι(ν), “they know”."
+              ],
+              "conceptId": "irr:oida.perf"
+            },
+            {
+              "id": "s5-act-5:worked:0",
+              "kind": "worked",
+              "title": "Worked example: οἶδα",
+              "body": [
+                "οἶδα — “I know”"
+              ],
+              "formId": "oida.perf.act.1sg"
+            },
+            {
+              "id": "s5-act-5:worked:1",
+              "kind": "worked",
+              "title": "Worked example: οἴδαμεν",
+              "body": [
+                "οἴδαμεν — “we know”"
+              ],
+              "formId": "oida.perf.act.1pl"
+            },
+            {
+              "id": "s5-act-5:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "οἶδα is perfect in form. How do you translate it?",
+                "options": [
+                  "I have known",
+                  "I know",
+                  "I knew"
+                ],
+                "answer": 1,
+                "why": "οἶδα has the form of a perfect and the meaning of a present: “I know”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "focusParadigms": [
+              "perf.act"
+            ]
+          }
+        },
+        {
+          "id": "s5-act-6",
+          "position": 6,
+          "kind": "lesson",
+          "title": "Standing and placing: ἵστημι and τίθημι",
+          "summary": "Two μι-verbs. ἕστηκα means “I stand”; ἵστημι has two aorists; τίθημι follows δίδωμι.",
+          "introLexemeIds": [
+            "histemi",
+            "tithemi"
+          ],
+          "teachesConceptIds": [
+            "stem:histemi.sta",
+            "stem:histemi.perf",
+            "stem:tithemi.the",
+            "stem:tithemi.perf",
+            "stem:tithemi.impf",
+            "stem:tithemi.mid"
+          ],
+          "steps": [
+            {
+              "id": "s5-act-6:lex:histemi",
+              "kind": "lexeme",
+              "title": "New verb: ἵστημι",
+              "lexemeId": "histemi"
+            },
+            {
+              "id": "s5-act-6:lex:tithemi",
+              "kind": "lexeme",
+              "title": "New verb: τίθημι",
+              "lexemeId": "tithemi"
+            },
+            {
+              "id": "s5-act-6:concept:stem:histemi.sta",
+              "kind": "explain",
+              "title": "ἵστημι: future στήσω",
+              "body": [
+                "Outside the present ἵστημι is built on the root στη- (long) or στα- (short). The σ-forms are transitive: στήσω, “I will make stand”; ἔστησα, “I made stand”."
+              ],
+              "conceptId": "stem:histemi.sta"
+            },
+            {
+              "id": "s5-act-6:concept:stem:histemi.perf",
+              "kind": "explain",
+              "title": "ἵστημι: perfect ἕστηκα",
+              "body": [
+                "The perfect ἕστηκα has a present meaning, “I stand” (I have taken my stand). ἑ- with a rough breathing stands for the reduplication."
+              ],
+              "conceptId": "stem:histemi.perf"
+            },
+            {
+              "id": "s5-act-6:concept:stem:tithemi.the",
+              "kind": "explain",
+              "title": "τίθημι: future θήσω",
+              "body": [
+                "Outside the present τίθημι uses its bare root: θήσω, ἔθηκα (with κ, like ἔδωκα), perfect τέθεικα, passive ἐτέθην."
+              ],
+              "conceptId": "stem:tithemi.the"
+            },
+            {
+              "id": "s5-act-6:concept:stem:tithemi.perf",
+              "kind": "explain",
+              "title": "τίθημι: perfect τέθεικα",
+              "body": [
+                "The perfect of τίθημι uses the stem θει-, reduplicated with τ (the plain partner of θ): τέθεικα, “I have placed”."
+              ],
+              "conceptId": "stem:tithemi.perf"
+            },
+            {
+              "id": "s5-act-6:concept:stem:tithemi.impf",
+              "kind": "explain",
+              "title": "τίθημι: imperfect ἐτίθην",
+              "body": [
+                "The imperfect of τίθημι is irregular, like that of δίδωμι: ἐτίθει, “he was placing”; plural ἐτίθεσαν (also ἐτίθουν)."
+              ],
+              "conceptId": "stem:tithemi.impf"
+            },
+            {
+              "id": "s5-act-6:concept:stem:tithemi.mid",
+              "kind": "explain",
+              "title": "τίθημι: aorist ἐθέμην",
+              "body": [
+                "The aorist middle of τίθημι adds middle endings straight to the short root θε-: ἐθέμην, ἔθου, ἔθετο. It often means “appoint, establish (for oneself)”."
+              ],
+              "conceptId": "stem:tithemi.mid"
+            },
+            {
+              "id": "s5-act-6:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἕστηκεν",
+              "body": [
+                "ἕστηκεν — “he/she/it stands”"
+              ],
+              "formId": "histemi.perf.act.3sg"
+            },
+            {
+              "id": "s5-act-6:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "histemi.perf.act.3sg",
+              "guided": {
+                "prompt": "In ἕστηκεν, which piece is the personal ending?",
+                "options": [
+                  "ἑ",
+                  "στη",
+                  "κ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it stands”."
+              }
+            },
+            {
+              "id": "s5-act-6:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἔστη",
+              "body": [
+                "ἔστη — “he/she/it stood”"
+              ],
+              "formId": "histemi.aor.act~root.3sg"
+            },
+            {
+              "id": "s5-act-6:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "histemi.aor.act~root.3sg",
+              "guided": {
+                "prompt": "In ἔστη, which piece is the no personal ending?",
+                "options": [
+                  "ἐ",
+                  "στη",
+                  "–"
+                ],
+                "answer": 2,
+                "why": "– is the no personal ending; with it the form means “he/she/it stood”."
+              }
+            },
+            {
+              "id": "s5-act-6:worked:2",
+              "kind": "worked",
+              "title": "Worked example: τίθημι",
+              "body": [
+                "τίθημι — “I am placing”"
+              ],
+              "formId": "tithemi.pres.act.1sg"
+            },
+            {
+              "id": "s5-act-6:worked:3",
+              "kind": "worked",
+              "title": "Worked example: ἔθηκεν",
+              "body": [
+                "ἔθηκεν — “he/she/it placed”"
+              ],
+              "formId": "tithemi.aor.act.3sg"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "perf.act",
+              "aor.act",
+              "pres.act",
+              "fut.act"
+            ]
+          }
+        },
+        {
+          "id": "s5-act-7",
+          "position": 7,
+          "kind": "lesson",
+          "title": "Fulfilling and testifying",
+          "summary": "πληρόω brings the last kind of contract verb, in -όω; μαρτυρέω is an old friend in new clothes.",
+          "introLexemeIds": [
+            "pleroo",
+            "martyreo"
+          ],
+          "teachesConceptIds": [
+            "rule:contract-o"
+          ],
+          "steps": [
+            {
+              "id": "s5-act-7:lex:pleroo",
+              "kind": "lexeme",
+              "title": "New verb: πληρόω",
+              "lexemeId": "pleroo"
+            },
+            {
+              "id": "s5-act-7:lex:martyreo",
+              "kind": "lexeme",
+              "title": "New verb: μαρτυρέω",
+              "lexemeId": "martyreo"
+            },
+            {
+              "id": "s5-act-7:concept:rule:contract-o",
+              "kind": "explain",
+              "title": "Contract verbs in -όω",
+              "body": [
+                "When the stem ends in ο (πληρο-): ο + a short vowel (ε, ο) or ου → ου; ο + ω → ω; ο + any combination with ι (ει, ῃ) → οι.",
+                "In the New Testament you meet this mostly in the imperfect: ἐ-πληρο-ε → ἐπλήρου, “he was fulfilling”; ἐ-πληρο-ε-το → ἐπληροῦτο, “it was being fulfilled”; ἐπληροῦντο, “they were being filled”.",
+                "Outside the present and imperfect nothing contracts: the ο lengthens to ω before a consonant marker (πληρώσω, ἐπλήρωσα, πεπλήρωται)."
+              ],
+              "conceptId": "rule:contract-o"
+            },
+            {
+              "id": "s5-act-7:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐπλήρου",
+              "body": [
+                "ἐπλήρου — “he/she/it was fulfilling”"
+              ],
+              "formId": "pleroo.impf.act.3sg"
+            },
+            {
+              "id": "s5-act-7:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pleroo.impf.act.3sg",
+              "guided": {
+                "prompt": "In ἐπλήρου, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "πληρο",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was fulfilling”."
+              }
+            },
+            {
+              "id": "s5-act-7:worked:1",
+              "kind": "worked",
+              "title": "Worked example: πεπλήρωκεν",
+              "body": [
+                "πεπλήρωκεν — “he/she/it has fulfilled”"
+              ],
+              "formId": "pleroo.perf.act.3sg"
+            },
+            {
+              "id": "s5-act-7:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pleroo.perf.act.3sg",
+              "guided": {
+                "prompt": "In πεπλήρωκεν, which piece is the personal ending?",
+                "options": [
+                  "πε",
+                  "πληρω",
+                  "κ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it has fulfilled”."
+              }
+            },
+            {
+              "id": "s5-act-7:worked:2",
+              "kind": "worked",
+              "title": "Worked example: μεμαρτύρηκεν",
+              "body": [
+                "μεμαρτύρηκεν — “he/she/it has testified”"
+              ],
+              "formId": "martyreo.perf.act.3sg"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "rule:contract-o"
+            ],
+            "focusParadigms": [
+              "perf.act",
+              "impf.act",
+              "aor.act",
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s5-act-8",
+          "position": 8,
+          "kind": "lesson",
+          "title": "Thinking and opening",
+          "summary": "δοκέω with its short aorist ἔδοξα, and ἀνοίγω, whose past forms come in several shapes.",
+          "introLexemeIds": [
+            "dokeo",
+            "anoigo"
+          ],
+          "teachesConceptIds": [
+            "stem:dokeo.dok",
+            "pat:fut2.pas:sg",
+            "pat:fut2.pas:pl",
+            "stem:anoigo.pas",
+            "stem:anoigo.perf"
+          ],
+          "steps": [
+            {
+              "id": "s5-act-8:lex:dokeo",
+              "kind": "lexeme",
+              "title": "New verb: δοκέω",
+              "lexemeId": "dokeo"
+            },
+            {
+              "id": "s5-act-8:lex:anoigo",
+              "kind": "lexeme",
+              "title": "New verb: ἀνοίγω",
+              "lexemeId": "anoigo"
+            },
+            {
+              "id": "s5-act-8:concept:stem:dokeo.dok",
+              "kind": "explain",
+              "title": "δοκέω: aorist ἔδοξα",
+              "body": [
+                "The aorist of δοκέω is ἔδοξα, built on the short stem δοκ-, not ἐδόκησα."
+              ],
+              "conceptId": "stem:dokeo.dok"
+            },
+            {
+              "id": "s5-act-8:concept:pat:fut2.pas:sg",
+              "kind": "explain",
+              "title": "Second future passive — singular",
+              "body": [
+                "A few verbs build their passive without θ. Their future passive marker is ησ instead of θησ; the endings are the same.",
+                "There is no difference in meaning. Which verbs do this must be learned with the verb.",
+                "Singular endings: -ησομαι (I), -ησῃ (you (sg.)), -ησεται (he/she/it)."
+              ],
+              "conceptId": "pat:fut2.pas:sg"
+            },
+            {
+              "id": "s5-act-8:concept:pat:fut2.pas:pl",
+              "kind": "explain",
+              "title": "Second future passive — plural",
+              "body": [
+                "Plural: -ησόμεθα, -ήσεσθε, -ήσονται.",
+                "Plural endings: -ησομεθα (we), -ησεσθε (you (pl.)), -ησονται (they)."
+              ],
+              "conceptId": "pat:fut2.pas:pl"
+            },
+            {
+              "id": "s5-act-8:concept:stem:anoigo.pas",
+              "kind": "explain",
+              "title": "ἀνοίγω: aorist ἠνοίγη",
+              "body": [
+                "The aorist passive of ἀνοίγω has several competing forms in the New Testament: ἠνοίγη (no θ), ἠνοίχθη, and with a second augment inside the word ἀνεῴχθη, ἠνεῴχθησαν. All mean “was opened”, “were opened”."
+              ],
+              "conceptId": "stem:anoigo.pas"
+            },
+            {
+              "id": "s5-act-8:concept:stem:anoigo.perf",
+              "kind": "explain",
+              "title": "ἀνοίγω: perfect ἀνέῳγεν",
+              "body": [
+                "The second perfect ἀνέῳγεν is intransitive with a present meaning: “it stands open” (1 Corinthians 16:9)."
+              ],
+              "conceptId": "stem:anoigo.perf"
+            },
+            {
+              "id": "s5-act-8:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔδοξεν",
+              "body": [
+                "ἔδοξεν — “he/she/it thought”"
+              ],
+              "formId": "dokeo.aor.act.3sg"
+            },
+            {
+              "id": "s5-act-8:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "dokeo.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἔδοξεν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "δοκ",
+                  "σ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it thought”."
+              }
+            },
+            {
+              "id": "s5-act-8:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἤνοιξεν",
+              "body": [
+                "ἤνοιξεν — “he/she/it opened”"
+              ],
+              "formId": "anoigo.aor.act.3sg"
+            },
+            {
+              "id": "s5-act-8:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "anoigo.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἤνοιξεν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "ἀνοιγ",
+                  "σ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it opened”."
+              }
+            },
+            {
+              "id": "s5-act-8:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἀνοιγήσεται",
+              "body": [
+                "ἀνοιγήσεται — “he/she/it will be opened”"
+              ],
+              "formId": "anoigo.fut.pas.3sg"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:fut2.pas:sg",
+              "pat:fut2.pas:pl"
+            ],
+            "focusParadigms": [
+              "pres.act",
+              "aor.act",
+              "fut.act",
+              "fut.pas",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s5-act-9",
+          "position": 9,
+          "kind": "lesson",
+          "title": "Fathering and handing over",
+          "summary": "γεννάω, and παραδίδωμι: δίδωμι with a prefix.",
+          "introLexemeIds": [
+            "gennao",
+            "paradidomi"
+          ],
+          "steps": [
+            {
+              "id": "s5-act-9:lex:gennao",
+              "kind": "lexeme",
+              "title": "New verb: γεννάω",
+              "lexemeId": "gennao"
+            },
+            {
+              "id": "s5-act-9:lex:paradidomi",
+              "kind": "lexeme",
+              "title": "New verb: παραδίδωμι",
+              "lexemeId": "paradidomi"
+            },
+            {
+              "id": "s5-act-9:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐγέννησεν",
+              "body": [
+                "ἐγέννησεν — “he/she/it fathered”"
+              ],
+              "formId": "gennao.aor.act.3sg"
+            },
+            {
+              "id": "s5-act-9:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "gennao.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἐγέννησεν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "γεννη",
+                  "σ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it fathered”."
+              }
+            },
+            {
+              "id": "s5-act-9:worked:1",
+              "kind": "worked",
+              "title": "Worked example: παρέδωκεν",
+              "body": [
+                "παρέδωκεν — “he/she/it handed over”"
+              ],
+              "formId": "paradidomi.aor.act.3sg"
+            },
+            {
+              "id": "s5-act-9:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "paradidomi.aor.act.3sg",
+              "guided": {
+                "prompt": "In παρέδωκεν, which piece is the personal ending?",
+                "options": [
+                  "παρα",
+                  "ἐ",
+                  "δω",
+                  "κ",
+                  "ε(ν)"
+                ],
+                "answer": 4,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it handed over”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "aor.act",
+              "perf.act",
+              "fut.act"
+            ]
+          }
+        },
+        {
+          "id": "s5-act-10",
+          "position": 10,
+          "kind": "capstone",
+          "title": "Reading the perfect active in the New Testament",
+          "summary": "Perfect against aorist and present, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "perf.act",
+              "aor.act",
+              "pres.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s5-act-1",
+                "tokenId": "n43020018009"
+              },
+              {
+                "passageId": "cap-s5-act-2",
+                "tokenId": "n43019022005"
+              },
+              {
+                "passageId": "cap-s5-act-3",
+                "tokenId": "n43012023007"
+              },
+              {
+                "passageId": "cap-s5-act-4",
+                "tokenId": "n43005022011"
+              },
+              {
+                "passageId": "cap-s5-act-5",
+                "tokenId": "n43016018010"
+              },
+              {
+                "passageId": "cap-s5-act-6",
+                "tokenId": "n59005009015"
+              },
+              {
+                "passageId": "cap-s5-act-7",
+                "tokenId": "n43011027006"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-mp",
+      "title": "Perfect middle/passive",
+      "voice": "mp",
+      "sharedNote": "As in the present and imperfect, the perfect middle and passive are one and the same set of forms, so they are taught together. Context decides which is meant.",
+      "lessons": [
+        {
+          "id": "s5-mp-1",
+          "position": 11,
+          "kind": "lesson",
+          "title": "It has been done: -μαι, -σαι, -ται again",
+          "summary": "Reduplication + stem + the middle/passive endings, attached directly: λέλυται, πεπλήρωται, γεγέννηται.",
+          "teachesConceptIds": [
+            "pat:perf.mp:sg",
+            "pat:perf.mp:pl"
+          ],
+          "steps": [
+            {
+              "id": "s5-mp-1:concept:pat:perf.mp:sg",
+              "kind": "explain",
+              "title": "Perfect middle/passive — singular",
+              "body": [
+                "Perfect middle/passive = reduplication + stem + the endings -μαι, -σαι, -ται, attached directly. There is no tense marker and no connecting vowel.",
+                "λέ-λυ-μαι → λέλυμαι, “I have been loosed”; λέλυσαι; λέλυται.",
+                "Because there is no connecting vowel, the “you” form keeps its σ here: λέλυσαι. As in the present, middle and passive share these forms.",
+                "Singular endings: -μαι (I), -σαι (you (sg.)), -ται (he/she/it)."
+              ],
+              "conceptId": "pat:perf.mp:sg"
+            },
+            {
+              "id": "s5-mp-1:concept:pat:perf.mp:pl",
+              "kind": "explain",
+              "title": "Perfect middle/passive — plural",
+              "body": [
+                "Plural: λελύμεθα, λέλυσθε, λέλυνται.",
+                "Plural endings: -μεθα (we), -σθε (you (pl.)), -νται (they)."
+              ],
+              "conceptId": "pat:perf.mp:pl"
+            },
+            {
+              "id": "s5-mp-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λέλυται",
+              "body": [
+                "λέλυται — “he/she/it has been loosed”"
+              ],
+              "formId": "lyo.perf.mp.3sg"
+            },
+            {
+              "id": "s5-mp-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.perf.mp.3sg",
+              "guided": {
+                "prompt": "In λέλυται, which piece is the personal ending?",
+                "options": [
+                  "λε",
+                  "λυ",
+                  "ται"
+                ],
+                "answer": 2,
+                "why": "ται is the personal ending; with it the form means “he/she/it has been loosed”."
+              }
+            },
+            {
+              "id": "s5-mp-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: πεπλήρωται",
+              "body": [
+                "πεπλήρωται — “he/she/it has been fulfilled”"
+              ],
+              "formId": "pleroo.perf.mp.3sg"
+            },
+            {
+              "id": "s5-mp-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pleroo.perf.mp.3sg",
+              "guided": {
+                "prompt": "In πεπλήρωται, which piece is the personal ending?",
+                "options": [
+                  "πε",
+                  "πληρω",
+                  "ται"
+                ],
+                "answer": 2,
+                "why": "ται is the personal ending; with it the form means “he/she/it has been fulfilled”."
+              }
+            },
+            {
+              "id": "s5-mp-1:worked:2",
+              "kind": "worked",
+              "title": "Worked example: γεγέννηται",
+              "body": [
+                "γεγέννηται — “he/she/it has been born”"
+              ],
+              "formId": "gennao.perf.mp.3sg"
+            },
+            {
+              "id": "s5-mp-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "πεπλήρωκεν / πεπλήρωται. Which means “it has been fulfilled”?",
+                "options": [
+                  "πεπλήρωκεν",
+                  "πεπλήρωται"
+                ],
+                "answer": 1,
+                "why": "-ται with no κ is the perfect middle/passive: “it has been fulfilled”. πεπλήρωκεν is active, “he has fulfilled”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "pat:perf.mp:sg",
+              "pat:perf.mp:pl"
+            ],
+            "focusParadigms": [
+              "perf.mp"
+            ]
+          }
+        },
+        {
+          "id": "s5-mp-2",
+          "position": 12,
+          "kind": "lesson",
+          "title": "γέγραπται: when stem and ending collide",
+          "summary": "With no vowel in between, a final consonant adapts to the ending: γέγραμμαι, γέγραπται, δεδόξασται.",
+          "teachesConceptIds": [
+            "rule:stop-assimilation",
+            "stem:egeiro.perf",
+            "stem:aphiemi.perf"
+          ],
+          "steps": [
+            {
+              "id": "s5-mp-2:concept:rule:stop-assimilation",
+              "kind": "explain",
+              "title": "Perfect middle/passive of consonant stems",
+              "body": [
+                "With no vowel between stem and ending, a stem-final consonant runs straight into μ, σ, τ or σθ and adapts to it.",
+                "For a lip consonant (π, β, φ): before μ → μμ (γέγραμμαι), before σ → ψ (γέγραψαι), before τ → πτ (γέγραπται), before σθ → φθ (γέγραφθε).",
+                "Throat consonants give γμ, ξ, κτ, χθ; teeth give σμ, σ, στ, σθ.",
+                "The 3rd plural -νται cannot follow a consonant. Greek uses a two-word expression instead, which this course does not drill.",
+                "γέγραπται, “it is written”, introduces Scripture quotations throughout the New Testament."
+              ],
+              "conceptId": "rule:stop-assimilation"
+            },
+            {
+              "id": "s5-mp-2:concept:stem:egeiro.perf",
+              "kind": "explain",
+              "title": "ἐγείρω: perfect ἐγήγερμαι",
+              "body": [
+                "The perfect repeats the first syllable: ἐγ-ήγερ-ται, ἐγήγερται, “he has been raised” (1 Corinthians 15)."
+              ],
+              "conceptId": "stem:egeiro.perf"
+            },
+            {
+              "id": "s5-mp-2:concept:stem:aphiemi.perf",
+              "kind": "explain",
+              "title": "ἀφίημι: perfect ἀφέωνται",
+              "body": [
+                "The New Testament has one perfect form of ἀφίημι, an irregular one: ἀφέωνται, “they have been forgiven” (Luke 5:20)."
+              ],
+              "conceptId": "stem:aphiemi.perf"
+            },
+            {
+              "id": "s5-mp-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: γέγραπται",
+              "body": [
+                "γέγραπται — “he/she/it has been written”"
+              ],
+              "formId": "grapho.perf.mp.3sg"
+            },
+            {
+              "id": "s5-mp-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "grapho.perf.mp.3sg",
+              "guided": {
+                "prompt": "In γέγραπται, which piece is the personal ending?",
+                "options": [
+                  "γε",
+                  "γραφ",
+                  "ται"
+                ],
+                "answer": 2,
+                "why": "ται is the personal ending; with it the form means “he/she/it has been written”."
+              }
+            },
+            {
+              "id": "s5-mp-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: δεδόξασται",
+              "body": [
+                "δεδόξασται — “he/she/it has been glorified”"
+              ],
+              "formId": "doxazo.perf.mp.3sg"
+            },
+            {
+              "id": "s5-mp-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "doxazo.perf.mp.3sg",
+              "guided": {
+                "prompt": "In δεδόξασται, which piece is the personal ending?",
+                "options": [
+                  "δε",
+                  "δοξαζ",
+                  "ται"
+                ],
+                "answer": 2,
+                "why": "ται is the personal ending; with it the form means “he/she/it has been glorified”."
+              }
+            },
+            {
+              "id": "s5-mp-2:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἐγήγερται",
+              "body": [
+                "ἐγήγερται — “he/she/it has been raised”"
+              ],
+              "formId": "egeiro.perf.mp.3sg"
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "rule:stop-assimilation"
+            ],
+            "focusParadigms": [
+              "perf.mp"
+            ]
+          }
+        },
+        {
+          "id": "s5-mp-3",
+          "position": 13,
+          "kind": "lesson",
+          "title": "Receiving: δέχομαι and the first aorist middle",
+          "summary": "A middle-only verb, and the last aorist pattern: -σάμην, -σω, -σατο.",
+          "introLexemeIds": [
+            "dechomai"
+          ],
+          "teachesConceptIds": [
+            "pat:aor1.mid:sg",
+            "pat:aor1.mid:pl"
+          ],
+          "steps": [
+            {
+              "id": "s5-mp-3:lex:dechomai",
+              "kind": "lexeme",
+              "title": "New verb: δέχομαι",
+              "lexemeId": "dechomai"
+            },
+            {
+              "id": "s5-mp-3:concept:pat:aor1.mid:sg",
+              "kind": "explain",
+              "title": "First aorist middle — singular",
+              "body": [
+                "In the aorist, as in the future, the middle and the passive part company: each has its own forms. These are middle only.",
+                "First aorist middle = augment + stem + σ + α middle endings: -σάμην, -σω, -σατο. The “you” form again hides a lost σ: -σα-σο → -σω.",
+                "Most aorist middles in this course belong to verbs that are middle in form but active in meaning: ἐδεξάμην, “I received”; ἠρξάμην, “I began”.",
+                "Singular endings: -σαμην (I), -σω (you (sg.)), -σατο (he/she/it)."
+              ],
+              "conceptId": "pat:aor1.mid:sg"
+            },
+            {
+              "id": "s5-mp-3:concept:pat:aor1.mid:pl",
+              "kind": "explain",
+              "title": "First aorist middle — plural",
+              "body": [
+                "Plural: -σάμεθα, -σασθε, -σαντο.",
+                "Plural endings: -σαμεθα (we), -σασθε (you (pl.)), -σαντο (they)."
+              ],
+              "conceptId": "pat:aor1.mid:pl"
+            },
+            {
+              "id": "s5-mp-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐδέξατο",
+              "body": [
+                "ἐδέξατο — “he/she/it received”"
+              ],
+              "formId": "dechomai.aor.mid.3sg"
+            },
+            {
+              "id": "s5-mp-3:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "dechomai.aor.mid.3sg",
+              "guided": {
+                "prompt": "In ἐδέξατο, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "δεχ",
+                  "σ",
+                  "ατο"
+                ],
+                "answer": 3,
+                "why": "ατο is the personal ending; with it the form means “he/she/it received”."
+              }
+            },
+            {
+              "id": "s5-mp-3:worked:1",
+              "kind": "worked",
+              "title": "Worked example: δέδεκται",
+              "body": [
+                "δέδεκται — “he/she/it has received”"
+              ],
+              "formId": "dechomai.perf.mp.3sg"
+            },
+            {
+              "id": "s5-mp-3:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "dechomai.perf.mp.3sg",
+              "guided": {
+                "prompt": "In δέδεκται, which piece is the personal ending?",
+                "options": [
+                  "δε",
+                  "δεχ",
+                  "ται"
+                ],
+                "answer": 2,
+                "why": "ται is the personal ending; with it the form means “he/she/it has received”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "pat:aor1.mid:sg",
+              "pat:aor1.mid:pl"
+            ],
+            "focusParadigms": [
+              "aor.mid",
+              "pres.mp",
+              "perf.mp"
+            ]
+          }
+        },
+        {
+          "id": "s5-mp-4",
+          "position": 14,
+          "kind": "capstone",
+          "title": "Reading the perfect middle/passive in the New Testament",
+          "summary": "Perfect active and middle/passive together, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "perf.mp",
+              "perf.act",
+              "aor.pas"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s5-mp-1",
+                "tokenId": "n60001016002"
+              },
+              {
+                "passageId": "cap-s5-mp-2",
+                "tokenId": "n48005014008"
+              },
+              {
+                "passageId": "cap-s5-mp-3",
+                "tokenId": "n43016011010"
+              },
+              {
+                "passageId": "cap-s5-mp-4",
+                "tokenId": "n46015013009"
+              },
+              {
+                "passageId": "cap-s5-mp-5",
+                "tokenId": "n40019011013"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-challenge",
+      "title": "Section challenge",
+      "voice": "challenge",
+      "lessons": [
+        {
+          "id": "s5-challenge",
+          "position": 15,
+          "kind": "challenge",
+          "title": "Perfect indicative challenge",
+          "summary": "Five tenses, every voice, fifty verbs. Pass it to open the pluperfect.",
+          "steps": null,
+          "practice": {
+            "items": 18,
+            "focusParadigms": [
+              "perf.act",
+              "perf.mp",
+              "aor.act",
+              "aor.mid",
+              "aor.pas",
+              "fut.act",
+              "fut.mid",
+              "fut.pas",
+              "impf.act",
+              "pres.act",
+              "pres.mp",
+              "impf.mp"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s5-act-2",
+                "tokenId": "n43019022005"
+              },
+              {
+                "passageId": "cap-s5-mp-1",
+                "tokenId": "n60001016002"
+              },
+              {
+                "passageId": "cap-s5-act-4",
+                "tokenId": "n43005022011"
+              },
+              {
+                "passageId": "cap-s5-mp-2",
+                "tokenId": "n48005014008"
+              },
+              {
+                "passageId": "cap-s5-act-1",
+                "tokenId": "n43020018009"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

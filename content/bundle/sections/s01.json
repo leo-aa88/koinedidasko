@@ -1,0 +1,999 @@
+{
+  "id": "s1",
+  "order": 1,
+  "tense": "pres",
+  "title": "Present indicative",
+  "summary": "Ten verbs and the forms that say what is happening now: stem + ending, contract verbs, the shared middle/passive, and εἰμί.",
+  "introLexemeIds": [
+    "pisteuo",
+    "lyo",
+    "akouo",
+    "grapho",
+    "blepo",
+    "pempo",
+    "meno",
+    "laleo",
+    "agapao",
+    "eimi"
+  ],
+  "subsections": [
+    {
+      "id": "s1-act",
+      "title": "Present active",
+      "voice": "act",
+      "lessons": [
+        {
+          "id": "s1-act-1",
+          "position": 1,
+          "kind": "lesson",
+          "title": "I, you, he: your first two verbs",
+          "summary": "Meet πιστεύω and λύω and build the three singular forms of the present active.",
+          "introLexemeIds": [
+            "pisteuo",
+            "lyo"
+          ],
+          "teachesConceptIds": [
+            "orient:verb",
+            "tense:pres",
+            "voice:act",
+            "pat:pres.act:sg"
+          ],
+          "steps": [
+            {
+              "id": "s1-act-1:lex:pisteuo",
+              "kind": "lexeme",
+              "title": "New verb: πιστεύω",
+              "lexemeId": "pisteuo"
+            },
+            {
+              "id": "s1-act-1:lex:lyo",
+              "kind": "lexeme",
+              "title": "New verb: λύω",
+              "lexemeId": "lyo"
+            },
+            {
+              "id": "s1-act-1:concept:orient:verb",
+              "kind": "explain",
+              "title": "What one Greek verb tells you",
+              "body": [
+                "An English verb needs helpers: “we are writing” takes three words. A Greek verb packs the same information into one word, γράφομεν, by snapping pieces together like LEGO bricks.",
+                "The dictionary form of a verb is called its lemma (γράφω, “I write”). Take off the ending and you have the stem (γραφ-), the brick that carries the meaning.",
+                "The ending tells you the person (who: I/we = 1st, you = 2nd, he/she/it/they = 3rd) and the number (singular = one, plural = more than one). Greek rarely needs a separate word for “I” or “we”.",
+                "Other bricks tell you the tense (the time and the way the action is viewed) and the voice (whether the subject does the action or receives it). The mood says how the statement is meant; in this course every form is indicative, the mood of plain statements and questions."
+              ],
+              "conceptId": "orient:verb"
+            },
+            {
+              "id": "s1-act-1:concept:tense:pres",
+              "kind": "explain",
+              "title": "The present tense",
+              "body": [
+                "The present indicative speaks about the present time. English has two presents, “I write” and “I am writing”; Greek uses one form, γράφω, for both.",
+                "A Greek tense also carries aspect, the way the speaker views the action. The present usually views an action as in progress or as generally true, but that is a tendency read from context, not a rule that every present is “continuous”.",
+                "In this course a present is glossed “I am loosing” for most verbs and “I believe” for verbs that describe a state. Either English present is a fair rendering."
+              ],
+              "conceptId": "tense:pres"
+            },
+            {
+              "id": "s1-act-1:concept:voice:act",
+              "kind": "explain",
+              "title": "The active voice",
+              "body": [
+                "Voice tells you how the subject relates to the action. In the active voice the subject does it: “I send”, “they hear”.",
+                "The active is the voice of the dictionary form of most verbs, so it is where we start."
+              ],
+              "conceptId": "voice:act"
+            },
+            {
+              "id": "s1-act-1:concept:pat:pres.act:sg",
+              "kind": "explain",
+              "title": "Present active endings — singular",
+              "body": [
+                "A present active form is two bricks: the present stem and an ending. λυ- + -ω → λύω, “I loose”; λυ- + -εις → λύεις, “you loose”; λυ- + -ει → λύει, “he, she or it looses”.",
+                "Each ending is really a connecting vowel (ο or ε) plus a personal ending. In the singular the two have melted together, so you learn them as single pieces: -ω, -εις, -ει.",
+                "One Greek form covers “he”, “she” and “it”: the context tells you which.",
+                "Singular endings: -ω (I), -εις (you (sg.)), -ει (he/she/it)."
+              ],
+              "conceptId": "pat:pres.act:sg"
+            },
+            {
+              "id": "s1-act-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λύω",
+              "body": [
+                "λύω — “I am loosing”"
+              ],
+              "formId": "lyo.pres.act.1sg"
+            },
+            {
+              "id": "s1-act-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.pres.act.1sg",
+              "guided": {
+                "prompt": "In λύω, which piece is the ending?",
+                "options": [
+                  "λυ",
+                  "ω"
+                ],
+                "answer": 1,
+                "why": "ω is the ending; with it the form means “I am loosing”."
+              }
+            },
+            {
+              "id": "s1-act-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: πιστεύει",
+              "body": [
+                "πιστεύει — “he/she/it believes”"
+              ],
+              "formId": "pisteuo.pres.act.3sg"
+            },
+            {
+              "id": "s1-act-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.pres.act.3sg",
+              "guided": {
+                "prompt": "In πιστεύει, which piece is the ending?",
+                "options": [
+                  "πιστευ",
+                  "ει"
+                ],
+                "answer": 1,
+                "why": "ει is the ending; with it the form means “he/she/it believes”."
+              }
+            },
+            {
+              "id": "s1-act-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "πιστεύ-εις: who is believing?",
+                "options": [
+                  "I",
+                  "you (one person)",
+                  "he, she or it"
+                ],
+                "answer": 1,
+                "why": "-εις is the ending for “you” (singular): πιστεύεις, “you believe”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 8,
+            "requiredConceptIds": [
+              "pat:pres.act:sg"
+            ],
+            "focusParadigms": [
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s1-act-2",
+          "position": 2,
+          "kind": "lesson",
+          "title": "We, you all, they",
+          "summary": "Add the three plural endings and read all six persons.",
+          "teachesConceptIds": [
+            "pat:pres.act:pl"
+          ],
+          "steps": [
+            {
+              "id": "s1-act-2:concept:pat:pres.act:pl",
+              "kind": "explain",
+              "title": "Present active endings — plural",
+              "body": [
+                "In the plural the connecting vowel stays visible: λυ- + ο + μεν → λύομεν, “we loose”; λυ- + ε + τε → λύετε, “you (all) loose”.",
+                "The “they” form hides an older -νσι: ο + νσι became -ουσι. Before a vowel or at the end of a sentence it usually adds a movable ν: λύουσιν. Both spellings are the same form.",
+                "Greek keeps “you” singular and “you” plural apart: λύεις speaks to one person, λύετε to several.",
+                "Plural endings: -ομεν (we), -ετε (you (pl.)), -ουσι(ν) (they)."
+              ],
+              "conceptId": "pat:pres.act:pl"
+            },
+            {
+              "id": "s1-act-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λύομεν",
+              "body": [
+                "λύομεν — “we are loosing”"
+              ],
+              "formId": "lyo.pres.act.1pl"
+            },
+            {
+              "id": "s1-act-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.pres.act.1pl",
+              "guided": {
+                "prompt": "In λύομεν, which piece is the personal ending?",
+                "options": [
+                  "λυ",
+                  "ο",
+                  "μεν"
+                ],
+                "answer": 2,
+                "why": "μεν is the personal ending; with it the form means “we are loosing”."
+              }
+            },
+            {
+              "id": "s1-act-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: πιστεύουσιν",
+              "body": [
+                "πιστεύουσιν — “they believe”"
+              ],
+              "formId": "pisteuo.pres.act.3pl"
+            },
+            {
+              "id": "s1-act-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.pres.act.3pl",
+              "guided": {
+                "prompt": "In πιστεύουσιν, which piece is the ending?",
+                "options": [
+                  "πιστευ",
+                  "ουσι(ν)"
+                ],
+                "answer": 1,
+                "why": "ουσι(ν) is the ending; with it the form means “they believe”."
+              }
+            },
+            {
+              "id": "s1-act-2:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "Which form speaks to several people: “you (all) believe”?",
+                "options": [
+                  "πιστεύεις",
+                  "πιστεύετε",
+                  "πιστεύομεν"
+                ],
+                "answer": 1,
+                "why": "-ετε is “you” plural. πιστεύεις speaks to one person; πιστεύομεν is “we believe”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "pat:pres.act:pl"
+            ],
+            "focusParadigms": [
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s1-act-3",
+          "position": 3,
+          "kind": "lesson",
+          "title": "Hearing and writing",
+          "summary": "Two new verbs, ἀκούω and γράφω, with the endings you already know.",
+          "introLexemeIds": [
+            "akouo",
+            "grapho"
+          ],
+          "steps": [
+            {
+              "id": "s1-act-3:lex:akouo",
+              "kind": "lexeme",
+              "title": "New verb: ἀκούω",
+              "lexemeId": "akouo"
+            },
+            {
+              "id": "s1-act-3:lex:grapho",
+              "kind": "lexeme",
+              "title": "New verb: γράφω",
+              "lexemeId": "grapho"
+            },
+            {
+              "id": "s1-act-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἀκούουσιν",
+              "body": [
+                "ἀκούουσιν — “they hear”"
+              ],
+              "formId": "akouo.pres.act.3pl"
+            },
+            {
+              "id": "s1-act-3:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "akouo.pres.act.3pl",
+              "guided": {
+                "prompt": "In ἀκούουσιν, which piece is the ending?",
+                "options": [
+                  "ἀκου",
+                  "ουσι(ν)"
+                ],
+                "answer": 1,
+                "why": "ουσι(ν) is the ending; with it the form means “they hear”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "focusParadigms": [
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s1-act-4",
+          "position": 4,
+          "kind": "lesson",
+          "title": "Seeing and sending",
+          "summary": "βλέπω and πέμπω join your vocabulary.",
+          "introLexemeIds": [
+            "blepo",
+            "pempo"
+          ],
+          "steps": [
+            {
+              "id": "s1-act-4:lex:blepo",
+              "kind": "lexeme",
+              "title": "New verb: βλέπω",
+              "lexemeId": "blepo"
+            },
+            {
+              "id": "s1-act-4:lex:pempo",
+              "kind": "lexeme",
+              "title": "New verb: πέμπω",
+              "lexemeId": "pempo"
+            },
+            {
+              "id": "s1-act-4:worked:0",
+              "kind": "worked",
+              "title": "Worked example: βλέπεις",
+              "body": [
+                "βλέπεις — “you (sg.) see”"
+              ],
+              "formId": "blepo.pres.act.2sg"
+            },
+            {
+              "id": "s1-act-4:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "blepo.pres.act.2sg",
+              "guided": {
+                "prompt": "In βλέπεις, which piece is the ending?",
+                "options": [
+                  "βλεπ",
+                  "εις"
+                ],
+                "answer": 1,
+                "why": "εις is the ending; with it the form means “you (sg.) see”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "focusParadigms": [
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s1-act-5",
+          "position": 5,
+          "kind": "lesson",
+          "title": "Remaining: all six persons together",
+          "summary": "Learn μένω and mix every person and number across seven verbs.",
+          "introLexemeIds": [
+            "meno"
+          ],
+          "steps": [
+            {
+              "id": "s1-act-5:lex:meno",
+              "kind": "lexeme",
+              "title": "New verb: μένω",
+              "lexemeId": "meno"
+            },
+            {
+              "id": "s1-act-5:worked:0",
+              "kind": "worked",
+              "title": "Worked example: μένει",
+              "body": [
+                "μένει — “he/she/it remains”"
+              ],
+              "formId": "meno.pres.act.3sg"
+            },
+            {
+              "id": "s1-act-5:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "meno.pres.act.3sg",
+              "guided": {
+                "prompt": "In μένει, which piece is the ending?",
+                "options": [
+                  "μεν",
+                  "ει"
+                ],
+                "answer": 1,
+                "why": "ει is the ending; with it the form means “he/she/it remains”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s1-act-6",
+          "position": 6,
+          "kind": "lesson",
+          "title": "When vowels meet: λαλέω",
+          "summary": "A stem ending in ε contracts with the ending. Learn to see the familiar endings underneath.",
+          "introLexemeIds": [
+            "laleo"
+          ],
+          "teachesConceptIds": [
+            "rule:contract-e"
+          ],
+          "steps": [
+            {
+              "id": "s1-act-6:lex:laleo",
+              "kind": "lexeme",
+              "title": "New verb: λαλέω",
+              "lexemeId": "laleo"
+            },
+            {
+              "id": "s1-act-6:concept:rule:contract-e",
+              "kind": "explain",
+              "title": "Contract verbs in -έω",
+              "body": [
+                "Some stems end in a vowel that cannot stand next to the vowel of the ending. The two vowels contract into one long sound, and the verb is called a contract verb.",
+                "When the stem ends in ε (λαλε-): ε + ε → ει, ε + ο → ου, and ε disappears into a long vowel or diphthong (ε + ω → ω, ε + ει → ει, ε + ου → ου).",
+                "So the endings are the ones you know, slightly disguised: λαλῶ, λαλεῖς, λαλεῖ, λαλοῦμεν, λαλεῖτε, λαλοῦσι(ν). The circumflex accent (῀) often marks the spot where two vowels became one.",
+                "Dictionaries print the uncontracted λαλέω so that you can see the stem vowel. You will never meet that spelling in a text."
+              ],
+              "conceptId": "rule:contract-e"
+            },
+            {
+              "id": "s1-act-6:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λαλῶ",
+              "body": [
+                "λαλῶ — “I am speaking”"
+              ],
+              "formId": "laleo.pres.act.1sg"
+            },
+            {
+              "id": "s1-act-6:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "laleo.pres.act.1sg",
+              "guided": {
+                "prompt": "In λαλῶ, which piece is the ending?",
+                "options": [
+                  "λαλε",
+                  "ω"
+                ],
+                "answer": 1,
+                "why": "ω is the ending; with it the form means “I am speaking”."
+              }
+            },
+            {
+              "id": "s1-act-6:worked:1",
+              "kind": "worked",
+              "title": "Worked example: λαλοῦμεν",
+              "body": [
+                "λαλοῦμεν — “we are speaking”"
+              ],
+              "formId": "laleo.pres.act.1pl"
+            },
+            {
+              "id": "s1-act-6:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "laleo.pres.act.1pl",
+              "guided": {
+                "prompt": "In λαλοῦμεν, which piece is the personal ending?",
+                "options": [
+                  "λαλε",
+                  "ο",
+                  "μεν"
+                ],
+                "answer": 2,
+                "why": "μεν is the personal ending; with it the form means “we are speaking”."
+              }
+            },
+            {
+              "id": "s1-act-6:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "λαλε- + -ομεν: what do ε + ο become?",
+                "options": [
+                  "ει",
+                  "ου",
+                  "ω"
+                ],
+                "answer": 1,
+                "why": "ε + ο → ου: λαλοῦμεν, “we speak”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "rule:contract-e"
+            ],
+            "focusParadigms": [
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s1-act-7",
+          "position": 7,
+          "kind": "lesson",
+          "title": "When vowels meet: ἀγαπάω",
+          "summary": "A stem ending in α contracts differently: toward ω or toward long α.",
+          "introLexemeIds": [
+            "agapao"
+          ],
+          "teachesConceptIds": [
+            "rule:contract-a"
+          ],
+          "steps": [
+            {
+              "id": "s1-act-7:lex:agapao",
+              "kind": "lexeme",
+              "title": "New verb: ἀγαπάω",
+              "lexemeId": "agapao"
+            },
+            {
+              "id": "s1-act-7:concept:rule:contract-a",
+              "kind": "explain",
+              "title": "Contract verbs in -άω",
+              "body": [
+                "When the stem ends in α (ἀγαπα-), the contraction follows two simple habits: α + an o-sound (ο, ω, ου) → ω; α + an e-sound (ε, η) → long α.",
+                "An ι in the ending is not lost. It slips under the α as an iota subscript: α + ει → ᾳ.",
+                "So: ἀγαπῶ, ἀγαπᾷς, ἀγαπᾷ, ἀγαπῶμεν, ἀγαπᾶτε, ἀγαπῶσι(ν)."
+              ],
+              "conceptId": "rule:contract-a"
+            },
+            {
+              "id": "s1-act-7:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἀγαπῶ",
+              "body": [
+                "ἀγαπῶ — “I love”"
+              ],
+              "formId": "agapao.pres.act.1sg"
+            },
+            {
+              "id": "s1-act-7:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "agapao.pres.act.1sg",
+              "guided": {
+                "prompt": "In ἀγαπῶ, which piece is the ending?",
+                "options": [
+                  "ἀγαπα",
+                  "ω"
+                ],
+                "answer": 1,
+                "why": "ω is the ending; with it the form means “I love”."
+              }
+            },
+            {
+              "id": "s1-act-7:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀγαπᾷ",
+              "body": [
+                "ἀγαπᾷ — “he/she/it loves”"
+              ],
+              "formId": "agapao.pres.act.3sg"
+            },
+            {
+              "id": "s1-act-7:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "agapao.pres.act.3sg",
+              "guided": {
+                "prompt": "In ἀγαπᾷ, which piece is the ending?",
+                "options": [
+                  "ἀγαπα",
+                  "ει"
+                ],
+                "answer": 1,
+                "why": "ει is the ending; with it the form means “he/she/it loves”."
+              }
+            },
+            {
+              "id": "s1-act-7:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "ἀγαπα- + -ετε: what do α + ε become?",
+                "options": [
+                  "long α",
+                  "ω",
+                  "ου"
+                ],
+                "answer": 0,
+                "why": "α + an e-sound → long α: ἀγαπᾶτε, “you (all) love”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "rule:contract-a"
+            ],
+            "focusParadigms": [
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s1-act-8",
+          "position": 8,
+          "kind": "lesson",
+          "title": "To be: εἰμί",
+          "summary": "The most common verb of all goes its own way. Learn its six present forms as whole words.",
+          "introLexemeIds": [
+            "eimi"
+          ],
+          "teachesConceptIds": [
+            "irr:eimi.pres"
+          ],
+          "steps": [
+            {
+              "id": "s1-act-8:lex:eimi",
+              "kind": "lexeme",
+              "title": "New verb: εἰμί",
+              "lexemeId": "eimi"
+            },
+            {
+              "id": "s1-act-8:concept:irr:eimi.pres",
+              "kind": "explain",
+              "title": "εἰμί, “I am”: present",
+              "body": [
+                "The verb “to be” is the most common verb in the New Testament and the least regular. It does not use the ω-verb endings, so learn its six present forms as whole words: εἰμί, εἶ, ἐστί(ν), ἐσμέν, ἐστέ, εἰσί(ν).",
+                "You can still hear familiar endings inside them: -μεν for “we” (ἐσμέν), -τε for “you all” (ἐστέ), -σι(ν) for “they” (εἰσίν).",
+                "εἰμί has no voice contrast to learn and takes no direct object. Its forms are usually enclitic: they lean on the previous word and may be printed without their own accent, as in ἐγώ εἰμι, “I am”."
+              ],
+              "conceptId": "irr:eimi.pres"
+            },
+            {
+              "id": "s1-act-8:worked:0",
+              "kind": "worked",
+              "title": "Worked example: εἰμί",
+              "body": [
+                "εἰμί — “I am”"
+              ],
+              "formId": "eimi.pres.act.1sg"
+            },
+            {
+              "id": "s1-act-8:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐστίν",
+              "body": [
+                "ἐστίν — “he/she/it is”"
+              ],
+              "formId": "eimi.pres.act.3sg"
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "focusParadigms": [
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s1-act-9",
+          "position": 9,
+          "kind": "capstone",
+          "title": "Reading the present active in the New Testament",
+          "summary": "Mixed practice across all ten verbs, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s1-act-1",
+                "tokenId": "n43010027008"
+              },
+              {
+                "passageId": "cap-s1-act-2",
+                "tokenId": "n55002013005"
+              },
+              {
+                "passageId": "cap-s1-act-3",
+                "tokenId": "n45006008006"
+              },
+              {
+                "passageId": "cap-s1-act-4",
+                "tokenId": "n43003035003"
+              },
+              {
+                "passageId": "cap-s1-act-5",
+                "tokenId": "n42024048002"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-mp",
+      "title": "Present middle/passive",
+      "voice": "mp",
+      "sharedNote": "In the present tense the middle and the passive are one and the same set of forms, so they are taught together. Context, not spelling, decides which is meant.",
+      "lessons": [
+        {
+          "id": "s1-mp-1",
+          "position": 10,
+          "kind": "lesson",
+          "title": "A second set of endings: -μαι, -ῃ, -ται",
+          "summary": "What middle and passive mean, why they share forms, and the three singular endings.",
+          "teachesConceptIds": [
+            "voice:mp",
+            "pat:pres.mp:sg"
+          ],
+          "steps": [
+            {
+              "id": "s1-mp-1:concept:voice:mp",
+              "kind": "explain",
+              "title": "Middle and passive: one set of forms",
+              "body": [
+                "Besides the active, Greek has two more voices. In the passive the subject receives the action: “I am being loosed”. In the middle the subject acts with a special involvement in the action, for itself or on itself. English has no single way to say that, and the middle is by no means always reflexive.",
+                "In the present tense the middle and the passive are spelled exactly alike. λύεται can be passive (“it is being loosed”) or middle. The form does not decide; the context does.",
+                "So we label these forms middle/passive and never ask you to choose between the two for a word on its own. In practice glosses we use the passive rendering, which is the more common reading for these verbs.",
+                "Some verbs have only middle/passive forms but an ordinary active meaning, such as ἔρχομαι, “I come”. You will meet them from Section 3 on."
+              ],
+              "conceptId": "voice:mp"
+            },
+            {
+              "id": "s1-mp-1:concept:pat:pres.mp:sg",
+              "kind": "explain",
+              "title": "Present middle/passive endings — singular",
+              "body": [
+                "The middle/passive uses the same present stem and the same connecting vowels (ο before μ and ν, ε elsewhere) but its own personal endings: -μαι, -σαι, -ται.",
+                "λυ- + ο + μαι → λύομαι, “I am being loosed”. λυ- + ε + ται → λύεται, “he, she or it is being loosed”.",
+                "The “you” form hides its ending: in λυ-ε-σαι the σ dropped out between the two vowels and ε + αι contracted, leaving λύῃ. Notice the iota subscript.",
+                "Singular endings: -ομαι (I), -ῃ (you (sg.)), -εται (he/she/it)."
+              ],
+              "conceptId": "pat:pres.mp:sg"
+            },
+            {
+              "id": "s1-mp-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λύομαι",
+              "body": [
+                "λύομαι — “I am being loosed”"
+              ],
+              "formId": "lyo.pres.mp.1sg"
+            },
+            {
+              "id": "s1-mp-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.pres.mp.1sg",
+              "guided": {
+                "prompt": "In λύομαι, which piece is the personal ending?",
+                "options": [
+                  "λυ",
+                  "ο",
+                  "μαι"
+                ],
+                "answer": 2,
+                "why": "μαι is the personal ending; with it the form means “I am being loosed”."
+              }
+            },
+            {
+              "id": "s1-mp-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: πιστεύεται",
+              "body": [
+                "πιστεύεται — “he/she/it is being believed”"
+              ],
+              "formId": "pisteuo.pres.mp.3sg"
+            },
+            {
+              "id": "s1-mp-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.pres.mp.3sg",
+              "guided": {
+                "prompt": "In πιστεύεται, which piece is the personal ending?",
+                "options": [
+                  "πιστευ",
+                  "ε",
+                  "ται"
+                ],
+                "answer": 2,
+                "why": "ται is the personal ending; with it the form means “he/she/it is being believed”."
+              }
+            },
+            {
+              "id": "s1-mp-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "λύεται on its own: middle or passive?",
+                "options": [
+                  "It must be passive",
+                  "It must be middle",
+                  "Either: the form is shared and context decides"
+                ],
+                "answer": 2,
+                "why": "Present middle and passive are spelled alike. Never guess from the form alone."
+              }
+            }
+          ],
+          "practice": {
+            "items": 8,
+            "requiredConceptIds": [
+              "pat:pres.mp:sg"
+            ],
+            "focusParadigms": [
+              "pres.mp"
+            ]
+          }
+        },
+        {
+          "id": "s1-mp-2",
+          "position": 11,
+          "kind": "lesson",
+          "title": "-μεθα, -σθε, -νται",
+          "summary": "The plural middle/passive endings, and telling active from middle/passive at a glance.",
+          "teachesConceptIds": [
+            "pat:pres.mp:pl"
+          ],
+          "steps": [
+            {
+              "id": "s1-mp-2:concept:pat:pres.mp:pl",
+              "kind": "explain",
+              "title": "Present middle/passive endings — plural",
+              "body": [
+                "Plural: λυ- + ο + μεθα → λυόμεθα, “we are being loosed”; λυ- + ε + σθε → λύεσθε, “you (all) are being loosed”; λυ- + ο + νται → λύονται, “they are being loosed”.",
+                "A quick test for middle/passive: look for -μαι, -ται, -μεθα, -σθε or -νται at the end of the word.",
+                "Plural endings: -ομεθα (we), -εσθε (you (pl.)), -ονται (they)."
+              ],
+              "conceptId": "pat:pres.mp:pl"
+            },
+            {
+              "id": "s1-mp-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λυόμεθα",
+              "body": [
+                "λυόμεθα — “we are being loosed”"
+              ],
+              "formId": "lyo.pres.mp.1pl"
+            },
+            {
+              "id": "s1-mp-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.pres.mp.1pl",
+              "guided": {
+                "prompt": "In λυόμεθα, which piece is the personal ending?",
+                "options": [
+                  "λυ",
+                  "ο",
+                  "μεθα"
+                ],
+                "answer": 2,
+                "why": "μεθα is the personal ending; with it the form means “we are being loosed”."
+              }
+            },
+            {
+              "id": "s1-mp-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀγαπῶμαι",
+              "body": [
+                "ἀγαπῶμαι — “I am being loved”"
+              ],
+              "formId": "agapao.pres.mp.1sg"
+            },
+            {
+              "id": "s1-mp-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "agapao.pres.mp.1sg",
+              "guided": {
+                "prompt": "In ἀγαπῶμαι, which piece is the personal ending?",
+                "options": [
+                  "ἀγαπα",
+                  "ο",
+                  "μαι"
+                ],
+                "answer": 2,
+                "why": "μαι is the personal ending; with it the form means “I am being loved”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "pat:pres.mp:pl"
+            ],
+            "focusParadigms": [
+              "pres.mp"
+            ]
+          }
+        },
+        {
+          "id": "s1-mp-3",
+          "position": 12,
+          "kind": "capstone",
+          "title": "Reading the present middle/passive in the New Testament",
+          "summary": "Active and middle/passive side by side, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 10,
+            "focusParadigms": [
+              "pres.mp",
+              "pres.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s1-mp-1",
+                "tokenId": "n45010010003"
+              },
+              {
+                "passageId": "cap-s1-mp-2",
+                "tokenId": "n47012015016"
+              },
+              {
+                "passageId": "cap-s1-mp-3",
+                "tokenId": "n46005001002"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-challenge",
+      "title": "Section challenge",
+      "voice": "challenge",
+      "lessons": [
+        {
+          "id": "s1-challenge",
+          "position": 13,
+          "kind": "challenge",
+          "title": "Present indicative challenge",
+          "summary": "Every verb, voice and person from this section, mixed. Pass it to open the imperfect.",
+          "steps": null,
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "pres.act",
+              "pres.mp"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s1-act-2",
+                "tokenId": "n55002013005"
+              },
+              {
+                "passageId": "cap-s1-mp-1",
+                "tokenId": "n45010010003"
+              },
+              {
+                "passageId": "cap-s1-act-3",
+                "tokenId": "n45006008006"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

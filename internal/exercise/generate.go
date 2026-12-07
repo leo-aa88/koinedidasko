@@ -1,0 +1,819 @@
+package exercise
+
+import (
+	"fmt"
+	"math/rand"
+	"sort"
+	"strings"
+
+	"github.com/leo-aa88/koinedidasko/internal/content"
+	"github.com/leo-aa88/koinedidasko/internal/greek"
+)
+
+// Request asks for one item. Exactly one of FormID, LexemeID or
+// (PassageID, TokenID) identifies the subject, depending on Kind.
+type Request struct {
+	Kind      string
+	FormID    string
+	LexemeID  string
+	PassageID string
+	TokenID   string
+	// Variant selects a sub-type: lexical "g2e"/"e2g"; grammar "pn"/"tense"/"voice".
+	Variant string
+}
+
+// Generate builds one item, or reports false when the scope cannot support
+// a fair item of that kind (too few safe distractors, an ambiguous feature,
+// an irregular form that does not split…). Callers then choose another kind;
+// nothing is ever padded with filler options.
+func (e *Engine) Generate(req Request, sc Scope, rng *rand.Rand) (*Item, bool) {
+	return e.View(sc).Generate(req, rng)
+}
+
+// Generate builds one item within this view; see Engine.Generate.
+func (v *View) Generate(req Request, rng *rand.Rand) (*Item, bool) {
+	g := &gen{View: v, rng: rng}
+	e, sc := v.e, v.sc
+	var it *Item
+	switch req.Kind {
+	case KindLexical:
+		it = g.lexical(e.B.Lexeme(req.LexemeID), req.Variant)
+	case KindNTParse:
+		it = g.ntParse(e.B.Passage(req.PassageID), req.TokenID)
+	default:
+		f := e.B.Form(req.FormID)
+		if f == nil || !sc.Eligible(f) {
+			return nil, false
+		}
+		switch req.Kind {
+		case KindG2E:
+			it = g.g2e(f)
+		case KindE2G:
+			it = g.e2g(f)
+		case KindEnding:
+			it = g.ending(f)
+		case KindGrammar:
+			it = g.grammar(f, req.Variant)
+		case KindDecompose:
+			it = g.decompose(f)
+		case KindStem:
+			it = g.stem(f)
+		case KindAssemble:
+			it = g.assemble(f)
+		case KindTransform:
+			it = g.transform(f)
+		case KindConjugate:
+			it = g.conjugate(f)
+		case KindParse:
+			it = g.parse(f)
+		}
+	}
+	if it == nil {
+		return nil, false
+	}
+	it.Prompt.Kind = it.Kind
+	return it, true
+}
+
+// ---- lexical ---------------------------------------------------------------
+
+func (g *gen) lexical(lx *content.Lexeme, variant string) *Item {
+	if lx == nil || !g.sc.Lexemes[lx.ID] {
+		return nil
+	}
+	own := map[string]bool{}
+	for _, gl := range lx.Glosses {
+		own[gl] = true
+	}
+	// Other verbs: introduced ones first, then the rest of the course (an
+	// English gloss needs no Greek knowledge to rule out).
+	var known, rest []*content.Lexeme
+	for i := range g.e.B.Lexemes {
+		o := &g.e.B.Lexemes[i]
+		if o.ID == lx.ID || own[o.Glosses[0]] {
+			continue
+		}
+		if g.sc.Lexemes[o.ID] {
+			known = append(known, o)
+		} else {
+			rest = append(rest, o)
+		}
+	}
+	g.rng.Shuffle(len(known), func(i, j int) { known[i], known[j] = known[j], known[i] })
+	g.rng.Shuffle(len(rest), func(i, j int) { rest[i], rest[j] = rest[j], rest[i] })
+	it := &Item{Kind: KindLexical, Mode: ModeRecognition, LexemeID: lx.ID, Evidence: []Evidence{{Target: TargetLex(lx.ID)}},
+		Answer:   Answer{Diagnostics: map[string]string{}},
+		Feedback: Feedback{Correct: lx.Lemma + " — " + strings.Join(lx.Glosses, ", "), Explanation: fmt.Sprintf("%s means “%s”.", lx.Lemma, strings.Join(lx.Glosses, ", "))}}
+	correct := Option{ID: g.id()}
+	var opts []Option
+	if variant == "e2g" {
+		if len(known) < 3 {
+			return nil // headwords of untaught verbs are never shown as options
+		}
+		it.Key = "lexical:e2g:" + lx.ID
+		it.Prompt = Prompt{Instruction: "Which Greek verb has this meaning?", English: lx.Glosses[0]}
+		correct.Text, correct.Lang = lx.Lemma, "grc"
+		for _, o := range known[:3] {
+			op := Option{ID: g.id(), Text: o.Lemma, Lang: "grc"}
+			it.Answer.Diagnostics[op.ID] = fmt.Sprintf("%s means “%s”.", o.Lemma, o.Glosses[0])
+			opts = append(opts, op)
+		}
+		it.Hint = "Its first-person form means “" + lx.FirstPerson + "”."
+	} else {
+		pool := append(known, rest...)
+		if len(pool) < 3 {
+			return nil
+		}
+		it.Key = "lexical:g2e:" + lx.ID
+		it.Prompt = Prompt{Instruction: "What does this verb mean?", Greek: lx.Lemma}
+		correct.Text = lx.Glosses[0]
+		seen := map[string]bool{}
+		for _, o := range pool {
+			if seen[o.Glosses[0]] || len(opts) == 3 {
+				continue
+			}
+			seen[o.Glosses[0]] = true
+			op := Option{ID: g.id(), Text: o.Glosses[0]}
+			it.Answer.Diagnostics[op.ID] = fmt.Sprintf("“%s” is %s.", o.Glosses[0], o.Lemma)
+			opts = append(opts, op)
+		}
+		if len(opts) < 3 {
+			return nil
+		}
+		if p := g.e.B.Passage(lx.Intro.PassageID); p != nil {
+			it.Hint = "You met it in " + p.Reference + ": " + p.Text()
+		}
+	}
+	it.Prompt.Options = append(opts, correct)
+	g.shuffle(it.Prompt.Options)
+	it.Answer.Options = []string{correct.ID}
+	return it
+}
+
+// ---- translation -----------------------------------------------------------
+
+// englishOf returns every English gloss that is correct for the spelling of
+// f: glosses of every eligible form spelled like it.
+func (g *gen) homographs(f *content.Form) []*content.Form {
+	var out []*content.Form
+	for _, h := range g.e.B.Homographs(f.Surface) {
+		if sameSpelling(f, h) {
+			out = append(out, h)
+		}
+	}
+	return out
+}
+
+func (g *gen) g2e(f *content.Form) *Item {
+	valid := map[string]bool{}
+	for _, h := range g.homographs(f) {
+		for _, en := range h.English {
+			valid[en] = true
+		}
+	}
+	correct := Option{ID: g.id(), Text: f.English[0]}
+	it := &Item{Kind: KindG2E, Key: "g2e:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
+		Prompt:   Prompt{Instruction: "What does this form mean?", Greek: f.Surface},
+		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}},
+		Evidence: []Evidence{{Target: TargetLex(f.LexemeID)}, {Target: TargetCell(f)}},
+		Feedback: Feedback{Correct: f.English[0], Explanation: explain(f), FormID: f.ID},
+		Hint:     hintPieces(f)}
+	opts := []Option{correct}
+	used := map[string]bool{f.English[0]: true}
+	for _, d := range g.neighbours(f) {
+		if len(opts) == 4 {
+			break
+		}
+		en := d.English[0]
+		if valid[en] || used[en] {
+			continue
+		}
+		used[en] = true
+		op := Option{ID: g.id(), Text: en}
+		it.Answer.Diagnostics[op.ID] = fmt.Sprintf("“%s” would be %s (%s).", en, d.Surface, Describe(d))
+		opts = append(opts, op)
+	}
+	if len(opts) < 4 {
+		return nil
+	}
+	g.shuffle(opts)
+	it.Prompt.Options = opts
+	return it
+}
+
+func (g *gen) e2g(f *content.Form) *Item {
+	correct := Option{ID: g.id(), Text: f.Surface, Lang: "grc"}
+	lx := g.lexeme(f)
+	it := &Item{Kind: KindE2G, Key: "e2g:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
+		Prompt:   Prompt{Instruction: "Which Greek form says this?", English: f.English[0], Cue: lx.Lemma + " · " + aspectCue[f.Features.Tense]},
+		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}},
+		Evidence: []Evidence{{Target: TargetCell(f)}},
+		Feedback: Feedback{Correct: f.Surface, Explanation: explain(f), FormID: f.ID},
+		Hint:     fmt.Sprintf("You need the %s of the %s: %s.", content.PersonNumberNames[f.Features.PN()], content.TenseNames[f.Features.Tense]+" "+content.VoiceNames[f.Features.Voice], kindsLine(f))}
+	opts := []Option{correct}
+	shown := []*content.Form{f}
+next:
+	for _, d := range g.neighbours(f) {
+		if len(opts) == 4 {
+			break
+		}
+		// A spelling that can also carry the prompted meaning (in any of its
+		// readings) would be an equally right answer; a form with the same
+		// letters as one already shown would differ by accent alone.
+		if g.means(d, f.English[0]) {
+			continue
+		}
+		for _, s := range shown {
+			if sameSpelling(s, d) {
+				continue next
+			}
+		}
+		shown = append(shown, d)
+		op := Option{ID: g.id(), Text: d.Surface, Lang: "grc"}
+		it.Answer.Diagnostics[op.ID] = contrast(f, d)
+		opts = append(opts, op)
+	}
+	if len(opts) < 4 {
+		return nil
+	}
+	g.shuffle(opts)
+	it.Prompt.Options = opts
+	return it
+}
+
+// means reports whether the spelling of d, in any of its readings, has the
+// given English meaning.
+func (g *gen) means(d *content.Form, english string) bool {
+	for _, h := range g.homographs(d) {
+		for _, en := range h.English {
+			if en == english {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func hintPieces(f *content.Form) string {
+	if f.Decomposition.WholeForm {
+		return "This is an irregular form, learned as a whole word rather than built from pieces."
+	}
+	return "Pieces: " + blocksLine(f) + "."
+}
+
+// ---- endings, grammar, pieces ----------------------------------------------
+
+func endingOf(f *content.Form) string {
+	var sb strings.Builder
+	for _, b := range f.Decomposition.Blocks {
+		if b.Kind == content.BlockVowel || b.Kind == content.BlockEnding {
+			sb.WriteString(b.Text)
+		}
+	}
+	return sb.String()
+}
+
+func (g *gen) paradigm(f *content.Form) []*content.Form {
+	var out []*content.Form
+	for _, o := range g.e.B.FormsOf(f.LexemeID) {
+		if o.ParadigmID == f.ParadigmID && g.sc.Eligible(o) {
+			out = append(out, o)
+		}
+	}
+	return out
+}
+
+func (g *gen) ending(f *content.Form) *Item {
+	if f.Decomposition.WholeForm || endingOf(f) == "" || endingOf(f) == "–" {
+		return nil
+	}
+	lx := g.lexeme(f)
+	correct := Option{ID: g.id(), Text: "-" + endingOf(f), Lang: "grc"}
+	it := &Item{Kind: KindEnding, Key: "ending:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
+		Prompt: Prompt{Instruction: "Which ending builds this form?", English: f.English[0],
+			Cue: lx.Lemma + " · " + content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[f.Features.Voice]},
+		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}},
+		Evidence: []Evidence{{Target: TargetCell(f)}},
+		Feedback: Feedback{Correct: "-" + endingOf(f) + " → " + f.Surface, Explanation: explain(f), FormID: f.ID},
+		Hint:     "It is the ending for “" + subjectOf(f) + "”."}
+	opts := []Option{correct}
+	seen := map[string]bool{endingOf(f): true}
+	sisters := g.paradigm(f)
+	g.rng.Shuffle(len(sisters), func(i, j int) { sisters[i], sisters[j] = sisters[j], sisters[i] })
+	for _, d := range sisters {
+		en := endingOf(d)
+		if len(opts) == 4 || seen[en] || en == "" || en == "–" || sameSpelling(f, d) {
+			continue
+		}
+		seen[en] = true
+		op := Option{ID: g.id(), Text: "-" + en, Lang: "grc"}
+		it.Answer.Diagnostics[op.ID] = fmt.Sprintf("-%s is the %s ending: %s, “%s”.", en, content.PersonNumberNames[d.Features.PN()], d.Surface, d.English[0])
+		opts = append(opts, op)
+	}
+	if len(opts) < 4 {
+		return nil
+	}
+	g.shuffle(opts)
+	it.Prompt.Options = opts
+	return it
+}
+
+func subjectOf(f *content.Form) string {
+	return map[string]string{"1sg": "I", "2sg": "you (one person)", "3sg": "he, she or it", "1pl": "we", "2pl": "you (several people)", "3pl": "they"}[f.Features.PN()]
+}
+
+func (g *gen) voices(tense string) []string {
+	seen := map[string]bool{}
+	for _, f := range g.eligible {
+		if f.Features.Tense == tense {
+			seen[f.Features.Voice] = true
+		}
+	}
+	var out []string
+	for _, v := range []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive, content.VoiceMP} {
+		if seen[v] {
+			out = append(out, v)
+		}
+	}
+	return out
+}
+
+func (g *gen) grammar(f *content.Form, variant string) *Item {
+	it := &Item{Kind: KindGrammar, Key: "grammar:" + variant + ":" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
+		Prompt:   Prompt{Greek: f.Surface},
+		Answer:   Answer{Diagnostics: map[string]string{}},
+		Feedback: Feedback{Explanation: explain(f), FormID: f.ID}, Hint: hintPieces(f)}
+	// A feature may be asked only when every analysis of this spelling,
+	// taught or not, agrees on it.
+	valid := map[string]bool{}
+	for _, h := range g.homographs(f) {
+		switch variant {
+		case "pn":
+			valid[h.Features.PN()] = true
+		case "tense":
+			valid[h.Features.Tense] = true
+		case "voice":
+			valid[h.Features.Voice] = true
+		}
+	}
+	if len(valid) != 1 {
+		return nil
+	}
+	var values []string
+	var name func(string) string
+	var own string
+	switch variant {
+	case "pn":
+		it.Prompt.Instruction = "Who is the subject of this form?"
+		values, own = append([]string{}, content.PersonNumbers...), f.Features.PN()
+		name = func(v string) string { return content.PersonNumberNames[v] }
+		it.Evidence = []Evidence{{Target: TargetCell(f)}}
+	case "tense":
+		it.Prompt.Instruction = "Which tense is this form?"
+		values, own = g.tenses, f.Features.Tense
+		name = func(v string) string { return content.TenseNames[v] }
+		it.Evidence = []Evidence{{Target: TargetTense(f.Features.Tense)}}
+	case "voice":
+		it.Prompt.Instruction = "Which voice is this form?"
+		values, own = g.voices(f.Features.Tense), f.Features.Voice
+		name = func(v string) string { return content.VoiceNames[v] }
+		it.Evidence = []Evidence{{Target: TargetVoice(f.Features.Voice)}}
+	default:
+		return nil
+	}
+	if len(values) < 2 {
+		return nil
+	}
+	var others []string
+	for _, v := range values {
+		if v != own {
+			others = append(others, v)
+		}
+	}
+	g.rng.Shuffle(len(others), func(i, j int) { others[i], others[j] = others[j], others[i] })
+	if len(others) > 3 {
+		others = others[:3]
+	}
+	correct := Option{ID: g.id(), Text: name(own)}
+	opts := []Option{correct}
+	for _, v := range others {
+		op := Option{ID: g.id(), Text: name(v)}
+		it.Answer.Diagnostics[op.ID] = fmt.Sprintf("%s is %s, not %s.", f.Surface, name(own), name(v))
+		opts = append(opts, op)
+	}
+	// Keep grammatical labels in their natural order rather than shuffled.
+	rank := map[string]int{}
+	for i, v := range values {
+		rank[name(v)] = i
+	}
+	sort.SliceStable(opts, func(i, j int) bool { return rank[opts[i].Text] < rank[opts[j].Text] })
+	it.Prompt.Options = opts
+	it.Answer.Options = []string{correct.ID}
+	it.Feedback.Correct = name(own)
+	return it
+}
+
+func (g *gen) decompose(f *content.Form) *Item {
+	d := f.Decomposition
+	if d.WholeForm || len(d.Blocks) < 2 {
+		return nil
+	}
+	pick := g.rng.Intn(len(d.Blocks))
+	target := d.Blocks[pick]
+	if target.Text == "–" {
+		return nil
+	}
+	it := &Item{Kind: KindDecompose, Key: fmt.Sprintf("decompose:%s:%d", f.ID, pick), Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
+		Prompt:   Prompt{Instruction: "What is the highlighted piece of this form?", Greek: f.Surface},
+		Answer:   Answer{Diagnostics: map[string]string{}},
+		Feedback: Feedback{Correct: target.Text + " is the " + target.Label, Explanation: explain(f) + " " + f.Surface + " = " + blocksLine(f) + ".", FormID: f.ID},
+		Hint:     "Count the pieces from the left: this is piece " + fmt.Sprint(pick+1) + " of " + fmt.Sprint(len(d.Blocks)) + "."}
+	for i, b := range d.Blocks {
+		it.Prompt.Blocks = append(it.Prompt.Blocks, PromptBlock{Text: b.Text, Highlight: i == pick})
+	}
+	switch target.Kind {
+	case content.BlockAugment, content.BlockReduplication, content.BlockTense:
+		it.Evidence = []Evidence{{Target: TargetTense(f.Features.Tense)}}
+	case content.BlockVowel, content.BlockEnding:
+		it.Evidence = []Evidence{{Target: TargetCell(f)}}
+	default:
+		it.Evidence = []Evidence{{Target: TargetLex(f.LexemeID)}}
+	}
+	// Options: the generic kind labels; those present in the form first.
+	labelOf := func(kind string) string { return content.BlockLabels[kind] }
+	correctLabel := labelOf(target.Kind)
+	var others []string
+	seen := map[string]bool{correctLabel: true}
+	for _, b := range d.Blocks {
+		if l := labelOf(b.Kind); !seen[l] {
+			seen[l] = true
+			others = append(others, l)
+		}
+	}
+	for _, k := range []string{content.BlockStem, content.BlockEnding, content.BlockVowel, content.BlockTense, content.BlockAugment, content.BlockReduplication} {
+		if l := labelOf(k); !seen[l] {
+			seen[l] = true
+			others = append(others, l)
+		}
+	}
+	correct := Option{ID: g.id(), Text: correctLabel}
+	opts := []Option{correct}
+	for _, l := range others[:3] {
+		op := Option{ID: g.id(), Text: l}
+		it.Answer.Diagnostics[op.ID] = fmt.Sprintf("In %s, %s is the %s.", f.Surface, target.Text, correctLabel)
+		opts = append(opts, op)
+	}
+	g.shuffle(opts)
+	it.Prompt.Options = opts
+	it.Answer.Options = []string{correct.ID}
+	return it
+}
+
+func stemOf(f *content.Form) string {
+	for _, b := range f.Decomposition.Blocks {
+		if b.Kind == content.BlockStem {
+			return b.Text
+		}
+	}
+	return ""
+}
+
+func (g *gen) stem(f *content.Form) *Item {
+	st := stemOf(f)
+	if f.Decomposition.WholeForm || st == "" {
+		return nil
+	}
+	correct := Option{ID: g.id(), Text: st + "-", Lang: "grc"}
+	it := &Item{Kind: KindStem, Key: "stem:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
+		Prompt:   Prompt{Instruction: "Which stem is this form built on?", Greek: f.Surface},
+		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}},
+		Evidence: []Evidence{{Target: TargetLex(f.LexemeID)}},
+		Feedback: Feedback{Correct: st + "- (" + g.lexeme(f).Lemma + ")", Explanation: explain(f) + " " + f.Surface + " = " + blocksLine(f) + ".", FormID: f.ID},
+		Hint:     "Take away the " + strings.ReplaceAll(kindsLine(f), "stem + ", "") + "."}
+	for _, ev := range g.ruleTargets(f) {
+		if strings.HasPrefix(ev.Target, "stem:") {
+			it.Evidence = append(it.Evidence, ev)
+		}
+	}
+	opts := []Option{correct}
+	seen := map[string]bool{greek.LetterKey(st): true}
+	pool := append([]*content.Form{}, g.eligible...)
+	g.rng.Shuffle(len(pool), func(i, j int) { pool[i], pool[j] = pool[j], pool[i] })
+	// Prefer other tense stems of the same verb, then stems of other verbs.
+	sort.SliceStable(pool, func(i, j int) bool { return (pool[i].LexemeID == f.LexemeID) && (pool[j].LexemeID != f.LexemeID) })
+	for _, d := range pool {
+		ds := stemOf(d)
+		if len(opts) == 4 || ds == "" || seen[greek.LetterKey(ds)] {
+			continue
+		}
+		seen[greek.LetterKey(ds)] = true
+		op := Option{ID: g.id(), Text: ds + "-", Lang: "grc"}
+		it.Answer.Diagnostics[op.ID] = fmt.Sprintf("%s- is the stem of %s (%s, %s).", ds, d.Surface, g.e.B.Lexeme(d.LexemeID).Lemma, content.TenseNames[d.Features.Tense])
+		opts = append(opts, op)
+	}
+	if len(opts) < 4 {
+		return nil
+	}
+	g.shuffle(opts)
+	it.Prompt.Options = opts
+	return it
+}
+
+func (g *gen) assemble(f *content.Form) *Item {
+	d := f.Decomposition
+	if d.WholeForm || len(d.Blocks) < 2 {
+		return nil
+	}
+	lx := g.lexeme(f)
+	it := &Item{Kind: KindAssemble, Key: "assemble:" + f.ID, Mode: ModeProduction, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
+		Prompt: Prompt{Instruction: "Build the form from its pieces, in order.", English: f.English[0],
+			Cue: lx.Lemma + " · " + content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[f.Features.Voice] + " · " + aspectCue[f.Features.Tense]},
+		Answer:   Answer{Diagnostics: map[string]string{}},
+		Evidence: append([]Evidence{{Target: TargetCell(f)}}, g.ruleTargets(f)...),
+		Feedback: Feedback{Correct: blocksLine(f) + " → " + f.Surface, Explanation: explain(f), FormID: f.ID},
+		Hint:     "Order: " + kindsLine(f) + "."}
+	type key struct{ kind, text string }
+	seen := map[key]bool{}
+	var tray []Option
+	for _, b := range d.Blocks {
+		if b.Text == "–" {
+			continue // "no ending" is not a brick to place
+		}
+		op := Option{ID: g.id(), Text: b.Text, Lang: "grc", Label: b.Label}
+		seen[key{b.Kind, b.Text}] = true
+		it.Answer.Sequence = append(it.Answer.Sequence, op.ID)
+		tray = append(tray, op)
+	}
+	if len(it.Answer.Sequence) < 2 {
+		return nil
+	}
+	// Distractor bricks from the nearest real forms of the same verb.
+	for _, n := range g.neighbours(f) {
+		if n.LexemeID != f.LexemeID || n.Decomposition.WholeForm {
+			continue
+		}
+		for _, b := range n.Decomposition.Blocks {
+			if len(tray) >= len(it.Answer.Sequence)+4 || seen[key{b.Kind, b.Text}] || b.Text == "–" {
+				continue
+			}
+			seen[key{b.Kind, b.Text}] = true
+			op := Option{ID: g.id(), Text: b.Text, Lang: "grc", Label: b.Label}
+			it.Answer.Diagnostics[op.ID] = fmt.Sprintf("%s (%s) belongs to %s, %s.", b.Text, b.Label, n.Surface, Describe(n))
+			tray = append(tray, op)
+		}
+	}
+	if len(tray) < len(it.Answer.Sequence)+2 {
+		return nil
+	}
+	g.shuffle(tray)
+	it.Prompt.Pieces = tray
+	return it
+}
+
+func (g *gen) transform(f *content.Form) *Item {
+	// Find targets that differ from f in exactly one feature.
+	var targets []*content.Form
+	for _, c := range g.neighbours(f) {
+		if c.LexemeID == f.LexemeID && distance(f, c) == 1 && !sameSpelling(f, c) {
+			targets = append(targets, c)
+		}
+	}
+	if len(targets) == 0 {
+		return nil
+	}
+	t := targets[g.rng.Intn(len(targets))]
+	var change string
+	switch {
+	case t.Features.Number != f.Features.Number:
+		change = "Keep everything else and make it " + t.Features.Number + "."
+	case t.Features.Person != f.Features.Person:
+		change = "Keep everything else and make it " + map[int]string{1: "1st", 2: "2nd", 3: "3rd"}[t.Features.Person] + " person."
+	case t.Features.Tense != f.Features.Tense:
+		change = "Keep everything else and put it in the " + content.TenseNames[t.Features.Tense] + "."
+	default:
+		change = "Keep everything else and make it " + content.VoiceNames[t.Features.Voice] + "."
+	}
+	correct := Option{ID: g.id(), Text: t.Surface, Lang: "grc"}
+	it := &Item{Kind: KindTransform, Key: "transform:" + f.ID + ">" + t.ID, Mode: ModeRecognition, FormID: t.ID, LexemeID: t.LexemeID, ConceptIDs: t.ConceptIDs,
+		Prompt:   Prompt{Instruction: change, Greek: f.Surface, Cue: Describe(f) + " · “" + f.English[0] + "”"},
+		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}},
+		Evidence: append([]Evidence{{Target: TargetCell(t)}}, g.ruleTargets(t)...),
+		Feedback: Feedback{Correct: f.Surface + " → " + t.Surface, Explanation: explain(t), FormID: t.ID},
+		Hint:     "The answer is " + Describe(t) + "."}
+	opts := []Option{correct}
+	shown := []*content.Form{t, f}
+next:
+	for _, d := range g.neighbours(t) {
+		if len(opts) == 4 {
+			break
+		}
+		if d.LexemeID != t.LexemeID {
+			continue
+		}
+		for _, s := range shown {
+			if sameSpelling(s, d) {
+				continue next
+			}
+		}
+		shown = append(shown, d)
+		op := Option{ID: g.id(), Text: d.Surface, Lang: "grc"}
+		it.Answer.Diagnostics[op.ID] = contrast(t, d)
+		opts = append(opts, op)
+	}
+	if len(opts) < 4 {
+		return nil
+	}
+	g.shuffle(opts)
+	it.Prompt.Options = opts
+	return it
+}
+
+func (g *gen) conjugate(f *content.Form) *Item {
+	lx := g.lexeme(f)
+	if greek.LetterKey(f.Surface) == greek.LetterKey(lx.Lemma) {
+		return nil // the cue shows the dictionary form; typing it back tests nothing
+	}
+	it := &Item{Kind: KindConjugate, Key: "conjugate:" + f.ID, Mode: ModeProduction, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
+		Prompt: Prompt{Instruction: "Type this form in Greek.", English: f.English[0],
+			Cue: lx.Lemma + " · " + Describe(f), TypedInput: true, MaxLength: 40},
+		Answer:   Answer{Texts: f.Spellings(), Other: map[string]string{}},
+		Evidence: append([]Evidence{{Target: TargetCell(f)}, {Target: TargetLex(f.LexemeID)}}, g.ruleTargets(f)...),
+		Feedback: Feedback{Correct: f.Citation, Explanation: explain(f), FormID: f.ID},
+		Hint:     "Order: " + kindsLine(f) + "."}
+	if f.Decomposition.WholeForm {
+		it.Hint = "This is an irregular form learned as a whole word."
+	}
+	for _, o := range g.e.B.FormsOf(f.LexemeID) {
+		if o.ID == f.ID || sameSpelling(o, f) {
+			continue
+		}
+		for _, sp := range o.Spellings() {
+			it.Answer.Other[greek.AccentKey(sp)] = fmt.Sprintf("%s is %s: “%s”.", sp, Describe(o), o.English[0])
+		}
+	}
+	return it
+}
+
+// ---- parsing ---------------------------------------------------------------
+
+var personNames = map[string]string{"1": "1st", "2": "2nd", "3": "3rd"}
+
+func (g *gen) parseFields(correctLexeme string) ([]Field, map[string]map[string]string) {
+	ids := map[string]map[string]string{"lemma": {}, "tense": {}, "voice": {}, "person": {}, "number": {}}
+	mk := func(field, value, text, lang string) Option {
+		o := Option{ID: g.id(), Text: text, Lang: lang}
+		ids[field][value] = o.ID
+		return o
+	}
+	// Lemma: the right verb plus up to five other introduced verbs.
+	var lex []*content.Lexeme
+	for i := range g.e.B.Lexemes {
+		if l := &g.e.B.Lexemes[i]; g.sc.Lexemes[l.ID] && l.ID != correctLexeme {
+			lex = append(lex, l)
+		}
+	}
+	g.rng.Shuffle(len(lex), func(i, j int) { lex[i], lex[j] = lex[j], lex[i] })
+	if len(lex) > 5 {
+		lex = lex[:5]
+	}
+	lex = append(lex, g.e.B.Lexeme(correctLexeme))
+	sort.Slice(lex, func(i, j int) bool { return lex[i].Section*100+lex[i].Order < lex[j].Section*100+lex[j].Order })
+	lemma := Field{Name: "lemma", Label: "Verb"}
+	for _, l := range lex {
+		lemma.Options = append(lemma.Options, mk("lemma", l.ID, l.Lemma, "grc"))
+	}
+	tense := Field{Name: "tense", Label: "Tense"}
+	for _, t := range g.tenses {
+		tense.Options = append(tense.Options, mk("tense", t, content.TenseNames[t], ""))
+	}
+	voice := Field{Name: "voice", Label: "Voice"}
+	seen := map[string]bool{}
+	for _, f := range g.eligible {
+		seen[f.Features.Voice] = true
+	}
+	for _, v := range []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive, content.VoiceMP} {
+		if seen[v] || v == content.VoiceActive {
+			voice.Options = append(voice.Options, mk("voice", v, content.VoiceNames[v], ""))
+		}
+	}
+	person := Field{Name: "person", Label: "Person"}
+	for _, p := range []string{"1", "2", "3"} {
+		person.Options = append(person.Options, mk("person", p, personNames[p], ""))
+	}
+	number := Field{Name: "number", Label: "Number"}
+	for _, n := range []string{"singular", "plural"} {
+		number.Options = append(number.Options, mk("number", n, n, ""))
+	}
+	return []Field{lemma, tense, voice, person, number}, ids
+}
+
+// analyses turns grammatical readings into accepted field→option-id maps.
+// A reading is dropped if any of its values is not on offer.
+func analyses(ids map[string]map[string]string, readings [][5]string) []map[string]string {
+	var out []map[string]string
+	seen := map[string]bool{}
+	for _, r := range readings {
+		a := map[string]string{}
+		ok := true
+		for i, field := range []string{"lemma", "tense", "voice", "person", "number"} {
+			id, has := ids[field][r[i]]
+			ok = ok && has
+			a[field] = id
+		}
+		k := strings.Join(r[:], "|")
+		if ok && !seen[k] {
+			seen[k] = true
+			out = append(out, a)
+		}
+	}
+	return out
+}
+
+func readingsOf(f *content.Form) [][5]string {
+	p := fmt.Sprint(f.Features.Person)
+	base := [5]string{f.LexemeID, f.Features.Tense, f.Features.Voice, p, f.Features.Number}
+	out := [][5]string{base}
+	if f.Features.Voice == content.VoiceMP {
+		// Shared morphology: the shared label and both readings are right.
+		for _, v := range []string{content.VoiceMiddle, content.VoicePassive} {
+			r := base
+			r[2] = v
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
+func parseEvidence(f *content.Form) []Evidence {
+	return []Evidence{
+		{Target: TargetLex(f.LexemeID), Field: "lemma"},
+		{Target: TargetTense(f.Features.Tense), Field: "tense"},
+		{Target: TargetVoice(f.Features.Voice), Field: "voice"},
+		{Target: TargetCell(f), Field: "pn"},
+	}
+}
+
+func (g *gen) parse(f *content.Form) *Item {
+	fields, ids := g.parseFields(f.LexemeID)
+	var readings [][5]string
+	for _, h := range g.e.B.Homographs(f.Surface) {
+		// Only spellings with the same accents are the same word.
+		same := false
+		for _, sp := range h.Spellings() {
+			same = same || greek.AccentKey(sp) == greek.AccentKey(f.Surface)
+		}
+		if same {
+			readings = append(readings, readingsOf(h)...)
+		}
+	}
+	it := &Item{Kind: KindParse, Key: "parse:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
+		Prompt:   Prompt{Instruction: "Parse this form.", Greek: f.Surface, Fields: fields, Mood: content.MoodIndicative},
+		Answer:   Answer{Analyses: analyses(ids, readings)},
+		Evidence: parseEvidence(f),
+		Feedback: Feedback{Correct: g.lexeme(f).Lemma + " — " + Describe(f) + " indicative", Explanation: explain(f), FormID: f.ID},
+		Hint:     hintPieces(f)}
+	if len(it.Answer.Analyses) == 0 {
+		return nil
+	}
+	return it
+}
+
+func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
+	if p == nil {
+		return nil
+	}
+	tok := p.Token(tokenID)
+	if tok == nil || tok.FormID == "" || tok.Analysis == nil {
+		return nil
+	}
+	f := g.e.B.Form(tok.FormID)
+	if f == nil || !g.sc.Eligible(f) {
+		return nil
+	}
+	fields, ids := g.parseFields(f.LexemeID)
+	// The contextual analysis of this exact token, plus the morphological
+	// label of the form and, for shared forms, both readings.
+	a := tok.Analysis
+	readings := readingsOf(f)
+	readings = append(readings, [5]string{f.LexemeID, a.Tense, a.Voice, fmt.Sprint(a.Person), a.Number})
+	view := &PromptPassage{Reference: p.Reference, IsExcerpt: p.IsExcerpt, Credits: p.Credits}
+	for _, t := range p.Tokens {
+		view.Tokens = append(view.Tokens, PromptToken{Surface: t.Surface, After: content.DisplayAfter(t.After), Target: t.ID == tokenID, Gloss: t.Gloss})
+	}
+	ctx := fmt.Sprintf(" In this verse the corpus analyses it as %s.", content.VoiceNames[a.Voice])
+	if f.Features.Voice != content.VoiceMP {
+		ctx = ""
+	}
+	it := &Item{Kind: KindNTParse, Key: "nt_parse:" + p.ID + ":" + tokenID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID,
+		PassageID: p.ID, TokenID: tokenID, ConceptIDs: f.ConceptIDs,
+		Prompt:   Prompt{Instruction: "Parse the highlighted word as it is used in this passage.", Fields: fields, Mood: content.MoodIndicative, Passage: view},
+		Answer:   Answer{Analyses: analyses(ids, readings)},
+		Evidence: parseEvidence(f),
+		Feedback: Feedback{Correct: g.lexeme(f).Lemma + " — " + Describe(f) + " indicative", Explanation: explain(f) + ctx, FormID: f.ID,
+			Translation: p.Translation, Note: p.TranslationNote},
+		Hint: hintPieces(f)}
+	if len(it.Answer.Analyses) == 0 {
+		return nil
+	}
+	return it
+}

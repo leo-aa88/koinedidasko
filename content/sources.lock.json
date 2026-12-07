@@ -1,0 +1,483 @@
+{
+  "mappingVersion": 1,
+  "sources": [
+    {
+      "id": "macula-greek-sblgnt",
+      "name": "MACULA Greek Linguistic Datasets — SBLGNT word-level TSV",
+      "edition": "SBL Greek New Testament (SBLGNT) v1.2 text, including John 7:53–8:11 (pericope adulterae), as distributed in MACULA Greek",
+      "repository": "https://github.com/Clear-Bible/macula-greek",
+      "revision": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+      "revisionDate": "2026-07-07",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseEvidence": "MACULA Greek LICENSE.md at the pinned revision (CC BY 4.0, © 2022-2024 Biblica, Inc.); it names the SBLGNT text from LogosBible/SBLGNT commit 736fdc7 (2023-07-10). The LogosBible/SBLGNT README states the SBLGNT is CC BY 4.0, © 2010 Society of Biblical Literature and Logos Bible Software. Checked 2026-12-07.",
+      "attribution": "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0). Greek text: SBL Greek New Testament, © 2010 Society of Biblical Literature and Logos Bible Software (CC BY 4.0).",
+      "inclusionPolicy": "All 27 books and every token of the TSV are read, including the pericope adulterae (John 7:53–8:11), because it is part of the pinned edition. A lemma count is the number of tokens whose `lemma` column equals the mapped lemma, in every mood and inflection.",
+      "fieldsUsed": "xml:id, ref, class, text, after, lemma, strong, person, number, tense, voice, mood. The gloss, english, mandarin, domain, ln, frame, role, referent and subjref columns are never read or redistributed.",
+      "modifications": "Text and lemma are normalized to Unicode NFC (105 tokens in John 8 are not NFC upstream). No other change.",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "41b49a2387b628a7bc772ddfae3a8af9dd8f4d4470b27b6132f6da6c73e4a557",
+          "bytes": 3573,
+          "role": "license"
+        },
+        {
+          "path": "SBLGNT/tsv/macula-greek-SBLGNT.tsv",
+          "sha256": "7f71504fdee8659bdd9f85342e4103d645864c2851b8205915bb298f0c004cc5",
+          "bytes": 20843282,
+          "role": "counted"
+        }
+      ]
+    },
+    {
+      "id": "lxx-morph-rahlfs1935",
+      "name": "OpenScriptorium lxx-morph — word-level morphology of the Rahlfs Septuagint",
+      "edition": "Rahlfs, Septuaginta (1935), diplomatic transcription derived from the Eliran Wong public-domain digital edition, with lxx-morph lemma and morphology",
+      "repository": "https://github.com/OpenScriptorium/lxx-morph",
+      "revision": "c91f6b1e8fb3ba37df701e6ae31f675ace71a2b2",
+      "revisionDate": "2026-08-21",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseEvidence": "LICENSE-DATA at the pinned revision: the morphology data under db/seeds/lxx_morph/ is CC BY 4.0. README: the Rahlfs LXX (1935) is in the public domain. Checked 2026-12-07.",
+      "attribution": "lxx-morph, OpenScriptorium, https://github.com/OpenScriptorium/lxx-morph (data CC BY 4.0). Text: A. Rahlfs, Septuaginta (1935), public domain.",
+      "inclusionPolicy": "One text per book, so every verse is counted once: the final per-book <book>.json files with role `counted` (53 files). Parallel recensions and the Odes are role `excluded-variant` with a reason each; their tokens are reported separately and never added. A lemma count is the number of tokens with pos `verb` or `participle` whose `lemma` equals a mapped lemma. Morphology in this dataset is produced by Morpheus plus automated disambiguation and corrections; counts are edition- and snapshot-specific and are not asserted to be free of tagging errors.",
+      "fieldsUsed": "ref, words[].lemma, words[].pos, words[].confidence. No LXX text is displayed or redistributed by the application.",
+      "modifications": "Lemmas are normalized to Unicode NFC for comparison. No other change.",
+      "files": [
+        {
+          "path": "LICENSE-DATA",
+          "sha256": "516bed36ff27c95435449e137b4341c7c102019fe8e57225d383060f9039c033",
+          "bytes": 1058,
+          "role": "license"
+        },
+        {
+          "path": "README.md",
+          "sha256": "98e9b5f15045f217692da8bb26e03c5f91c9f7b9f1c4151d23f397dc0cd08557",
+          "bytes": 3132,
+          "role": "license"
+        },
+        {
+          "path": "db/seeds/lxx_morph/1-chronicles.json",
+          "sha256": "e77183a6cbc4f3ef63d3207e237ca8b294ad4f94b5983599b1fc3f7ed1039d6a",
+          "bytes": 5843269,
+          "role": "counted",
+          "book": "1-chronicles"
+        },
+        {
+          "path": "db/seeds/lxx_morph/1-esdras.json",
+          "sha256": "24ea81425f755d853120d0edea9bcd3717e25a91ddb174fdab0c8fc9f3efcb3e",
+          "bytes": 3034921,
+          "role": "counted",
+          "book": "1-esdras"
+        },
+        {
+          "path": "db/seeds/lxx_morph/1-kings.json",
+          "sha256": "dd0a7d3a64a6915c750dd99b506ee028bf8146a4a4d2f17ee5c3ce14fc092d7b",
+          "bytes": 7418191,
+          "role": "counted",
+          "book": "1-kings"
+        },
+        {
+          "path": "db/seeds/lxx_morph/1-maccabees.json",
+          "sha256": "a89c5af1c74838aad604a39bc970330822c209c3311ce8613402ca6ca1da3fcb",
+          "bytes": 6113417,
+          "role": "counted",
+          "book": "1-maccabees"
+        },
+        {
+          "path": "db/seeds/lxx_morph/1-samuel.json",
+          "sha256": "8bd1346509aaa9804a92a7ebc3c0f2812cb4fb35e61f2d41c14b482e95fd70c5",
+          "bytes": 7147024,
+          "role": "counted",
+          "book": "1-samuel"
+        },
+        {
+          "path": "db/seeds/lxx_morph/2-chronicles.json",
+          "sha256": "b3b52dcd2b60c9881155891a4b309cda85ad5199e980d71f7a78966b87f714de",
+          "bytes": 7147568,
+          "role": "counted",
+          "book": "2-chronicles"
+        },
+        {
+          "path": "db/seeds/lxx_morph/2-esdras.json",
+          "sha256": "24177f83c16734702e6f6648887282f56188beff6da1253445fd05fe6f86a55c",
+          "bytes": 4443176,
+          "role": "counted",
+          "book": "2-esdras"
+        },
+        {
+          "path": "db/seeds/lxx_morph/2-kings.json",
+          "sha256": "cdaefb4ae43086630fff9acc31c15e29162a906f901c4abe508c30e10f2d8d19",
+          "bytes": 6722628,
+          "role": "counted",
+          "book": "2-kings"
+        },
+        {
+          "path": "db/seeds/lxx_morph/2-maccabees.json",
+          "sha256": "516c92310f1c42fb534df956e609c21218f2ae13f419b044041c4bd358ce37c7",
+          "bytes": 3942103,
+          "role": "counted",
+          "book": "2-maccabees"
+        },
+        {
+          "path": "db/seeds/lxx_morph/2-samuel.json",
+          "sha256": "680b221e16b413d0de812444cd427c5ed353961606941d60ff188d1de739a884",
+          "bytes": 6337627,
+          "role": "counted",
+          "book": "2-samuel"
+        },
+        {
+          "path": "db/seeds/lxx_morph/3-maccabees.json",
+          "sha256": "57d1e547412f58b55bcca291cd50bb944f312dee69ad68a14c15b3f7e577dbb4",
+          "bytes": 1692065,
+          "role": "counted",
+          "book": "3-maccabees"
+        },
+        {
+          "path": "db/seeds/lxx_morph/4-maccabees.json",
+          "sha256": "690ff255a00eb3cef5dbceac3c1a26180c828b0ddd2453267490bcea11484322",
+          "bytes": 2611096,
+          "role": "counted",
+          "book": "4-maccabees"
+        },
+        {
+          "path": "db/seeds/lxx_morph/amos.json",
+          "sha256": "2ab673cf0da4e9f6cac8189ee52c2c02c067135121d26825867cbec65060baf1",
+          "bytes": 1129794,
+          "role": "counted",
+          "book": "amos"
+        },
+        {
+          "path": "db/seeds/lxx_morph/baruch.json",
+          "sha256": "79815eead7e72b7aeba13da4ca5eec3d0c60ac9da40c04f7b667cdc8d0da4f44",
+          "bytes": 855824,
+          "role": "counted",
+          "book": "baruch"
+        },
+        {
+          "path": "db/seeds/lxx_morph/bel-and-the-dragon.json",
+          "sha256": "c6aa2dbab7d876bf17eef5c195244f5952bf4f6c775d40db892bbcd9a2fd8d5e",
+          "bytes": 299653,
+          "role": "counted",
+          "book": "bel-and-the-dragon"
+        },
+        {
+          "path": "db/seeds/lxx_morph/bel-and-the-dragon-theodotion.json",
+          "sha256": "a7a32901b57b1e5d351cc1c28a8533ad5503bc1bce9d5fe1c48091b67ad79fbb",
+          "bytes": 291482,
+          "role": "excluded-variant",
+          "book": "bel-and-the-dragon-theodotion",
+          "reason": "Parallel Theodotion recension of Bel and the Dragon; the Old Greek text is counted"
+        },
+        {
+          "path": "db/seeds/lxx_morph/daniel.json",
+          "sha256": "e85f7d3b8dcb23800a48584141fab751eaf98087bbd73e97a651f7d202f73634",
+          "bytes": 3567218,
+          "role": "counted",
+          "book": "daniel"
+        },
+        {
+          "path": "db/seeds/lxx_morph/daniel-theodotion.json",
+          "sha256": "d762228b344c90b862038bc6da3c22e1a600453f083dcaeda9afe34c47f7c844",
+          "bytes": 3489237,
+          "role": "excluded-variant",
+          "book": "daniel-theodotion",
+          "reason": "Parallel Theodotion recension of Daniel; the Old Greek text (daniel) is counted"
+        },
+        {
+          "path": "db/seeds/lxx_morph/deuteronomy.json",
+          "sha256": "4f3f3251a5182071d3482753ba9c7208d527705dee418846499134cd19aa46dc",
+          "bytes": 8438331,
+          "role": "counted",
+          "book": "deuteronomy"
+        },
+        {
+          "path": "db/seeds/lxx_morph/ecclesiastes.json",
+          "sha256": "0ec029295874df2ef0d6b6742abf8cb62dc045136187eed19a73e6d9a3a1da24",
+          "bytes": 1620031,
+          "role": "counted",
+          "book": "ecclesiastes"
+        },
+        {
+          "path": "db/seeds/lxx_morph/esther-greek.json",
+          "sha256": "debe93c2db86a880f4753398bcf55693dc27393b8d0a6ef41930aef78e359071",
+          "bytes": 1948678,
+          "role": "counted",
+          "book": "esther-greek"
+        },
+        {
+          "path": "db/seeds/lxx_morph/exodus.json",
+          "sha256": "c5a775d14720b26c70dfcdb72c3c473ac21c33894714ebd85d03f132ebf45267",
+          "bytes": 8659594,
+          "role": "counted",
+          "book": "exodus"
+        },
+        {
+          "path": "db/seeds/lxx_morph/ezekiel.json",
+          "sha256": "06f1b82b9c95fc5c2c1735c928cdb44299fea2f8d9b9fc68eda0e14118920a1f",
+          "bytes": 9841961,
+          "role": "counted",
+          "book": "ezekiel"
+        },
+        {
+          "path": "db/seeds/lxx_morph/genesis.json",
+          "sha256": "5fe6e515f018585edb59bd3aa0a9a81f22cd6a87a4d10d02723423ea9329f93c",
+          "bytes": 11429953,
+          "role": "counted",
+          "book": "genesis"
+        },
+        {
+          "path": "db/seeds/lxx_morph/habakkuk.json",
+          "sha256": "b9152de8edb5bd52f16d6b4c307c034f57fa92540a5b80bd43c3a779740827de",
+          "bytes": 390045,
+          "role": "counted",
+          "book": "habakkuk"
+        },
+        {
+          "path": "db/seeds/lxx_morph/haggai.json",
+          "sha256": "3af627ccbb5fb24410d28a6d056706b4503a6bf763329e734aaaf91d5ddc0f6c",
+          "bytes": 335739,
+          "role": "counted",
+          "book": "haggai"
+        },
+        {
+          "path": "db/seeds/lxx_morph/hosea.json",
+          "sha256": "763cc20b7e5ed28e5fa9df6ef7d75e2fa3a0b569e8a72b1239ba07faa55eec00",
+          "bytes": 1411721,
+          "role": "counted",
+          "book": "hosea"
+        },
+        {
+          "path": "db/seeds/lxx_morph/isaiah.json",
+          "sha256": "c60980806a91bfde385004f5bbc030268f95803503527224ba760330390bed56",
+          "bytes": 9688582,
+          "role": "counted",
+          "book": "isaiah"
+        },
+        {
+          "path": "db/seeds/lxx_morph/jeremiah-lxx.json",
+          "sha256": "a4a26e8cc396d3c810872cf6d0f0705de215a8580e1faea6232402c0009086e1",
+          "bytes": 10321880,
+          "role": "counted",
+          "book": "jeremiah-lxx"
+        },
+        {
+          "path": "db/seeds/lxx_morph/job-lxx.json",
+          "sha256": "f58e3906448a5e892da5d8b6dcc01a732284c68985d926e2d1517e6eea61e837",
+          "bytes": 4814284,
+          "role": "counted",
+          "book": "job-lxx"
+        },
+        {
+          "path": "db/seeds/lxx_morph/joel.json",
+          "sha256": "4b58a84db9cb7fd55cb86dfa59ee156353f99f2f8f4204f9f56651bd3a478951",
+          "bytes": 561697,
+          "role": "counted",
+          "book": "joel"
+        },
+        {
+          "path": "db/seeds/lxx_morph/jonah.json",
+          "sha256": "39418f1e1eba39407ce3b57e6d93c6e3262ec3429d5159d2e6b622fdaa4351e0",
+          "bytes": 382971,
+          "role": "counted",
+          "book": "jonah"
+        },
+        {
+          "path": "db/seeds/lxx_morph/joshua.json",
+          "sha256": "e557c47fff22f12cfe3fc88ca06f19d4cf0058e29119700360a104d4c97cafe4",
+          "bytes": 401541,
+          "role": "excluded-variant",
+          "book": "joshua",
+          "reason": "Rahlfs' parallel A-text of Joshua 15:21-62; 18:22-19:45 only (96 verses); the same passages are already counted in the full B text (joshua-vaticanus-b)"
+        },
+        {
+          "path": "db/seeds/lxx_morph/joshua-vaticanus-b.json",
+          "sha256": "aa44e36f355bddb8a0eae163e7e7b9ad6180a5af689da1773c46510a4c5255bf",
+          "bytes": 5496214,
+          "role": "counted",
+          "book": "joshua-vaticanus-b"
+        },
+        {
+          "path": "db/seeds/lxx_morph/judges.json",
+          "sha256": "837ced839fb303041a19a1132d9ea80de2a297f6db3b41ea9d8643d59db41dbc",
+          "bytes": 5830428,
+          "role": "counted",
+          "book": "judges"
+        },
+        {
+          "path": "db/seeds/lxx_morph/judges-vaticanus-b.json",
+          "sha256": "0a45def6df9ef3648d882b52de3adc8a08fab1f45ddbfb149d7871e3c278ebfa",
+          "bytes": 5698755,
+          "role": "excluded-variant",
+          "book": "judges-vaticanus-b",
+          "reason": "Parallel B recension of Judges; the A text (judges) is counted so each verse is counted once"
+        },
+        {
+          "path": "db/seeds/lxx_morph/judith.json",
+          "sha256": "5287aa38c8d1f69f21dccf7ac09c1b729cdda5a950130e495216b696d715d9fd",
+          "bytes": 3051801,
+          "role": "counted",
+          "book": "judith"
+        },
+        {
+          "path": "db/seeds/lxx_morph/lamentations.json",
+          "sha256": "246d5e7108b349d8a6bb77b950db2537bce1e5b4f47e1b6e3c6e93149eecffae",
+          "bytes": 801659,
+          "role": "counted",
+          "book": "lamentations"
+        },
+        {
+          "path": "db/seeds/lxx_morph/letter-of-jeremiah.json",
+          "sha256": "b6ad7058973e5f6e86fcaf69a7e85d82107a4663bb680f7c516544d92fda66fc",
+          "bytes": 422461,
+          "role": "counted",
+          "book": "letter-of-jeremiah"
+        },
+        {
+          "path": "db/seeds/lxx_morph/leviticus.json",
+          "sha256": "1d8804b122df867eede51dee6086b1f4d36b7f43b0b11b77a6bffa6d3753a57c",
+          "bytes": 6762634,
+          "role": "counted",
+          "book": "leviticus"
+        },
+        {
+          "path": "db/seeds/lxx_morph/malachi.json",
+          "sha256": "0077c77b19e9636a58cd07ae168c9032d7773403627ee169b712da962e7b1eb8",
+          "bytes": 504320,
+          "role": "counted",
+          "book": "malachi"
+        },
+        {
+          "path": "db/seeds/lxx_morph/micah.json",
+          "sha256": "16867e697de12111501605376392a1e719443e01ca9442be1df92cab4455c263",
+          "bytes": 839185,
+          "role": "counted",
+          "book": "micah"
+        },
+        {
+          "path": "db/seeds/lxx_morph/nahum.json",
+          "sha256": "c7f807601d0e3f96324a2d3722d87d18abae71bd877ef5c1ef70cb002f64d817",
+          "bytes": 335462,
+          "role": "counted",
+          "book": "nahum"
+        },
+        {
+          "path": "db/seeds/lxx_morph/numbers.json",
+          "sha256": "4c9ad08ef76e632ca6a6e90e7ad81d162831a856489d5febf672ac705c30e2a9",
+          "bytes": 8812875,
+          "role": "counted",
+          "book": "numbers"
+        },
+        {
+          "path": "db/seeds/lxx_morph/obadiah.json",
+          "sha256": "18b0b99642017122009ab3ae27c60c01e1cf7dd30b81ba165b19af4e7042363c",
+          "bytes": 169138,
+          "role": "counted",
+          "book": "obadiah"
+        },
+        {
+          "path": "db/seeds/lxx_morph/odes.json",
+          "sha256": "15e94df9faed3d8e0ca0863e3958df92fffa8b6443642160bfeb19a93f03c55e",
+          "bytes": 1395894,
+          "role": "excluded-variant",
+          "book": "odes",
+          "reason": "Odes re-print canticles already counted in their source books (and New Testament canticles from Luke); excluding them avoids double counting. Side effect: the Prayer of Manasseh (Ode 12) is not counted"
+        },
+        {
+          "path": "db/seeds/lxx_morph/proverbs.json",
+          "sha256": "7791907ce0c410bdb99502db909bd417d3dc26261b4959aa1f6f02033d8e5de5",
+          "bytes": 4027874,
+          "role": "counted",
+          "book": "proverbs"
+        },
+        {
+          "path": "db/seeds/lxx_morph/psalms-lxx.json",
+          "sha256": "a34b87a5fbe2857fb453c3bd1bcd2cb0408bb2522b409b6e44d678356ee08103",
+          "bytes": 12535016,
+          "role": "counted",
+          "book": "psalms-lxx"
+        },
+        {
+          "path": "db/seeds/lxx_morph/psalms-of-solomon.json",
+          "sha256": "380d7eecb9c4f7e380f6662cdd6f4fa40e37fac99d51a60c03539853af40cd2d",
+          "bytes": 1622116,
+          "role": "counted",
+          "book": "psalms-of-solomon"
+        },
+        {
+          "path": "db/seeds/lxx_morph/ruth.json",
+          "sha256": "12a6e181fca2a04b6f073974af676a9c6a32f144062541d370d20af6c3d6e249",
+          "bytes": 706642,
+          "role": "counted",
+          "book": "ruth"
+        },
+        {
+          "path": "db/seeds/lxx_morph/sirach.json",
+          "sha256": "638ba7116a5b83a3b4ab33a61bf49234187788c876d2b1d0c0ecced7e6c38671",
+          "bytes": 6744974,
+          "role": "counted",
+          "book": "sirach"
+        },
+        {
+          "path": "db/seeds/lxx_morph/song-of-solomon.json",
+          "sha256": "8efc4e63e397f3fe5fb72780c760ab6934bfafafea0c61799e26abe90ecf955e",
+          "bytes": 729380,
+          "role": "counted",
+          "book": "song-of-solomon"
+        },
+        {
+          "path": "db/seeds/lxx_morph/susanna.json",
+          "sha256": "e037b57448b4c4d93cfaa1c42c74b657998fd4068692904e68b17fe2d31a4cc7",
+          "bytes": 265692,
+          "role": "counted",
+          "book": "susanna"
+        },
+        {
+          "path": "db/seeds/lxx_morph/susanna-theodotion.json",
+          "sha256": "8b9ea448e3b747184a7233591f6a596d8b4ba228f9c26acf63d58e62a8914bfc",
+          "bytes": 378594,
+          "role": "excluded-variant",
+          "book": "susanna-theodotion",
+          "reason": "Parallel Theodotion recension of Susanna; the Old Greek text (susanna) is counted"
+        },
+        {
+          "path": "db/seeds/lxx_morph/tobit.json",
+          "sha256": "a9db93bc059087940c9a81060a4df706583548841b44b9c0e74f7cfe6dcf4f6e",
+          "bytes": 1833383,
+          "role": "counted",
+          "book": "tobit"
+        },
+        {
+          "path": "db/seeds/lxx_morph/tobit-sinaiticus.json",
+          "sha256": "df2b80518a9a8438b50296e401517244c7711b8dc53ca2003f98ee162f5139b2",
+          "bytes": 2420755,
+          "role": "excluded-variant",
+          "book": "tobit-sinaiticus",
+          "reason": "Parallel S (long) recension of Tobit; the BA text (tobit) is counted"
+        },
+        {
+          "path": "db/seeds/lxx_morph/wisdom.json",
+          "sha256": "7f9d3b980434866bfa6fcf4cb6e2cd772e7956e88da7002efaa0e84378a494fa",
+          "bytes": 2478751,
+          "role": "counted",
+          "book": "wisdom"
+        },
+        {
+          "path": "db/seeds/lxx_morph/zechariah.json",
+          "sha256": "9075dbcffbcbe5f2ad0f03a51e428a5804b4d49eeeea11aec470c1b1bcc0dc34",
+          "bytes": 1793810,
+          "role": "counted",
+          "book": "zechariah"
+        },
+        {
+          "path": "db/seeds/lxx_morph/zephaniah.json",
+          "sha256": "56c9b5d8f351e938b4568e13acb2993fbaff1319852d8648af1ee66e870a216b",
+          "bytes": 434616,
+          "role": "counted",
+          "book": "zephaniah"
+        }
+      ]
+    }
+  ]
+}

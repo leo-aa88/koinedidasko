@@ -1,0 +1,773 @@
+/*
+ * The LEGO bricks. Each kind of piece has a colour, its own border style
+ * and a patterned band along the base, and always carries its text label:
+ * colour is never the only cue.
+ */
+.brick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem 0;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.6rem 0 0;
+  list-style: none;
+}
+
+.brick-row__item {
+  display: flex;
+}
+
+.brick {
+  --brick: var(--c-slate);
+  --brick-bg: var(--c-slate-tint);
+  --brick-band: linear-gradient(transparent, transparent);
+  --brick-band-size: 100% 0.5rem;
+  --brick-band-repeat: no-repeat;
+  --brick-border: solid;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 3.4rem;
+  max-width: 100%;
+  font-family: var(--font-ui);
+}
+
+.brick__body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.6rem;
+  margin-right: -2px;
+  padding: 0.2rem 0.85rem 0.7rem;
+  border: 2px var(--brick-border) var(--brick);
+  border-radius: 7px;
+  background-color: var(--brick-bg);
+  background-image: var(--brick-band);
+  background-size: var(--brick-band-size);
+  background-position: left bottom;
+  background-repeat: var(--brick-band-repeat);
+  color: var(--c-ink);
+  font-size: 1.75rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.brick__body .greek {
+  font-size: 1em;
+  line-height: inherit;
+}
+
+/* Two studs on top of every brick. */
+.brick__body::before,
+.brick__body::after {
+  content: "";
+  position: absolute;
+  top: -0.5rem;
+  width: 24%;
+  max-width: 1.5rem;
+  height: 0.45rem;
+  border-radius: 3px 3px 0 0;
+  background: var(--brick);
+}
+
+.brick__body::before {
+  left: 16%;
+}
+
+.brick__body::after {
+  right: 16%;
+}
+
+.brick__label {
+  margin-top: 0.3rem;
+  padding: 0 0.2rem;
+  color: var(--c-ink);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.brick--stem {
+  --brick: var(--c-aegean);
+  --brick-bg: var(--c-aegean-tint);
+  --brick-band: linear-gradient(var(--c-aegean), var(--c-aegean));
+}
+
+.brick--ending {
+  --brick: var(--c-terracotta);
+  --brick-bg: var(--c-terracotta-tint);
+  --brick-band: repeating-linear-gradient(45deg, var(--c-terracotta) 0 3px, transparent 3px 8px);
+}
+
+.brick--vowel {
+  --brick: var(--c-gold);
+  --brick-bg: var(--c-gold-tint);
+  --brick-band: radial-gradient(circle at center, var(--c-gold) 0 2px, transparent 2.5px);
+  --brick-band-size: 0.5rem 0.5rem;
+  --brick-band-repeat: repeat-x;
+  --brick-border: dashed;
+}
+
+.brick--tense {
+  --brick: var(--c-olive);
+  --brick-bg: var(--c-olive-tint);
+  --brick-band: repeating-linear-gradient(90deg, var(--c-olive) 0 3px, transparent 3px 8px);
+}
+
+.brick--augment {
+  --brick: var(--c-plum);
+  --brick-bg: var(--c-plum-tint);
+  --brick-band: repeating-linear-gradient(-45deg, var(--c-plum) 0 3px, transparent 3px 8px);
+  --brick-border: dashed;
+}
+
+.brick--reduplication {
+  --brick: var(--c-teal);
+  --brick-bg: var(--c-teal-tint);
+  --brick-band: repeating-linear-gradient(0deg, var(--c-teal) 0 2px, transparent 2px 4px);
+}
+
+.brick--preverb {
+  --brick: var(--c-slate);
+  --brick-bg: var(--c-slate-tint);
+  --brick-band: repeating-linear-gradient(45deg, var(--c-slate) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, var(--c-slate) 0 2px, transparent 2px 6px);
+  --brick-border: dotted;
+}
+
+.brick--whole {
+  --brick: var(--c-aegean-deep);
+  --brick-bg: var(--c-paper);
+  --brick-border: double;
+}
+
+.brick--whole .brick__body {
+  border-width: 5px;
+  padding-bottom: 0.3rem;
+}
+
+.brick--plain {
+  --brick: var(--c-slate);
+  --brick-bg: var(--c-paper);
+}
+
+.brick--plain .brick__body {
+  padding-bottom: 0.3rem;
+}
+
+/* The piece a question is asking about: raised, thick outline, and labelled. */
+.brick--emphasis .brick__body {
+  z-index: 1;
+  border-width: 4px;
+  border-color: var(--c-terracotta);
+  background-color: var(--c-terracotta-tint);
+  box-shadow: 0 0 0 3px var(--c-paper), 0 0 0 5px var(--c-terracotta);
+  font-weight: 700;
+}
+
+.brick--emphasis .brick__body::before,
+.brick--emphasis .brick__body::after {
+  background: var(--c-terracotta);
+}
+
+.brick--emphasis .brick__label {
+  margin-top: 0.55rem;
+  color: var(--c-terracotta-deep);
+  font-weight: 700;
+}
+
+.brick--emphasis .brick__label::before {
+  content: "▲ ";
+  font-size: 0.7em;
+}
+
+.brick-row--question {
+  justify-content: center;
+}
+
+/* Worked example ---------------------------------------------------------- */
+
+.worked {
+  margin: 0.5rem 0 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-paper);
+}
+
+.worked__whole-note,
+.worked__note {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--c-line-strong);
+  background: var(--c-marble);
+}
+
+.worked__assembly-title {
+  margin: 0.75rem 0 0.4rem;
+  font-weight: 700;
+  color: var(--c-aegean-deep);
+}
+
+.worked__steps {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.worked__step {
+  position: relative;
+  margin: 0 0 0.6rem;
+  padding: 0.55rem 0.7rem 0.55rem 2.7rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-small);
+  background: var(--c-marble);
+  counter-increment: step;
+}
+
+.worked__step::before {
+  content: counter(step);
+  position: absolute;
+  left: 0.6rem;
+  top: 0.65rem;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--c-aegean);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.worked__change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.worked__io .greek {
+  font-size: 1em;
+}
+
+.worked__io--out {
+  font-weight: 700;
+  border-bottom: 3px solid var(--c-terracotta);
+}
+
+.worked__arrow {
+  color: var(--c-ink-soft);
+}
+
+.worked__explanation {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.worked__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.worked__result {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border: 2px solid var(--c-aegean);
+  border-radius: var(--radius);
+  background: var(--c-aegean-tint);
+  text-align: center;
+}
+
+.worked__result p {
+  margin: 0;
+}
+
+.worked__result-label {
+  color: var(--c-ink-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.worked__surface {
+  font-size: 2.3rem;
+  line-height: 1.4;
+  color: var(--c-aegean-deep);
+}
+
+.worked__surface .greek {
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.worked__english {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.worked__description,
+.worked__citation {
+  color: var(--c-ink-soft);
+  font-size: 0.925rem;
+}
+
+.worked__attestation {
+  margin: 0.5rem 0 0;
+}
+
+.worked__attestation .tag {
+  white-space: normal;
+  border-radius: var(--radius-small);
+}
+
+/* Passage ----------------------------------------------------------------- */
+
+.passage {
+  margin: 0.75rem 0 1rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--c-line);
+  border-left: 5px solid var(--c-aegean);
+  border-radius: var(--radius-small);
+  background: var(--c-paper);
+}
+
+.passage__ref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: var(--c-aegean-deep);
+}
+
+.passage__text {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  line-height: 1.75;
+}
+
+.passage__text--glossed {
+  line-height: 1.5;
+}
+
+.passage__text--glossed .token {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: top;
+  margin-bottom: 0.4rem;
+}
+
+.token__gloss {
+  display: block;
+  max-width: 9rem;
+  color: var(--c-ink-soft);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.token__target {
+  padding: 0 0.2em;
+  border: 2px solid var(--c-terracotta);
+  border-radius: 6px;
+  background: var(--c-gold-tint);
+  color: var(--c-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--c-terracotta);
+  text-underline-offset: 0.22em;
+}
+
+.passage__credits {
+  margin: 0.5rem 0 0;
+  color: var(--c-ink-soft);
+  font-size: 0.8rem;
+}
+
+.translation {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-small);
+  background: var(--c-marble);
+}
+
+.translation p {
+  margin: 0;
+}
+
+.translation__label {
+  color: var(--c-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.translation__text {
+  font-size: 1.05rem;
+}
+
+.translation__note {
+  margin-top: 0.3rem !important;
+  color: var(--c-ink-soft);
+  font-size: 0.9rem;
+}
+
+/* Lexical card ------------------------------------------------------------ */
+
+.lexeme__head {
+  margin-bottom: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--c-line);
+  border-top: 5px solid var(--c-aegean);
+  border-radius: var(--radius);
+  background: var(--c-paper);
+  text-align: center;
+}
+
+.lexeme__head p {
+  margin-bottom: 0.3rem;
+}
+
+.lexeme__lemma {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-greek);
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.lexeme__glosses {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.lexeme__class {
+  color: var(--c-ink-soft);
+  font-size: 0.925rem;
+}
+
+.lexeme__note {
+  margin-top: 0.5rem;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.lexeme__section {
+  margin-top: 1.25rem;
+}
+
+.lexeme__subhead {
+  margin-top: 0;
+}
+
+.lexeme__count-note {
+  color: var(--c-ink-soft);
+  font-size: 0.9rem;
+}
+
+.counts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+}
+
+@media (min-width: 560px) {
+  .counts {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.count {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-paper);
+}
+
+.count__label {
+  color: var(--c-ink-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.count__value {
+  margin: 0;
+}
+
+.count__number {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--c-aegean-deep);
+}
+
+.count__unit {
+  color: var(--c-ink-soft);
+  font-size: 0.9rem;
+}
+
+.count__source {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+}
+
+.count__source summary,
+.feedback__worked summary,
+.mini-feedback summary {
+  padding: 0.55rem 0;
+  color: var(--c-aegean);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.count__source p {
+  margin: 0.3rem 0 0;
+}
+
+.parts {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parts__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-small);
+  background: var(--c-paper);
+}
+
+.parts__kind {
+  flex: 0 0 9.5rem;
+  max-width: 100%;
+  color: var(--c-ink-soft);
+  font-size: 0.875rem;
+}
+
+.parts__surface {
+  font-size: 1.4rem;
+}
+
+/* On-screen Greek keyboard ------------------------------------------------ */
+
+.gk {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius);
+  background: var(--c-sand);
+}
+
+/* On the narrowest phones the keyboard reaches almost edge to edge so that
+   seven keys per row stay at least 40px wide. */
+@media (max-width: 399.98px) {
+  .gk {
+    margin-inline: calc(4px - var(--gutter));
+    padding: 6px 3px;
+  }
+}
+
+.gk__keys {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.gk__keys--marks {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+@media (min-width: 480px) {
+  .gk__keys {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .gk__keys--marks {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 700px) {
+  .gk__keys {
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+  }
+
+  .gk__keys--marks {
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+  }
+}
+
+.gk__key {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--c-line-strong);
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gk__key:hover:not(:disabled) {
+  background: var(--c-aegean-tint);
+}
+
+.gk__key:active:not(:disabled) {
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+}
+
+.gk__key:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.gk__key--mark {
+  background: var(--c-gold-tint);
+  border-style: dashed;
+  border-bottom-style: solid;
+}
+
+.gk__key--wide {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.gk__key--space {
+  grid-column: span 4;
+}
+
+.gk__key--back {
+  grid-column: span 3;
+}
+
+@media (min-width: 480px) {
+  .gk__key--space,
+  .gk__key--back {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 700px) {
+  .gk__key--space,
+  .gk__key--back {
+    grid-column: span 3;
+  }
+}
+
+.gk__help {
+  margin: 0.4rem 0.1rem;
+  color: var(--c-ink);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.typed__help {
+  color: var(--c-ink-soft);
+  font-size: 0.875rem;
+}
+
+/* Tap-to-assemble --------------------------------------------------------- */
+
+.assemble__label {
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 700;
+}
+
+.assemble__built-wrap {
+  padding: 0.25rem 0.6rem 0.6rem;
+  border: 2px dashed var(--c-line-strong);
+  border-radius: var(--radius);
+  background: var(--c-paper);
+  min-height: 8rem;
+}
+
+.assemble__empty {
+  color: var(--c-ink-soft);
+}
+
+.assemble__built,
+.assemble__tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 0.35rem;
+  margin: 0;
+  padding: 0.6rem 0 0;
+  list-style: none;
+}
+
+.assemble__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 6.2rem;
+}
+
+.assemble__slot .brick__body {
+  margin-right: 0;
+}
+
+.assemble__controls {
+  display: flex;
+  gap: 2px;
+}
+
+.brick-btn {
+  display: block;
+  padding: 0.65rem 0.35rem 0.3rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-small);
+  background: transparent;
+  cursor: pointer;
+}
+
+.brick-btn .brick__body {
+  margin-right: 0;
+}
+
+.brick-btn:hover:not(:disabled) {
+  border-color: var(--c-aegean);
+  background: var(--c-aegean-tint);
+}
+
+.brick-btn:disabled {
+  cursor: default;
+}
+
+.brick-btn--used {
+  opacity: 0.35;
+  border: 2px dashed var(--c-line-strong);
+}

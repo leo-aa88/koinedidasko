@@ -1,0 +1,102 @@
+{
+  "policy": "Every review unit (verb card, paradigm, passage, concept, lesson) must be approved by a named, qualified Koine Greek reader before a production release. Passing the automated validator is necessary and not sufficient: it proves internal and corpus consistency, not pedagogical or linguistic adequacy. An entry here is added only by, or on written instruction of, the reviewer named in it.",
+  "units": [],
+  "openQuestions": [
+    {
+      "id": "q-segmentation-convention",
+      "subject": "All regular paradigms",
+      "status": "open",
+      "question": "Confirm the editorial segmentation convention recorded in the manifest (σ/κ as marker with α endings; fused connecting-vowel-plus-ending pieces shown as one block)."
+    },
+    {
+      "id": "q-lyo-pres-mp",
+      "subject": "λύω present middle/passive",
+      "status": "open",
+      "question": "No present middle/passive token of λύω occurs in the SBLGNT; the paradigm is included as a model on the strength of imperfect ἐλύετο. Keep, or replace with an attested verb only?"
+    },
+    {
+      "id": "q-akouo-sigma",
+      "subject": "ἀκούω aorist/future passive",
+      "status": "open",
+      "question": "The step text says ἀκούω “inserts σ before θη” (ἠκούσθην). Confirm this learner-level description is acceptable."
+    },
+    {
+      "id": "q-passive-glosses",
+      "subject": "Shared middle/passive practice glosses",
+      "status": "open",
+      "question": "Practice glosses for shared middle/passive forms use the passive rendering only. Confirm, verb by verb, that no taught verb is misrepresented by this (e.g. πιστεύομαι, “I am believed / entrusted”)."
+    },
+    {
+      "id": "q-lxx-policy",
+      "subject": "LXX counts",
+      "status": "open",
+      "question": "Counts use one text per book (B Joshua, A Judges, BA Tobit, OG Daniel/Susanna/Bel) and exclude the Odes. Confirm this policy and the wording shown to learners."
+    },
+    {
+      "id": "q-unattested-accents",
+      "subject": "All 1,208 unattested regular forms",
+      "question": "The build proves letters and iota subscript of every form from its pieces, and checks attested forms against the corpus including accents. The accent and breathing of forms that do not occur in the New Testament are the author's and are not mechanically verified. Every such form needs to be read by the reviewer.",
+      "status": "open"
+    },
+    {
+      "id": "q-s6-mp-capstones",
+      "subject": "Section 6, pluperfect middle/passive",
+      "question": "Among the sixty verbs the SBLGNT has one pluperfect middle/passive token (ἐβέβλητο, Luke 16:20). The subsection therefore uses perfect middle/passive passages as the parallel capstones for a retry. Accept this design, or change the roster to include a verb with more pluperfect middle/passive attestation?",
+      "status": "open"
+    },
+    {
+      "id": "q-eipamen",
+      "subject": "λέγω aorist 1st and 2nd plural",
+      "question": "εἴπομεν / εἴπαμεν and εἴπετε are not attested in the SBLGNT (only εἴπατε is). εἴπομεν is displayed as the regular form with εἴπαμεν accepted as a typed alternative, and εἴπετε is accepted beside the displayed εἴπατε. Confirm or remove the unattested alternatives.",
+      "status": "open"
+    },
+    {
+      "id": "q-histemi-glosses",
+      "subject": "ἵστημι",
+      "question": "Transitive forms are glossed “make stand” (στήσω, ἔστησα) and intransitive ones “stand” (ἔστην, ἐστάθην, στήσομαι, σταθήσομαι), with ἕστηκα “I stand” and εἱστήκειν “I was standing”. Confirm the split and the wording.",
+      "status": "open"
+    },
+    {
+      "id": "q-practice-glosses",
+      "subject": "English practice glosses",
+      "question": "Several verbs need a single English word for drilling: γεννάω “father” (passive “be born”), ἀφίημι “forgive”, ἀποστέλλω “send out”, δύναμαι aorist “could”, τίθημι “place”, ἄγω “lead”, φέρω “bring”. Confirm each choice does not mislead.",
+      "status": "open"
+    },
+    {
+      "id": "q-krino-luke-19-22",
+      "subject": "κρίνω, Luke 19:22",
+      "question": "The SBLGNT prints κρίνω (present accent) but the MACULA analysis tags the token future. The course teaches κρινῶ as the future and ignores this token. Confirm.",
+      "status": "open"
+    },
+    {
+      "id": "q-pino-rev-18-3",
+      "subject": "πίνω, Revelation 18:3",
+      "question": "MACULA files the SBLGNT reading πέπτωκαν under the lemma πίνω (a known text-critical spot: πέπωκαν / πέπτωκαν). It counts toward the lemma total of πίνω in this edition and is not taught. Confirm the handling and whether the count should carry a note.",
+      "status": "open"
+    },
+    {
+      "id": "q-katabaino-katabibazo",
+      "subject": "καταβαίνω, Matthew 11:23 / Luke 10:15",
+      "question": "MACULA files καταβιβασθήσῃ under καταβαίνω. It counts toward that lemma in this edition and is not taught. Confirm.",
+      "status": "open"
+    },
+    {
+      "id": "q-histemi-john-8-44",
+      "subject": "ἵστημι, John 8:44",
+      "question": "ἔστηκεν (imperfect of στήκω by the SBLGNT breathing) is filed under ἵστημι as an imperfect; ἱστάνομεν (Romans 3:31) as its only present. Neither is taught. Confirm.",
+      "status": "open"
+    },
+    {
+      "id": "q-exerchomai-voice-tag",
+      "subject": "ἐξέρχομαι imperfect",
+      "question": "One of the two ἐξήρχοντο tokens is tagged active and the other middle in MACULA. Both are treated as the one middle/passive form. Confirm.",
+      "status": "open"
+    },
+    {
+      "id": "q-aspect-wording",
+      "subject": "Tense explanations",
+      "question": "Review the learner-level statements about aspect in the six tense explanations (present, imperfect, future, aorist, perfect, pluperfect) and in the practice cues (“past, simply stated”, “completed, with a lasting result” …).",
+      "status": "open"
+    }
+  ]
+}

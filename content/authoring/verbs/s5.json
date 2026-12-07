@@ -1,0 +1,280 @@
+[
+  {
+    "id": "oida",
+    "glosses": ["to know", "to understand"],
+    "firstPerson": "I know",
+    "headwordNote": "οἶδα is a perfect in form with a present meaning: “I know”, not “I have known”. It has no present, imperfect or aorist of its own, so its dictionary form is this perfect.",
+    "morphClass": "perfect with present meaning; defective",
+    "english": {"base": "know", "s": "knows", "past": "knew", "pp": "known", "ing": "knowing", "style": "simple"},
+    "senseNote": "Its pluperfect, ᾔδειν, serves as its ordinary past: “I knew”.",
+    "intro": {"passage": "intro-oida", "worked": "oida.perf.act.1sg"},
+    "paradigms": [
+      {"key": "perf.act", "pattern": "whole.perf.act", "stemConcept": "irr:oida.perf",
+       "note": "οἶδα uses perfect endings without reduplication and without κ, and means “I know”. Learn its six forms whole. Two older forms also occur once each: ἴστε, “you know”, and ἴσασι(ν), “they know”.",
+       "en": ["I know", "you (sg.) know", "he/she/it knows", "we know", "you (pl.) know", "they know"],
+       "forms": "οἶδα οἶδας οἶδε(ν) οἴδαμεν οἴδατε/ἴστε οἴδασι(ν)/ἴσασι(ν)"},
+      {"key": "plup.act", "pattern": "plup2.act", "stem": "ᾐδ", "stemConcept": "irr:oida.plup",
+       "note": "The pluperfect of οἶδα is its simple past: ᾔδειν, “I knew”. The stem is ᾐδ- with the pluperfect endings -ειν, -εις, -ει.",
+       "en": ["I knew", "you (sg.) knew", "he/she/it knew", "we knew", "you (pl.) knew", "they knew"],
+       "forms": "ᾔδειν ᾔδεις ᾔδει ᾔδειμεν ᾔδειτε ᾔδεισαν"}
+    ]
+  },
+  {
+    "id": "histemi",
+    "glosses": ["to stand", "to set (up)", "to make stand"],
+    "firstPerson": "I set (up)",
+    "headwordNote": "A μι-verb. Its present ἵστημι, “I make (something) stand”, does not occur in the New Testament; the forms that mean “stand” are far more common.",
+    "morphClass": "μι-verb, root στη-/στα-; two aorists; perfect ἕστηκα with present meaning",
+    "english": {"base": "stand", "s": "stands", "past": "stood", "pp": "stood", "ing": "standing", "style": "simple"},
+    "senseNote": "Two meanings share one verb. Transitive: “make stand, set up” (ἔστησα, στήσω). Intransitive: “stand” (ἔστην, ἐστάθην, σταθήσομαι), and the perfect ἕστηκα, which means “I stand”.",
+    "intro": {
+      "passage": "intro-histemi", "worked": "histemi.perf.act.1sg",
+      "difference": "The passage shows ἕστηκα, “I stand”, a perfect, not the dictionary form ἵστημι.",
+      "explanation": "No present indicative of ἵστημι itself occurs in the New Testament, so the card shows its commonest first-person form, the perfect ἕστηκα. A perfect with present meaning, it says where someone stands now."
+    },
+    "paradigms": [
+      {"key": "fut.act", "pattern": "fut.act", "stem": "στη", "stemConcept": "stem:histemi.sta",
+       "note": "Outside the present ἵστημι is built on the root στη- (long) or στα- (short). The σ-forms are transitive: στήσω, “I will make stand”; ἔστησα, “I made stand”.",
+       "en": ["I will make stand", "you (sg.) will make stand", "he/she/it will make stand", "we will make stand", "you (pl.) will make stand", "they will make stand"],
+       "forms": "στήσω στήσεις στήσει στήσομεν στήσετε στήσουσι(ν)"},
+      {"key": "fut.mid", "pattern": "fut.mid", "stem": "στη", "stemConcept": "stem:histemi.sta",
+       "note": "The middle and passive futures of ἵστημι are intransitive: στήσομαι and σταθήσομαι both mean “I will stand”.",
+       "forms": "στήσομαι στήσῃ στήσεται στησόμεθα στήσεσθε στήσονται"},
+      {"key": "fut.pas", "pattern": "fut.pas", "stem": "στα", "sense": "active", "stemConcept": "stem:histemi.sta",
+       "note": "The middle and passive futures of ἵστημι are intransitive: στήσομαι and σταθήσομαι both mean “I will stand”.",
+       "forms": "σταθήσομαι σταθήσῃ σταθήσεται σταθησόμεθα σταθήσεσθε σταθήσονται"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "στη", "stemConcept": "stem:histemi.sta",
+       "note": "ἵστημι has two aorists. The first aorist ἔστησα is transitive, “I made stand, set up”. The root aorist ἔστην is intransitive, “I stood”. Their “they” forms are spelled alike: ἔστησαν.",
+       "en": ["I made stand", "you (sg.) made stand", "he/she/it made stand", "we made stand", "you (pl.) made stand", "they made stand"],
+       "forms": "ἔστησα ἔστησας ἔστησε(ν) ἐστήσαμεν ἐστήσατε ἔστησαν"},
+      {"key": "aor.act", "variant": "root", "pattern": "aor.root.act", "aug": "ἐ", "stem": "στη", "stemConcept": "stem:histemi.sta",
+       "note": "ἵστημι has two aorists. The first aorist ἔστησα is transitive, “I made stand, set up”. The root aorist ἔστην is intransitive, “I stood”. Their “they” forms are spelled alike: ἔστησαν.",
+       "forms": "ἔστην ἔστης ἔστη ἔστημεν ἔστητε ἔστησαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "στα", "sense": "active", "stemConcept": "stem:histemi.sta",
+       "note": "The aorist passive ἐστάθην is intransitive like ἔστην: “I stood”.",
+       "forms": "ἐστάθην ἐστάθης ἐστάθη ἐστάθημεν ἐστάθητε ἐστάθησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "ἑ", "stem": "στη", "stemConcept": "stem:histemi.perf",
+       "note": "The perfect ἕστηκα has a present meaning, “I stand” (I have taken my stand). ἑ- with a rough breathing stands for the reduplication.",
+       "en": ["I stand", "you (sg.) stand", "he/she/it stands", "we stand", "you (pl.) stand", "they stand"],
+       "forms": "ἕστηκα ἕστηκας ἕστηκε(ν) ἑστήκαμεν ἑστήκατε ἑστήκασι(ν)"},
+      {"key": "plup.act", "pattern": "plup.act", "aug": "ἐ", "redup": "ἑ", "stem": "στη", "head": "εἱστη", "stemConcept": "stem:histemi.perf",
+       "headNote": "The augment ἐ- and the ἑ- of the perfect join as εἱ-.",
+       "note": "The pluperfect εἱστήκειν is the past of ἕστηκα: “I was standing”.",
+       "en": ["I was standing", "you (sg.) were standing", "he/she/it was standing", "we were standing", "you (pl.) were standing", "they were standing"],
+       "forms": "εἱστήκειν εἱστήκεις εἱστήκει εἱστήκειμεν εἱστήκειτε εἱστήκεισαν"}
+    ]
+  },
+  {
+    "id": "tithemi",
+    "glosses": ["to put", "to place", "to lay (down)"],
+    "firstPerson": "I place",
+    "headwordNote": "A μι-verb like δίδωμι: endings are added straight to the stem in the present.",
+    "morphClass": "μι-verb, root θη-/θε-",
+    "english": {"base": "place", "s": "places", "past": "placed", "pp": "placed", "ing": "placing"},
+    "senseNote": "The middle often means “appoint, establish”: ἔθετο ὁ θεός, “God appointed”.",
+    "intro": {"passage": "intro-tithemi", "worked": "tithemi.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.mi.act", "stem": "τιθη", "stemPl": "τιθε", "forms": "τίθημι τίθης τίθησι(ν) τίθεμεν τίθετε τιθέασι(ν)"},
+      {"key": "impf.act", "pattern": "whole.impf.act", "stemConcept": "stem:tithemi.impf",
+       "note": "The imperfect of τίθημι is irregular, like that of δίδωμι: ἐτίθει, “he was placing”; plural ἐτίθεσαν (also ἐτίθουν).",
+       "forms": "ἐτίθην ἐτίθεις ἐτίθει ἐτίθεμεν ἐτίθετε ἐτίθεσαν/ἐτίθουν"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "θη", "stemFrom": "τιθη", "stemConcept": "stem:tithemi.the",
+       "stemNote": "Outside the present τίθημι drops τι- and uses its root θη- (long) or θε- (short).",
+       "note": "Outside the present τίθημι uses its bare root: θήσω, ἔθηκα (with κ, like ἔδωκα), perfect τέθεικα, passive ἐτέθην.",
+       "forms": "θήσω θήσεις θήσει θήσομεν θήσετε θήσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor.k.act", "aug": "ἐ", "stem": "θη", "stemConcept": "stem:tithemi.the",
+       "note": "Outside the present τίθημι uses its bare root: θήσω, ἔθηκα (with κ, like ἔδωκα), perfect τέθεικα, passive ἐτέθην.",
+       "forms": "ἔθηκα ἔθηκας ἔθηκε(ν) ἐθήκαμεν ἐθήκατε ἔθηκαν"},
+      {"key": "aor.mid", "pattern": "whole.aor.mid", "sense": "middle", "stemConcept": "stem:tithemi.mid",
+       "note": "The aorist middle of τίθημι adds middle endings straight to the short root θε-: ἐθέμην, ἔθου, ἔθετο. It often means “appoint, establish (for oneself)”.",
+       "en": ["I appointed", "you (sg.) appointed", "he/she/it appointed", "we appointed", "you (pl.) appointed", "they appointed"],
+       "forms": "ἐθέμην ἔθου ἔθετο ἐθέμεθα ἔθεσθε ἔθεντο"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "τε", "stemFrom": "θε", "stemConcept": "stem:tithemi.the",
+       "stemNote": "Before the θ of θη the root θε- becomes τε-, because Greek avoids two breathy consonants in a row.",
+       "note": "Outside the present τίθημι uses its bare root: θήσω, ἔθηκα (with κ, like ἔδωκα), perfect τέθεικα, passive ἐτέθην.",
+       "forms": "ἐτέθην ἐτέθης ἐτέθη ἐτέθημεν ἐτέθητε ἐτέθησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "τε", "stem": "θει", "stemConcept": "stem:tithemi.perf",
+       "note": "The perfect of τίθημι uses the stem θει-, reduplicated with τ (the plain partner of θ): τέθεικα, “I have placed”.",
+       "forms": "τέθεικα τέθεικας τέθεικε(ν) τεθείκαμεν τεθείκατε τεθείκασι(ν)"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "τε", "stem": "θει", "stemConcept": "stem:tithemi.perf",
+       "note": "The perfect of τίθημι uses the stem θει-, reduplicated with τ (the plain partner of θ): τέθεικα, “I have placed”.",
+       "forms": "τέθειμαι τέθεισαι τέθειται τεθείμεθα τέθεισθε τέθεινται"}
+    ]
+  },
+  {
+    "id": "pleroo",
+    "glosses": ["to fulfill", "to fill", "to complete"],
+    "firstPerson": "I fulfill",
+    "headwordNote": "Dictionaries list this verb uncontracted, πληρόω. No present indicative of it occurs in the New Testament at all; its imperfect, aorist and perfect do.",
+    "morphClass": "contract verb in -όω",
+    "english": {"base": "fulfill", "s": "fulfills", "past": "fulfilled", "pp": "fulfilled", "ing": "fulfilling"},
+    "intro": {
+      "passage": "intro-pleroo", "worked": "pleroo.perf.mp.3sg",
+      "difference": "The passage shows πεπλήρωται, “it has been fulfilled”, a perfect passive, not the dictionary form πληρόω.",
+      "explanation": "No present indicative of πληρόω occurs in the New Testament, so the card shows its best-known form. πε- is the reduplication, πληρω- the stem with its vowel lengthened, and -ται the ending for “he, she or it”."
+    },
+    "paradigms": [
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "πληρο", "forms": "ἐπλήρουν ἐπλήρους ἐπλήρου ἐπληροῦμεν ἐπληροῦτε ἐπλήρουν"},
+      {"key": "impf.mp", "pattern": "impf.mp", "aug": "ἐ", "stem": "πληρο", "forms": "ἐπληρούμην ἐπληροῦ ἐπληροῦτο ἐπληρούμεθα ἐπληροῦσθε ἐπληροῦντο"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "πληρω", "stemFrom": "πληρο", "stemRule": "contract-lengthening", "forms": "πληρώσω πληρώσεις πληρώσει πληρώσομεν πληρώσετε πληρώσουσι(ν)"},
+      {"key": "fut.pas", "pattern": "fut.pas", "stem": "πληρω", "stemFrom": "πληρο", "stemRule": "contract-lengthening", "forms": "πληρωθήσομαι πληρωθήσῃ πληρωθήσεται πληρωθησόμεθα πληρωθήσεσθε πληρωθήσονται"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "πληρω", "stemFrom": "πληρο", "stemRule": "contract-lengthening", "forms": "ἐπλήρωσα ἐπλήρωσας ἐπλήρωσε(ν) ἐπληρώσαμεν ἐπληρώσατε ἐπλήρωσαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "πληρω", "stemFrom": "πληρο", "stemRule": "contract-lengthening", "forms": "ἐπληρώθην ἐπληρώθης ἐπληρώθη ἐπληρώθημεν ἐπληρώθητε ἐπληρώθησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "πε", "stem": "πληρω", "stemFrom": "πληρο", "stemRule": "contract-lengthening", "forms": "πεπλήρωκα πεπλήρωκας πεπλήρωκε(ν) πεπληρώκαμεν πεπληρώκατε πεπληρώκασι(ν)"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "πε", "stem": "πληρω", "stemFrom": "πληρο", "stemRule": "contract-lengthening", "forms": "πεπλήρωμαι πεπλήρωσαι πεπλήρωται πεπληρώμεθα πεπλήρωσθε πεπλήρωνται"}
+    ]
+  },
+  {
+    "id": "gennao",
+    "glosses": ["to father", "to give birth to", "to be born (passive)"],
+    "firstPerson": "I father",
+    "headwordNote": "Dictionaries list this verb uncontracted, γεννάω. In real texts its present forms are contracted.",
+    "morphClass": "contract verb in -άω",
+    "english": {"base": "father", "s": "fathers", "past": "fathered", "pp": "fathered", "ing": "fathering"},
+    "senseNote": "The active is used of a father (“beget”) or a mother (“bear”). The passive is the ordinary way to say “be born”: ἐγεννήθη, “he was born”.",
+    "intro": {
+      "passage": "intro-gennao", "worked": "gennao.pres.act.3pl",
+      "difference": "The passage shows γεννῶσι, “they produce”, the 3rd person plural, not the dictionary form.",
+      "explanation": "Neither the dictionary spelling γεννάω nor the contracted first person γεννῶ occurs in the New Testament, so the card shows the one present active form that does. Stem γεννα- plus -ουσι contract: α + ου → ῶ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "γεννα", "forms": "γεννῶ γεννᾷς γεννᾷ γεννῶμεν γεννᾶτε γεννῶσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "γεννα",
+       "en": ["I am being born", "you (sg.) are being born", "he/she/it is being born", "we are being born", "you (pl.) are being born", "they are being born"],
+       "forms": "γεννῶμαι γεννᾷ γεννᾶται γεννώμεθα γεννᾶσθε γεννῶνται"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "γεννη", "stemFrom": "γεννα", "stemRule": "contract-lengthening", "forms": "γεννήσω γεννήσεις γεννήσει γεννήσομεν γεννήσετε γεννήσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "γεννη", "stemFrom": "γεννα", "stemRule": "contract-lengthening", "forms": "ἐγέννησα ἐγέννησας ἐγέννησε(ν) ἐγεννήσαμεν ἐγεννήσατε ἐγέννησαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "γεννη", "stemFrom": "γεννα", "stemRule": "contract-lengthening",
+       "en": ["I was born", "you (sg.) were born", "he/she/it was born", "we were born", "you (pl.) were born", "they were born"],
+       "forms": "ἐγεννήθην ἐγεννήθης ἐγεννήθη ἐγεννήθημεν ἐγεννήθητε ἐγεννήθησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "γε", "stem": "γεννη", "stemFrom": "γεννα", "stemRule": "contract-lengthening", "forms": "γεγέννηκα γεγέννηκας γεγέννηκε(ν) γεγεννήκαμεν γεγεννήκατε γεγεννήκασι(ν)"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "γε", "stem": "γεννη", "stemFrom": "γεννα", "stemRule": "contract-lengthening",
+       "en": ["I have been born", "you (sg.) have been born", "he/she/it has been born", "we have been born", "you (pl.) have been born", "they have been born"],
+       "forms": "γεγέννημαι γεγέννησαι γεγέννηται γεγεννήμεθα γεγέννησθε γεγέννηνται"}
+    ]
+  },
+  {
+    "id": "martyreo",
+    "glosses": ["to testify", "to bear witness"],
+    "firstPerson": "I testify",
+    "headwordNote": "Dictionaries list this verb uncontracted, μαρτυρέω. In real texts you will read the contracted μαρτυρῶ.",
+    "morphClass": "contract verb in -έω",
+    "english": {"base": "testify", "s": "testifies", "past": "testified", "pp": "testified", "ing": "testifying"},
+    "senseNote": "In the passive it can mean “be well spoken of”: ἐμαρτυρήθησαν, “they were commended”.",
+    "intro": {
+      "passage": "intro-martyreo", "worked": "martyreo.pres.act.1sg",
+      "difference": "The passage shows μαρτυρῶ, the same “I testify” as the dictionary form, in its real, contracted spelling.",
+      "explanation": "The uncontracted μαρτυρέω is a dictionary convention and never occurs in the New Testament. Stem μαρτυρε- plus -ω contract: ε + ω → ῶ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "μαρτυρε", "forms": "μαρτυρῶ μαρτυρεῖς μαρτυρεῖ μαρτυροῦμεν μαρτυρεῖτε μαρτυροῦσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "μαρτυρε", "forms": "μαρτυροῦμαι μαρτυρῇ μαρτυρεῖται μαρτυρούμεθα μαρτυρεῖσθε μαρτυροῦνται"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "μαρτυρε", "forms": "ἐμαρτύρουν ἐμαρτύρεις ἐμαρτύρει ἐμαρτυροῦμεν ἐμαρτυρεῖτε ἐμαρτύρουν"},
+      {"key": "impf.mp", "pattern": "impf.mp", "aug": "ἐ", "stem": "μαρτυρε", "forms": "ἐμαρτυρούμην ἐμαρτυροῦ ἐμαρτυρεῖτο ἐμαρτυρούμεθα ἐμαρτυρεῖσθε ἐμαρτυροῦντο"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "μαρτυρη", "stemFrom": "μαρτυρε", "stemRule": "contract-lengthening", "forms": "μαρτυρήσω μαρτυρήσεις μαρτυρήσει μαρτυρήσομεν μαρτυρήσετε μαρτυρήσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "μαρτυρη", "stemFrom": "μαρτυρε", "stemRule": "contract-lengthening", "forms": "ἐμαρτύρησα ἐμαρτύρησας ἐμαρτύρησε(ν) ἐμαρτυρήσαμεν ἐμαρτυρήσατε ἐμαρτύρησαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "μαρτυρη", "stemFrom": "μαρτυρε", "stemRule": "contract-lengthening", "forms": "ἐμαρτυρήθην ἐμαρτυρήθης ἐμαρτυρήθη ἐμαρτυρήθημεν ἐμαρτυρήθητε ἐμαρτυρήθησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "με", "stem": "μαρτυρη", "stemFrom": "μαρτυρε", "stemRule": "contract-lengthening", "forms": "μεμαρτύρηκα μεμαρτύρηκας μεμαρτύρηκε(ν) μεμαρτυρήκαμεν μεμαρτυρήκατε μεμαρτυρήκασι(ν)"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "με", "stem": "μαρτυρη", "stemFrom": "μαρτυρε", "stemRule": "contract-lengthening", "forms": "μεμαρτύρημαι μεμαρτύρησαι μεμαρτύρηται μεμαρτυρήμεθα μεμαρτύρησθε μεμαρτύρηνται"}
+    ]
+  },
+  {
+    "id": "dechomai",
+    "glosses": ["to receive", "to welcome", "to accept"],
+    "firstPerson": "I receive",
+    "headwordNote": "A middle/passive dictionary form with active meaning. The first person δέχομαι itself does not occur in the New Testament.",
+    "morphClass": "middle-only verb, stem ending in the velar χ",
+    "english": {"base": "receive", "s": "receives", "past": "received", "pp": "received", "ing": "receiving"},
+    "intro": {
+      "passage": "intro-dechomai", "worked": "dechomai.pres.mp.3sg",
+      "difference": "The passage shows δέχεται, “he receives”, the 3rd person singular, not the dictionary form δέχομαι, “I receive”.",
+      "explanation": "The first-person form δέχομαι does not occur in the New Testament, so the card shows the present form that does. It has the same stem δεχ- and the middle/passive ending -εται for “he, she or it”."
+    },
+    "paradigms": [
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "δεχ", "sense": "active", "forms": "δέχομαι δέχῃ δέχεται δεχόμεθα δέχεσθε δέχονται"},
+      {"key": "aor.mid", "pattern": "aor1.mid", "aug": "ἐ", "stem": "δεχ", "forms": "ἐδεξάμην ἐδέξω ἐδέξατο ἐδεξάμεθα ἐδέξασθε ἐδέξαντο"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "δε", "stem": "δεχ", "sense": "active", "forms": "δέδεγμαι δέδεξαι δέδεκται δεδέγμεθα δέδεχθε -",
+       "gaps": {"3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"}}
+    ]
+  },
+  {
+    "id": "dokeo",
+    "glosses": ["to think", "to suppose", "to seem"],
+    "firstPerson": "I think",
+    "headwordNote": "Dictionaries list this verb uncontracted, δοκέω. In real texts you will read the contracted δοκῶ.",
+    "morphClass": "contract verb in -έω with an aorist on the short stem δοκ-",
+    "english": {"base": "think", "s": "thinks", "past": "thought", "pp": "thought", "ing": "thinking", "style": "simple"},
+    "senseNote": "With a dative it means “seem (good) to”: δοκεῖ μοι, “it seems to me”.",
+    "intro": {
+      "passage": "intro-dokeo", "worked": "dokeo.pres.act.1sg",
+      "difference": "The passage shows δοκῶ, the same “I think” as the dictionary form, in its real, contracted spelling.",
+      "explanation": "The uncontracted δοκέω is a dictionary convention and never occurs in the New Testament. Stem δοκε- plus -ω contract: ε + ω → ῶ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "δοκε", "forms": "δοκῶ δοκεῖς δοκεῖ δοκοῦμεν δοκεῖτε δοκοῦσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "δοκε", "forms": "ἐδόκουν ἐδόκεις ἐδόκει ἐδοκοῦμεν ἐδοκεῖτε ἐδόκουν"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "δοκ", "stemFrom": "δοκε", "stemConcept": "stem:dokeo.dok",
+       "stemNote": "The aorist of δοκέω drops the ε instead of lengthening it: δοκ- + σ → δοξ-.",
+       "note": "The aorist of δοκέω is ἔδοξα, built on the short stem δοκ-, not ἐδόκησα.",
+       "forms": "ἔδοξα ἔδοξας ἔδοξε(ν) ἐδόξαμεν ἐδόξατε ἔδοξαν"}
+    ]
+  },
+  {
+    "id": "paradidomi",
+    "glosses": ["to hand over", "to betray", "to hand down"],
+    "firstPerson": "I hand over",
+    "headwordNote": "A compound of δίδωμι with the prefix παρα-: every form is the matching form of δίδωμι with παρα- (παρ- before the augment) in front.",
+    "morphClass": "compound μι-verb",
+    "english": {"base": "hand over", "s": "hands over", "past": "handed over", "pp": "handed over", "ing": "handing over"},
+    "intro": {
+      "passage": "intro-paradidomi", "worked": "paradidomi.pres.act.2sg",
+      "difference": "The passage shows παραδίδως, “you hand over”, the 2nd person singular, not the dictionary form παραδίδωμι, “I hand over”.",
+      "explanation": "The first-person form παραδίδωμι does not occur in the New Testament, so the card shows the one present active form that does. It has the same stem and the μι-verb ending -ς for “you”."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.mi.act", "pre": "παρα", "stem": "διδω", "stemPl": "διδο", "forms": "παραδίδωμι παραδίδως παραδίδωσι(ν) παραδίδομεν παραδίδοτε παραδιδόασι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mi.mp", "pre": "παρα", "stem": "διδο", "forms": "παραδίδομαι παραδίδοσαι παραδίδοται παραδιδόμεθα παραδίδοσθε παραδίδονται"},
+      {"key": "impf.act", "pattern": "whole.impf.act", "stemConcept": "stem:didomi.impf",
+       "note": "The imperfect of δίδωμι with παρ- before the augment: παρεδίδου, “he was handing over”; plural παρεδίδοσαν (also παρεδίδουν).",
+       "forms": "παρεδίδουν παρεδίδους παρεδίδου παρεδίδομεν παρεδίδοτε παρεδίδοσαν/παρεδίδουν"},
+      {"key": "fut.act", "pattern": "fut.act", "pre": "παρα", "stem": "δω", "stemConcept": "stem:didomi.do", "forms": "παραδώσω παραδώσεις παραδώσει παραδώσομεν παραδώσετε παραδώσουσι(ν)"},
+      {"key": "fut.pas", "pattern": "fut.pas", "pre": "παρα", "stem": "δο", "stemConcept": "stem:didomi.do", "forms": "παραδοθήσομαι παραδοθήσῃ παραδοθήσεται παραδοθησόμεθα παραδοθήσεσθε παραδοθήσονται"},
+      {"key": "aor.act", "pattern": "aor.k.act", "pre": "παρ", "preFrom": "παρα", "aug": "ἐ", "stem": "δω", "stemConcept": "stem:didomi.do", "forms": "παρέδωκα παρέδωκας παρέδωκε(ν) παρεδώκαμεν παρεδώκατε παρέδωκαν/παρέδοσαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "pre": "παρ", "preFrom": "παρα", "aug": "ἐ", "stem": "δο", "stemConcept": "stem:didomi.do", "forms": "παρεδόθην παρεδόθης παρεδόθη παρεδόθημεν παρεδόθητε παρεδόθησαν"},
+      {"key": "perf.mp", "pattern": "perf.mp", "pre": "παρα", "redup": "δε", "stem": "δο", "stemConcept": "stem:didomi.do", "forms": "παραδέδομαι παραδέδοσαι παραδέδοται παραδεδόμεθα παραδέδοσθε παραδέδονται"},
+      {"key": "plup.act", "pattern": "plup.act", "pre": "παρα", "redup": "δε", "stem": "δω", "stemConcept": "stem:didomi.do", "forms": "παραδεδώκειν παραδεδώκεις παραδεδώκει παραδεδώκειμεν παραδεδώκειτε παραδεδώκεισαν",
+       "note": "Without augment, as often in the New Testament: παραδεδώκεισαν (Mark 15:10)."}
+    ]
+  },
+  {
+    "id": "anoigo",
+    "glosses": ["to open"],
+    "firstPerson": "I open",
+    "headwordNote": "Originally a compound (ἀν- + οἴγω), which is why its past forms waver about where to put the augment.",
+    "morphClass": "ω-verb, stem ending in the velar γ; several competing past forms",
+    "english": {"base": "open", "s": "opens", "past": "opened", "pp": "opened", "ing": "opening"},
+    "senseNote": "Expect variety in the past: ἤνοιξεν and ἠνέῳξεν, “he opened”; ἠνοίγη, ἠνοίχθη and ἀνεῴχθη, “it was opened”.",
+    "intro": {
+      "passage": "intro-anoigo", "worked": "anoigo.pres.act.3sg",
+      "difference": "The passage shows ἀνοίγει, “he opens”, the 3rd person singular, not the dictionary form ἀνοίγω, “I open”.",
+      "explanation": "The first-person form ἀνοίγω does not occur in the New Testament, so the card shows the present active form that does. It has the same stem ἀνοιγ- and the ending -ει for “he, she or it”."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "ἀνοιγ", "forms": "ἀνοίγω ἀνοίγεις ἀνοίγει ἀνοίγομεν ἀνοίγετε ἀνοίγουσι(ν)"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "ἀνοιγ", "forms": "ἀνοίξω ἀνοίξεις ἀνοίξει ἀνοίξομεν ἀνοίξετε ἀνοίξουσι(ν)"},
+      {"key": "fut.pas", "pattern": "fut2.pas", "stem": "ἀνοιγ", "forms": "ἀνοιγήσομαι ἀνοιγήσῃ ἀνοιγήσεται ἀνοιγησόμεθα ἀνοιγήσεσθε ἀνοιγήσονται"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "ἀνοιγ", "head": "ἠνοιγ", "forms": "ἤνοιξα ἤνοιξας ἤνοιξε(ν)/ἠνέῳξε(ν)/ἀνέῳξε(ν) ἠνοίξαμεν ἠνοίξατε ἤνοιξαν"},
+      {"key": "aor.pas", "pattern": "whole.aor.pas", "stemConcept": "stem:anoigo.pas",
+       "note": "The aorist passive of ἀνοίγω has several competing forms in the New Testament: ἠνοίγη (no θ), ἠνοίχθη, and with a second augment inside the word ἀνεῴχθη, ἠνεῴχθησαν. All mean “was opened”, “were opened”.",
+       "forms": "- - ἠνοίγη/ἠνοίχθη/ἀνεῴχθη - - ἠνεῴχθησαν/ἀνεῴχθησαν/ἠνοίγησαν/ἠνοίχθησαν",
+       "gaps": {"1sg": "unattested: with several competing formations, only the attested forms are taught", "2sg": "unattested: with several competing formations, only the attested forms are taught",
+                "1pl": "unattested: with several competing formations, only the attested forms are taught", "2pl": "unattested: with several competing formations, only the attested forms are taught"}},
+      {"key": "perf.act", "pattern": "whole.perf.act", "stemConcept": "stem:anoigo.perf",
+       "note": "The second perfect ἀνέῳγεν is intransitive with a present meaning: “it stands open” (1 Corinthians 16:9).",
+       "en": ["I stand open", "you (sg.) stand open", "he/she/it stands open", "we stand open", "you (pl.) stand open", "they stand open"],
+       "forms": "- - ἀνέῳγε(ν) - - -",
+       "gaps": {"1sg": "unattested: only the attested form is taught", "2sg": "unattested: only the attested form is taught", "1pl": "unattested: only the attested form is taught",
+                "2pl": "unattested: only the attested form is taught", "3pl": "unattested: only the attested form is taught"}}
+    ]
+  }
+]

@@ -1,0 +1,954 @@
+{
+  "lexemes": {
+    "agapao": {
+      "lemma": "ἀγαπάω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "perf.act"
+      ],
+      "attestedForms": 18,
+      "paradigmForms": 24
+    },
+    "ago": {
+      "lemma": "ἄγω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.mp",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas"
+      ],
+      "attestedForms": 14,
+      "paradigmForms": 28
+    },
+    "akoloutheo": {
+      "lemma": "ἀκολουθέω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "aor.act",
+        "perf.act"
+      ],
+      "attestedForms": 11,
+      "paradigmForms": 19
+    },
+    "akouo": {
+      "lemma": "ἀκούω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.act",
+        "fut.mid",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act"
+      ],
+      "attestedForms": 27,
+      "paradigmForms": 27
+    },
+    "anabaino": {
+      "lemma": "ἀναβαίνω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.mid",
+        "aor.act",
+        "perf.act"
+      ],
+      "attestedForms": 12,
+      "paradigmForms": 18
+    },
+    "anoigo": {
+      "lemma": "ἀνοίγω",
+      "paradigms": [
+        "pres.act",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act"
+      ],
+      "attestedForms": 7,
+      "paradigmForms": 20,
+      "gaps": {
+        "aor.pas.1pl": "unattested: with several competing formations, only the attested forms are taught",
+        "aor.pas.1sg": "unattested: with several competing formations, only the attested forms are taught",
+        "aor.pas.2pl": "unattested: with several competing formations, only the attested forms are taught",
+        "aor.pas.2sg": "unattested: with several competing formations, only the attested forms are taught",
+        "perf.act.1pl": "unattested: only the attested form is taught",
+        "perf.act.1sg": "unattested: only the attested form is taught",
+        "perf.act.2pl": "unattested: only the attested form is taught",
+        "perf.act.2sg": "unattested: only the attested form is taught",
+        "perf.act.3pl": "unattested: only the attested form is taught"
+      }
+    },
+    "aperchomai": {
+      "lemma": "ἀπέρχομαι",
+      "paradigms": [
+        "fut.mid",
+        "aor.act",
+        "perf.act",
+        "plup.act"
+      ],
+      "attestedForms": 8,
+      "paradigmForms": 16
+    },
+    "aphiemi": {
+      "lemma": "ἀφίημι",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.mp"
+      ],
+      "attestedForms": 21,
+      "paradigmForms": 16,
+      "attestedNotTaught": {
+        "impf.act.3sg": [
+          "ἤφιεν"
+        ]
+      },
+      "gaps": {
+        "perf.mp.1pl": "unattested: not taught",
+        "perf.mp.1sg": "unattested: not taught",
+        "perf.mp.2pl": "unattested: not taught",
+        "perf.mp.2sg": "unattested: not taught",
+        "perf.mp.3sg": "unattested: not taught"
+      }
+    },
+    "apokrinomai": {
+      "lemma": "ἀποκρίνομαι",
+      "paradigms": [
+        "pres.mp",
+        "fut.pas",
+        "aor.mid",
+        "aor.pas"
+      ],
+      "attestedForms": 9,
+      "paradigmForms": 15
+    },
+    "apostello": {
+      "lemma": "ἀποστέλλω",
+      "paradigms": [
+        "pres.act",
+        "fut.act",
+        "aor.act",
+        "aor.pas",
+        "perf.act"
+      ],
+      "attestedForms": 17,
+      "paradigmForms": 13
+    },
+    "apothnesko": {
+      "lemma": "ἀποθνῄσκω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.mid",
+        "aor.act"
+      ],
+      "attestedForms": 12,
+      "paradigmForms": 12
+    },
+    "ballo": {
+      "lemma": "βάλλω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.mp",
+        "plup.mp"
+      ],
+      "attestedForms": 16,
+      "paradigmForms": 38
+    },
+    "blepo": {
+      "lemma": "βλέπω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "aor.act"
+      ],
+      "attestedForms": 10,
+      "paradigmForms": 14
+    },
+    "dechomai": {
+      "lemma": "δέχομαι",
+      "paradigms": [
+        "pres.mp",
+        "aor.mid",
+        "perf.mp"
+      ],
+      "attestedForms": 7,
+      "paradigmForms": 10,
+      "gaps": {
+        "perf.mp.3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"
+      }
+    },
+    "didasko": {
+      "lemma": "διδάσκω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "aor.act",
+        "aor.pas"
+      ],
+      "attestedForms": 13,
+      "paradigmForms": 17
+    },
+    "didomi": {
+      "lemma": "δίδωμι",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp",
+        "plup.act"
+      ],
+      "attestedForms": 26,
+      "paradigmForms": 34
+    },
+    "dokeo": {
+      "lemma": "δοκέω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "aor.act"
+      ],
+      "attestedForms": 11,
+      "paradigmForms": 7
+    },
+    "doxazo": {
+      "lemma": "δοξάζω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.act",
+        "aor.act",
+        "aor.pas",
+        "perf.mp"
+      ],
+      "attestedForms": 12,
+      "paradigmForms": 29,
+      "gaps": {
+        "perf.mp.3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"
+      }
+    },
+    "dynamai": {
+      "lemma": "δύναμαι",
+      "paradigms": [
+        "pres.mp",
+        "impf.mp",
+        "fut.mid",
+        "aor.pas"
+      ],
+      "attestedForms": 19,
+      "paradigmForms": 5
+    },
+    "echo": {
+      "lemma": "ἔχω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "aor.act",
+        "perf.act"
+      ],
+      "attestedForms": 24,
+      "paradigmForms": 6
+    },
+    "egeiro": {
+      "lemma": "ἐγείρω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.mp"
+      ],
+      "attestedForms": 15,
+      "paradigmForms": 25,
+      "gaps": {
+        "perf.mp.2pl": "unattested: after the liquid stem the σ of -σθε is lost (ἐγήγερθε); not taught",
+        "perf.mp.3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"
+      }
+    },
+    "eimi": {
+      "lemma": "εἰμί",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.mid"
+      ],
+      "attestedForms": 18,
+      "paradigmForms": 0
+    },
+    "eiserchomai": {
+      "lemma": "εἰσέρχομαι",
+      "paradigms": [
+        "pres.mp",
+        "fut.mid",
+        "aor.act",
+        "perf.act"
+      ],
+      "attestedForms": 14,
+      "paradigmForms": 10
+    },
+    "erchomai": {
+      "lemma": "ἔρχομαι",
+      "paradigms": [
+        "pres.mp",
+        "impf.mp",
+        "fut.mid",
+        "aor.act",
+        "perf.act",
+        "plup.act"
+      ],
+      "attestedForms": 23,
+      "paradigmForms": 13
+    },
+    "esthio": {
+      "lemma": "ἐσθίω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.mid",
+        "aor.act"
+      ],
+      "attestedForms": 12,
+      "paradigmForms": 12
+    },
+    "exerchomai": {
+      "lemma": "ἐξέρχομαι",
+      "paradigms": [
+        "pres.mp",
+        "impf.mp",
+        "fut.mid",
+        "aor.act",
+        "perf.act",
+        "plup.act"
+      ],
+      "attestedForms": 15,
+      "paradigmForms": 21
+    },
+    "gennao": {
+      "lemma": "γεννάω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "fut.act",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp"
+      ],
+      "attestedForms": 14,
+      "paradigmForms": 28
+    },
+    "ginomai": {
+      "lemma": "γίνομαι",
+      "paradigms": [
+        "pres.mp",
+        "impf.mp",
+        "fut.mid",
+        "aor.mid",
+        "aor.pas",
+        "perf.act",
+        "plup.act"
+      ],
+      "attestedForms": 22,
+      "paradigmForms": 20
+    },
+    "ginosko": {
+      "lemma": "γινώσκω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.mid",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp",
+        "plup.act"
+      ],
+      "attestedForms": 29,
+      "paradigmForms": 30,
+      "gaps": {
+        "perf.mp.3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"
+      }
+    },
+    "grapho": {
+      "lemma": "γράφω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp"
+      ],
+      "attestedForms": 12,
+      "paradigmForms": 29,
+      "gaps": {
+        "perf.mp.3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"
+      }
+    },
+    "heurisko": {
+      "lemma": "εὑρίσκω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "impf.mp",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act"
+      ],
+      "attestedForms": 24,
+      "paradigmForms": 30
+    },
+    "histemi": {
+      "lemma": "ἵστημι",
+      "paradigms": [
+        "fut.act",
+        "fut.mid",
+        "fut.pas",
+        "aor.act",
+        "aor.act~root",
+        "aor.pas",
+        "perf.act",
+        "plup.act"
+      ],
+      "attestedForms": 18,
+      "paradigmForms": 30,
+      "attestedNotTaught": {
+        "impf.act.3sg": [
+          "ἔστηκεν"
+        ],
+        "pres.act.1pl": [
+          "ἱστάνομεν"
+        ]
+      }
+    },
+    "horao": {
+      "lemma": "ὁράω",
+      "paradigms": [
+        "pres.act",
+        "fut.mid",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "plup.act"
+      ],
+      "attestedForms": 28,
+      "paradigmForms": 14
+    },
+    "kaleo": {
+      "lemma": "καλέω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp"
+      ],
+      "attestedForms": 18,
+      "paradigmForms": 36
+    },
+    "katabaino": {
+      "lemma": "καταβαίνω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.mid",
+        "aor.act",
+        "perf.act"
+      ],
+      "attestedForms": 8,
+      "paradigmForms": 22,
+      "attestedNotTaught": {
+        "fut.pas.2sg": [
+          "καταβιβασθήσῃ"
+        ]
+      }
+    },
+    "krino": {
+      "lemma": "κρίνω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.mp",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp",
+        "plup.act"
+      ],
+      "attestedForms": 23,
+      "paradigmForms": 37,
+      "ignoredVariants": {
+        "fut.act.1sg:κρίνω": "Luke 19:22: the SBLGNT prints κρίνω (present accent) while the MACULA analysis tags the token future. A text/analysis disagreement, flagged for the reviewer; not a form to teach."
+      }
+    },
+    "laleo": {
+      "lemma": "λαλέω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp"
+      ],
+      "attestedForms": 23,
+      "paradigmForms": 25
+    },
+    "lambano": {
+      "lemma": "λαμβάνω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.mid",
+        "aor.act",
+        "perf.act"
+      ],
+      "attestedForms": 20,
+      "paradigmForms": 10
+    },
+    "lego": {
+      "lemma": "λέγω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.act",
+        "aor.act",
+        "perf.act",
+        "perf.mp",
+        "plup.act"
+      ],
+      "attestedForms": 29,
+      "paradigmForms": 19,
+      "attestedNotTaught": {
+        "aor.pas.3pl": [
+          "ἐρρέθησαν"
+        ]
+      }
+    },
+    "lyo": {
+      "lemma": "λύω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "impf.mp",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.mp"
+      ],
+      "attestedForms": 11,
+      "paradigmForms": 37
+    },
+    "martyreo": {
+      "lemma": "μαρτυρέω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "impf.mp",
+        "fut.act",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp"
+      ],
+      "attestedForms": 20,
+      "paradigmForms": 34
+    },
+    "meno": {
+      "lemma": "μένω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "aor.act",
+        "plup.act"
+      ],
+      "attestedForms": 15,
+      "paradigmForms": 15
+    },
+    "oida": {
+      "lemma": "οἶδα",
+      "paradigms": [
+        "perf.act",
+        "plup.act"
+      ],
+      "attestedForms": 11,
+      "paradigmForms": 1,
+      "attestedNotTaught": {
+        "fut.act.3pl": [
+          "εἰδήσουσίν"
+        ]
+      }
+    },
+    "paradidomi": {
+      "lemma": "παραδίδωμι",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.mp",
+        "plup.act"
+      ],
+      "attestedForms": 21,
+      "paradigmForms": 33,
+      "attestedNotTaught": {
+        "impf.pas.3sg": [
+          "παρεδίδετο"
+        ]
+      }
+    },
+    "pempo": {
+      "lemma": "πέμπω",
+      "paradigms": [
+        "pres.act",
+        "fut.act",
+        "aor.act",
+        "aor.pas"
+      ],
+      "attestedForms": 10,
+      "paradigmForms": 14
+    },
+    "peripateo": {
+      "lemma": "περιπατέω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "aor.act"
+      ],
+      "attestedForms": 12,
+      "paradigmForms": 12
+    },
+    "phero": {
+      "lemma": "φέρω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "impf.mp",
+        "fut.act",
+        "aor.act",
+        "aor.pas"
+      ],
+      "attestedForms": 13,
+      "paradigmForms": 23
+    },
+    "pino": {
+      "lemma": "πίνω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.mid",
+        "aor.act"
+      ],
+      "attestedForms": 11,
+      "paradigmForms": 13,
+      "attestedNotTaught": {
+        "perf.act.3pl": [
+          "πέπτωκαν"
+        ]
+      }
+    },
+    "pisteuo": {
+      "lemma": "πιστεύω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "fut.act",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp",
+        "plup.act"
+      ],
+      "attestedForms": 30,
+      "paradigmForms": 24
+    },
+    "pleroo": {
+      "lemma": "πληρόω",
+      "paradigms": [
+        "impf.act",
+        "impf.mp",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp"
+      ],
+      "attestedForms": 14,
+      "paradigmForms": 34
+    },
+    "poieo": {
+      "lemma": "ποιέω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "impf.mp",
+        "fut.act",
+        "aor.act",
+        "perf.act",
+        "plup.act"
+      ],
+      "attestedForms": 30,
+      "paradigmForms": 18,
+      "attestedNotTaught": {
+        "aor.mid.1sg": [
+          "ἐποιησάμην"
+        ],
+        "fut.mid.1pl": [
+          "ποιησόμεθα"
+        ]
+      }
+    },
+    "poreuomai": {
+      "lemma": "πορεύομαι",
+      "paradigms": [
+        "pres.mp",
+        "impf.mp",
+        "fut.mid",
+        "aor.pas"
+      ],
+      "attestedForms": 13,
+      "paradigmForms": 11
+    },
+    "proserchomai": {
+      "lemma": "προσέρχομαι",
+      "paradigms": [
+        "pres.mp",
+        "impf.mp",
+        "aor.act",
+        "perf.act"
+      ],
+      "attestedForms": 6,
+      "paradigmForms": 18
+    },
+    "proseuchomai": {
+      "lemma": "προσεύχομαι",
+      "paradigms": [
+        "pres.mp",
+        "impf.mp",
+        "fut.mid",
+        "aor.mid"
+      ],
+      "attestedForms": 9,
+      "paradigmForms": 15
+    },
+    "proskyneo": {
+      "lemma": "προσκυνέω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "aor.act"
+      ],
+      "attestedForms": 11,
+      "paradigmForms": 13
+    },
+    "sozo": {
+      "lemma": "σῴζω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.mp",
+        "fut.act",
+        "fut.pas",
+        "aor.act",
+        "aor.pas",
+        "perf.act",
+        "perf.mp"
+      ],
+      "attestedForms": 16,
+      "paradigmForms": 37,
+      "gaps": {
+        "perf.mp.3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"
+      }
+    },
+    "tereo": {
+      "lemma": "τηρέω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "impf.mp",
+        "fut.act",
+        "aor.act",
+        "perf.act",
+        "perf.mp"
+      ],
+      "attestedForms": 18,
+      "paradigmForms": 24
+    },
+    "thelo": {
+      "lemma": "θέλω",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "aor.act"
+      ],
+      "attestedForms": 16,
+      "paradigmForms": 2
+    },
+    "tithemi": {
+      "lemma": "τίθημι",
+      "paradigms": [
+        "pres.act",
+        "impf.act",
+        "fut.act",
+        "aor.act",
+        "aor.mid",
+        "aor.pas",
+        "perf.act",
+        "perf.mp"
+      ],
+      "attestedForms": 22,
+      "paradigmForms": 26
+    },
+    "zeteo": {
+      "lemma": "ζητέω",
+      "paradigms": [
+        "pres.act",
+        "pres.mp",
+        "impf.act",
+        "impf.mp",
+        "fut.act",
+        "fut.pas",
+        "aor.act"
+      ],
+      "attestedForms": 17,
+      "paradigmForms": 25
+    }
+  },
+  "totals": {
+    "forms": 2193,
+    "forms.attested": 985,
+    "forms.paradigm": 1208,
+    "forms.tense.aor": 536,
+    "forms.tense.fut": 456,
+    "forms.tense.impf": 330,
+    "forms.tense.perf": 313,
+    "forms.tense.plup": 96,
+    "forms.tense.pres": 462
+  },
+  "exactHeadwordIntros": [
+    "ago",
+    "akouo",
+    "anabaino",
+    "aphiemi",
+    "apostello",
+    "apothnesko",
+    "ballo",
+    "blepo",
+    "didasko",
+    "didomi",
+    "doxazo",
+    "dynamai",
+    "echo",
+    "eimi",
+    "erchomai",
+    "ginosko",
+    "grapho",
+    "heurisko",
+    "krino",
+    "lambano",
+    "lego",
+    "meno",
+    "oida",
+    "pempo",
+    "pino",
+    "pisteuo",
+    "poreuomai",
+    "proseuchomai",
+    "thelo",
+    "tithemi"
+  ],
+  "exceptionIntros": [
+    "agapao",
+    "akoloutheo",
+    "anoigo",
+    "aperchomai",
+    "apokrinomai",
+    "dechomai",
+    "dokeo",
+    "egeiro",
+    "eiserchomai",
+    "esthio",
+    "exerchomai",
+    "gennao",
+    "ginomai",
+    "histemi",
+    "horao",
+    "kaleo",
+    "katabaino",
+    "laleo",
+    "lyo",
+    "martyreo",
+    "paradidomi",
+    "peripateo",
+    "phero",
+    "pleroo",
+    "poieo",
+    "proserchomai",
+    "proskyneo",
+    "sozo",
+    "tereo",
+    "zeteo"
+  ]
+}

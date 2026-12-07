@@ -1,0 +1,1014 @@
+{
+  "id": "s2",
+  "order": 2,
+  "tense": "impf",
+  "title": "Imperfect indicative",
+  "summary": "Ten more verbs and the past tense that shows an action under way: the augment, the secondary endings, and the contrast with the present.",
+  "introLexemeIds": [
+    "echo",
+    "thelo",
+    "poieo",
+    "zeteo",
+    "akoloutheo",
+    "tereo",
+    "doxazo",
+    "kaleo",
+    "peripateo",
+    "didasko"
+  ],
+  "subsections": [
+    {
+      "id": "s2-act",
+      "title": "Imperfect active",
+      "voice": "act",
+      "lessons": [
+        {
+          "id": "s2-act-1",
+          "position": 1,
+          "kind": "lesson",
+          "title": "Stepping into the past: ἐ- and three new endings",
+          "summary": "Build “I was …ing” from verbs you already know: augment + present stem + -ον, -ες, -ε(ν).",
+          "teachesConceptIds": [
+            "tense:impf",
+            "rule:augment-syllabic",
+            "pat:impf.act:sg"
+          ],
+          "steps": [
+            {
+              "id": "s2-act-1:concept:tense:impf",
+              "kind": "explain",
+              "title": "The imperfect tense",
+              "body": [
+                "The imperfect speaks about the past and, like the present, usually views the action as in progress, repeated or attempted: “I was loosing”, “I used to loose”.",
+                "It is built on the same stem as the present. Two things mark it as past: an augment in front of the stem, and a different set of endings called secondary endings.",
+                "English often has to choose between “was doing”, “used to do” and “kept doing”. Greek leaves that to context; our practice gloss is “was …ing”."
+              ],
+              "conceptId": "tense:impf"
+            },
+            {
+              "id": "s2-act-1:concept:rule:augment-syllabic",
+              "kind": "explain",
+              "title": "The augment: ἐ- before a consonant",
+              "body": [
+                "The augment is the sign of past time in the indicative. When the stem begins with a consonant, the augment is simply the syllable ἐ- placed in front: λυ- → ἐ-λυ-.",
+                "ἐ + λυ + ο + ν → ἔλυον, “I was loosing”. Because the word grew a syllable at the front, the accent can move back onto the augment.",
+                "Only past tenses of the indicative carry an augment. If you see ἐ- before a stem you know, think “past”."
+              ],
+              "conceptId": "rule:augment-syllabic"
+            },
+            {
+              "id": "s2-act-1:concept:pat:impf.act:sg",
+              "kind": "explain",
+              "title": "Imperfect active endings — singular",
+              "body": [
+                "Imperfect active = augment + present stem + connecting vowel + secondary ending.",
+                "Singular: ἐ-λυ-ο-ν → ἔλυον, “I was loosing”; ἐ-λυ-ε-ς → ἔλυες, “you were loosing”; ἐ-λυ-ε → ἔλυε(ν), “he, she or it was loosing”. The 3rd singular has no ending at all, only the connecting vowel, and may add a movable ν.",
+                "Compare the present: λύω / ἔλυον, λύεις / ἔλυες, λύει / ἔλυε(ν).",
+                "Singular endings: -ον (I), -ες (you (sg.)), -ε(ν) (he/she/it)."
+              ],
+              "conceptId": "pat:impf.act:sg"
+            },
+            {
+              "id": "s2-act-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔλυον",
+              "body": [
+                "ἔλυον — “I was loosing”"
+              ],
+              "formId": "lyo.impf.act.1sg"
+            },
+            {
+              "id": "s2-act-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.impf.act.1sg",
+              "guided": {
+                "prompt": "In ἔλυον, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "λυ",
+                  "ο",
+                  "ν"
+                ],
+                "answer": 3,
+                "why": "ν is the personal ending; with it the form means “I was loosing”."
+              }
+            },
+            {
+              "id": "s2-act-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐπίστευεν",
+              "body": [
+                "ἐπίστευεν — “he/she/it was believing”"
+              ],
+              "formId": "pisteuo.impf.act.3sg"
+            },
+            {
+              "id": "s2-act-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.impf.act.3sg",
+              "guided": {
+                "prompt": "In ἐπίστευεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "πιστευ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was believing”."
+              }
+            },
+            {
+              "id": "s2-act-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "λύει → ἔλυε(ν). What two things changed?",
+                "options": [
+                  "Only the ending",
+                  "An augment was added and the ending changed",
+                  "The stem changed"
+                ],
+                "answer": 1,
+                "why": "ἐ- marks the past, and the ending -ει gives way to the secondary -ε(ν). The stem λυ- stays the same."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "rule:augment-syllabic",
+              "pat:impf.act:sg"
+            ],
+            "focusParadigms": [
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s2-act-2",
+          "position": 2,
+          "kind": "lesson",
+          "title": "We were, you were, they were …ing",
+          "summary": "The plural of the imperfect, and present and imperfect side by side.",
+          "teachesConceptIds": [
+            "pat:impf.act:pl"
+          ],
+          "steps": [
+            {
+              "id": "s2-act-2:concept:pat:impf.act:pl",
+              "kind": "explain",
+              "title": "Imperfect active endings — plural",
+              "body": [
+                "Plural: ἐ-λυ-ο-μεν → ἐλύομεν, “we were loosing”; ἐ-λυ-ε-τε → ἐλύετε, “you (all) were loosing”; ἐ-λυ-ο-ν → ἔλυον, “they were loosing”.",
+                "ἔλυον is both “I was loosing” and “they were loosing”: the two forms are spelled alike, and only the context tells them apart.",
+                "-μεν and -τε are the same as in the present. The augment alone tells ἐλύομεν from λύομεν.",
+                "Plural endings: -ομεν (we), -ετε (you (pl.)), -ον (they)."
+              ],
+              "conceptId": "pat:impf.act:pl"
+            },
+            {
+              "id": "s2-act-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐλύομεν",
+              "body": [
+                "ἐλύομεν — “we were loosing”"
+              ],
+              "formId": "lyo.impf.act.1pl"
+            },
+            {
+              "id": "s2-act-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.impf.act.1pl",
+              "guided": {
+                "prompt": "In ἐλύομεν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "λυ",
+                  "ο",
+                  "μεν"
+                ],
+                "answer": 3,
+                "why": "μεν is the personal ending; with it the form means “we were loosing”."
+              }
+            },
+            {
+              "id": "s2-act-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἔγραφον",
+              "body": [
+                "ἔγραφον — “they were writing”"
+              ],
+              "formId": "grapho.impf.act.3pl"
+            },
+            {
+              "id": "s2-act-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "grapho.impf.act.3pl",
+              "guided": {
+                "prompt": "In ἔγραφον, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "γραφ",
+                  "ο",
+                  "ν"
+                ],
+                "answer": 3,
+                "why": "ν is the personal ending; with it the form means “they were writing”."
+              }
+            },
+            {
+              "id": "s2-act-2:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "ἔλυον can mean:",
+                "options": [
+                  "only “I was loosing”",
+                  "only “they were loosing”",
+                  "either: the two forms are spelled alike"
+                ],
+                "answer": 2,
+                "why": "1st singular and 3rd plural of the imperfect are identical. Context tells them apart."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "pat:impf.act:pl"
+            ],
+            "focusParadigms": [
+              "impf.act",
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s2-act-3",
+          "position": 3,
+          "kind": "lesson",
+          "title": "When the verb begins with a vowel",
+          "summary": "ἀκούω → ἤκουον: the augment lengthens the first vowel instead of adding ἐ-.",
+          "teachesConceptIds": [
+            "rule:augment-temporal"
+          ],
+          "steps": [
+            {
+              "id": "s2-act-3:concept:rule:augment-temporal",
+              "kind": "explain",
+              "title": "The augment: lengthening a first vowel",
+              "body": [
+                "A stem that begins with a vowel takes no separate ἐ-. Instead the augment lengthens that first vowel: α → η, ε → η, ο → ω. A diphthong lengthens its first part: αι → ῃ, οι → ῳ, ευ → ηυ.",
+                "ἀκου- → ἠκου-: ἤκουον, “I was hearing”. ἀγαπα- → ἠγαπα-: ἠγάπα, “he was loving”.",
+                "When you meet a past form beginning with η or ω, try shortening that vowel to find the dictionary form."
+              ],
+              "conceptId": "rule:augment-temporal"
+            },
+            {
+              "id": "s2-act-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἤκουον",
+              "body": [
+                "ἤκουον — “I was hearing”"
+              ],
+              "formId": "akouo.impf.act.1sg"
+            },
+            {
+              "id": "s2-act-3:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "akouo.impf.act.1sg",
+              "guided": {
+                "prompt": "In ἤκουον, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "ἀκου",
+                  "ο",
+                  "ν"
+                ],
+                "answer": 3,
+                "why": "ν is the personal ending; with it the form means “I was hearing”."
+              }
+            },
+            {
+              "id": "s2-act-3:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἠγάπα",
+              "body": [
+                "ἠγάπα — “he/she/it was loving”"
+              ],
+              "formId": "agapao.impf.act.3sg"
+            },
+            {
+              "id": "s2-act-3:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "agapao.impf.act.3sg",
+              "guided": {
+                "prompt": "In ἠγάπα, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "ἀγαπα",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was loving”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "rule:augment-temporal"
+            ],
+            "focusParadigms": [
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s2-act-4",
+          "position": 4,
+          "kind": "lesson",
+          "title": "Having and wanting",
+          "summary": "Meet ἔχω and θέλω, two everyday verbs whose imperfects begin in unexpected ways: εἶχον and ἤθελον.",
+          "introLexemeIds": [
+            "echo",
+            "thelo"
+          ],
+          "teachesConceptIds": [
+            "stem:echo.impf",
+            "stem:thelo.past"
+          ],
+          "steps": [
+            {
+              "id": "s2-act-4:lex:echo",
+              "kind": "lexeme",
+              "title": "New verb: ἔχω",
+              "lexemeId": "echo"
+            },
+            {
+              "id": "s2-act-4:lex:thelo",
+              "kind": "lexeme",
+              "title": "New verb: θέλω",
+              "lexemeId": "thelo"
+            },
+            {
+              "id": "s2-act-4:concept:stem:echo.impf",
+              "kind": "explain",
+              "title": "ἔχω: imperfect εἶχον",
+              "body": [
+                "The imperfect of ἔχω begins with εἰ-, not ἠ-: εἶχον, “I had”."
+              ],
+              "conceptId": "stem:echo.impf"
+            },
+            {
+              "id": "s2-act-4:concept:stem:thelo.past",
+              "kind": "explain",
+              "title": "θέλω: imperfect ἤθελον",
+              "body": [
+                "The past tenses of θέλω begin with ἠ-: imperfect ἤθελον, aorist ἠθέλησα."
+              ],
+              "conceptId": "stem:thelo.past"
+            },
+            {
+              "id": "s2-act-4:worked:0",
+              "kind": "worked",
+              "title": "Worked example: εἶχεν",
+              "body": [
+                "εἶχεν — “he/she/it was having”"
+              ],
+              "formId": "echo.impf.act.3sg"
+            },
+            {
+              "id": "s2-act-4:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "echo.impf.act.3sg",
+              "guided": {
+                "prompt": "In εἶχεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "ἐχ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was having”."
+              }
+            },
+            {
+              "id": "s2-act-4:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἤθελεν",
+              "body": [
+                "ἤθελεν — “he/she/it was wanting”"
+              ],
+              "formId": "thelo.impf.act.3sg"
+            },
+            {
+              "id": "s2-act-4:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "thelo.impf.act.3sg",
+              "guided": {
+                "prompt": "In ἤθελεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "θελ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was wanting”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s2-act-5",
+          "position": 5,
+          "kind": "lesson",
+          "title": "Doing and seeking",
+          "summary": "ποιέω and ζητέω: contract verbs in the present and in the imperfect.",
+          "introLexemeIds": [
+            "poieo",
+            "zeteo"
+          ],
+          "steps": [
+            {
+              "id": "s2-act-5:lex:poieo",
+              "kind": "lexeme",
+              "title": "New verb: ποιέω",
+              "lexemeId": "poieo"
+            },
+            {
+              "id": "s2-act-5:lex:zeteo",
+              "kind": "lexeme",
+              "title": "New verb: ζητέω",
+              "lexemeId": "zeteo"
+            },
+            {
+              "id": "s2-act-5:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐποίει",
+              "body": [
+                "ἐποίει — “he/she/it was doing”"
+              ],
+              "formId": "poieo.impf.act.3sg"
+            },
+            {
+              "id": "s2-act-5:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "poieo.impf.act.3sg",
+              "guided": {
+                "prompt": "In ἐποίει, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "ποιε",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was doing”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s2-act-6",
+          "position": 6,
+          "kind": "lesson",
+          "title": "Following and keeping",
+          "summary": "ἀκολουθέω and τηρέω join your vocabulary.",
+          "introLexemeIds": [
+            "akoloutheo",
+            "tereo"
+          ],
+          "steps": [
+            {
+              "id": "s2-act-6:lex:akoloutheo",
+              "kind": "lexeme",
+              "title": "New verb: ἀκολουθέω",
+              "lexemeId": "akoloutheo"
+            },
+            {
+              "id": "s2-act-6:lex:tereo",
+              "kind": "lexeme",
+              "title": "New verb: τηρέω",
+              "lexemeId": "tereo"
+            },
+            {
+              "id": "s2-act-6:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἠκολούθει",
+              "body": [
+                "ἠκολούθει — “he/she/it was following”"
+              ],
+              "formId": "akoloutheo.impf.act.3sg"
+            },
+            {
+              "id": "s2-act-6:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "akoloutheo.impf.act.3sg",
+              "guided": {
+                "prompt": "In ἠκολούθει, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "ἀκολουθε",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was following”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s2-act-7",
+          "position": 7,
+          "kind": "lesson",
+          "title": "Glorifying and teaching",
+          "summary": "δοξάζω and διδάσκω: two regular ω-verbs.",
+          "introLexemeIds": [
+            "doxazo",
+            "didasko"
+          ],
+          "steps": [
+            {
+              "id": "s2-act-7:lex:doxazo",
+              "kind": "lexeme",
+              "title": "New verb: δοξάζω",
+              "lexemeId": "doxazo"
+            },
+            {
+              "id": "s2-act-7:lex:didasko",
+              "kind": "lexeme",
+              "title": "New verb: διδάσκω",
+              "lexemeId": "didasko"
+            },
+            {
+              "id": "s2-act-7:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐδίδασκεν",
+              "body": [
+                "ἐδίδασκεν — “he/she/it was teaching”"
+              ],
+              "formId": "didasko.impf.act.3sg"
+            },
+            {
+              "id": "s2-act-7:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "didasko.impf.act.3sg",
+              "guided": {
+                "prompt": "In ἐδίδασκεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "διδασκ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was teaching”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s2-act-8",
+          "position": 8,
+          "kind": "lesson",
+          "title": "Calling and walking: compound verbs",
+          "summary": "καλέω, and περιπατέω with its augment tucked in after the prefix.",
+          "introLexemeIds": [
+            "kaleo",
+            "peripateo"
+          ],
+          "teachesConceptIds": [
+            "rule:compound-augment"
+          ],
+          "steps": [
+            {
+              "id": "s2-act-8:lex:kaleo",
+              "kind": "lexeme",
+              "title": "New verb: καλέω",
+              "lexemeId": "kaleo"
+            },
+            {
+              "id": "s2-act-8:lex:peripateo",
+              "kind": "lexeme",
+              "title": "New verb: περιπατέω",
+              "lexemeId": "peripateo"
+            },
+            {
+              "id": "s2-act-8:concept:rule:compound-augment",
+              "kind": "explain",
+              "title": "The augment in compound verbs",
+              "body": [
+                "Many verbs are compounds: a preposition used as a prefix plus a simple verb, such as περι-πατέω, “walk around”, or ἀπο-στέλλω, “send away”.",
+                "The augment belongs to the verb, not to the prefix, so it goes between them: περι-ε-πάτει, “he was walking”.",
+                "A prefix that ends in a vowel usually drops that vowel before the augment: ἀπο + ἐ → ἀπε- (ἀπέστειλα). περί and πρό keep theirs. ἐκ becomes ἐξ before a vowel: ἐξ-ῆλθον."
+              ],
+              "conceptId": "rule:compound-augment"
+            },
+            {
+              "id": "s2-act-8:worked:0",
+              "kind": "worked",
+              "title": "Worked example: περιεπάτει",
+              "body": [
+                "περιεπάτει — “he/she/it was walking”"
+              ],
+              "formId": "peripateo.impf.act.3sg"
+            },
+            {
+              "id": "s2-act-8:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "peripateo.impf.act.3sg",
+              "guided": {
+                "prompt": "In περιεπάτει, which piece is the ending?",
+                "options": [
+                  "περι",
+                  "ἐ",
+                  "πατε",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was walking”."
+              }
+            },
+            {
+              "id": "s2-act-8:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "Where does the augment go in περιπατέω?",
+                "options": [
+                  "Before the prefix: ἐπεριπάτει",
+                  "Between prefix and verb: περιεπάτει",
+                  "Nowhere"
+                ],
+                "answer": 1,
+                "why": "The augment belongs to the verb itself, so it follows the prefix: περι-ε-πάτει."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "rule:compound-augment"
+            ],
+            "focusParadigms": [
+              "pres.act",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s2-act-9",
+          "position": 9,
+          "kind": "lesson",
+          "title": "εἰμί in the past: ἦν",
+          "summary": "“I was, you were, he was”: six forms to learn whole.",
+          "teachesConceptIds": [
+            "irr:eimi.impf"
+          ],
+          "steps": [
+            {
+              "id": "s2-act-9:concept:irr:eimi.impf",
+              "kind": "explain",
+              "title": "εἰμί: “I was”",
+              "body": [
+                "The past of εἰμί is again learned whole: ἤμην, ἦς, ἦν, ἦμεν, ἦτε, ἦσαν.",
+                "ἦν, “he, she or it was”, is one of the most common words in the Gospels. Two forms have alternatives you will also meet: ἦσθα beside ἦς, and ἤμεθα beside ἦμεν.",
+                "εἰμί has no aorist. Its imperfect simply states a past state, so do not read “was being” into ἦν."
+              ],
+              "conceptId": "irr:eimi.impf"
+            },
+            {
+              "id": "s2-act-9:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἦν",
+              "body": [
+                "ἦν — “he/she/it was”"
+              ],
+              "formId": "eimi.impf.act.3sg"
+            },
+            {
+              "id": "s2-act-9:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἦσαν",
+              "body": [
+                "ἦσαν — “they were”"
+              ],
+              "formId": "eimi.impf.act.3pl"
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "focusParadigms": [
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s2-act-10",
+          "position": 10,
+          "kind": "capstone",
+          "title": "Reading the imperfect active in the New Testament",
+          "summary": "Present and imperfect across twenty verbs, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "impf.act",
+              "pres.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s2-act-1",
+                "tokenId": "n42005028005"
+              },
+              {
+                "passageId": "cap-s2-act-2",
+                "tokenId": "n42015011005"
+              },
+              {
+                "passageId": "cap-s2-act-3",
+                "tokenId": "n40005002006"
+              },
+              {
+                "passageId": "cap-s2-act-4",
+                "tokenId": "n43007005006"
+              },
+              {
+                "passageId": "cap-s2-act-5",
+                "tokenId": "n43010023002"
+              },
+              {
+                "passageId": "cap-s2-act-6",
+                "tokenId": "n43007013004"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-mp",
+      "title": "Imperfect middle/passive",
+      "voice": "mp",
+      "sharedNote": "As in the present, the imperfect middle and passive are one and the same set of forms, so they are taught together. Context decides which is meant.",
+      "lessons": [
+        {
+          "id": "s2-mp-1",
+          "position": 11,
+          "kind": "lesson",
+          "title": "-μην, -ου, -το",
+          "summary": "The past of the middle/passive: augment + present stem + a new trio of endings.",
+          "teachesConceptIds": [
+            "pat:impf.mp:sg"
+          ],
+          "steps": [
+            {
+              "id": "s2-mp-1:concept:pat:impf.mp:sg",
+              "kind": "explain",
+              "title": "Imperfect middle/passive endings — singular",
+              "body": [
+                "Imperfect middle/passive = augment + present stem + connecting vowel + secondary middle/passive ending: -μην, -σο, -το.",
+                "ἐ-λυ-ο-μην → ἐλυόμην, “I was being loosed”; ἐ-λυ-ε-το → ἐλύετο, “he, she or it was being loosed”.",
+                "As in the present, the “you” form lost its σ between vowels: ἐ-λυ-ε-σο → ἐλύου.",
+                "As in the present, the same forms serve for middle and passive.",
+                "Singular endings: -ομην (I), -ου (you (sg.)), -ετο (he/she/it)."
+              ],
+              "conceptId": "pat:impf.mp:sg"
+            },
+            {
+              "id": "s2-mp-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐλύετο",
+              "body": [
+                "ἐλύετο — “he/she/it was being loosed”"
+              ],
+              "formId": "lyo.impf.mp.3sg"
+            },
+            {
+              "id": "s2-mp-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.impf.mp.3sg",
+              "guided": {
+                "prompt": "In ἐλύετο, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "λυ",
+                  "ε",
+                  "το"
+                ],
+                "answer": 3,
+                "why": "το is the personal ending; with it the form means “he/she/it was being loosed”."
+              }
+            },
+            {
+              "id": "s2-mp-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐτηρεῖτο",
+              "body": [
+                "ἐτηρεῖτο — “he/she/it was being kept”"
+              ],
+              "formId": "tereo.impf.mp.3sg"
+            },
+            {
+              "id": "s2-mp-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "tereo.impf.mp.3sg",
+              "guided": {
+                "prompt": "In ἐτηρεῖτο, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "τηρε",
+                  "ε",
+                  "το"
+                ],
+                "answer": 3,
+                "why": "το is the personal ending; with it the form means “he/she/it was being kept”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "pat:impf.mp:sg"
+            ],
+            "focusParadigms": [
+              "impf.mp"
+            ]
+          }
+        },
+        {
+          "id": "s2-mp-2",
+          "position": 12,
+          "kind": "lesson",
+          "title": "-μεθα, -σθε, -ντο",
+          "summary": "The plural, and telling the four present-stem sets of forms apart.",
+          "teachesConceptIds": [
+            "pat:impf.mp:pl"
+          ],
+          "steps": [
+            {
+              "id": "s2-mp-2:concept:pat:impf.mp:pl",
+              "kind": "explain",
+              "title": "Imperfect middle/passive endings — plural",
+              "body": [
+                "Plural: ἐλυόμεθα, “we were being loosed”; ἐλύεσθε, “you (all) were being loosed”; ἐλύοντο, “they were being loosed”.",
+                "-μεθα and -σθε are the same as in the present; -ντο answers to present -νται.",
+                "Plural endings: -ομεθα (we), -εσθε (you (pl.)), -οντο (they)."
+              ],
+              "conceptId": "pat:impf.mp:pl"
+            },
+            {
+              "id": "s2-mp-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐποιοῦντο",
+              "body": [
+                "ἐποιοῦντο — “they were being done”"
+              ],
+              "formId": "poieo.impf.mp.3pl"
+            },
+            {
+              "id": "s2-mp-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "poieo.impf.mp.3pl",
+              "guided": {
+                "prompt": "In ἐποιοῦντο, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "ποιε",
+                  "ο",
+                  "ντο"
+                ],
+                "answer": 3,
+                "why": "ντο is the personal ending; with it the form means “they were being done”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "pat:impf.mp:pl"
+            ],
+            "focusParadigms": [
+              "impf.mp",
+              "pres.mp"
+            ]
+          }
+        },
+        {
+          "id": "s2-mp-3",
+          "position": 13,
+          "kind": "capstone",
+          "title": "Reading the imperfect middle/passive in the New Testament",
+          "summary": "All four present-stem patterns together, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "impf.mp",
+              "impf.act",
+              "pres.mp"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s2-mp-1",
+                "tokenId": "n44012005005"
+              },
+              {
+                "passageId": "cap-s2-mp-2",
+                "tokenId": "n58008007011"
+              },
+              {
+                "passageId": "cap-s2-mp-3",
+                "tokenId": "n44027041019"
+              },
+              {
+                "passageId": "cap-s2-mp-4",
+                "tokenId": "n44027018008"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-challenge",
+      "title": "Section challenge",
+      "voice": "challenge",
+      "lessons": [
+        {
+          "id": "s2-challenge",
+          "position": 14,
+          "kind": "challenge",
+          "title": "Imperfect indicative challenge",
+          "summary": "Present and imperfect, active and middle/passive, all twenty verbs. Pass it to open the future.",
+          "steps": null,
+          "practice": {
+            "items": 16,
+            "focusParadigms": [
+              "impf.act",
+              "impf.mp",
+              "pres.act",
+              "pres.mp"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s2-act-2",
+                "tokenId": "n42015011005"
+              },
+              {
+                "passageId": "cap-s2-mp-1",
+                "tokenId": "n44012005005"
+              },
+              {
+                "passageId": "cap-s2-act-5",
+                "tokenId": "n43010023002"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

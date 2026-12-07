@@ -1,2 +1,211 @@
-# koinedidasko
-Learn Koine Greek Verbs
+# Koine Didasko
+
+A web application that teaches the **indicative verbs of New Testament (Koine)
+Greek**: sixty verbs, six tenses, one small step at a time. Every verb form is
+shown as labelled bricks that snap together with the real sound changes, every
+verb is met in an authentic New Testament verse, and everything taught comes
+back for spaced review.
+
+> **Status: release candidate software, unreviewed content.** The application is
+> complete and tested. The Greek content was authored for this project and has
+> been checked mechanically against the pinned corpora, but **no qualified Koine
+> Greek reviewer has approved it yet**, so the production content gate fails on
+> purpose and the server refuses to serve it in production. Nothing has been
+> deployed. See [Release status](#release-status).
+
+The design contract is [`TDD.md`](TDD.md). Decisions and deviations are in
+[`docs/adr/`](docs/adr).
+
+## What is in the box
+
+| | |
+| --- | --- |
+| Curriculum | 6 sections (present, imperfect, future, aorist, perfect, pluperfect indicative), 10 new verbs each, 88 lessons, each voice subsection ending in a New Testament parsing capstone |
+| Content | 60 lexical cards with computed NT and LXX lemma counts, 2,193 verb forms with brick decompositions, 145 concept explanations, 131 NT passages with original teaching translations |
+| Practice | 12 exercise kinds, server-graded, with diagnostic feedback and parallel remedial items |
+| Review | due/weak targets on a six-step ladder (same day, 1, 3, 7, 14, 30 days), filters by tense, voice and verb |
+| Account | passwordless email sign-in, settings (time zone, daily goal), account deletion |
+| Stack | Go modular monolith on Gombit, PostgreSQL, React + TypeScript, one static binary |
+
+## Pinned stack (inspected, not assumed)
+
+| Component | Version | Pinned in |
+| --- | --- | --- |
+| [Gombit](https://github.com/gombit-dev/gombit) | v0.10.0 (module and CLI) | `go.mod` |
+| Go | 1.26.9 language level | `go.mod`, `Dockerfile` |
+| Huma / Gin / GORM | v2.40.0 / v1.12.0 / v1.31.2 | `go.mod`, `go.sum` |
+| Atlas Community (migrations) | v1.3.0, by SHA-256 | `Dockerfile`, CI |
+| PostgreSQL | 16 | `compose.yaml`, CI |
+| Node | 24.13.1 | `Dockerfile`, CI |
+| React / react-router / Vite | 19 / 7 / 6 | `frontend/package-lock.json` |
+| Playwright | 1.57.0 | `e2e/package-lock.json` |
+
+Gombit API actually used: Huma-typed handlers registered on `app.API()`, the
+`{"data": …}` / `{"error": {code, message, fields?, request_id}}` envelope from
+`contract`, `auth.CSRFMiddleware`, `/livez` and `/readyz`, `gombit db
+makemigrations` / `db migrate` (Atlas versioned SQL), `gombit openapi generate`
+and `gombit client generate` / `client check`. Gombit's built-in authentication
+is password + JWT and has no magic link, so sign-in is a small adapter in
+`internal/authn` ([ADR 0002](docs/adr/0002-magic-link-auth-adapter.md)). The
+full list of what was read and where the app departs from the design document is
+in [ADR 0001](docs/adr/0001-stack-and-pinned-versions.md).
+
+## Run it locally
+
+Needs Go 1.26+, Node 24, Docker (for PostgreSQL and for writing new migrations)
+and the pinned Gombit CLI:
+
+```bash
+go install github.com/gombit-dev/gombit/cmd/gombit@v0.10.0
+```
+
+One-time setup (creates `.env` from `.env.example`, starts PostgreSQL on
+`127.0.0.1:54329`, creates the test databases, applies migrations, installs
+frontend packages):
+
+```bash
+make setup
+```
+
+Start the API on `:8080` and the frontend on `:5173`:
+
+```bash
+make dev
+```
+
+Open <http://127.0.0.1:5173>. **No email is sent in development:** after you
+ask for a sign-in link, the "check your email" page shows the link itself (the
+local fake mail sink). Without the Gombit CLI, run `make server` and
+`make frontend` in two terminals instead of `make dev`.
+
+To run the production-style single binary (frontend and curriculum embedded):
+
+```bash
+make build
+```
+
+```bash
+APP_ORIGIN=http://127.0.0.1:8080 ./bin/server
+```
+
+## Tests
+
+| Command | What runs |
+| --- | --- |
+| `make test-go` | Go unit tests and the PostgreSQL integration suite with the race detector. It applies the committed migration SQL to an empty `koinedidasko_test` database (which it wipes) |
+| `make test-frontend` | TypeScript typecheck, ESLint, Vitest |
+| `make content-validate` | strict validation of the content bundle against the corpus extracts, including an exhaustive sweep of every exercise item the engine can generate |
+| `make build && make e2e` | Playwright against `bin/server` and a fresh `koinedidasko_e2e` database: the learner journey, all six sections, sign-in security, answer-key leakage, keyboard-only use, axe accessibility scan, phone and 320 px layouts, and the OpenAPI/client drift check |
+| `make lint` | gofmt, `go vet`, ESLint |
+| `make docker` | builds the production image |
+
+Without `TEST_DATABASE_URL`, plain `go test ./...` skips the PostgreSQL tests
+and says so. `make setup` creates the `koinedidasko_test` and `koinedidasko_e2e`
+databases; both are wiped by their suites.
+
+The last recorded results are in
+[`docs/ACCEPTANCE_MATRIX.md`](docs/ACCEPTANCE_MATRIX.md).
+
+## Content: authoring and validation
+
+The curriculum is static, versioned JSON, separate from learner state. Authors
+edit `content/authoring/`; nothing in `content/corpus/` or `content/bundle/` is
+edited by hand. Full instructions: [`docs/CONTENT_AUTHORING.md`](docs/CONTENT_AUTHORING.md).
+
+| Command | What it does |
+| --- | --- |
+| `make content-fetch` | downloads the pinned corpus files into `.corpus-cache/` and verifies their SHA-256 (the only step that needs the network) |
+| `make content-import` | recounts all 60 lemmas in the NT and LXX and extracts the verses used; writes `content/corpus/` and an audit report |
+| `make content-build` | compiles authoring files into `content/bundle/`, proving that every form's bricks and rules spell the form, and cross-checking every paradigm against the corpus in both directions |
+| `make content-validate` | validates the bundle as a candidate; writes `content/bundle-validation.json` |
+| `make content-release-gate` | the production gate: additionally fails while any editorial review unit is unapproved or any linguistic question is open |
+| `go run ./cmd/content preview --seed 1 s1-act-1` | prints the practice session a lesson would generate, with answers |
+
+No frequency count is typed by hand: counts are computed from the pinned files,
+and the validator recounts them. No Greek text is invented: every passage is
+checked token by token against the SBLGNT extract.
+
+## Sources and attribution
+
+- **Greek New Testament:** SBLGNT v1.2 (CC BY 4.0) with the MACULA Greek
+  word-level analysis (CC BY 4.0), pinned at commit `8423afe4…`.
+- **Septuagint counts:** Rahlfs 1935 text (public domain) with the
+  OpenScriptorium `lxx-morph` lemmatisation (CC BY 4.0), pinned at commit
+  `c91f6b1e…`. One text per book; see [ADR 0004](docs/adr/0004-lxx-book-policy.md).
+- **English translations** of the passages are original teaching translations
+  written for this project. No modern published translation is copied.
+
+Complete notices, file checksums and what is redistributed:
+[`content/ATTRIBUTION.md`](content/ATTRIBUTION.md) and
+[`content/sources.lock.json`](content/sources.lock.json). The same information
+is shown in the app at `/sources`.
+
+## Layout
+
+```
+cmd/server        the application process (API + embedded frontend + embedded content)
+cmd/gombit        app-owned management CLI (shipped as /app/manage: db migrate, client check …)
+cmd/content       content pipeline: fetch, import, build, validate, preview
+content/          authoring sources, corpus extracts, compiled bundle, attribution
+database/         versioned SQL migrations (Atlas)
+internal/greek    Unicode normalisation and comparison policy for Greek
+internal/corpus   pinned corpus download, parsing, counting
+internal/authoring, internal/validate, internal/content   build, validator, bundle loader
+internal/exercise the 12 exercise kinds, grading, session planner
+internal/mastery  review scheduler · internal/gamify  XP, streaks, achievements
+internal/learning sessions, checkpoints, progress (PostgreSQL transactions)
+internal/authn    magic-link sign-in, sessions, rate limits, mail adapters
+internal/api      HTTP routes · internal/app  wiring · internal/appconfig  fail-closed settings
+frontend/         React + TypeScript single-page app (client generated from openapi.json)
+e2e/              Playwright suite
+docs/             ADRs, security notes, deployment runbook, release checklist, acceptance matrix
+```
+
+## Documentation
+
+- [`docs/ACCEPTANCE_MATRIX.md`](docs/ACCEPTANCE_MATRIX.md) — each requirement, where it is implemented, how it is tested, and its status
+- [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) — what must be true before a public launch, and what is still open
+- [`docs/TASKS.md`](docs/TASKS.md) — milestone checklist and blockers
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Fly.io, Resend and Cloudflare runbook, backup and rollback (not yet executed)
+- [`docs/SECURITY.md`](docs/SECURITY.md) — authentication and abuse protection, with the test for each control
+- [`docs/CONTENT_AUTHORING.md`](docs/CONTENT_AUTHORING.md) — how to add or correct content and update a corpus
+
+## Release status
+
+| Area | State |
+| --- | --- |
+| Software | complete for the MVP scope; all automated suites pass locally |
+| Content | complete as a **candidate**: 60 verbs, 88 lessons, all capstones; 0 validation errors |
+| Linguistic review | **not done.** 793 review units are unapproved and 16 linguistic questions are open; `make content-release-gate` fails and lists them |
+| Deployment | **not done.** Dockerfile, `fly.toml` and the runbook are written and the image builds; nothing has been provisioned, no real email has been sent |
+
+## Known limitations
+
+- The content has not been read by a qualified Koine Greek reviewer. In
+  particular, the accents of 1,208 regular forms that do not occur in the New
+  Testament follow the standard recessive-accent rules and are flagged for
+  review rather than verified against a text.
+- No learner has used the course yet; lesson pacing and wording are untested
+  with real beginners.
+- The Resend adapter is tested against a local fake HTTP server only.
+- English practice glosses are deliberately simple (one rendering per form;
+  shared middle/passive forms are drilled with the passive rendering). The
+  cases this simplifies are listed as open questions for the reviewer.
+- Among the sixty verbs the New Testament has a single pluperfect
+  middle/passive token, so that subsection uses perfect middle/passive passages
+  as parallel capstones.
+- LXX lemma counts depend on an automatic lemmatisation; tokens with low
+  tagging confidence are counted and reported (for example ὁράω).
+- Rate limiting reads the client address from Fly's own header. Behind the
+  Cloudflare proxy it would see Cloudflare's addresses; keep DNS-only until that
+  is designed (see the runbook).
+- A target counts as "weak" until it has been recalled once after a day, so a
+  review can be started on the day a lesson is learned even with nothing due.
+- A signed-out visitor's first page load logs one expected `401` for
+  `GET /api/v1/me` in the browser console.
+- There is one migration so far, so "upgrade from the previous schema" is not
+  yet a meaningful test; the suite tests the empty-database case.
+- Browser tests run in Chromium only (desktop and emulated phone). No manual
+  screen-reader pass and no real-device test has been done.
+- There is no standalone privacy notice or terms page, and no licence has been
+  chosen for the application code. Both are owner decisions.

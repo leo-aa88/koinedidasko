@@ -1,0 +1,63 @@
+{
+  "id": "s2",
+  "title": "Imperfect indicative",
+  "summary": "Ten more verbs and the past tense that shows an action under way: the augment, the secondary endings, and the contrast with the present.",
+  "subsections": [
+    {
+      "id": "s2-act", "title": "Imperfect active", "voice": "act",
+      "lessons": [
+        {"id": "s2-act-1", "title": "Stepping into the past: ἐ- and three new endings", "summary": "Build “I was …ing” from verbs you already know: augment + present stem + -ον, -ες, -ε(ν).",
+         "teaches": ["tense:impf", "rule:augment-syllabic", "pat:impf.act:sg"], "worked": ["lyo.impf.act.1sg", "pisteuo.impf.act.3sg"], "focus": ["impf.act"], "items": 10,
+         "guided": [
+           {"prompt": "λύει → ἔλυε(ν). What two things changed?", "options": ["Only the ending", "An augment was added and the ending changed", "The stem changed"], "answer": 1, "why": "ἐ- marks the past, and the ending -ει gives way to the secondary -ε(ν). The stem λυ- stays the same."}
+         ]},
+        {"id": "s2-act-2", "title": "We were, you were, they were …ing", "summary": "The plural of the imperfect, and present and imperfect side by side.",
+         "teaches": ["pat:impf.act:pl"], "worked": ["lyo.impf.act.1pl", "grapho.impf.act.3pl"], "focus": ["impf.act", "pres.act"], "items": 10,
+         "guided": [
+           {"prompt": "ἔλυον can mean:", "options": ["only “I was loosing”", "only “they were loosing”", "either: the two forms are spelled alike"], "answer": 2, "why": "1st singular and 3rd plural of the imperfect are identical. Context tells them apart."}
+         ]},
+        {"id": "s2-act-3", "title": "When the verb begins with a vowel", "summary": "ἀκούω → ἤκουον: the augment lengthens the first vowel instead of adding ἐ-.",
+         "teaches": ["rule:augment-temporal"], "worked": ["akouo.impf.act.1sg", "agapao.impf.act.3sg"], "focus": ["impf.act"], "items": 10},
+        {"id": "s2-act-4", "title": "Having and wanting", "summary": "Meet ἔχω and θέλω, two everyday verbs whose imperfects begin in unexpected ways: εἶχον and ἤθελον.",
+         "lexemes": ["echo", "thelo"], "teaches": ["stem:echo.impf", "stem:thelo.past"], "worked": ["echo.impf.act.3sg", "thelo.impf.act.3sg"], "focus": ["pres.act", "impf.act"], "items": 12},
+        {"id": "s2-act-5", "title": "Doing and seeking", "summary": "ποιέω and ζητέω: contract verbs in the present and in the imperfect.",
+         "lexemes": ["poieo", "zeteo"], "worked": ["poieo.impf.act.3sg"], "focus": ["pres.act", "impf.act"], "items": 12},
+        {"id": "s2-act-6", "title": "Following and keeping", "summary": "ἀκολουθέω and τηρέω join your vocabulary.",
+         "lexemes": ["akoloutheo", "tereo"], "worked": ["akoloutheo.impf.act.3sg"], "focus": ["pres.act", "impf.act"], "items": 12},
+        {"id": "s2-act-7", "title": "Glorifying and teaching", "summary": "δοξάζω and διδάσκω: two regular ω-verbs.",
+         "lexemes": ["doxazo", "didasko"], "worked": ["didasko.impf.act.3sg"], "focus": ["pres.act", "impf.act"], "items": 12},
+        {"id": "s2-act-8", "title": "Calling and walking: compound verbs", "summary": "καλέω, and περιπατέω with its augment tucked in after the prefix.",
+         "lexemes": ["kaleo", "peripateo"], "teaches": ["rule:compound-augment"], "worked": ["peripateo.impf.act.3sg"], "focus": ["pres.act", "impf.act"], "items": 12,
+         "guided": [
+           {"prompt": "Where does the augment go in περιπατέω?", "options": ["Before the prefix: ἐπεριπάτει", "Between prefix and verb: περιεπάτει", "Nowhere"], "answer": 1, "why": "The augment belongs to the verb itself, so it follows the prefix: περι-ε-πάτει."}
+         ]},
+        {"id": "s2-act-9", "title": "εἰμί in the past: ἦν", "summary": "“I was, you were, he was”: six forms to learn whole.",
+         "teaches": ["irr:eimi.impf"], "worked": ["eimi.impf.act.3sg", "eimi.impf.act.3pl"], "focus": ["impf.act"], "items": 10},
+        {"id": "s2-act-10", "title": "Reading the imperfect active in the New Testament", "summary": "Present and imperfect across twenty verbs, ending with a verb to parse in a real verse.",
+         "focus": ["impf.act", "pres.act"], "items": 12,
+         "capstones": [{"passage": "cap-s2-act-1"}, {"passage": "cap-s2-act-2"}, {"passage": "cap-s2-act-3"}, {"passage": "cap-s2-act-4"}, {"passage": "cap-s2-act-5"}, {"passage": "cap-s2-act-6"}]}
+      ]
+    },
+    {
+      "id": "s2-mp", "title": "Imperfect middle/passive", "voice": "mp",
+      "sharedNote": "As in the present, the imperfect middle and passive are one and the same set of forms, so they are taught together. Context decides which is meant.",
+      "lessons": [
+        {"id": "s2-mp-1", "title": "-μην, -ου, -το", "summary": "The past of the middle/passive: augment + present stem + a new trio of endings.",
+         "teaches": ["pat:impf.mp:sg"], "worked": ["lyo.impf.mp.3sg", "tereo.impf.mp.3sg"], "focus": ["impf.mp"], "items": 10},
+        {"id": "s2-mp-2", "title": "-μεθα, -σθε, -ντο", "summary": "The plural, and telling the four present-stem sets of forms apart.",
+         "teaches": ["pat:impf.mp:pl"], "worked": ["poieo.impf.mp.3pl"], "focus": ["impf.mp", "pres.mp"], "items": 10},
+        {"id": "s2-mp-3", "title": "Reading the imperfect middle/passive in the New Testament", "summary": "All four present-stem patterns together, ending with a verb to parse in a real verse.",
+         "focus": ["impf.mp", "impf.act", "pres.mp"], "items": 12,
+         "capstones": [{"passage": "cap-s2-mp-1"}, {"passage": "cap-s2-mp-2"}, {"passage": "cap-s2-mp-3"}, {"passage": "cap-s2-mp-4"}]}
+      ]
+    },
+    {
+      "id": "s2-challenge", "title": "Section challenge", "voice": "challenge",
+      "lessons": [
+        {"id": "s2-challenge", "title": "Imperfect indicative challenge", "summary": "Present and imperfect, active and middle/passive, all twenty verbs. Pass it to open the future.",
+         "focus": ["impf.act", "impf.mp", "pres.act", "pres.mp"], "items": 16,
+         "capstones": [{"passage": "cap-s2-act-2"}, {"passage": "cap-s2-mp-1"}, {"passage": "cap-s2-act-5"}]}
+      ]
+    }
+  ]
+}

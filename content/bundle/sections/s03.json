@@ -1,0 +1,1562 @@
+{
+  "id": "s3",
+  "order": 3,
+  "tense": "fut",
+  "title": "Future indicative",
+  "summary": "Ten of the most common verbs in the New Testament and the tense of what will be: the marker σ, liquid futures, middle futures with active meaning, and the passive θησ.",
+  "introLexemeIds": [
+    "lego",
+    "erchomai",
+    "ginomai",
+    "lambano",
+    "horao",
+    "didomi",
+    "sozo",
+    "krino",
+    "egeiro",
+    "apostello"
+  ],
+  "subsections": [
+    {
+      "id": "s3-act",
+      "title": "Future active",
+      "voice": "act",
+      "lessons": [
+        {
+          "id": "s3-act-1",
+          "position": 1,
+          "kind": "lesson",
+          "title": "One small σ: I will, you will, he will",
+          "summary": "The future is the present with σ in front of the ending: πιστεύω → πιστεύσω.",
+          "teachesConceptIds": [
+            "tense:fut",
+            "pat:fut.act:sg"
+          ],
+          "steps": [
+            {
+              "id": "s3-act-1:concept:tense:fut",
+              "kind": "explain",
+              "title": "The future tense",
+              "body": [
+                "The future indicative speaks about what will happen: “I will loose”. Of all the Greek tenses it is the one that is mostly about time.",
+                "It needs no augment (it is not past) and uses the present endings you already know. What marks it is a tense marker, usually σ, placed between stem and ending.",
+                "Several very common verbs have a future that is middle in form but active in meaning, and a few build their future on a completely different stem. These are flagged on their verb cards."
+              ],
+              "conceptId": "tense:fut"
+            },
+            {
+              "id": "s3-act-1:concept:pat:fut.act:sg",
+              "kind": "explain",
+              "title": "Future active endings — singular",
+              "body": [
+                "Future active = stem + σ + present active endings: λυ-σ-ω → λύσω, “I will loose”; πιστεύσω, “I will believe”.",
+                "The only difference from the present is the σ: πιστεύω / πιστεύσω, πιστεύεις / πιστεύσεις, πιστεύει / πιστεύσει.",
+                "Singular endings: -σω (I), -σεις (you (sg.)), -σει (he/she/it)."
+              ],
+              "conceptId": "pat:fut.act:sg"
+            },
+            {
+              "id": "s3-act-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: πιστεύσω",
+              "body": [
+                "πιστεύσω — “I will believe”"
+              ],
+              "formId": "pisteuo.fut.act.1sg"
+            },
+            {
+              "id": "s3-act-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.fut.act.1sg",
+              "guided": {
+                "prompt": "In πιστεύσω, which piece is the ending?",
+                "options": [
+                  "πιστευ",
+                  "σ",
+                  "ω"
+                ],
+                "answer": 2,
+                "why": "ω is the ending; with it the form means “I will believe”."
+              }
+            },
+            {
+              "id": "s3-act-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀκούσει",
+              "body": [
+                "ἀκούσει — “he/she/it will hear”"
+              ],
+              "formId": "akouo.fut.act.3sg"
+            },
+            {
+              "id": "s3-act-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "akouo.fut.act.3sg",
+              "guided": {
+                "prompt": "In ἀκούσει, which piece is the ending?",
+                "options": [
+                  "ἀκου",
+                  "σ",
+                  "ει"
+                ],
+                "answer": 2,
+                "why": "ει is the ending; with it the form means “he/she/it will hear”."
+              }
+            },
+            {
+              "id": "s3-act-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "πιστεύει / πιστεύσει. Which is future?",
+                "options": [
+                  "πιστεύει",
+                  "πιστεύσει"
+                ],
+                "answer": 1,
+                "why": "The σ before the ending marks the future: πιστεύσει, “he will believe”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "pat:fut.act:sg"
+            ],
+            "focusParadigms": [
+              "fut.act"
+            ]
+          }
+        },
+        {
+          "id": "s3-act-2",
+          "position": 2,
+          "kind": "lesson",
+          "title": "We will, you will, they will; and when σ meets a consonant",
+          "summary": "The plural, and the fusions ψ and ξ: γράψω, διδάξω, ἕξω.",
+          "teachesConceptIds": [
+            "pat:fut.act:pl",
+            "rule:stop-sigma",
+            "stem:didasko.didak",
+            "stem:echo.fut"
+          ],
+          "steps": [
+            {
+              "id": "s3-act-2:concept:pat:fut.act:pl",
+              "kind": "explain",
+              "title": "Future active endings — plural",
+              "body": [
+                "Plural: πιστεύσομεν, “we will believe”; πιστεύσετε, “you (all) will believe”; πιστεύσουσι(ν), “they will believe”.",
+                "Plural endings: -σομεν (we), -σετε (you (pl.)), -σουσι(ν) (they)."
+              ],
+              "conceptId": "pat:fut.act:pl"
+            },
+            {
+              "id": "s3-act-2:concept:rule:stop-sigma",
+              "kind": "explain",
+              "title": "When σ meets a consonant: ψ, ξ and a vanishing dental",
+              "body": [
+                "A stem that ends in a stop consonant reacts with the σ of the tense marker.",
+                "Lips (π, β, φ) + σ → ψ: γραφ-σ-ω → γράψω, “I will write”; πεμπ-σ-ω → πέμψω.",
+                "Throat (κ, γ, χ) + σ → ξ: ἀγ-σ-ω → ἄξω, “I will lead”.",
+                "Teeth (τ, δ, θ, and ζ) simply drop out before σ: δοξαζ-σ-ω → δοξάσω, “I will glorify”.",
+                "So when a form has ψ or ξ just before the ending, undo the fusion in your head: ψ = π/β/φ + σ, ξ = κ/γ/χ + σ."
+              ],
+              "conceptId": "rule:stop-sigma"
+            },
+            {
+              "id": "s3-act-2:concept:stem:didasko.didak",
+              "kind": "explain",
+              "title": "διδάσκω: future διδάξω",
+              "body": [
+                "Outside the present διδάσκω uses the stem διδακ-: διδάξω, ἐδίδαξα, ἐδιδάχθην."
+              ],
+              "conceptId": "stem:didasko.didak"
+            },
+            {
+              "id": "s3-act-2:concept:stem:echo.fut",
+              "kind": "explain",
+              "title": "ἔχω: future ἕξω",
+              "body": [
+                "In the future ἔχω takes a rough breathing: ἑχ- + σ → ἕξω."
+              ],
+              "conceptId": "stem:echo.fut"
+            },
+            {
+              "id": "s3-act-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: γράψω",
+              "body": [
+                "γράψω — “I will write”"
+              ],
+              "formId": "grapho.fut.act.1sg"
+            },
+            {
+              "id": "s3-act-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "grapho.fut.act.1sg",
+              "guided": {
+                "prompt": "In γράψω, which piece is the ending?",
+                "options": [
+                  "γραφ",
+                  "σ",
+                  "ω"
+                ],
+                "answer": 2,
+                "why": "ω is the ending; with it the form means “I will write”."
+              }
+            },
+            {
+              "id": "s3-act-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: δοξάσει",
+              "body": [
+                "δοξάσει — “he/she/it will glorify”"
+              ],
+              "formId": "doxazo.fut.act.3sg"
+            },
+            {
+              "id": "s3-act-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "doxazo.fut.act.3sg",
+              "guided": {
+                "prompt": "In δοξάσει, which piece is the ending?",
+                "options": [
+                  "δοξαζ",
+                  "σ",
+                  "ει"
+                ],
+                "answer": 2,
+                "why": "ει is the ending; with it the form means “he/she/it will glorify”."
+              }
+            },
+            {
+              "id": "s3-act-2:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἕξει",
+              "body": [
+                "ἕξει — “he/she/it will have”"
+              ],
+              "formId": "echo.fut.act.3sg"
+            },
+            {
+              "id": "s3-act-2:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "πέμψω hides which two letters in its ψ?",
+                "options": [
+                  "π + σ",
+                  "κ + σ",
+                  "τ + σ"
+                ],
+                "answer": 0,
+                "why": "A lip consonant (π, β, φ) + σ is written ψ: πεμπ-σ-ω → πέμψω."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "pat:fut.act:pl",
+              "rule:stop-sigma"
+            ],
+            "focusParadigms": [
+              "fut.act"
+            ]
+          }
+        },
+        {
+          "id": "s3-act-3",
+          "position": 3,
+          "kind": "lesson",
+          "title": "Contract verbs in the future",
+          "summary": "No contraction before σ: the stem vowel lengthens instead. λαλήσω, ἀγαπήσω, ποιήσω; and καλέσω, which does not.",
+          "teachesConceptIds": [
+            "rule:contract-lengthening",
+            "stem:kaleo.short"
+          ],
+          "steps": [
+            {
+              "id": "s3-act-3:concept:rule:contract-lengthening",
+              "kind": "explain",
+              "title": "Contract verbs outside the present: the vowel lengthens",
+              "body": [
+                "Contract verbs contract only where their stem vowel meets a vowel, that is, in the present and imperfect. Before a tense marker that begins with a consonant there is nothing to contract with.",
+                "Instead the stem vowel lengthens: ε → η, α → η, ο → ω. λαλε- → λαλη-: λαλήσω, “I will speak”. ἀγαπα- → ἀγαπη-: ἀγαπήσω. πληρο- → πληρω-: πληρώσω.",
+                "This lengthened stem is used for every tense built with a consonant marker: future, aorist, perfect and the aorist passive.",
+                "A few verbs keep the short vowel, such as καλέω (future καλέσω); their cards say so."
+              ],
+              "conceptId": "rule:contract-lengthening"
+            },
+            {
+              "id": "s3-act-3:concept:stem:kaleo.short",
+              "kind": "explain",
+              "title": "καλέω: future καλέσω",
+              "body": [
+                "καλέω keeps its ε short before σ: future καλέσω and aorist ἐκάλεσα, not καλήσω."
+              ],
+              "conceptId": "stem:kaleo.short"
+            },
+            {
+              "id": "s3-act-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λαλήσω",
+              "body": [
+                "λαλήσω — “I will speak”"
+              ],
+              "formId": "laleo.fut.act.1sg"
+            },
+            {
+              "id": "s3-act-3:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "laleo.fut.act.1sg",
+              "guided": {
+                "prompt": "In λαλήσω, which piece is the ending?",
+                "options": [
+                  "λαλη",
+                  "σ",
+                  "ω"
+                ],
+                "answer": 2,
+                "why": "ω is the ending; with it the form means “I will speak”."
+              }
+            },
+            {
+              "id": "s3-act-3:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀγαπήσεις",
+              "body": [
+                "ἀγαπήσεις — “you (sg.) will love”"
+              ],
+              "formId": "agapao.fut.act.2sg"
+            },
+            {
+              "id": "s3-act-3:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "agapao.fut.act.2sg",
+              "guided": {
+                "prompt": "In ἀγαπήσεις, which piece is the ending?",
+                "options": [
+                  "ἀγαπη",
+                  "σ",
+                  "εις"
+                ],
+                "answer": 2,
+                "why": "εις is the ending; with it the form means “you (sg.) will love”."
+              }
+            },
+            {
+              "id": "s3-act-3:worked:2",
+              "kind": "worked",
+              "title": "Worked example: καλέσω",
+              "body": [
+                "καλέσω — “I will call”"
+              ],
+              "formId": "kaleo.fut.act.1sg"
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "rule:contract-lengthening"
+            ],
+            "focusParadigms": [
+              "fut.act"
+            ]
+          }
+        },
+        {
+          "id": "s3-act-4",
+          "position": 4,
+          "kind": "lesson",
+          "title": "Saying and taking",
+          "summary": "λέγω and λαμβάνω, two of the most frequent verbs, in the tenses you know.",
+          "introLexemeIds": [
+            "lego",
+            "lambano"
+          ],
+          "steps": [
+            {
+              "id": "s3-act-4:lex:lego",
+              "kind": "lexeme",
+              "title": "New verb: λέγω",
+              "lexemeId": "lego"
+            },
+            {
+              "id": "s3-act-4:lex:lambano",
+              "kind": "lexeme",
+              "title": "New verb: λαμβάνω",
+              "lexemeId": "lambano"
+            },
+            {
+              "id": "s3-act-4:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔλεγεν",
+              "body": [
+                "ἔλεγεν — “he/she/it was saying”"
+              ],
+              "formId": "lego.impf.act.3sg"
+            },
+            {
+              "id": "s3-act-4:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lego.impf.act.3sg",
+              "guided": {
+                "prompt": "In ἔλεγεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "λεγ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was saying”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "impf.act",
+              "pres.mp"
+            ]
+          }
+        },
+        {
+          "id": "s3-act-5",
+          "position": 5,
+          "kind": "lesson",
+          "title": "Liquid futures: judging and raising",
+          "summary": "Stems in λ, μ, ν, ρ avoid σ. Their future looks like a contract verb: κρινῶ, μενῶ, ἐγερῶ; and λέγω borrows ἐρῶ.",
+          "introLexemeIds": [
+            "krino",
+            "egeiro"
+          ],
+          "teachesConceptIds": [
+            "rule:liquid-future",
+            "pat:fut.liq.act:sg",
+            "pat:fut.liq.act:pl",
+            "stem:lego.fut",
+            "stem:egeiro.eger"
+          ],
+          "steps": [
+            {
+              "id": "s3-act-5:lex:krino",
+              "kind": "lexeme",
+              "title": "New verb: κρίνω",
+              "lexemeId": "krino"
+            },
+            {
+              "id": "s3-act-5:lex:egeiro",
+              "kind": "lexeme",
+              "title": "New verb: ἐγείρω",
+              "lexemeId": "egeiro"
+            },
+            {
+              "id": "s3-act-5:concept:rule:liquid-future",
+              "kind": "explain",
+              "title": "Liquid futures: no σ, but a contraction",
+              "body": [
+                "Stems ending in λ, μ, ν or ρ (called liquids and nasals) do not like a following σ. Their future marker is εσ, and its σ then drops out between vowels.",
+                "What is left, ε, contracts with the ending exactly as in a verb like λαλέω: μεν-ε-ω → μενῶ, “I will remain”; μενεῖς, μενεῖ, μενοῦμεν, μενεῖτε, μενοῦσι(ν).",
+                "The result can look very like the present. Often only the accent tells them apart: μένει, “he remains”; μενεῖ, “he will remain”. Some liquid verbs also shorten the stem in the future: ἀποστέλλω → ἀποστελῶ."
+              ],
+              "conceptId": "rule:liquid-future"
+            },
+            {
+              "id": "s3-act-5:concept:pat:fut.liq.act:sg",
+              "kind": "explain",
+              "title": "Liquid future active — singular",
+              "body": [
+                "A liquid future is the stem + εσ + present active endings, after the σ has dropped and ε has contracted: μενῶ, μενεῖς, μενεῖ.",
+                "The endings look exactly like those of an -έω contract verb in the present.",
+                "Singular endings: -εσω (I), -εσεις (you (sg.)), -εσει (he/she/it)."
+              ],
+              "conceptId": "pat:fut.liq.act:sg"
+            },
+            {
+              "id": "s3-act-5:concept:pat:fut.liq.act:pl",
+              "kind": "explain",
+              "title": "Liquid future active — plural",
+              "body": [
+                "Plural: μενοῦμεν, μενεῖτε, μενοῦσι(ν).",
+                "Plural endings: -εσομεν (we), -εσετε (you (pl.)), -εσουσι(ν) (they)."
+              ],
+              "conceptId": "pat:fut.liq.act:pl"
+            },
+            {
+              "id": "s3-act-5:concept:stem:lego.fut",
+              "kind": "explain",
+              "title": "λέγω: future ἐρῶ",
+              "body": [
+                "The future of λέγω comes from a different root, ἐρ-, and is a liquid future: ἐρῶ, “I will say”."
+              ],
+              "conceptId": "stem:lego.fut"
+            },
+            {
+              "id": "s3-act-5:concept:stem:egeiro.eger",
+              "kind": "explain",
+              "title": "ἐγείρω: future ἐγερῶ",
+              "body": [
+                "ἐγείρω has a short stem ἐγερ- in the future and the passive: ἐγερῶ, ἠγέρθην, ἐγερθήσομαι."
+              ],
+              "conceptId": "stem:egeiro.eger"
+            },
+            {
+              "id": "s3-act-5:worked:0",
+              "kind": "worked",
+              "title": "Worked example: μενεῖ",
+              "body": [
+                "μενεῖ — “he/she/it will remain”"
+              ],
+              "formId": "meno.fut.act.3sg"
+            },
+            {
+              "id": "s3-act-5:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "meno.fut.act.3sg",
+              "guided": {
+                "prompt": "In μενεῖ, which piece is the ending?",
+                "options": [
+                  "μεν",
+                  "εσ",
+                  "ει"
+                ],
+                "answer": 2,
+                "why": "ει is the ending; with it the form means “he/she/it will remain”."
+              }
+            },
+            {
+              "id": "s3-act-5:worked:1",
+              "kind": "worked",
+              "title": "Worked example: κρινοῦμεν",
+              "body": [
+                "κρινοῦμεν — “we will judge”"
+              ],
+              "formId": "krino.fut.act.1pl"
+            },
+            {
+              "id": "s3-act-5:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "krino.fut.act.1pl",
+              "guided": {
+                "prompt": "In κρινοῦμεν, which piece is the personal ending?",
+                "options": [
+                  "κριν",
+                  "εσ",
+                  "ο",
+                  "μεν"
+                ],
+                "answer": 3,
+                "why": "μεν is the personal ending; with it the form means “we will judge”."
+              }
+            },
+            {
+              "id": "s3-act-5:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἐρῶ",
+              "body": [
+                "ἐρῶ — “I will say”"
+              ],
+              "formId": "lego.fut.act.1sg"
+            },
+            {
+              "id": "s3-act-5:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "μένει and μενεῖ differ only in accent. Which is future?",
+                "options": [
+                  "μένει",
+                  "μενεῖ"
+                ],
+                "answer": 1,
+                "why": "μενεῖ comes from μεν-ε-ει with contraction, so the accent falls on the contracted syllable: “he will remain”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "rule:liquid-future",
+              "pat:fut.liq.act:sg",
+              "pat:fut.liq.act:pl"
+            ],
+            "focusParadigms": [
+              "fut.act",
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s3-act-6",
+          "position": 6,
+          "kind": "lesson",
+          "title": "Saving and sending out",
+          "summary": "σῴζω and ἀποστέλλω, whose future stems are shorter than their present stems.",
+          "introLexemeIds": [
+            "sozo",
+            "apostello"
+          ],
+          "teachesConceptIds": [
+            "stem:sozo.so",
+            "stem:apostello.stel"
+          ],
+          "steps": [
+            {
+              "id": "s3-act-6:lex:sozo",
+              "kind": "lexeme",
+              "title": "New verb: σῴζω",
+              "lexemeId": "sozo"
+            },
+            {
+              "id": "s3-act-6:lex:apostello",
+              "kind": "lexeme",
+              "title": "New verb: ἀποστέλλω",
+              "lexemeId": "apostello"
+            },
+            {
+              "id": "s3-act-6:concept:stem:sozo.so",
+              "kind": "explain",
+              "title": "σῴζω: future σώσω",
+              "body": [
+                "Outside the present σῴζω uses the stem σω-, without ζ or iota subscript: σώσω, ἔσωσα, σέσωκα, ἐσώθην."
+              ],
+              "conceptId": "stem:sozo.so"
+            },
+            {
+              "id": "s3-act-6:concept:stem:apostello.stel",
+              "kind": "explain",
+              "title": "ἀποστέλλω: future ἀποστελῶ",
+              "body": [
+                "Only the present of ἀποστέλλω has λλ. Future ἀποστελῶ (στελ-), aorist ἀπέστειλα (στειλ-), perfect and passive ἀπέσταλκα, ἀπεστάλην (σταλ-)."
+              ],
+              "conceptId": "stem:apostello.stel"
+            },
+            {
+              "id": "s3-act-6:worked:0",
+              "kind": "worked",
+              "title": "Worked example: σώσει",
+              "body": [
+                "σώσει — “he/she/it will save”"
+              ],
+              "formId": "sozo.fut.act.3sg"
+            },
+            {
+              "id": "s3-act-6:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "sozo.fut.act.3sg",
+              "guided": {
+                "prompt": "In σώσει, which piece is the ending?",
+                "options": [
+                  "σω",
+                  "σ",
+                  "ει"
+                ],
+                "answer": 2,
+                "why": "ει is the ending; with it the form means “he/she/it will save”."
+              }
+            },
+            {
+              "id": "s3-act-6:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀποστελῶ",
+              "body": [
+                "ἀποστελῶ — “I will send out”"
+              ],
+              "formId": "apostello.fut.act.1sg"
+            },
+            {
+              "id": "s3-act-6:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "apostello.fut.act.1sg",
+              "guided": {
+                "prompt": "In ἀποστελῶ, which piece is the ending?",
+                "options": [
+                  "ἀπο",
+                  "στελ",
+                  "εσ",
+                  "ω"
+                ],
+                "answer": 3,
+                "why": "ω is the ending; with it the form means “I will send out”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "fut.act"
+            ]
+          }
+        },
+        {
+          "id": "s3-act-7",
+          "position": 7,
+          "kind": "lesson",
+          "title": "Giving: δίδωμι, a μι-verb",
+          "summary": "A new kind of present with endings added straight to the stem, and a future built on the short root: δώσω.",
+          "introLexemeIds": [
+            "didomi"
+          ],
+          "teachesConceptIds": [
+            "pat:pres.mi.act:sg",
+            "pat:pres.mi.act:pl",
+            "stem:didomi.do",
+            "stem:didomi.impf"
+          ],
+          "steps": [
+            {
+              "id": "s3-act-7:lex:didomi",
+              "kind": "lexeme",
+              "title": "New verb: δίδωμι",
+              "lexemeId": "didomi"
+            },
+            {
+              "id": "s3-act-7:concept:pat:pres.mi.act:sg",
+              "kind": "explain",
+              "title": "μι-verbs: present active — singular",
+              "body": [
+                "A small group of very common verbs has a dictionary form in -μι instead of -ω: δίδωμι, “I give”; τίθημι, “I put”; ἵστημι, “I set, stand”.",
+                "In the present they add their endings directly to the stem, with no connecting vowel: -μι, -ς, -σι(ν). The stem vowel is long in the singular: δίδω-μι, δίδω-ς, δίδω-σι(ν).",
+                "Their present stem also begins with a kind of reduplication using ι (δι-δω-), which the other tenses do not have.",
+                "Singular endings: -μι (I), -ς (you (sg.)), -σι(ν) (he/she/it)."
+              ],
+              "conceptId": "pat:pres.mi.act:sg"
+            },
+            {
+              "id": "s3-act-7:concept:pat:pres.mi.act:pl",
+              "kind": "explain",
+              "title": "μι-verbs: present active — plural",
+              "body": [
+                "Plural: the stem vowel is short and the endings are -μεν, -τε, -ασι(ν): δίδομεν, δίδοτε, διδόασι(ν).",
+                "Plural endings: -μεν (we), -τε (you (pl.)), -ασι(ν) (they)."
+              ],
+              "conceptId": "pat:pres.mi.act:pl"
+            },
+            {
+              "id": "s3-act-7:concept:stem:didomi.do",
+              "kind": "explain",
+              "title": "δίδωμι: future δώσω",
+              "body": [
+                "Outside the present δίδωμι uses its bare root: δω- in the active (δώσω, ἔδωκα, δέδωκα), δο- in the passive (ἐδόθην, δέδοται)."
+              ],
+              "conceptId": "stem:didomi.do"
+            },
+            {
+              "id": "s3-act-7:concept:stem:didomi.impf",
+              "kind": "explain",
+              "title": "δίδωμι: imperfect ἐδίδουν",
+              "body": [
+                "The imperfect of δίδωμι is irregular. Its singular looks like a contract verb (ἐδίδουν, ἐδίδους, ἐδίδου); its plural adds endings directly (ἐδίδομεν, ἐδίδοτε, ἐδίδοσαν, also ἐδίδουν)."
+              ],
+              "conceptId": "stem:didomi.impf"
+            },
+            {
+              "id": "s3-act-7:worked:0",
+              "kind": "worked",
+              "title": "Worked example: δίδωμι",
+              "body": [
+                "δίδωμι — “I am giving”"
+              ],
+              "formId": "didomi.pres.act.1sg"
+            },
+            {
+              "id": "s3-act-7:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "didomi.pres.act.1sg",
+              "guided": {
+                "prompt": "In δίδωμι, which piece is the personal ending?",
+                "options": [
+                  "διδω",
+                  "μι"
+                ],
+                "answer": 1,
+                "why": "μι is the personal ending; with it the form means “I am giving”."
+              }
+            },
+            {
+              "id": "s3-act-7:worked:1",
+              "kind": "worked",
+              "title": "Worked example: δίδομεν",
+              "body": [
+                "δίδομεν — “we are giving”"
+              ],
+              "formId": "didomi.pres.act.1pl"
+            },
+            {
+              "id": "s3-act-7:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "didomi.pres.act.1pl",
+              "guided": {
+                "prompt": "In δίδομεν, which piece is the personal ending?",
+                "options": [
+                  "διδο",
+                  "μεν"
+                ],
+                "answer": 1,
+                "why": "μεν is the personal ending; with it the form means “we are giving”."
+              }
+            },
+            {
+              "id": "s3-act-7:worked:2",
+              "kind": "worked",
+              "title": "Worked example: δώσω",
+              "body": [
+                "δώσω — “I will give”"
+              ],
+              "formId": "didomi.fut.act.1sg"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:pres.mi.act:sg",
+              "pat:pres.mi.act:pl"
+            ],
+            "focusParadigms": [
+              "pres.act",
+              "fut.act",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s3-act-8",
+          "position": 8,
+          "kind": "lesson",
+          "title": "Seeing: ὁράω",
+          "summary": "A contract verb in -άω in the present. Its future is on the way in the next subsection.",
+          "introLexemeIds": [
+            "horao"
+          ],
+          "steps": [
+            {
+              "id": "s3-act-8:lex:horao",
+              "kind": "lexeme",
+              "title": "New verb: ὁράω",
+              "lexemeId": "horao"
+            },
+            {
+              "id": "s3-act-8:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ὁρῶ",
+              "body": [
+                "ὁρῶ — “I see”"
+              ],
+              "formId": "horao.pres.act.1sg"
+            },
+            {
+              "id": "s3-act-8:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "horao.pres.act.1sg",
+              "guided": {
+                "prompt": "In ὁρῶ, which piece is the ending?",
+                "options": [
+                  "ὁρα",
+                  "ω"
+                ],
+                "answer": 1,
+                "why": "ω is the ending; with it the form means “I see”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "focusParadigms": [
+              "pres.act",
+              "fut.act"
+            ]
+          }
+        },
+        {
+          "id": "s3-act-9",
+          "position": 9,
+          "kind": "capstone",
+          "title": "Reading the future active in the New Testament",
+          "summary": "Present, imperfect and future across twenty-eight verbs, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "fut.act",
+              "pres.act",
+              "impf.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s3-act-1",
+                "tokenId": "n45014012007"
+              },
+              {
+                "passageId": "cap-s3-act-2",
+                "tokenId": "n40022039005"
+              },
+              {
+                "passageId": "cap-s3-act-3",
+                "tokenId": "n45003006005"
+              },
+              {
+                "passageId": "cap-s3-act-4",
+                "tokenId": "n43014014010"
+              },
+              {
+                "passageId": "cap-s3-act-5",
+                "tokenId": "n46015035002"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-mid",
+      "title": "Future middle",
+      "voice": "mid",
+      "lessons": [
+        {
+          "id": "s3-mid-1",
+          "position": 10,
+          "kind": "lesson",
+          "title": "Coming and becoming: middle forms, active meaning",
+          "summary": "ἔρχομαι and γίνομαι have no active present. Meet verbs that are middle in form only, and δίδωμι’s middle/passive.",
+          "introLexemeIds": [
+            "erchomai",
+            "ginomai"
+          ],
+          "teachesConceptIds": [
+            "voice:deponent",
+            "pat:pres.mi.mp:sg",
+            "pat:pres.mi.mp:pl"
+          ],
+          "steps": [
+            {
+              "id": "s3-mid-1:lex:erchomai",
+              "kind": "lexeme",
+              "title": "New verb: ἔρχομαι",
+              "lexemeId": "erchomai"
+            },
+            {
+              "id": "s3-mid-1:lex:ginomai",
+              "kind": "lexeme",
+              "title": "New verb: γίνομαι",
+              "lexemeId": "ginomai"
+            },
+            {
+              "id": "s3-mid-1:concept:voice:deponent",
+              "kind": "explain",
+              "title": "Middle in form, active in meaning",
+              "body": [
+                "Some very common verbs have no active forms in one or more tenses. They use middle/passive endings, yet their meaning is plainly active: ἔρχομαι, “I come”; γίνομαι, “I become”.",
+                "Their dictionary form shows it: it ends in -ομαι instead of -ω. Grammars often call such verbs deponent.",
+                "You already know every ending they use. Parse ἔρχεται as middle/passive in form, and translate it “he comes”.",
+                "A verb can be like this in only one tense. ἀκούω is active in the present, but one of its futures is the middle ἀκούσομαι, “I will hear”."
+              ],
+              "conceptId": "voice:deponent"
+            },
+            {
+              "id": "s3-mid-1:concept:pat:pres.mi.mp:sg",
+              "kind": "explain",
+              "title": "Present middle/passive without a connecting vowel — singular",
+              "body": [
+                "A few verbs add the middle/passive endings directly to the stem, with no connecting vowel: δύνα-μαι, “I am able”; δύνα-σαι; δύνα-ται.",
+                "Because there is no connecting vowel, the “you” form keeps its σ: δύνασαι.",
+                "Singular endings: -μαι (I), -σαι (you (sg.)), -ται (he/she/it)."
+              ],
+              "conceptId": "pat:pres.mi.mp:sg"
+            },
+            {
+              "id": "s3-mid-1:concept:pat:pres.mi.mp:pl",
+              "kind": "explain",
+              "title": "Present middle/passive without a connecting vowel — plural",
+              "body": [
+                "Plural: δυνάμεθα, δύνασθε, δύνανται.",
+                "Plural endings: -μεθα (we), -σθε (you (pl.)), -νται (they)."
+              ],
+              "conceptId": "pat:pres.mi.mp:pl"
+            },
+            {
+              "id": "s3-mid-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔρχεται",
+              "body": [
+                "ἔρχεται — “he/she/it is coming”"
+              ],
+              "formId": "erchomai.pres.mp.3sg"
+            },
+            {
+              "id": "s3-mid-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "erchomai.pres.mp.3sg",
+              "guided": {
+                "prompt": "In ἔρχεται, which piece is the personal ending?",
+                "options": [
+                  "ἐρχ",
+                  "ε",
+                  "ται"
+                ],
+                "answer": 2,
+                "why": "ται is the personal ending; with it the form means “he/she/it is coming”."
+              }
+            },
+            {
+              "id": "s3-mid-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐγίνετο",
+              "body": [
+                "ἐγίνετο — “he/she/it was becoming”"
+              ],
+              "formId": "ginomai.impf.mp.3sg"
+            },
+            {
+              "id": "s3-mid-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "ginomai.impf.mp.3sg",
+              "guided": {
+                "prompt": "In ἐγίνετο, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "γιν",
+                  "ε",
+                  "το"
+                ],
+                "answer": 3,
+                "why": "το is the personal ending; with it the form means “he/she/it was becoming”."
+              }
+            },
+            {
+              "id": "s3-mid-1:worked:2",
+              "kind": "worked",
+              "title": "Worked example: δίδοται",
+              "body": [
+                "δίδοται — “he/she/it is being given”"
+              ],
+              "formId": "didomi.pres.mp.3sg"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:pres.mi.mp:sg",
+              "pat:pres.mi.mp:pl"
+            ],
+            "focusParadigms": [
+              "pres.mp",
+              "impf.mp"
+            ]
+          }
+        },
+        {
+          "id": "s3-mid-2",
+          "position": 11,
+          "kind": "lesson",
+          "title": "The future middle: -σομαι",
+          "summary": "σ + the middle endings you know. Most of these futures simply mean “I will …”: ἐλεύσομαι, λήμψομαι, ὄψομαι, γενήσομαι.",
+          "teachesConceptIds": [
+            "pat:fut.mid:sg",
+            "pat:fut.mid:pl",
+            "stem:erchomai.fut",
+            "stem:ginomai.gen",
+            "stem:lambano.fut",
+            "stem:horao.op"
+          ],
+          "steps": [
+            {
+              "id": "s3-mid-2:concept:pat:fut.mid:sg",
+              "kind": "explain",
+              "title": "Future middle endings — singular",
+              "body": [
+                "Future middle = stem + σ + the present middle/passive endings: -σομαι, -σῃ, -σεται.",
+                "Unlike the present, the future has separate middle and passive forms, so these are middle only.",
+                "Most future middles you will meet belong to verbs whose future is middle in form but active in meaning: ἀκούσομαι, “I will hear”; λήμψομαι, “I will receive”; γνώσομαι, “I will know”.",
+                "Singular endings: -σομαι (I), -σῃ (you (sg.)), -σεται (he/she/it)."
+              ],
+              "conceptId": "pat:fut.mid:sg"
+            },
+            {
+              "id": "s3-mid-2:concept:pat:fut.mid:pl",
+              "kind": "explain",
+              "title": "Future middle endings — plural",
+              "body": [
+                "Plural: -σόμεθα, -σεσθε, -σονται.",
+                "Plural endings: -σομεθα (we), -σεσθε (you (pl.)), -σονται (they)."
+              ],
+              "conceptId": "pat:fut.mid:pl"
+            },
+            {
+              "id": "s3-mid-2:concept:stem:erchomai.fut",
+              "kind": "explain",
+              "title": "ἔρχομαι: future ἐλεύσομαι",
+              "body": [
+                "The future of ἔρχομαι comes from another root, ἐλευθ-: ἐλεύσομαι, “I will come”. The θ drops before σ."
+              ],
+              "conceptId": "stem:erchomai.fut"
+            },
+            {
+              "id": "s3-mid-2:concept:stem:ginomai.gen",
+              "kind": "explain",
+              "title": "γίνομαι: future γενήσομαι",
+              "body": [
+                "Outside the present γίνομαι uses the stem γεν-: future γενήσομαι, aorist ἐγενόμην and ἐγενήθην."
+              ],
+              "conceptId": "stem:ginomai.gen"
+            },
+            {
+              "id": "s3-mid-2:concept:stem:lambano.fut",
+              "kind": "explain",
+              "title": "λαμβάνω: future λήμψομαι",
+              "body": [
+                "The future of λαμβάνω is middle in form but active in meaning, on the stem λημβ-: λήμψομαι, “I will take, receive”."
+              ],
+              "conceptId": "stem:lambano.fut"
+            },
+            {
+              "id": "s3-mid-2:concept:stem:horao.op",
+              "kind": "explain",
+              "title": "ὁράω: future ὄψομαι",
+              "body": [
+                "The future and the passive of ὁράω come from the root ὀπ-: ὄψομαι, “I will see” (middle in form, active in meaning); ὤφθην, “I was seen, I appeared”."
+              ],
+              "conceptId": "stem:horao.op"
+            },
+            {
+              "id": "s3-mid-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἀκούσομαι",
+              "body": [
+                "ἀκούσομαι — “I will hear”"
+              ],
+              "formId": "akouo.fut.mid.1sg"
+            },
+            {
+              "id": "s3-mid-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "akouo.fut.mid.1sg",
+              "guided": {
+                "prompt": "In ἀκούσομαι, which piece is the personal ending?",
+                "options": [
+                  "ἀκου",
+                  "σ",
+                  "ο",
+                  "μαι"
+                ],
+                "answer": 3,
+                "why": "μαι is the personal ending; with it the form means “I will hear”."
+              }
+            },
+            {
+              "id": "s3-mid-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: λήμψεται",
+              "body": [
+                "λήμψεται — “he/she/it will take”"
+              ],
+              "formId": "lambano.fut.mid.3sg"
+            },
+            {
+              "id": "s3-mid-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lambano.fut.mid.3sg",
+              "guided": {
+                "prompt": "In λήμψεται, which piece is the personal ending?",
+                "options": [
+                  "λημβ",
+                  "σ",
+                  "ε",
+                  "ται"
+                ],
+                "answer": 3,
+                "why": "ται is the personal ending; with it the form means “he/she/it will take”."
+              }
+            },
+            {
+              "id": "s3-mid-2:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ὄψονται",
+              "body": [
+                "ὄψονται — “they will see”"
+              ],
+              "formId": "horao.fut.mid.3pl"
+            },
+            {
+              "id": "s3-mid-2:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "ὄψονται is middle in form. How do you translate it?",
+                "options": [
+                  "they will be seen",
+                  "they will see",
+                  "they see themselves"
+                ],
+                "answer": 1,
+                "why": "The future of ὁράω is middle in form but active in meaning: “they will see”. “They will be seen” is the passive ὀφθήσονται."
+              }
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:fut.mid:sg",
+              "pat:fut.mid:pl"
+            ],
+            "focusParadigms": [
+              "fut.mid"
+            ]
+          }
+        },
+        {
+          "id": "s3-mid-3",
+          "position": 12,
+          "kind": "lesson",
+          "title": "εἰμί in the future: ἔσται",
+          "summary": "“I will be”: middle endings on the stem ἐσ-.",
+          "teachesConceptIds": [
+            "irr:eimi.fut"
+          ],
+          "steps": [
+            {
+              "id": "s3-mid-3:concept:irr:eimi.fut",
+              "kind": "explain",
+              "title": "εἰμί: “I will be”",
+              "body": [
+                "The future of εἰμί is middle in form and active in meaning: ἔσομαι, ἔσῃ, ἔσται, ἐσόμεθα, ἔσεσθε, ἔσονται.",
+                "It is the stem ἐσ- with the endings you have just learned. One form is shortened: ἔσται, “he, she or it will be”, not ἔσεται."
+              ],
+              "conceptId": "irr:eimi.fut"
+            },
+            {
+              "id": "s3-mid-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔσομαι",
+              "body": [
+                "ἔσομαι — “I will be”"
+              ],
+              "formId": "eimi.fut.mid.1sg"
+            },
+            {
+              "id": "s3-mid-3:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἔσται",
+              "body": [
+                "ἔσται — “he/she/it will be”"
+              ],
+              "formId": "eimi.fut.mid.3sg"
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "focusParadigms": [
+              "fut.mid"
+            ]
+          }
+        },
+        {
+          "id": "s3-mid-4",
+          "position": 13,
+          "kind": "capstone",
+          "title": "Reading the future middle in the New Testament",
+          "summary": "Active and middle futures side by side, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "fut.mid",
+              "fut.act",
+              "pres.mp"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s3-mid-1",
+                "tokenId": "n40005008010"
+              },
+              {
+                "passageId": "cap-s3-mid-2",
+                "tokenId": "n40021022010"
+              },
+              {
+                "passageId": "cap-s3-mid-3",
+                "tokenId": "n40023011005"
+              },
+              {
+                "passageId": "cap-s3-mid-4",
+                "tokenId": "n44021022005"
+              },
+              {
+                "passageId": "cap-s3-mid-5",
+                "tokenId": "n42020016001"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-pas",
+      "title": "Future passive",
+      "voice": "pas",
+      "lessons": [
+        {
+          "id": "s3-pas-1",
+          "position": 14,
+          "kind": "lesson",
+          "title": "The future passive: θησ",
+          "summary": "“I will be loosed”: stem + θησ + the middle endings. In the future, unlike the present, the passive has forms of its own.",
+          "teachesConceptIds": [
+            "pat:fut.pas:sg",
+            "pat:fut.pas:pl",
+            "rule:stop-theta",
+            "stem:kaleo.kle",
+            "stem:krino.kri"
+          ],
+          "steps": [
+            {
+              "id": "s3-pas-1:concept:pat:fut.pas:sg",
+              "kind": "explain",
+              "title": "Future passive endings — singular",
+              "body": [
+                "Future passive = stem + θησ + the middle/passive endings: λυ-θησ-ο-μαι → λυθήσομαι, “I will be loosed”.",
+                "The marker θησ is the passive sign θη plus the future σ. These forms are passive only.",
+                "Singular endings: -θησομαι (I), -θησῃ (you (sg.)), -θησεται (he/she/it)."
+              ],
+              "conceptId": "pat:fut.pas:sg"
+            },
+            {
+              "id": "s3-pas-1:concept:pat:fut.pas:pl",
+              "kind": "explain",
+              "title": "Future passive endings — plural",
+              "body": [
+                "Plural: λυθησόμεθα, λυθήσεσθε, λυθήσονται.",
+                "Plural endings: -θησομεθα (we), -θησεσθε (you (pl.)), -θησονται (they)."
+              ],
+              "conceptId": "pat:fut.pas:pl"
+            },
+            {
+              "id": "s3-pas-1:concept:rule:stop-theta",
+              "kind": "explain",
+              "title": "When θ meets a consonant",
+              "body": [
+                "The passive marker θη also reacts with a stop at the end of the stem.",
+                "Lips (π, β) + θ → φθ: πεμπ-θη → ἐπέμφθην, “I was sent”. Throat (κ, γ) + θ → χθ: ἀγ-θη → ἤχθην, “I was led”. Teeth (τ, δ, θ, ζ) + θ → σθ: δοξαζ-θη → ἐδοξάσθην, “I was glorified”.",
+                "The first consonant takes on the breathy quality of θ so that the two can be pronounced together."
+              ],
+              "conceptId": "rule:stop-theta"
+            },
+            {
+              "id": "s3-pas-1:concept:stem:kaleo.kle",
+              "kind": "explain",
+              "title": "καλέω: future κληθήσομαι",
+              "body": [
+                "The passive and perfect of καλέω are built on κλη-: κληθήσομαι, ἐκλήθην, κέκληκα, κέκλημαι."
+              ],
+              "conceptId": "stem:kaleo.kle"
+            },
+            {
+              "id": "s3-pas-1:concept:stem:krino.kri",
+              "kind": "explain",
+              "title": "κρίνω: future κριθήσομαι",
+              "body": [
+                "Before θ and κ the stem of κρίνω is κρι-, without ν: ἐκρίθην, κριθήσομαι, κέκρικα."
+              ],
+              "conceptId": "stem:krino.kri"
+            },
+            {
+              "id": "s3-pas-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λυθήσεται",
+              "body": [
+                "λυθήσεται — “he/she/it will be loosed”"
+              ],
+              "formId": "lyo.fut.pas.3sg"
+            },
+            {
+              "id": "s3-pas-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.fut.pas.3sg",
+              "guided": {
+                "prompt": "In λυθήσεται, which piece is the personal ending?",
+                "options": [
+                  "λυ",
+                  "θησ",
+                  "ε",
+                  "ται"
+                ],
+                "answer": 3,
+                "why": "ται is the personal ending; with it the form means “he/she/it will be loosed”."
+              }
+            },
+            {
+              "id": "s3-pas-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: σωθήσεται",
+              "body": [
+                "σωθήσεται — “he/she/it will be saved”"
+              ],
+              "formId": "sozo.fut.pas.3sg"
+            },
+            {
+              "id": "s3-pas-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "sozo.fut.pas.3sg",
+              "guided": {
+                "prompt": "In σωθήσεται, which piece is the personal ending?",
+                "options": [
+                  "σω",
+                  "θησ",
+                  "ε",
+                  "ται"
+                ],
+                "answer": 3,
+                "why": "ται is the personal ending; with it the form means “he/she/it will be saved”."
+              }
+            },
+            {
+              "id": "s3-pas-1:worked:2",
+              "kind": "worked",
+              "title": "Worked example: κληθήσονται",
+              "body": [
+                "κληθήσονται — “they will be called”"
+              ],
+              "formId": "kaleo.fut.pas.3pl"
+            },
+            {
+              "id": "s3-pas-1:worked:3",
+              "kind": "worked",
+              "title": "Worked example: ὀφθήσεται",
+              "body": [
+                "ὀφθήσεται — “he/she/it will be seen”"
+              ],
+              "formId": "horao.fut.pas.3sg"
+            },
+            {
+              "id": "s3-pas-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "σώσει / σωθήσεται. Which means “he will be saved”?",
+                "options": [
+                  "σώσει",
+                  "σωθήσεται"
+                ],
+                "answer": 1,
+                "why": "θησ marks the future passive: σωθήσεται. σώσει is active, “he will save”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:fut.pas:sg",
+              "pat:fut.pas:pl",
+              "rule:stop-theta"
+            ],
+            "focusParadigms": [
+              "fut.pas"
+            ]
+          }
+        },
+        {
+          "id": "s3-pas-2",
+          "position": 15,
+          "kind": "capstone",
+          "title": "Reading the future passive in the New Testament",
+          "summary": "All three future voices, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "fut.pas",
+              "fut.act",
+              "fut.mid"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s3-pas-1",
+                "tokenId": "n40024013007"
+              },
+              {
+                "passageId": "cap-s3-pas-2",
+                "tokenId": "n40007007003"
+              },
+              {
+                "passageId": "cap-s3-pas-3",
+                "tokenId": "n40005009008"
+              },
+              {
+                "passageId": "cap-s3-pas-4",
+                "tokenId": "n40017023008"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-challenge",
+      "title": "Section challenge",
+      "voice": "challenge",
+      "lessons": [
+        {
+          "id": "s3-challenge",
+          "position": 16,
+          "kind": "challenge",
+          "title": "Future indicative challenge",
+          "summary": "Present, imperfect and future in every voice, all thirty verbs. Pass it to open the aorist.",
+          "steps": null,
+          "practice": {
+            "items": 16,
+            "focusParadigms": [
+              "fut.act",
+              "fut.mid",
+              "fut.pas",
+              "pres.act",
+              "impf.act",
+              "pres.mp",
+              "impf.mp"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s3-act-3",
+                "tokenId": "n45003006005"
+              },
+              {
+                "passageId": "cap-s3-mid-1",
+                "tokenId": "n40005008010"
+              },
+              {
+                "passageId": "cap-s3-pas-1",
+                "tokenId": "n40024013007"
+              },
+              {
+                "passageId": "cap-s3-mid-2",
+                "tokenId": "n40021022010"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

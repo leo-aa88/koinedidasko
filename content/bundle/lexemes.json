@@ -1,0 +1,3725 @@
+[
+  {
+    "id": "pisteuo",
+    "lemma": "πιστεύω",
+    "section": 1,
+    "order": 1,
+    "glosses": [
+      "to believe",
+      "to trust",
+      "to have faith (in)"
+    ],
+    "firstPerson": "I believe",
+    "senseNote": "In the passive it can mean “to be entrusted (with something)”, as in πεπίστευμαι, “I have been entrusted”.",
+    "morphClass": "ω-verb, regular vowel stem",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "πιστεύω",
+        "count": 241
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "πιστεύω",
+        "count": 81
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "πιστεύω",
+        "formId": "pisteuo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "πιστεύσω",
+        "formId": "pisteuo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐπίστευσα",
+        "formId": "pisteuo.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "πεπίστευκα",
+        "formId": "pisteuo.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "πεπίστευμαι",
+        "formId": "pisteuo.perf.mp.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐπιστεύθην",
+        "formId": "pisteuo.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-pisteuo",
+      "targetTokenId": "n43009038004",
+      "exactHeadword": true,
+      "workedFormId": "pisteuo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "lyo",
+    "lemma": "λύω",
+    "section": 1,
+    "order": 2,
+    "glosses": [
+      "to loose",
+      "to untie",
+      "to release",
+      "to destroy"
+    ],
+    "firstPerson": "I loose",
+    "morphClass": "ω-verb, regular vowel stem (the classic model verb)",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "λύω",
+        "count": 42
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "λύω",
+        "count": 29
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "λύω",
+        "formId": "lyo.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔλυσα",
+        "formId": "lyo.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "λέλυμαι",
+        "formId": "lyo.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐλύθην",
+        "formId": "lyo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-lyo",
+      "targetTokenId": "n42019033013",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 42 tokens of the lemma λύω in macula-greek-sblgnt for the spelling λύω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "λύετε",
+        "shownAnalysis": "present active indicative, 2nd person plural",
+        "difference": "The passage shows λύετε, “you (pl.) are untying”, the 2nd person plural, not the dictionary form λύω, “I loose”.",
+        "explanation": "The first-person form λύω happens not to occur in the New Testament, so the card shows a real sister form built on the same stem λυ-. Only the ending differs: -ετε says “you (plural)” where -ω says “I”."
+      },
+      "workedFormId": "lyo.pres.act.2pl"
+    }
+  },
+  {
+    "id": "akouo",
+    "lemma": "ἀκούω",
+    "section": 1,
+    "order": 3,
+    "glosses": [
+      "to hear",
+      "to listen (to)",
+      "to obey"
+    ],
+    "firstPerson": "I hear",
+    "senseNote": "The future appears both as active ἀκούσω and as middle ἀκούσομαι; both mean “I will hear”.",
+    "morphClass": "ω-verb, vowel stem; begins with a vowel",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀκούω",
+        "count": 428
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀκούω",
+        "count": 1009
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἀκούω",
+        "formId": "akouo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἀκούσω",
+        "formId": "akouo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἤκουσα",
+        "formId": "akouo.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἀκήκοα",
+        "formId": "akouo.perf.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἠκούσθην",
+        "formId": "akouo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-akouo",
+      "targetTokenId": "n42016002008",
+      "exactHeadword": true,
+      "workedFormId": "akouo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "grapho",
+    "lemma": "γράφω",
+    "section": 1,
+    "order": 4,
+    "glosses": [
+      "to write"
+    ],
+    "firstPerson": "I write",
+    "morphClass": "ω-verb, stem ending in the labial φ",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "γράφω",
+        "count": 192
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "γράφω",
+        "count": 291
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "γράφω",
+        "formId": "grapho.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "γράψω",
+        "formId": "grapho.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔγραψα",
+        "formId": "grapho.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "γέγραφα",
+        "formId": "grapho.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "γέγραμμαι",
+        "formId": "grapho.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐγράφην",
+        "formId": "grapho.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-grapho",
+      "targetTokenId": "n54003014003",
+      "exactHeadword": true,
+      "workedFormId": "grapho.pres.act.1sg"
+    }
+  },
+  {
+    "id": "blepo",
+    "lemma": "βλέπω",
+    "section": 1,
+    "order": 5,
+    "glosses": [
+      "to see",
+      "to look (at)",
+      "to watch out"
+    ],
+    "firstPerson": "I see",
+    "morphClass": "ω-verb, stem ending in the labial π",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "βλέπω",
+        "count": 133
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "βλέπω",
+        "count": 121
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "βλέπω",
+        "formId": "blepo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "βλέψω",
+        "formId": "blepo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔβλεψα",
+        "formId": "blepo.aor.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-blepo",
+      "targetTokenId": "n41008024004",
+      "exactHeadword": true,
+      "workedFormId": "blepo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "pempo",
+    "lemma": "πέμπω",
+    "section": 1,
+    "order": 6,
+    "glosses": [
+      "to send"
+    ],
+    "firstPerson": "I send",
+    "morphClass": "ω-verb, stem ending in the labial π",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "πέμπω",
+        "count": 79
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "πέμπω",
+        "count": 22
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "πέμπω",
+        "formId": "pempo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "πέμψω",
+        "formId": "pempo.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔπεμψα",
+        "formId": "pempo.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐπέμφθην",
+        "formId": "pempo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-pempo",
+      "targetTokenId": "n43020021015",
+      "exactHeadword": true,
+      "workedFormId": "pempo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "meno",
+    "lemma": "μένω",
+    "section": 1,
+    "order": 7,
+    "glosses": [
+      "to remain",
+      "to stay",
+      "to abide"
+    ],
+    "firstPerson": "I remain",
+    "senseNote": "Watch the accent: μένει is present, “he remains”; μενεῖ is future, “he will remain”.",
+    "morphClass": "ω-verb, liquid stem (ends in the nasal ν)",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "μένω",
+        "count": 118
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "μένω",
+        "count": 77
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "μένω",
+        "formId": "meno.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "μενῶ",
+        "formId": "meno.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔμεινα",
+        "formId": "meno.aor.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-meno",
+      "targetTokenId": "n43015010020",
+      "exactHeadword": true,
+      "workedFormId": "meno.pres.act.1sg"
+    }
+  },
+  {
+    "id": "laleo",
+    "lemma": "λαλέω",
+    "section": 1,
+    "order": 8,
+    "glosses": [
+      "to speak",
+      "to say",
+      "to talk"
+    ],
+    "firstPerson": "I speak",
+    "headwordNote": "Dictionaries list this verb uncontracted, λαλέω, so that you can see the stem vowel ε. In real texts ε always contracts with the ending: you will read λαλῶ, never λαλέω.",
+    "morphClass": "contract verb in -έω",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "λαλέω",
+        "count": 297
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "λαλέω",
+        "count": 1122
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "λαλῶ",
+        "formId": "laleo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "λαλήσω",
+        "formId": "laleo.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐλάλησα",
+        "formId": "laleo.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "λελάληκα",
+        "formId": "laleo.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "λελάλημαι",
+        "formId": "laleo.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐλαλήθην",
+        "formId": "laleo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-laleo",
+      "targetTokenId": "n46014018008",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 297 tokens of the lemma λαλέω in macula-greek-sblgnt for the spelling λαλέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "λαλῶ",
+        "shownAnalysis": "present active indicative, 1st person singular",
+        "difference": "The passage shows λαλῶ, the same “I speak” as the dictionary form, but in its real, contracted spelling.",
+        "explanation": "The uncontracted spelling λαλέω is a dictionary convention and never occurs in the New Testament. Stem λαλε- plus the ending -ω contract: ε + ω → ῶ, giving λαλῶ."
+      },
+      "workedFormId": "laleo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "agapao",
+    "lemma": "ἀγαπάω",
+    "section": 1,
+    "order": 9,
+    "glosses": [
+      "to love"
+    ],
+    "firstPerson": "I love",
+    "headwordNote": "Dictionaries list this verb uncontracted, ἀγαπάω, so that you can see the stem vowel α. In real texts α always contracts with the ending: you will read ἀγαπῶ, never ἀγαπάω.",
+    "morphClass": "contract verb in -άω; begins with a vowel",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀγαπάω",
+        "count": 143
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀγαπάω",
+        "count": 267
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἀγαπῶ",
+        "formId": "agapao.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἀγαπήσω",
+        "formId": "agapao.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἠγάπησα",
+        "formId": "agapao.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἠγάπηκα",
+        "formId": "agapao.perf.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-agapao",
+      "targetTokenId": "n47011011005",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 143 tokens of the lemma ἀγαπάω in macula-greek-sblgnt for the spelling ἀγαπάω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ἀγαπῶ",
+        "shownAnalysis": "present active indicative, 1st person singular",
+        "difference": "The passage shows ἀγαπῶ, the same “I love” as the dictionary form, but in its real, contracted spelling.",
+        "explanation": "The uncontracted spelling ἀγαπάω is a dictionary convention and never occurs in the New Testament. Stem ἀγαπα- plus the ending -ω contract: α + ω → ῶ, giving ἀγαπῶ."
+      },
+      "workedFormId": "agapao.pres.act.1sg"
+    }
+  },
+  {
+    "id": "eimi",
+    "lemma": "εἰμί",
+    "section": 1,
+    "order": 10,
+    "glosses": [
+      "to be",
+      "to exist"
+    ],
+    "firstPerson": "I am",
+    "headwordNote": "εἰμί is not an ω-verb: it does not use the connecting vowel and endings you learn first. Its handful of forms are so common that they are best learned whole.",
+    "senseNote": "Most present forms are enclitic: they lean on the word before them and are often printed without an accent of their own (ἐγώ εἰμι).",
+    "morphClass": "irregular μι-verb",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "εἰμί",
+        "count": 2458
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "εἰμί",
+        "count": 6421
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "εἰμί",
+        "formId": "eimi.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἔσομαι",
+        "formId": "eimi.fut.mid.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-eimi",
+      "targetTokenId": "n42015019002",
+      "exactHeadword": true,
+      "workedFormId": "eimi.pres.act.1sg"
+    }
+  },
+  {
+    "id": "echo",
+    "lemma": "ἔχω",
+    "section": 2,
+    "order": 1,
+    "glosses": [
+      "to have",
+      "to hold"
+    ],
+    "firstPerson": "I have",
+    "senseNote": "ἔχω changes its look from tense to tense: imperfect εἶχον, future ἕξω (with a rough breathing), aorist ἔσχον.",
+    "morphClass": "ω-verb with irregular past and future stems",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἔχω",
+        "count": 707
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἔχω",
+        "count": 468
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἔχω",
+        "formId": "echo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἕξω",
+        "formId": "echo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔσχον",
+        "formId": "echo.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἔσχηκα",
+        "formId": "echo.perf.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-echo",
+      "targetTokenId": "n43016012003",
+      "exactHeadword": true,
+      "workedFormId": "echo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "thelo",
+    "lemma": "θέλω",
+    "section": 2,
+    "order": 2,
+    "glosses": [
+      "to want",
+      "to wish",
+      "to be willing"
+    ],
+    "firstPerson": "I want",
+    "morphClass": "ω-verb; past tenses begin with η-",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "θέλω",
+        "count": 208
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "θέλω",
+        "count": 152
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "θέλω",
+        "formId": "thelo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἠθέλησα",
+        "formId": "thelo.aor.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-thelo",
+      "targetTokenId": "n41001041011",
+      "exactHeadword": true,
+      "workedFormId": "thelo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "poieo",
+    "lemma": "ποιέω",
+    "section": 2,
+    "order": 3,
+    "glosses": [
+      "to do",
+      "to make"
+    ],
+    "firstPerson": "I do",
+    "headwordNote": "Dictionaries list this verb uncontracted, ποιέω. In real texts you will read the contracted ποιῶ.",
+    "senseNote": "ποιέω covers both “do” and “make”. Its middle is used with a noun for a single idea: ποιοῦμαι μνείαν, “I make mention”.",
+    "morphClass": "contract verb in -έω",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ποιέω",
+        "count": 568
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ποιέω",
+        "count": 3174
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ποιῶ",
+        "formId": "poieo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ποιήσω",
+        "formId": "poieo.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐποίησα",
+        "formId": "poieo.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "πεποίηκα",
+        "formId": "poieo.perf.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-poieo",
+      "targetTokenId": "n46009023003",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 568 tokens of the lemma ποιέω in macula-greek-sblgnt for the spelling ποιέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ποιῶ",
+        "shownAnalysis": "present active indicative, 1st person singular",
+        "difference": "The passage shows ποιῶ, the same “I do” as the dictionary form, in its real, contracted spelling.",
+        "explanation": "The uncontracted ποιέω is a dictionary convention and never occurs in the New Testament. Stem ποιε- plus -ω contract: ε + ω → ῶ."
+      },
+      "workedFormId": "poieo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "zeteo",
+    "lemma": "ζητέω",
+    "section": 2,
+    "order": 4,
+    "glosses": [
+      "to seek",
+      "to look for",
+      "to try (to)"
+    ],
+    "firstPerson": "I seek",
+    "headwordNote": "Dictionaries list this verb uncontracted, ζητέω. In real texts you will read the contracted ζητῶ.",
+    "morphClass": "contract verb in -έω",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ζητέω",
+        "count": 117
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ζητέω",
+        "count": 301
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ζητῶ",
+        "formId": "zeteo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ζητήσω",
+        "formId": "zeteo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐζήτησα",
+        "formId": "zeteo.aor.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-zeteo",
+      "targetTokenId": "n43008050004",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 117 tokens of the lemma ζητέω in macula-greek-sblgnt for the spelling ζητέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ζητῶ",
+        "shownAnalysis": "present active indicative, 1st person singular",
+        "difference": "The passage shows ζητῶ, the same “I seek” as the dictionary form, in its real, contracted spelling.",
+        "explanation": "The uncontracted ζητέω is a dictionary convention and never occurs in the New Testament. Stem ζητε- plus -ω contract: ε + ω → ῶ."
+      },
+      "workedFormId": "zeteo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "akoloutheo",
+    "lemma": "ἀκολουθέω",
+    "section": 2,
+    "order": 5,
+    "glosses": [
+      "to follow",
+      "to accompany"
+    ],
+    "firstPerson": "I follow",
+    "headwordNote": "Dictionaries list this verb uncontracted, ἀκολουθέω. In real texts its present forms are contracted: ἀκολουθῶ, ἀκολουθεῖ.",
+    "senseNote": "The person followed stands in the dative: ἠκολούθει αὐτῷ, “he was following him”.",
+    "morphClass": "contract verb in -έω; begins with a vowel",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀκολουθέω",
+        "count": 89
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀκολουθέω",
+        "count": 13
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἀκολουθῶ",
+        "formId": "akoloutheo.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "ἀκολουθήσω",
+        "formId": "akoloutheo.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἠκολούθησα",
+        "formId": "akoloutheo.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἠκολούθηκα",
+        "formId": "akoloutheo.perf.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-akoloutheo",
+      "targetTokenId": "n40010038009",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 89 tokens of the lemma ἀκολουθέω in macula-greek-sblgnt for the spelling ἀκολουθέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ἀκολουθεῖ",
+        "shownAnalysis": "present active indicative, 3rd person singular",
+        "difference": "The passage shows ἀκολουθεῖ, “he follows”, the 3rd person singular, not the dictionary form.",
+        "explanation": "Neither the dictionary spelling ἀκολουθέω nor the contracted first person ἀκολουθῶ occurs in the New Testament, so the card shows the present form that does. Stem ἀκολουθε- plus -ει contract: ε + ει → εῖ."
+      },
+      "workedFormId": "akoloutheo.pres.act.3sg"
+    }
+  },
+  {
+    "id": "tereo",
+    "lemma": "τηρέω",
+    "section": 2,
+    "order": 6,
+    "glosses": [
+      "to keep",
+      "to guard",
+      "to observe"
+    ],
+    "firstPerson": "I keep",
+    "headwordNote": "Dictionaries list this verb uncontracted, τηρέω. In real texts you will read the contracted τηρῶ.",
+    "morphClass": "contract verb in -έω",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "τηρέω",
+        "count": 71
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "τηρέω",
+        "count": 36
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "τηρῶ",
+        "formId": "tereo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "τηρήσω",
+        "formId": "tereo.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐτήρησα",
+        "formId": "tereo.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "τετήρηκα",
+        "formId": "tereo.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "τετήρημαι",
+        "formId": "tereo.perf.mp.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-tereo",
+      "targetTokenId": "n43008055026",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 71 tokens of the lemma τηρέω in macula-greek-sblgnt for the spelling τηρέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "τηρῶ",
+        "shownAnalysis": "present active indicative, 1st person singular",
+        "difference": "The passage shows τηρῶ, the same “I keep” as the dictionary form, in its real, contracted spelling.",
+        "explanation": "The uncontracted τηρέω is a dictionary convention and never occurs in the New Testament. Stem τηρε- plus -ω contract: ε + ω → ῶ."
+      },
+      "workedFormId": "tereo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "doxazo",
+    "lemma": "δοξάζω",
+    "section": 2,
+    "order": 7,
+    "glosses": [
+      "to glorify",
+      "to praise",
+      "to honor"
+    ],
+    "firstPerson": "I glorify",
+    "morphClass": "ω-verb in -άζω (stem ends in a dental sound)",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "δοξάζω",
+        "count": 61
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "δοξάζω",
+        "count": 130
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "δοξάζω",
+        "formId": "doxazo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "δοξάσω",
+        "formId": "doxazo.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐδόξασα",
+        "formId": "doxazo.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "δεδόξασμαι",
+        "formId": "doxazo.perf.mp.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐδοξάσθην",
+        "formId": "doxazo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-doxazo",
+      "targetTokenId": "n45011013017",
+      "exactHeadword": true,
+      "workedFormId": "doxazo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "kaleo",
+    "lemma": "καλέω",
+    "section": 2,
+    "order": 8,
+    "glosses": [
+      "to call",
+      "to name",
+      "to invite"
+    ],
+    "firstPerson": "I call",
+    "headwordNote": "Dictionaries list this verb uncontracted, καλέω. In real texts its present forms are contracted: καλῶ, καλεῖ.",
+    "senseNote": "Two surprises: the ε stays short before σ (καλέσω, ἐκάλεσα), and the passive and perfect use the short stem κλη- (ἐκλήθην, κέκληκα).",
+    "morphClass": "contract verb in -έω with a short-vowel future and a stem κλη-",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "καλέω",
+        "count": 148
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "καλέω",
+        "count": 464
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "καλῶ",
+        "formId": "kaleo.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "καλέσω",
+        "formId": "kaleo.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐκάλεσα",
+        "formId": "kaleo.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "κέκληκα",
+        "formId": "kaleo.perf.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "κέκλημαι",
+        "formId": "kaleo.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐκλήθην",
+        "formId": "kaleo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-kaleo",
+      "targetTokenId": "n42020044005",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 148 tokens of the lemma καλέω in macula-greek-sblgnt for the spelling καλέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "καλεῖ",
+        "shownAnalysis": "present active indicative, 3rd person singular",
+        "difference": "The passage shows καλεῖ, “he calls”, the 3rd person singular, not the dictionary form.",
+        "explanation": "Neither the dictionary spelling καλέω nor the contracted first person καλῶ occurs in the New Testament, so the card shows a present form that does. Stem καλε- plus -ει contract: ε + ει → εῖ."
+      },
+      "workedFormId": "kaleo.pres.act.3sg"
+    }
+  },
+  {
+    "id": "peripateo",
+    "lemma": "περιπατέω",
+    "section": 2,
+    "order": 9,
+    "glosses": [
+      "to walk",
+      "to walk around",
+      "to live (conduct one’s life)"
+    ],
+    "firstPerson": "I walk",
+    "headwordNote": "A compound verb: the prefix περι- (“around”) plus πατέω. Dictionaries list it uncontracted; in real texts its present forms are contracted: περιπατῶ, περιπατεῖ.",
+    "morphClass": "compound contract verb in -έω",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "περιπατέω",
+        "count": 95
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "περιπατέω",
+        "count": 34
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "περιπατῶ",
+        "formId": "peripateo.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "περιπατήσω",
+        "formId": "peripateo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "περιεπάτησα",
+        "formId": "peripateo.aor.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-peripateo",
+      "targetTokenId": "n47005007004",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 95 tokens of the lemma περιπατέω in macula-greek-sblgnt for the spelling περιπατέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "περιπατοῦμεν",
+        "shownAnalysis": "present active indicative, 1st person plural",
+        "difference": "The passage shows περιπατοῦμεν, “we walk”, the 1st person plural, not the dictionary form.",
+        "explanation": "Neither the dictionary spelling περιπατέω nor the contracted first person singular περιπατῶ occurs in the New Testament, so the card shows a present form that does. Stem πατε- plus -ομεν contract: ε + ο → οῦ."
+      },
+      "workedFormId": "peripateo.pres.act.1pl"
+    }
+  },
+  {
+    "id": "didasko",
+    "lemma": "διδάσκω",
+    "section": 2,
+    "order": 10,
+    "glosses": [
+      "to teach"
+    ],
+    "firstPerson": "I teach",
+    "morphClass": "ω-verb in -σκω; other tenses use the stem διδακ-",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "διδάσκω",
+        "count": 97
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "διδάσκω",
+        "count": 99
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "διδάσκω",
+        "formId": "didasko.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "διδάξω",
+        "formId": "didasko.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐδίδαξα",
+        "formId": "didasko.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐδιδάχθην",
+        "formId": "didasko.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-didasko",
+      "targetTokenId": "n46004017030",
+      "exactHeadword": true,
+      "workedFormId": "didasko.pres.act.1sg"
+    }
+  },
+  {
+    "id": "lego",
+    "lemma": "λέγω",
+    "section": 3,
+    "order": 1,
+    "glosses": [
+      "to say",
+      "to speak",
+      "to tell"
+    ],
+    "firstPerson": "I say",
+    "senseNote": "λέγω is three verbs in one. Only the present and imperfect use λεγ-; the future, aorist and perfect come from other roots, much as English says go / went.",
+    "morphClass": "ω-verb that borrows other roots: future ἐρῶ, aorist εἶπον, perfect εἴρηκα",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "λέγω",
+        "count": 2342
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "λέγω",
+        "count": 6253
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "λέγω",
+        "formId": "lego.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἐρῶ",
+        "formId": "lego.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "εἶπον",
+        "formId": "lego.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "εἴρηκα",
+        "formId": "lego.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "εἴρημαι",
+        "formId": "lego.perf.mp.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-lego",
+      "targetTokenId": "n41013037004",
+      "exactHeadword": true,
+      "workedFormId": "lego.pres.act.1sg"
+    }
+  },
+  {
+    "id": "erchomai",
+    "lemma": "ἔρχομαι",
+    "section": 3,
+    "order": 2,
+    "glosses": [
+      "to come",
+      "to go"
+    ],
+    "firstPerson": "I come",
+    "headwordNote": "The dictionary form is middle/passive: ἔρχομαι has no active forms in the present, yet its meaning is simply active, “I come”. Verbs like this are often called deponent.",
+    "senseNote": "The aorist ἦλθον and the perfect ἐλήλυθα are active in form. Only the present, imperfect and future use middle endings.",
+    "morphClass": "middle-only present; future ἐλεύσομαι, aorist ἦλθον, perfect ἐλήλυθα",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἔρχομαι",
+        "count": 630
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἔρχομαι",
+        "count": 976
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἔρχομαι",
+        "formId": "erchomai.pres.mp.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἐλεύσομαι",
+        "formId": "erchomai.fut.mid.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἦλθον",
+        "formId": "erchomai.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἐλήλυθα",
+        "formId": "erchomai.perf.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-erchomai",
+      "targetTokenId": "n43014018005",
+      "exactHeadword": true,
+      "workedFormId": "erchomai.pres.mp.1sg"
+    }
+  },
+  {
+    "id": "ginomai",
+    "lemma": "γίνομαι",
+    "section": 3,
+    "order": 3,
+    "glosses": [
+      "to become",
+      "to come to be",
+      "to happen"
+    ],
+    "firstPerson": "I become",
+    "headwordNote": "A middle/passive dictionary form with active meaning. The first person γίνομαι itself does not occur in the New Testament; ἐγένετο, “it happened”, occurs about two hundred times.",
+    "senseNote": "The aorist has both a middle form (ἐγενόμην) and a passive form (ἐγενήθην) with the same meaning, “I became”.",
+    "morphClass": "middle-only present; stem γεν- elsewhere; second perfect γέγονα",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "γίνομαι",
+        "count": 667
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "γίνομαι",
+        "count": 2073
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "γίνομαι",
+        "formId": "ginomai.pres.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "γενήσομαι",
+        "formId": "ginomai.fut.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐγενόμην",
+        "formId": "ginomai.aor.mid.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "γέγονα",
+        "formId": "ginomai.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐγενήθην",
+        "formId": "ginomai.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-ginomai",
+      "targetTokenId": "n42012055010",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 667 tokens of the lemma γίνομαι in macula-greek-sblgnt for the spelling γίνομαι (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "γίνεται",
+        "shownAnalysis": "present middle indicative, 3rd person singular",
+        "difference": "The passage shows γίνεται, “it comes about”, the 3rd person singular, not the dictionary form γίνομαι, “I become”.",
+        "explanation": "The first-person form γίνομαι does not occur in the New Testament, so the card shows the present form that does. It has the same stem γιν- and the ending -εται for “he, she or it”."
+      },
+      "workedFormId": "ginomai.pres.mp.3sg"
+    }
+  },
+  {
+    "id": "lambano",
+    "lemma": "λαμβάνω",
+    "section": 3,
+    "order": 4,
+    "glosses": [
+      "to take",
+      "to receive"
+    ],
+    "firstPerson": "I take",
+    "morphClass": "ω-verb with present stem λαμβαν-; future λήμψομαι, aorist ἔλαβον, perfect εἴληφα",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "λαμβάνω",
+        "count": 258
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "λαμβάνω",
+        "count": 1256
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "λαμβάνω",
+        "formId": "lambano.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "λήμψομαι",
+        "formId": "lambano.fut.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔλαβον",
+        "formId": "lambano.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "εἴληφα",
+        "formId": "lambano.perf.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-lambano",
+      "targetTokenId": "n43005041005",
+      "exactHeadword": true,
+      "workedFormId": "lambano.pres.act.1sg"
+    }
+  },
+  {
+    "id": "horao",
+    "lemma": "ὁράω",
+    "section": 3,
+    "order": 5,
+    "glosses": [
+      "to see",
+      "to perceive",
+      "to experience"
+    ],
+    "firstPerson": "I see",
+    "headwordNote": "Dictionaries list this verb uncontracted, ὁράω. In real texts you will read the contracted ὁρῶ.",
+    "senseNote": "Like λέγω, ὁράω draws on several roots: ὁρα- (present, perfect), ὀπ- (future, passive) and ἰδ- (aorist). Its passive often means “appear”: ὤφθη, “he appeared”.",
+    "morphClass": "contract verb in -άω that borrows other roots: future ὄψομαι, aorist εἶδον",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ὁράω",
+        "count": 476
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ὁράω",
+        "count": 1392
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ὁρῶ",
+        "formId": "horao.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ὄψομαι",
+        "formId": "horao.fut.mid.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "εἶδον",
+        "formId": "horao.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἑώρακα",
+        "formId": "horao.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ὤφθην",
+        "formId": "horao.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-horao",
+      "targetTokenId": "n44008023008",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 476 tokens of the lemma ὁράω in macula-greek-sblgnt for the spelling ὁράω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ὁρῶ",
+        "shownAnalysis": "present active indicative, 1st person singular",
+        "difference": "The passage shows ὁρῶ, the same “I see” as the dictionary form, in its real, contracted spelling.",
+        "explanation": "The uncontracted ὁράω is a dictionary convention and never occurs in the New Testament. Stem ὁρα- plus -ω contract: α + ω → ῶ."
+      },
+      "workedFormId": "horao.pres.act.1sg"
+    }
+  },
+  {
+    "id": "didomi",
+    "lemma": "δίδωμι",
+    "section": 3,
+    "order": 6,
+    "glosses": [
+      "to give"
+    ],
+    "firstPerson": "I give",
+    "headwordNote": "A μι-verb: its dictionary form ends in -μι, not -ω, and in the present it adds its endings straight onto the stem.",
+    "senseNote": "Only the present and imperfect have the extra δι- at the front. Everything else is built on the short root: δώσω, ἔδωκα, δέδωκα, ἐδόθην.",
+    "morphClass": "μι-verb, root δω-/δο-",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "δίδωμι",
+        "count": 415
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "δίδωμι",
+        "count": 1982
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "δίδωμι",
+        "formId": "didomi.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "δώσω",
+        "formId": "didomi.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔδωκα",
+        "formId": "didomi.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "δέδωκα",
+        "formId": "didomi.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "δέδομαι",
+        "formId": "didomi.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐδόθην",
+        "formId": "didomi.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-didomi",
+      "targetTokenId": "n43013034003",
+      "exactHeadword": true,
+      "workedFormId": "didomi.pres.act.1sg"
+    }
+  },
+  {
+    "id": "sozo",
+    "lemma": "σῴζω",
+    "section": 3,
+    "order": 7,
+    "glosses": [
+      "to save",
+      "to rescue",
+      "to heal"
+    ],
+    "firstPerson": "I save",
+    "senseNote": "The iota subscript and the ζ belong to the present stem only: σῴζω, but σώσω, ἔσωσα, ἐσώθην.",
+    "morphClass": "ω-verb in -ζω; stem σω- outside the present",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "σῴζω",
+        "count": 106
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "σῴζω",
+        "count": 338,
+        "note": "Both corpora use σῴζω (with iota subscript); the TDD candidate spelling σώζω is not used."
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "σῴζω",
+        "formId": "sozo.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "σώσω",
+        "formId": "sozo.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔσωσα",
+        "formId": "sozo.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "σέσωκα",
+        "formId": "sozo.perf.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "σέσωσμαι",
+        "formId": "sozo.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐσώθην",
+        "formId": "sozo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-sozo",
+      "targetTokenId": "n60003021006",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 106 tokens of the lemma σῴζω in macula-greek-sblgnt for the spelling σῴζω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "σῴζει",
+        "shownAnalysis": "present active indicative, 3rd person singular",
+        "difference": "The passage shows σῴζει, “it saves”, the 3rd person singular, not the dictionary form σῴζω, “I save”.",
+        "explanation": "The first-person form σῴζω does not occur in the New Testament, so the card shows the present active form that does. It has the same stem σῳζ- and the ending -ει for “he, she or it”."
+      },
+      "workedFormId": "sozo.pres.act.3sg"
+    }
+  },
+  {
+    "id": "krino",
+    "lemma": "κρίνω",
+    "section": 3,
+    "order": 8,
+    "glosses": [
+      "to judge",
+      "to decide",
+      "to condemn"
+    ],
+    "firstPerson": "I judge",
+    "senseNote": "Present κρίνω and future κρινῶ differ only by their accent, as do κρίνει and κρινεῖ.",
+    "morphClass": "ω-verb, liquid stem (ends in ν)",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "κρίνω",
+        "count": 115
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "κρίνω",
+        "count": 244
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "κρίνω",
+        "formId": "krino.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "κρινῶ",
+        "formId": "krino.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔκρινα",
+        "formId": "krino.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "κέκρικα",
+        "formId": "krino.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "κέκριμαι",
+        "formId": "krino.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐκρίθην",
+        "formId": "krino.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-krino",
+      "targetTokenId": "n43008015008",
+      "exactHeadword": true,
+      "workedFormId": "krino.pres.act.1sg"
+    }
+  },
+  {
+    "id": "egeiro",
+    "lemma": "ἐγείρω",
+    "section": 3,
+    "order": 9,
+    "glosses": [
+      "to raise",
+      "to wake",
+      "to rise (passive)"
+    ],
+    "firstPerson": "I raise",
+    "senseNote": "The passive is very often used for “rise, get up”: ἠγέρθη, “he was raised” or “he rose”.",
+    "morphClass": "ω-verb, liquid stem (ends in ρ); begins with a vowel",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἐγείρω",
+        "count": 143
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἐγείρω",
+        "count": 68
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἐγείρω",
+        "formId": "egeiro.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "ἐγερῶ",
+        "formId": "egeiro.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἤγειρα",
+        "formId": "egeiro.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "ἐγήγερμαι",
+        "formId": "egeiro.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἠγέρθην",
+        "formId": "egeiro.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-egeiro",
+      "targetTokenId": "n43005021005",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 143 tokens of the lemma ἐγείρω in macula-greek-sblgnt for the spelling ἐγείρω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ἐγείρει",
+        "shownAnalysis": "present active indicative, 3rd person singular",
+        "difference": "The passage shows ἐγείρει, “he raises”, the 3rd person singular, not the dictionary form ἐγείρω, “I raise”.",
+        "explanation": "The first-person form ἐγείρω does not occur in the New Testament, so the card shows the present active form that does. It has the same stem ἐγειρ- and the ending -ει for “he, she or it”."
+      },
+      "workedFormId": "egeiro.pres.act.3sg"
+    }
+  },
+  {
+    "id": "apostello",
+    "lemma": "ἀποστέλλω",
+    "section": 3,
+    "order": 10,
+    "glosses": [
+      "to send (out)",
+      "to send away"
+    ],
+    "firstPerson": "I send",
+    "headwordNote": "A compound verb: the prefix ἀπο- (“away from”) plus στέλλω. The noun ἀπόστολος, “one sent”, comes from it.",
+    "morphClass": "compound ω-verb, liquid stem (ends in λ)",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀποστέλλω",
+        "count": 132
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀποστέλλω",
+        "count": 648
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἀποστέλλω",
+        "formId": "apostello.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἀποστελῶ",
+        "formId": "apostello.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἀπέστειλα",
+        "formId": "apostello.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἀπέσταλκα",
+        "formId": "apostello.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἀπεστάλην",
+        "formId": "apostello.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-apostello",
+      "targetTokenId": "n42010003003",
+      "exactHeadword": true,
+      "workedFormId": "apostello.pres.act.1sg"
+    }
+  },
+  {
+    "id": "ginosko",
+    "lemma": "γινώσκω",
+    "section": 4,
+    "order": 1,
+    "glosses": [
+      "to know",
+      "to come to know",
+      "to understand"
+    ],
+    "firstPerson": "I know",
+    "senseNote": "The aorist ἔγνων often means “I came to know, I realised”.",
+    "morphClass": "ω-verb in -σκω; root γνω- elsewhere, with a root aorist ἔγνων",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "γινώσκω",
+        "count": 221
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "γινώσκω",
+        "count": 684
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "γινώσκω",
+        "formId": "ginosko.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "γνώσομαι",
+        "formId": "ginosko.fut.mid.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔγνων",
+        "formId": "ginosko.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἔγνωκα",
+        "formId": "ginosko.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "ἔγνωσμαι",
+        "formId": "ginosko.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐγνώσθην",
+        "formId": "ginosko.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-ginosko",
+      "targetTokenId": "n43010014008",
+      "exactHeadword": true,
+      "workedFormId": "ginosko.pres.act.1sg"
+    }
+  },
+  {
+    "id": "heurisko",
+    "lemma": "εὑρίσκω",
+    "section": 4,
+    "order": 2,
+    "glosses": [
+      "to find",
+      "to discover"
+    ],
+    "firstPerson": "I find",
+    "senseNote": "Beginning with the diphthong ευ, this verb often shows no augment at all (εὗρον, εὑρέθην); in the imperfect ηὑ- also occurs.",
+    "morphClass": "ω-verb in -ίσκω; stem εὑρ- elsewhere, second aorist εὗρον",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "εὑρίσκω",
+        "count": 176
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "εὑρίσκω",
+        "count": 571
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "εὑρίσκω",
+        "formId": "heurisko.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "εὑρήσω",
+        "formId": "heurisko.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "εὗρον",
+        "formId": "heurisko.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "εὕρηκα",
+        "formId": "heurisko.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "εὑρέθην",
+        "formId": "heurisko.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-heurisko",
+      "targetTokenId": "n42023004012",
+      "exactHeadword": true,
+      "workedFormId": "heurisko.pres.act.1sg"
+    }
+  },
+  {
+    "id": "ballo",
+    "lemma": "βάλλω",
+    "section": 4,
+    "order": 3,
+    "glosses": [
+      "to throw",
+      "to put",
+      "to cast"
+    ],
+    "firstPerson": "I throw",
+    "senseNote": "One λ makes the difference: ἔβαλλον is imperfect, “I was throwing”; ἔβαλον is aorist, “I threw”.",
+    "morphClass": "ω-verb, liquid stem; second aorist ἔβαλον, stem βλη- in the passive and perfect",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "βάλλω",
+        "count": 122
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "βάλλω",
+        "count": 53
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "βάλλω",
+        "formId": "ballo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "βαλῶ",
+        "formId": "ballo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔβαλον",
+        "formId": "ballo.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "βέβλημαι",
+        "formId": "ballo.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐβλήθην",
+        "formId": "ballo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-ballo",
+      "targetTokenId": "n66002024025",
+      "exactHeadword": true,
+      "workedFormId": "ballo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "esthio",
+    "lemma": "ἐσθίω",
+    "section": 4,
+    "order": 4,
+    "glosses": [
+      "to eat"
+    ],
+    "firstPerson": "I eat",
+    "morphClass": "ω-verb that borrows the root φαγ- for its future and aorist",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἐσθίω",
+        "count": 157
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἐσθίω",
+        "count": 636
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἐσθίω",
+        "formId": "esthio.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "φάγομαι",
+        "formId": "esthio.fut.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔφαγον",
+        "formId": "esthio.aor.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-esthio",
+      "targetTokenId": "n45014002010",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 157 tokens of the lemma ἐσθίω in macula-greek-sblgnt for the spelling ἐσθίω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ἐσθίει",
+        "shownAnalysis": "present active indicative, 3rd person singular",
+        "difference": "The passage shows ἐσθίει, “he eats”, the 3rd person singular, not the dictionary form ἐσθίω, “I eat”.",
+        "explanation": "The first-person form ἐσθίω does not occur in the New Testament, so the card shows the present active form that does. It has the same stem ἐσθι- and the ending -ει for “he, she or it”."
+      },
+      "workedFormId": "esthio.pres.act.3sg"
+    }
+  },
+  {
+    "id": "pino",
+    "lemma": "πίνω",
+    "section": 4,
+    "order": 5,
+    "glosses": [
+      "to drink"
+    ],
+    "firstPerson": "I drink",
+    "morphClass": "ω-verb; root πι- in the future and aorist",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "πίνω",
+        "count": 72
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "πίνω",
+        "count": 268
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "πίνω",
+        "formId": "pino.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "πίομαι",
+        "formId": "pino.fut.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔπιον",
+        "formId": "pino.aor.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-pino",
+      "targetTokenId": "n41010039015",
+      "exactHeadword": true,
+      "workedFormId": "pino.pres.act.1sg"
+    }
+  },
+  {
+    "id": "apothnesko",
+    "lemma": "ἀποθνῄσκω",
+    "section": 4,
+    "order": 6,
+    "glosses": [
+      "to die"
+    ],
+    "firstPerson": "I die",
+    "headwordNote": "A compound verb: ἀπο- plus θνῄσκω. Note the iota subscript in the present stem.",
+    "morphClass": "compound ω-verb in -σκω; root θαν- elsewhere",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀποθνῄσκω",
+        "count": 111
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀποθνήσκω",
+        "count": 545,
+        "note": "lxx-morph follows the LSJ headword ἀποθνήσκω (no iota subscript); SBLGNT/MACULA spells ἀποθνῄσκω. Same lexeme, different orthography."
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἀποθνῄσκω",
+        "formId": "apothnesko.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἀποθανοῦμαι",
+        "formId": "apothnesko.fut.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἀπέθανον",
+        "formId": "apothnesko.aor.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-apothnesko",
+      "targetTokenId": "n46015031003",
+      "exactHeadword": true,
+      "workedFormId": "apothnesko.pres.act.1sg"
+    }
+  },
+  {
+    "id": "phero",
+    "lemma": "φέρω",
+    "section": 4,
+    "order": 7,
+    "glosses": [
+      "to bring",
+      "to carry",
+      "to bear"
+    ],
+    "firstPerson": "I bring",
+    "morphClass": "ω-verb that borrows other roots: future οἴσω, aorist ἤνεγκα",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "φέρω",
+        "count": 66
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "φέρω",
+        "count": 273
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "φέρω",
+        "formId": "phero.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "οἴσω",
+        "formId": "phero.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἤνεγκα",
+        "formId": "phero.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἠνέχθην",
+        "formId": "phero.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-phero",
+      "targetTokenId": "n41015022002",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 66 tokens of the lemma φέρω in macula-greek-sblgnt for the spelling φέρω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "φέρουσιν",
+        "shownAnalysis": "present active indicative, 3rd person plural",
+        "difference": "The passage shows φέρουσιν, “they bring”, the 3rd person plural, not the dictionary form φέρω, “I bring”.",
+        "explanation": "The first-person form φέρω does not occur in the New Testament, so the card shows a present active form that does. It has the same stem φερ- and the ending -ουσι(ν) for “they”."
+      },
+      "workedFormId": "phero.pres.act.3pl"
+    }
+  },
+  {
+    "id": "ago",
+    "lemma": "ἄγω",
+    "section": 4,
+    "order": 8,
+    "glosses": [
+      "to lead",
+      "to bring",
+      "to go"
+    ],
+    "firstPerson": "I lead",
+    "morphClass": "ω-verb, stem ending in the velar γ; reduplicated second aorist ἤγαγον",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἄγω",
+        "count": 67
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἄγω",
+        "count": 253
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἄγω",
+        "formId": "ago.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἄξω",
+        "formId": "ago.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἤγαγον",
+        "formId": "ago.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἤχθην",
+        "formId": "ago.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-ago",
+      "targetTokenId": "n43019004011",
+      "exactHeadword": true,
+      "workedFormId": "ago.pres.act.1sg"
+    }
+  },
+  {
+    "id": "apokrinomai",
+    "lemma": "ἀποκρίνομαι",
+    "section": 4,
+    "order": 9,
+    "glosses": [
+      "to answer",
+      "to reply"
+    ],
+    "firstPerson": "I answer",
+    "headwordNote": "A compound of κρίνω with middle/passive forms and active meaning. Its dictionary form does not occur in the New Testament; its aorist passive ἀπεκρίθη, “he answered”, occurs more than eighty times.",
+    "senseNote": "The aorist has a middle form (ἀπεκρίνατο) and a far more common passive form (ἀπεκρίθη) with the same meaning, “he answered”.",
+    "morphClass": "compound, middle and passive forms only; liquid stem",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀποκρίνομαι",
+        "count": 232
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀποκρίνομαι",
+        "count": 246
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἀποκρίνομαι",
+        "formId": "apokrinomai.pres.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἀπεκρινάμην",
+        "formId": "apokrinomai.aor.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἀπεκρίθην",
+        "formId": "apokrinomai.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-apokrinomai",
+      "targetTokenId": "n43012023004",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 232 tokens of the lemma ἀποκρίνομαι in macula-greek-sblgnt for the spelling ἀποκρίνομαι (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ἀποκρίνεται",
+        "shownAnalysis": "present middle indicative, 3rd person singular",
+        "difference": "The passage shows ἀποκρίνεται, “he answers”, the 3rd person singular, not the dictionary form ἀποκρίνομαι, “I answer”.",
+        "explanation": "The first-person form ἀποκρίνομαι does not occur in the New Testament, so the card shows the present form that does. It has the same stem and the middle/passive ending -εται for “he, she or it”."
+      },
+      "workedFormId": "apokrinomai.pres.mp.3sg"
+    }
+  },
+  {
+    "id": "aphiemi",
+    "lemma": "ἀφίημι",
+    "section": 4,
+    "order": 10,
+    "glosses": [
+      "to forgive",
+      "to leave",
+      "to let go",
+      "to permit"
+    ],
+    "firstPerson": "I forgive",
+    "headwordNote": "A compound μι-verb: ἀπο- plus ἵημι, “send”. Before the rough breathing of ἵημι the prefix becomes ἀφ-.",
+    "senseNote": "The basic idea is “send away, let go”: hence “leave” a place or person, “permit” an action, and “forgive” a debt or sin. Practice glosses use “forgive”.",
+    "morphClass": "compound μι-verb with several irregular forms",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀφίημι",
+        "count": 143
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀφίημι",
+        "count": 125
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἀφίημι",
+        "formId": "aphiemi.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἀφήσω",
+        "formId": "aphiemi.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἀφῆκα",
+        "formId": "aphiemi.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἀφέθην",
+        "formId": "aphiemi.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-aphiemi",
+      "targetTokenId": "n43014027002",
+      "exactHeadword": true,
+      "workedFormId": "aphiemi.pres.act.1sg"
+    }
+  },
+  {
+    "id": "oida",
+    "lemma": "οἶδα",
+    "section": 5,
+    "order": 1,
+    "glosses": [
+      "to know",
+      "to understand"
+    ],
+    "firstPerson": "I know",
+    "headwordNote": "οἶδα is a perfect in form with a present meaning: “I know”, not “I have known”. It has no present, imperfect or aorist of its own, so its dictionary form is this perfect.",
+    "senseNote": "Its pluperfect, ᾔδειν, serves as its ordinary past: “I knew”.",
+    "morphClass": "perfect with present meaning; defective",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "οἶδα",
+        "count": 296
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "οἶδα",
+        "count": 284
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "perfect active",
+        "surface": "οἶδα",
+        "formId": "oida.perf.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-oida",
+      "targetTokenId": "n44026027006",
+      "exactHeadword": true,
+      "workedFormId": "oida.perf.act.1sg"
+    }
+  },
+  {
+    "id": "histemi",
+    "lemma": "ἵστημι",
+    "section": 5,
+    "order": 2,
+    "glosses": [
+      "to stand",
+      "to set (up)",
+      "to make stand"
+    ],
+    "firstPerson": "I set (up)",
+    "headwordNote": "A μι-verb. Its present ἵστημι, “I make (something) stand”, does not occur in the New Testament; the forms that mean “stand” are far more common.",
+    "senseNote": "Two meanings share one verb. Transitive: “make stand, set up” (ἔστησα, στήσω). Intransitive: “stand” (ἔστην, ἐστάθην, σταθήσομαι), and the perfect ἕστηκα, which means “I stand”.",
+    "morphClass": "μι-verb, root στη-/στα-; two aorists; perfect ἕστηκα with present meaning",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἵστημι",
+        "count": 154
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἵστημι",
+        "count": 700
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "future",
+        "surface": "στήσω",
+        "formId": "histemi.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔστησα",
+        "formId": "histemi.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἕστηκα",
+        "formId": "histemi.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐστάθην",
+        "formId": "histemi.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-histemi",
+      "targetTokenId": "n66003020002",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 154 tokens of the lemma ἵστημι in macula-greek-sblgnt for the spelling ἵστημι (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ἕστηκα",
+        "shownAnalysis": "perfect active indicative, 1st person singular",
+        "difference": "The passage shows ἕστηκα, “I stand”, a perfect, not the dictionary form ἵστημι.",
+        "explanation": "No present indicative of ἵστημι itself occurs in the New Testament, so the card shows its commonest first-person form, the perfect ἕστηκα. A perfect with present meaning, it says where someone stands now."
+      },
+      "workedFormId": "histemi.perf.act.1sg"
+    }
+  },
+  {
+    "id": "tithemi",
+    "lemma": "τίθημι",
+    "section": 5,
+    "order": 3,
+    "glosses": [
+      "to put",
+      "to place",
+      "to lay (down)"
+    ],
+    "firstPerson": "I place",
+    "headwordNote": "A μι-verb like δίδωμι: endings are added straight to the stem in the present.",
+    "senseNote": "The middle often means “appoint, establish”: ἔθετο ὁ θεός, “God appointed”.",
+    "morphClass": "μι-verb, root θη-/θε-",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "τίθημι",
+        "count": 100
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "τίθημι",
+        "count": 523
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "τίθημι",
+        "formId": "tithemi.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "θήσω",
+        "formId": "tithemi.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔθηκα",
+        "formId": "tithemi.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "τέθεικα",
+        "formId": "tithemi.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "τέθειμαι",
+        "formId": "tithemi.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐτέθην",
+        "formId": "tithemi.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-tithemi",
+      "targetTokenId": "n43010017009",
+      "exactHeadword": true,
+      "workedFormId": "tithemi.pres.act.1sg"
+    }
+  },
+  {
+    "id": "pleroo",
+    "lemma": "πληρόω",
+    "section": 5,
+    "order": 4,
+    "glosses": [
+      "to fulfill",
+      "to fill",
+      "to complete"
+    ],
+    "firstPerson": "I fulfill",
+    "headwordNote": "Dictionaries list this verb uncontracted, πληρόω. No present indicative of it occurs in the New Testament at all; its imperfect, aorist and perfect do.",
+    "morphClass": "contract verb in -όω",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "πληρόω",
+        "count": 86
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "πληρόω",
+        "count": 104
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "future",
+        "surface": "πληρώσω",
+        "formId": "pleroo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐπλήρωσα",
+        "formId": "pleroo.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "πεπλήρωκα",
+        "formId": "pleroo.perf.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "πεπλήρωμαι",
+        "formId": "pleroo.perf.mp.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐπληρώθην",
+        "formId": "pleroo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-pleroo",
+      "targetTokenId": "n42004021008",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 86 tokens of the lemma πληρόω in macula-greek-sblgnt for the spelling πληρόω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "πεπλήρωται",
+        "shownAnalysis": "perfect passive indicative, 3rd person singular",
+        "difference": "The passage shows πεπλήρωται, “it has been fulfilled”, a perfect passive, not the dictionary form πληρόω.",
+        "explanation": "No present indicative of πληρόω occurs in the New Testament, so the card shows its best-known form. πε- is the reduplication, πληρω- the stem with its vowel lengthened, and -ται the ending for “he, she or it”."
+      },
+      "workedFormId": "pleroo.perf.mp.3sg"
+    }
+  },
+  {
+    "id": "gennao",
+    "lemma": "γεννάω",
+    "section": 5,
+    "order": 5,
+    "glosses": [
+      "to father",
+      "to give birth to",
+      "to be born (passive)"
+    ],
+    "firstPerson": "I father",
+    "headwordNote": "Dictionaries list this verb uncontracted, γεννάω. In real texts its present forms are contracted.",
+    "senseNote": "The active is used of a father (“beget”) or a mother (“bear”). The passive is the ordinary way to say “be born”: ἐγεννήθη, “he was born”.",
+    "morphClass": "contract verb in -άω",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "γεννάω",
+        "count": 97
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "γεννάω",
+        "count": 249
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "γεννῶ",
+        "formId": "gennao.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "γεννήσω",
+        "formId": "gennao.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐγέννησα",
+        "formId": "gennao.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "γεγέννηκα",
+        "formId": "gennao.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "γεγέννημαι",
+        "formId": "gennao.perf.mp.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐγεννήθην",
+        "formId": "gennao.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-gennao",
+      "targetTokenId": "n55002023010",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 97 tokens of the lemma γεννάω in macula-greek-sblgnt for the spelling γεννάω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "γεννῶσι",
+        "shownAnalysis": "present active indicative, 3rd person plural",
+        "difference": "The passage shows γεννῶσι, “they produce”, the 3rd person plural, not the dictionary form.",
+        "explanation": "Neither the dictionary spelling γεννάω nor the contracted first person γεννῶ occurs in the New Testament, so the card shows the one present active form that does. Stem γεννα- plus -ουσι contract: α + ου → ῶ."
+      },
+      "workedFormId": "gennao.pres.act.3pl"
+    }
+  },
+  {
+    "id": "martyreo",
+    "lemma": "μαρτυρέω",
+    "section": 5,
+    "order": 6,
+    "glosses": [
+      "to testify",
+      "to bear witness"
+    ],
+    "firstPerson": "I testify",
+    "headwordNote": "Dictionaries list this verb uncontracted, μαρτυρέω. In real texts you will read the contracted μαρτυρῶ.",
+    "senseNote": "In the passive it can mean “be well spoken of”: ἐμαρτυρήθησαν, “they were commended”.",
+    "morphClass": "contract verb in -έω",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "μαρτυρέω",
+        "count": 76
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "μαρτυρέω",
+        "count": 12
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "μαρτυρῶ",
+        "formId": "martyreo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "μαρτυρήσω",
+        "formId": "martyreo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐμαρτύρησα",
+        "formId": "martyreo.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "μεμαρτύρηκα",
+        "formId": "martyreo.perf.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "μεμαρτύρημαι",
+        "formId": "martyreo.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐμαρτυρήθην",
+        "formId": "martyreo.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-martyreo",
+      "targetTokenId": "n45010002001",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 76 tokens of the lemma μαρτυρέω in macula-greek-sblgnt for the spelling μαρτυρέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "μαρτυρῶ",
+        "shownAnalysis": "present active indicative, 1st person singular",
+        "difference": "The passage shows μαρτυρῶ, the same “I testify” as the dictionary form, in its real, contracted spelling.",
+        "explanation": "The uncontracted μαρτυρέω is a dictionary convention and never occurs in the New Testament. Stem μαρτυρε- plus -ω contract: ε + ω → ῶ."
+      },
+      "workedFormId": "martyreo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "dechomai",
+    "lemma": "δέχομαι",
+    "section": 5,
+    "order": 7,
+    "glosses": [
+      "to receive",
+      "to welcome",
+      "to accept"
+    ],
+    "firstPerson": "I receive",
+    "headwordNote": "A middle/passive dictionary form with active meaning. The first person δέχομαι itself does not occur in the New Testament.",
+    "morphClass": "middle-only verb, stem ending in the velar χ",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "δέχομαι",
+        "count": 56
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "δέχομαι",
+        "count": 61
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "δέχομαι",
+        "formId": "dechomai.pres.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐδεξάμην",
+        "formId": "dechomai.aor.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "δέδεγμαι",
+        "formId": "dechomai.perf.mp.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-dechomai",
+      "targetTokenId": "n40010040005",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 56 tokens of the lemma δέχομαι in macula-greek-sblgnt for the spelling δέχομαι (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "δέχεται",
+        "shownAnalysis": "present middle indicative, 3rd person singular",
+        "difference": "The passage shows δέχεται, “he receives”, the 3rd person singular, not the dictionary form δέχομαι, “I receive”.",
+        "explanation": "The first-person form δέχομαι does not occur in the New Testament, so the card shows the present form that does. It has the same stem δεχ- and the middle/passive ending -εται for “he, she or it”."
+      },
+      "workedFormId": "dechomai.pres.mp.3sg"
+    }
+  },
+  {
+    "id": "dokeo",
+    "lemma": "δοκέω",
+    "section": 5,
+    "order": 8,
+    "glosses": [
+      "to think",
+      "to suppose",
+      "to seem"
+    ],
+    "firstPerson": "I think",
+    "headwordNote": "Dictionaries list this verb uncontracted, δοκέω. In real texts you will read the contracted δοκῶ.",
+    "senseNote": "With a dative it means “seem (good) to”: δοκεῖ μοι, “it seems to me”.",
+    "morphClass": "contract verb in -έω with an aorist on the short stem δοκ-",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "δοκέω",
+        "count": 62
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "δοκέω",
+        "count": 54
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "δοκῶ",
+        "formId": "dokeo.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἔδοξα",
+        "formId": "dokeo.aor.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-dokeo",
+      "targetTokenId": "n46007040011",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 62 tokens of the lemma δοκέω in macula-greek-sblgnt for the spelling δοκέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "δοκῶ",
+        "shownAnalysis": "present active indicative, 1st person singular",
+        "difference": "The passage shows δοκῶ, the same “I think” as the dictionary form, in its real, contracted spelling.",
+        "explanation": "The uncontracted δοκέω is a dictionary convention and never occurs in the New Testament. Stem δοκε- plus -ω contract: ε + ω → ῶ."
+      },
+      "workedFormId": "dokeo.pres.act.1sg"
+    }
+  },
+  {
+    "id": "paradidomi",
+    "lemma": "παραδίδωμι",
+    "section": 5,
+    "order": 9,
+    "glosses": [
+      "to hand over",
+      "to betray",
+      "to hand down"
+    ],
+    "firstPerson": "I hand over",
+    "headwordNote": "A compound of δίδωμι with the prefix παρα-: every form is the matching form of δίδωμι with παρα- (παρ- before the augment) in front.",
+    "morphClass": "compound μι-verb",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "παραδίδωμι",
+        "count": 119
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "παραδίδωμι",
+        "count": 244
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "παραδίδωμι",
+        "formId": "paradidomi.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "παραδώσω",
+        "formId": "paradidomi.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "παρέδωκα",
+        "formId": "paradidomi.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect middle/passive",
+        "surface": "παραδέδομαι",
+        "formId": "paradidomi.perf.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "παρεδόθην",
+        "formId": "paradidomi.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-paradidomi",
+      "targetTokenId": "n42022048011",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 119 tokens of the lemma παραδίδωμι in macula-greek-sblgnt for the spelling παραδίδωμι (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "παραδίδως",
+        "shownAnalysis": "present active indicative, 2nd person singular",
+        "difference": "The passage shows παραδίδως, “you hand over”, the 2nd person singular, not the dictionary form παραδίδωμι, “I hand over”.",
+        "explanation": "The first-person form παραδίδωμι does not occur in the New Testament, so the card shows the one present active form that does. It has the same stem and the μι-verb ending -ς for “you”."
+      },
+      "workedFormId": "paradidomi.pres.act.2sg"
+    }
+  },
+  {
+    "id": "anoigo",
+    "lemma": "ἀνοίγω",
+    "section": 5,
+    "order": 10,
+    "glosses": [
+      "to open"
+    ],
+    "firstPerson": "I open",
+    "headwordNote": "Originally a compound (ἀν- + οἴγω), which is why its past forms waver about where to put the augment.",
+    "senseNote": "Expect variety in the past: ἤνοιξεν and ἠνέῳξεν, “he opened”; ἠνοίγη, ἠνοίχθη and ἀνεῴχθη, “it was opened”.",
+    "morphClass": "ω-verb, stem ending in the velar γ; several competing past forms",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀνοίγω",
+        "count": 77
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀνοίγω",
+        "count": 164
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἀνοίγω",
+        "formId": "anoigo.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "ἀνοίξω",
+        "formId": "anoigo.fut.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἤνοιξα",
+        "formId": "anoigo.aor.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-anoigo",
+      "targetTokenId": "n43010003004",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 77 tokens of the lemma ἀνοίγω in macula-greek-sblgnt for the spelling ἀνοίγω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ἀνοίγει",
+        "shownAnalysis": "present active indicative, 3rd person singular",
+        "difference": "The passage shows ἀνοίγει, “he opens”, the 3rd person singular, not the dictionary form ἀνοίγω, “I open”.",
+        "explanation": "The first-person form ἀνοίγω does not occur in the New Testament, so the card shows the present active form that does. It has the same stem ἀνοιγ- and the ending -ει for “he, she or it”."
+      },
+      "workedFormId": "anoigo.pres.act.3sg"
+    }
+  },
+  {
+    "id": "anabaino",
+    "lemma": "ἀναβαίνω",
+    "section": 6,
+    "order": 1,
+    "glosses": [
+      "to go up",
+      "to ascend",
+      "to come up"
+    ],
+    "firstPerson": "I go up",
+    "headwordNote": "A compound verb: ἀνα- (“up”) plus βαίνω (“go”).",
+    "morphClass": "compound ω-verb; root βη- outside the present, with a root aorist",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀναβαίνω",
+        "count": 81
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀναβαίνω",
+        "count": 609
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἀναβαίνω",
+        "formId": "anabaino.pres.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "ἀναβήσομαι",
+        "formId": "anabaino.fut.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἀνέβην",
+        "formId": "anabaino.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἀναβέβηκα",
+        "formId": "anabaino.perf.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-anabaino",
+      "targetTokenId": "n43007008008",
+      "exactHeadword": true,
+      "workedFormId": "anabaino.pres.act.1sg"
+    }
+  },
+  {
+    "id": "katabaino",
+    "lemma": "καταβαίνω",
+    "section": 6,
+    "order": 2,
+    "glosses": [
+      "to go down",
+      "to descend",
+      "to come down"
+    ],
+    "firstPerson": "I go down",
+    "headwordNote": "A compound verb: κατα- (“down”) plus βαίνω (“go”). It works exactly like ἀναβαίνω.",
+    "morphClass": "compound ω-verb; root βη- outside the present, with a root aorist",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "καταβαίνω",
+        "count": 81
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "καταβαίνω",
+        "count": 316
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "καταβαίνω",
+        "formId": "katabaino.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "καταβήσομαι",
+        "formId": "katabaino.fut.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "κατέβην",
+        "formId": "katabaino.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "καταβέβηκα",
+        "formId": "katabaino.perf.act.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-katabaino",
+      "targetTokenId": "n43005007027",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 81 tokens of the lemma καταβαίνω in macula-greek-sblgnt for the spelling καταβαίνω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "καταβαίνει",
+        "shownAnalysis": "present active indicative, 3rd person singular",
+        "difference": "The passage shows καταβαίνει, “he goes down”, the 3rd person singular, not the dictionary form καταβαίνω, “I go down”.",
+        "explanation": "The first-person form καταβαίνω does not occur in the New Testament, so the card shows the present active form that does. It has the same stem and the ending -ει for “he, she or it”."
+      },
+      "workedFormId": "katabaino.pres.act.3sg"
+    }
+  },
+  {
+    "id": "eiserchomai",
+    "lemma": "εἰσέρχομαι",
+    "section": 6,
+    "order": 3,
+    "glosses": [
+      "to enter",
+      "to go in",
+      "to come in"
+    ],
+    "firstPerson": "I enter",
+    "headwordNote": "A compound of ἔρχομαι with εἰσ- (“into”). Every form is the matching form of ἔρχομαι with the prefix in front.",
+    "morphClass": "compound of ἔρχομαι",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "εἰσέρχομαι",
+        "count": 193
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "εἰσέρχομαι",
+        "count": 650
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "εἰσέρχομαι",
+        "formId": "eiserchomai.pres.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "εἰσελεύσομαι",
+        "formId": "eiserchomai.fut.mid.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "εἰσῆλθον",
+        "formId": "eiserchomai.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "εἰσελήλυθα",
+        "formId": "eiserchomai.perf.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-eiserchomai",
+      "targetTokenId": "n58009025009",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 193 tokens of the lemma εἰσέρχομαι in macula-greek-sblgnt for the spelling εἰσέρχομαι (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "εἰσέρχεται",
+        "shownAnalysis": "present middle indicative, 3rd person singular",
+        "difference": "The passage shows εἰσέρχεται, “he enters”, the 3rd person singular, not the dictionary form εἰσέρχομαι, “I enter”.",
+        "explanation": "The first-person form εἰσέρχομαι does not occur in the New Testament, so the card shows a present form that does: the prefix εἰσ- plus ἔρχεται, “he comes”."
+      },
+      "workedFormId": "eiserchomai.pres.mp.3sg"
+    }
+  },
+  {
+    "id": "exerchomai",
+    "lemma": "ἐξέρχομαι",
+    "section": 6,
+    "order": 4,
+    "glosses": [
+      "to go out",
+      "to come out"
+    ],
+    "firstPerson": "I go out",
+    "headwordNote": "A compound of ἔρχομαι with ἐκ- (“out of”), which is written ἐξ- before a vowel.",
+    "morphClass": "compound of ἔρχομαι",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἐξέρχομαι",
+        "count": 217
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἐξέρχομαι",
+        "count": 664
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "ἐξέρχομαι",
+        "formId": "exerchomai.pres.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "ἐξελεύσομαι",
+        "formId": "exerchomai.fut.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἐξῆλθον",
+        "formId": "exerchomai.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἐξελήλυθα",
+        "formId": "exerchomai.perf.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-exerchomai",
+      "targetTokenId": "n59003010005",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 217 tokens of the lemma ἐξέρχομαι in macula-greek-sblgnt for the spelling ἐξέρχομαι (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ἐξέρχεται",
+        "shownAnalysis": "present middle indicative, 3rd person singular",
+        "difference": "The passage shows ἐξέρχεται, “it goes out”, the 3rd person singular, not the dictionary form ἐξέρχομαι, “I go out”.",
+        "explanation": "The first-person form ἐξέρχομαι does not occur in the New Testament, so the card shows a present form that does: the prefix ἐξ- plus ἔρχεται, “he comes”."
+      },
+      "workedFormId": "exerchomai.pres.mp.3sg"
+    }
+  },
+  {
+    "id": "aperchomai",
+    "lemma": "ἀπέρχομαι",
+    "section": 6,
+    "order": 5,
+    "glosses": [
+      "to go away",
+      "to depart",
+      "to go off"
+    ],
+    "firstPerson": "I go away",
+    "headwordNote": "A compound of ἔρχομαι with ἀπο- (“away from”), shortened to ἀπ- before a vowel. No present indicative of it occurs in the New Testament; its aorist ἀπῆλθεν is very common.",
+    "morphClass": "compound of ἔρχομαι",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "ἀπέρχομαι",
+        "count": 117
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "ἀπέρχομαι",
+        "count": 216
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "future",
+        "surface": "ἀπελεύσομαι",
+        "formId": "aperchomai.fut.mid.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "ἀπῆλθον",
+        "formId": "aperchomai.aor.act.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "ἀπελήλυθα",
+        "formId": "aperchomai.perf.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-aperchomai",
+      "targetTokenId": "n48001017011",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 117 tokens of the lemma ἀπέρχομαι in macula-greek-sblgnt for the spelling ἀπέρχομαι (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "ἀπῆλθον",
+        "shownAnalysis": "aorist active indicative, 1st person singular",
+        "difference": "The passage shows ἀπῆλθον, “I went away”, an aorist, not the dictionary form ἀπέρχομαι, “I go away”.",
+        "explanation": "No present indicative of ἀπέρχομαι occurs in the New Testament, so the card shows its first-person aorist: the prefix ἀπ- plus ἦλθον, “I came, went”, the aorist of ἔρχομαι."
+      },
+      "workedFormId": "aperchomai.aor.act.1sg"
+    }
+  },
+  {
+    "id": "proserchomai",
+    "lemma": "προσέρχομαι",
+    "section": 6,
+    "order": 6,
+    "glosses": [
+      "to approach",
+      "to come to",
+      "to go to"
+    ],
+    "firstPerson": "I approach",
+    "headwordNote": "A compound of ἔρχομαι with προσ- (“to, toward”).",
+    "morphClass": "compound of ἔρχομαι",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "προσέρχομαι",
+        "count": 86
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "προσέρχομαι",
+        "count": 107
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "προσέρχομαι",
+        "formId": "proserchomai.pres.mp.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "προσῆλθον",
+        "formId": "proserchomai.aor.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "perfect active",
+        "surface": "προσελήλυθα",
+        "formId": "proserchomai.perf.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-proserchomai",
+      "targetTokenId": "n40015001002",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 86 tokens of the lemma προσέρχομαι in macula-greek-sblgnt for the spelling προσέρχομαι (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "προσέρχονται",
+        "shownAnalysis": "present middle indicative, 3rd person plural",
+        "difference": "The passage shows προσέρχονται, “they approach”, the 3rd person plural, not the dictionary form προσέρχομαι, “I approach”.",
+        "explanation": "The first-person form προσέρχομαι does not occur in the New Testament, so the card shows a present form that does: the prefix προσ- plus ἔρχονται, “they come”."
+      },
+      "workedFormId": "proserchomai.pres.mp.3pl"
+    }
+  },
+  {
+    "id": "poreuomai",
+    "lemma": "πορεύομαι",
+    "section": 6,
+    "order": 7,
+    "glosses": [
+      "to go",
+      "to travel",
+      "to proceed"
+    ],
+    "firstPerson": "I go",
+    "headwordNote": "A middle/passive dictionary form with active meaning, like ἔρχομαι.",
+    "senseNote": "Its aorist is passive in form: ἐπορεύθη, “he went”.",
+    "morphClass": "middle and passive forms only, regular vowel stem",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "πορεύομαι",
+        "count": 153
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "πορεύομαι",
+        "count": 1112
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "πορεύομαι",
+        "formId": "poreuomai.pres.mp.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "πορεύσομαι",
+        "formId": "poreuomai.fut.mid.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἐπορεύθην",
+        "formId": "poreuomai.aor.pas.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-poreuomai",
+      "targetTokenId": "n45015025003",
+      "exactHeadword": true,
+      "workedFormId": "poreuomai.pres.mp.1sg"
+    }
+  },
+  {
+    "id": "dynamai",
+    "lemma": "δύναμαι",
+    "section": 6,
+    "order": 8,
+    "glosses": [
+      "to be able",
+      "can"
+    ],
+    "firstPerson": "I am able",
+    "headwordNote": "A middle/passive dictionary form with active meaning. Like a μι-verb it adds its endings straight to the stem δυνα-, with no connecting vowel.",
+    "senseNote": "It is completed by an infinitive: οὐ δύναμαι ἐλθεῖν, “I am not able to come”. Its past forms begin with either ἐ- or ἠ-.",
+    "morphClass": "middle-only verb without a connecting vowel",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "δύναμαι",
+        "count": 209
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "δύναμαι",
+        "count": 304
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "δύναμαι",
+        "formId": "dynamai.pres.mp.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "δυνήσομαι",
+        "formId": "dynamai.fut.mid.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist passive",
+        "surface": "ἠδυνήθην",
+        "formId": "dynamai.aor.pas.1sg",
+        "status": "attested"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-dynamai",
+      "targetTokenId": "n42014020010",
+      "exactHeadword": true,
+      "workedFormId": "dynamai.pres.mp.1sg"
+    }
+  },
+  {
+    "id": "proseuchomai",
+    "lemma": "προσεύχομαι",
+    "section": 6,
+    "order": 9,
+    "glosses": [
+      "to pray"
+    ],
+    "firstPerson": "I pray",
+    "headwordNote": "A compound (προσ- + εὔχομαι) with middle/passive forms and active meaning.",
+    "senseNote": "In the past tenses the augment lengthens ευ to ηυ after the prefix: προσηύχετο, προσηύξατο.",
+    "morphClass": "compound, middle forms only; stem ending in the velar χ",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "προσεύχομαι",
+        "count": 85
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "προσεύχομαι",
+        "count": 100
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "προσεύχομαι",
+        "formId": "proseuchomai.pres.mp.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "future",
+        "surface": "προσεύξομαι",
+        "formId": "proseuchomai.fut.mid.1sg",
+        "status": "attested"
+      },
+      {
+        "kind": "aorist",
+        "surface": "προσηυξάμην",
+        "formId": "proseuchomai.aor.mid.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-proseuchomai",
+      "targetTokenId": "n50001009003",
+      "exactHeadword": true,
+      "workedFormId": "proseuchomai.pres.mp.1sg"
+    }
+  },
+  {
+    "id": "proskyneo",
+    "lemma": "προσκυνέω",
+    "section": 6,
+    "order": 10,
+    "glosses": [
+      "to worship",
+      "to bow down before"
+    ],
+    "firstPerson": "I worship",
+    "headwordNote": "A compound contract verb (προσ- + κυνέω). Dictionaries list it uncontracted; in real texts its present forms are contracted.",
+    "senseNote": "The one worshiped usually stands in the dative: προσεκύνησαν αὐτῷ, “they worshiped him”.",
+    "morphClass": "compound contract verb in -έω",
+    "frequency": {
+      "nt": {
+        "sourceId": "macula-greek-sblgnt",
+        "lemma": "προσκυνέω",
+        "count": 60
+      },
+      "lxx": {
+        "sourceId": "lxx-morph-rahlfs1935",
+        "lemma": "προσκυνέω",
+        "count": 203
+      }
+    },
+    "principalParts": [
+      {
+        "kind": "present",
+        "surface": "προσκυνῶ",
+        "formId": "proskyneo.pres.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "future",
+        "surface": "προσκυνήσω",
+        "formId": "proskyneo.fut.act.1sg",
+        "status": "paradigm"
+      },
+      {
+        "kind": "aorist",
+        "surface": "προσεκύνησα",
+        "formId": "proskyneo.aor.act.1sg",
+        "status": "paradigm"
+      }
+    ],
+    "intro": {
+      "passageId": "intro-proskyneo",
+      "targetTokenId": "n43004022007",
+      "exactHeadword": false,
+      "exception": {
+        "negativeQuery": "Queried all 60 tokens of the lemma προσκυνέω in macula-greek-sblgnt for the spelling προσκυνέω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
+        "shownForm": "προσκυνοῦμεν",
+        "shownAnalysis": "present active indicative, 1st person plural",
+        "difference": "The passage shows προσκυνοῦμεν, “we worship”, the 1st person plural, not the dictionary form.",
+        "explanation": "Neither the dictionary spelling προσκυνέω nor the contracted first person singular προσκυνῶ occurs in the New Testament, so the card shows a present form that does. Stem κυνε- plus -ομεν contract: ε + ο → οῦ."
+      },
+      "workedFormId": "proskyneo.pres.act.1pl"
+    }
+  }
+]

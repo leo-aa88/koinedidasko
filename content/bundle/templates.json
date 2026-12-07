@@ -1,0 +1,156 @@
+[
+  {
+    "id": "lexical_choice",
+    "kind": "lexical_choice",
+    "prompt": "Greek headword → English meaning, or English meaning → Greek headword.",
+    "response": "one of four options",
+    "evidence": [
+      "lex"
+    ],
+    "mode": "recognition",
+    "minOptions": 4,
+    "description": "Distractors are meanings (or headwords) of other course verbs. The English→Greek direction is used only once four verbs have been introduced."
+  },
+  {
+    "id": "greek_to_english",
+    "kind": "greek_to_english",
+    "prompt": "An inflected Greek form → its English meaning.",
+    "response": "one of four options",
+    "evidence": [
+      "lex",
+      "cell"
+    ],
+    "mode": "recognition",
+    "minOptions": 4,
+    "description": "Distractors are glosses of other taught forms of the same verb, each differing in person, number, tense or voice. A gloss that would also be correct for the displayed spelling is never offered as a distractor."
+  },
+  {
+    "id": "english_to_greek",
+    "kind": "english_to_greek",
+    "prompt": "An English meaning (with tense/aspect made explicit) → the Greek form.",
+    "response": "one of four options",
+    "evidence": [
+      "cell"
+    ],
+    "mode": "recognition",
+    "minOptions": 4,
+    "description": "Distractors are real taught forms of the same verb. Every taught form with the same gloss is accepted; none of them is offered as a distractor."
+  },
+  {
+    "id": "assemble",
+    "kind": "assemble",
+    "prompt": "Build the form that means X by choosing labelled pieces in order.",
+    "response": "ordered list of piece ids",
+    "evidence": [
+      "cell",
+      "concept"
+    ],
+    "mode": "production",
+    "description": "The tray holds the correct pieces plus pieces from neighbouring forms of the same pattern. After the answer the transformations and the finished word are revealed."
+  },
+  {
+    "id": "decompose",
+    "kind": "decompose",
+    "prompt": "In a displayed form, what is the highlighted piece?",
+    "response": "one label",
+    "evidence": [
+      "concept"
+    ],
+    "mode": "recognition",
+    "minOptions": 3,
+    "description": "Options are the block labels. Used only for forms that really split into pieces."
+  },
+  {
+    "id": "stem_choice",
+    "kind": "stem_choice",
+    "prompt": "Which stem is this form built on?",
+    "response": "one of four options",
+    "evidence": [
+      "lex",
+      "concept"
+    ],
+    "mode": "recognition",
+    "minOptions": 4,
+    "description": "Distractors are stems of other taught verbs or other tense stems of the same verb."
+  },
+  {
+    "id": "ending_choice",
+    "kind": "ending_choice",
+    "prompt": "Which ending completes stem + ___ to mean X?",
+    "response": "one of four options",
+    "evidence": [
+      "cell"
+    ],
+    "mode": "recognition",
+    "minOptions": 4,
+    "description": "Distractors are the other endings of the same paradigm."
+  },
+  {
+    "id": "grammar_choice",
+    "kind": "grammar_choice",
+    "prompt": "Identify one feature (person and number, tense, or voice) of a form.",
+    "response": "one option",
+    "evidence": [
+      "cell",
+      "tense",
+      "voice"
+    ],
+    "mode": "recognition",
+    "minOptions": 2,
+    "description": "Never asked about a feature on which the spelling is ambiguous."
+  },
+  {
+    "id": "transform",
+    "kind": "transform",
+    "prompt": "Change one feature of a given form and choose the result.",
+    "response": "one of four options",
+    "evidence": [
+      "cell",
+      "concept"
+    ],
+    "mode": "recognition",
+    "minOptions": 4,
+    "description": "Exactly one of person, number, tense or voice changes."
+  },
+  {
+    "id": "conjugate",
+    "kind": "conjugate",
+    "prompt": "Type the Greek form for a given verb and meaning.",
+    "response": "typed Greek",
+    "evidence": [
+      "cell",
+      "lex"
+    ],
+    "mode": "production",
+    "description": "Graded with the explicit normalization policy; accent-only differences are accepted with corrective feedback."
+  },
+  {
+    "id": "parse",
+    "kind": "parse",
+    "prompt": "Parse a form: verb, tense, voice, person, number (mood is indicative).",
+    "response": "five fields",
+    "evidence": [
+      "lex",
+      "tense",
+      "voice",
+      "cell"
+    ],
+    "mode": "recognition",
+    "description": "Each field is scored separately. A spelling with more than one analysis accepts every complete analysis."
+  },
+  {
+    "id": "nt_parse",
+    "kind": "nt_parse",
+    "prompt": "Parse the highlighted word of a New Testament passage in its context.",
+    "response": "five fields",
+    "evidence": [
+      "lex",
+      "tense",
+      "voice",
+      "cell",
+      "context"
+    ],
+    "mode": "recognition",
+    "description": "Bound to one exact corpus token and its contextual analysis. The English translation is revealed after the answer."
+  }
+]

@@ -1,0 +1,410 @@
+package exercise
+
+import (
+	"fmt"
+	"math/rand"
+	"strings"
+
+	"github.com/leo-aa88/koinedidasko/internal/content"
+)
+
+// Filter narrows a review session; empty members do not filter.
+type Filter struct {
+	Tense    string `json:"tense,omitempty"`
+	LexemeID string `json:"lexemeId,omitempty"`
+}
+
+// PlanInput is everything a session plan is a deterministic function of:
+// the content bundle, the session type, the learner's scope and due targets,
+// and a seed.
+type PlanInput struct {
+	Lesson *content.LessonRef // nil for review and practice
+	Scope  Scope
+	Seed   int64
+	// Due are due or weak target ids, most urgent first.
+	Due    []string
+	Filter Filter
+	Size   int
+	// Attempt counts earlier sessions of this lesson, so a retry draws a
+	// parallel capstone instead of repeating the same one.
+	Attempt int
+}
+
+// Planned is one item of a plan with the slot it fills.
+type Planned struct {
+	Item *Item
+	Slot string // warmup, current, due, integration, capstone, reinforcement
+}
+
+type planner struct {
+	// need, when set, is a concept the next item must itself exercise
+	// (a transform item tests its target form, not the form it starts from).
+	need string
+	// needTarget, when set, is an evidence target the next item must test.
+	needTarget string
+	e          *Engine
+	v          *View
+	in         PlanInput
+	rng        *rand.Rand
+	used       map[string]bool // item keys
+	uses       map[string]int  // form id -> times used
+	out        []Planned
+}
+
+func (p *planner) try(req Request, slot string) bool {
+	it, ok := p.v.Generate(req, p.rng)
+	if !ok || p.used[it.Key] {
+		return false
+	}
+	if it.FormID != "" && p.uses[it.FormID] >= 2 {
+		return false
+	}
+	if p.need != "" {
+		has := false
+		for _, c := range it.ConceptIDs {
+			has = has || c == p.need
+		}
+		if !has {
+			return false
+		}
+	}
+	if p.needTarget != "" {
+		has := false
+		for _, ev := range it.Evidence {
+			has = has || ev.Target == p.needTarget
+		}
+		if !has {
+			return false
+		}
+	}
+	// A filter applies to the form the item actually tests.
+	if f := p.e.B.Form(it.FormID); f != nil && !p.in.Filter.match(f) {
+		return false
+	}
+	p.used[it.Key] = true
+	p.uses[it.FormID]++
+	p.out = append(p.out, Planned{Item: it, Slot: slot})
+	return true
+}
+
+func (p *planner) shuffled(forms []*content.Form) []*content.Form {
+	out := append([]*content.Form{}, forms...)
+	p.rng.Shuffle(len(out), func(i, j int) { out[i], out[j] = out[j], out[i] })
+	return out
+}
+
+func (f Filter) match(form *content.Form) bool {
+	return (f.Tense == "" || form.Features.Tense == f.Tense) && (f.LexemeID == "" || form.LexemeID == f.LexemeID)
+}
+
+// formKinds is the rotation of kinds used to drill a form; it alternates
+// recognition and production and never leans on one exercise type.
+var formKinds = []Request{
+	{Kind: KindG2E}, {Kind: KindEnding}, {Kind: KindE2G}, {Kind: KindAssemble}, {Kind: KindGrammar, Variant: "pn"},
+	{Kind: KindTransform}, {Kind: KindConjugate}, {Kind: KindDecompose}, {Kind: KindStem},
+	{Kind: KindGrammar, Variant: "tense"}, {Kind: KindGrammar, Variant: "voice"},
+}
+
+// fill adds up to n items drawn from forms, rotating kinds from offset.
+func (p *planner) fill(forms []*content.Form, n int, slot string, offset int) int {
+	added := 0
+	if len(forms) == 0 {
+		return 0
+	}
+	pool := p.shuffled(forms)
+	for round := 0; added < n && round < 3; round++ {
+		for fi, f := range pool {
+			if added >= n {
+				break
+			}
+			for k := 0; k < len(formKinds); k++ {
+				req := formKinds[(offset+fi+added+k+round)%len(formKinds)]
+				req.FormID = f.ID
+				if p.try(req, slot) {
+					added++
+					break
+				}
+			}
+		}
+	}
+	return added
+}
+
+// forTarget adds one item that tests a specific knowledge target.
+func (p *planner) forTarget(target, slot string, avoidForm string) bool {
+	p.needTarget = target
+	defer func() { p.needTarget = "" }()
+	kind, rest, _ := strings.Cut(target, ":")
+	eligible := p.v.eligible
+	var forms []*content.Form
+	var reqs []Request
+	switch kind {
+	case "lex":
+		if !p.in.Scope.Lexemes[rest] || (p.in.Filter.LexemeID != "" && p.in.Filter.LexemeID != rest) {
+			return false
+		}
+		variants := []Request{{Kind: KindLexical, LexemeID: rest, Variant: "g2e"}, {Kind: KindLexical, LexemeID: rest, Variant: "e2g"}}
+		p.rng.Shuffle(len(variants), func(i, j int) { variants[i], variants[j] = variants[j], variants[i] })
+		for _, r := range variants {
+			if p.try(r, slot) {
+				return true
+			}
+		}
+		for _, f := range eligible {
+			if f.LexemeID == rest {
+				forms = append(forms, f)
+			}
+		}
+		reqs = []Request{{Kind: KindG2E}, {Kind: KindStem}}
+	case "cell":
+		for _, f := range eligible {
+			if f.CellKey() == rest {
+				forms = append(forms, f)
+			}
+		}
+		reqs = []Request{{Kind: KindE2G}, {Kind: KindEnding}, {Kind: KindConjugate}, {Kind: KindGrammar, Variant: "pn"}, {Kind: KindTransform}, {Kind: KindG2E}}
+	case "tense":
+		for _, f := range eligible {
+			if f.Features.Tense == rest {
+				forms = append(forms, f)
+			}
+		}
+		reqs = []Request{{Kind: KindGrammar, Variant: "tense"}, {Kind: KindParse}, {Kind: KindDecompose}, {Kind: KindG2E}}
+	case "voice":
+		for _, f := range eligible {
+			if f.Features.Voice == rest {
+				forms = append(forms, f)
+			}
+		}
+		reqs = []Request{{Kind: KindGrammar, Variant: "voice"}, {Kind: KindParse}, {Kind: KindG2E}}
+	default: // a rule, stem or irregular-paradigm concept id
+		for _, f := range eligible {
+			for _, c := range f.ConceptIDs {
+				if c == target {
+					forms = append(forms, f)
+				}
+			}
+		}
+		reqs = []Request{{Kind: KindAssemble}, {Kind: KindTransform}, {Kind: KindConjugate}, {Kind: KindE2G}, {Kind: KindG2E}}
+	}
+	var filtered []*content.Form
+	for _, f := range forms {
+		if p.in.Filter.match(f) {
+			filtered = append(filtered, f)
+		}
+	}
+	pool := p.shuffled(filtered)
+	start := p.rng.Intn(len(reqs))
+	for pass := 0; pass < 2; pass++ { // first pass avoids the form just missed
+		for _, f := range pool {
+			if pass == 0 && f.ID == avoidForm {
+				continue
+			}
+			for k := range reqs {
+				r := reqs[(start+k)%len(reqs)]
+				r.FormID = f.ID
+				if p.try(r, slot) {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+// Plan composes a session (TDD §7.2). The result depends only on its input.
+func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
+	p := &planner{e: e, v: e.View(in.Scope), in: in, rng: rand.New(rand.NewSource(in.Seed)), used: map[string]bool{}, uses: map[string]int{}}
+	eligible := p.v.eligible
+	if in.Lesson == nil {
+		return p.review(eligible)
+	}
+	l := in.Lesson.Lesson
+	n := in.Size
+	if n == 0 {
+		n = l.Practice.Items
+	}
+	teaches, intro, focus := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	for _, c := range l.TeachesConceptIDs {
+		teaches[c] = true
+	}
+	for _, x := range l.IntroLexemeIDs {
+		intro[x] = true
+	}
+	for _, k := range l.Practice.FocusParadigms {
+		focus[k] = true
+	}
+	inFocus := func(f *content.Form) bool { return len(focus) == 0 || focus[f.ParadigmKey()] }
+	var current, prior, focusAll []*content.Form
+	for _, f := range eligible {
+		isNew := intro[f.LexemeID] && inFocus(f)
+		for _, c := range f.ConceptIDs {
+			isNew = isNew || teaches[c]
+		}
+		if inFocus(f) {
+			focusAll = append(focusAll, f)
+		}
+		if isNew {
+			current = append(current, f)
+		} else {
+			prior = append(prior, f)
+		}
+	}
+	if len(current) == 0 { // consolidation, capstone and challenge lessons
+		current = focusAll
+		prior = nil
+		for _, f := range eligible {
+			if !inFocus(f) {
+				prior = append(prior, f)
+			}
+		}
+	}
+	if len(current) == 0 {
+		return nil, fmt.Errorf("lesson %s: no eligible forms to practise", l.ID)
+	}
+	capstone := 0
+	if len(l.Practice.Capstones) > 0 {
+		capstone = 1
+	}
+	room := n - capstone
+	nPrior, nDue, nInteg := room/4, room/6, 1
+	if len(prior) == 0 {
+		nPrior = 0
+	}
+	if len(in.Due) == 0 {
+		nDue = 0
+	}
+	nCurrent := room - nPrior - nDue - nInteg
+
+	// Warm-up: due or weak earlier targets, then prior grammar.
+	for _, t := range in.Due {
+		if nDue == 0 {
+			break
+		}
+		if p.forTarget(t, "due", "") {
+			nDue--
+		}
+	}
+	nCurrent += nDue
+	nCurrent += nPrior - p.fill(prior, nPrior, "warmup", p.rng.Intn(len(formKinds)))
+
+	// Current material. Coverage first: every new verb gets a meaning item,
+	// every required concept two items on forms that use it.
+	start := len(p.out)
+	for _, id := range l.IntroLexemeIDs {
+		if p.try(Request{Kind: KindLexical, LexemeID: id, Variant: "g2e"}, "current") {
+			nCurrent--
+		}
+	}
+	for _, c := range l.Practice.RequiredConceptIDs {
+		var with []*content.Form
+		for _, f := range current {
+			for _, fc := range f.ConceptIDs {
+				if fc == c {
+					with = append(with, f)
+				}
+			}
+		}
+		p.need = c
+		nCurrent -= p.fill(with, 2, "current", p.rng.Intn(len(formKinds)))
+		p.need = ""
+	}
+	if nCurrent > 0 {
+		p.fill(current, nCurrent, "current", p.rng.Intn(len(formKinds)))
+	}
+	// A lesson must contain construction as well as recognition.
+	hasProd := false
+	for _, pl := range p.out {
+		hasProd = hasProd || pl.Item.Mode == ModeProduction
+	}
+	if !hasProd {
+		for _, f := range p.shuffled(current) {
+			if p.try(Request{Kind: KindAssemble, FormID: f.ID}, "current") || p.try(Request{Kind: KindConjugate, FormID: f.ID}, "current") {
+				break
+			}
+		}
+	}
+	// Recognition before production inside the current block.
+	cur := p.out[start:]
+	p.rng.Shuffle(len(cur), func(i, j int) { cur[i], cur[j] = cur[j], cur[i] })
+	stableByMode(cur)
+
+	// Integration: one full parse.
+	for _, f := range p.shuffled(current) {
+		if p.try(Request{Kind: KindParse, FormID: f.ID}, "integration") {
+			break
+		}
+	}
+	// Contextual capstone: always the last planned item.
+	if capstone == 1 {
+		ok := false
+		for i := 0; i < len(l.Practice.Capstones) && !ok; i++ {
+			c := l.Practice.Capstones[(in.Attempt+i)%len(l.Practice.Capstones)]
+			ok = p.try(Request{Kind: KindNTParse, PassageID: c.PassageID, TokenID: c.TokenID}, "capstone")
+		}
+		if !ok {
+			return nil, fmt.Errorf("lesson %s: no capstone passage is usable", l.ID)
+		}
+	}
+	if len(p.out) < 4 {
+		return nil, fmt.Errorf("lesson %s: only %d items could be generated", l.ID, len(p.out))
+	}
+	return p.out, nil
+}
+
+func stableByMode(items []Planned) {
+	// insertion sort: recognition first, order otherwise preserved
+	for i := 1; i < len(items); i++ {
+		for j := i; j > 0 && items[j-1].Item.Mode == ModeProduction && items[j].Item.Mode != ModeProduction; j-- {
+			items[j-1], items[j] = items[j], items[j-1]
+		}
+	}
+}
+
+func (p *planner) review(eligible []*content.Form) ([]Planned, error) {
+	n := p.in.Size
+	if n == 0 {
+		n = 12
+	}
+	var pool []*content.Form
+	for _, f := range eligible {
+		if p.in.Filter.match(f) {
+			pool = append(pool, f)
+		}
+	}
+	if len(pool) == 0 {
+		return nil, fmt.Errorf("nothing you have learned matches this filter yet")
+	}
+	// About two thirds due or weak targets, the rest mixed reinforcement.
+	want := (n*2 + 2) / 3
+	for _, t := range p.in.Due {
+		if want == 0 {
+			break
+		}
+		if p.forTarget(t, "due", "") {
+			want--
+		}
+	}
+	p.fill(pool, n-len(p.out), "reinforcement", p.rng.Intn(len(formKinds)))
+	if len(p.out) == 0 {
+		return nil, fmt.Errorf("no review items could be generated")
+	}
+	p.rng.Shuffle(len(p.out), func(i, j int) { p.out[i], p.out[j] = p.out[j], p.out[i] })
+	return p.out, nil
+}
+
+// Remedial builds a guided retry for a missed item: a parallel item on the
+// first target the learner got wrong, on a different form when one exists.
+// usedKeys are the keys already in the session.
+func (e *Engine) Remedial(missed *Item, wrong []string, sc Scope, seed int64, usedKeys []string) (*Item, bool) {
+	p := &planner{e: e, v: e.View(sc), in: PlanInput{Scope: sc}, rng: rand.New(rand.NewSource(seed)), used: map[string]bool{}, uses: map[string]int{}}
+	for _, k := range usedKeys {
+		p.used[k] = true
+	}
+	for _, t := range wrong {
+		if p.forTarget(t, "remedial", missed.FormID) {
+			return p.out[0].Item, true
+		}
+	}
+	return nil, false
+}

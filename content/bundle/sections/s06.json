@@ -1,0 +1,1119 @@
+{
+  "id": "s6",
+  "order": 6,
+  "tense": "plup",
+  "title": "Pluperfect indicative",
+  "summary": "The last ten verbs and the rarest tense: a state already complete in the past. Then everything together: six tenses, sixty verbs.",
+  "introLexemeIds": [
+    "anabaino",
+    "katabaino",
+    "eiserchomai",
+    "exerchomai",
+    "aperchomai",
+    "proserchomai",
+    "poreuomai",
+    "dynamai",
+    "proseuchomai",
+    "proskyneo"
+  ],
+  "subsections": [
+    {
+      "id": "s6-act",
+      "title": "Pluperfect active",
+      "voice": "act",
+      "lessons": [
+        {
+          "id": "s6-act-1",
+          "position": 1,
+          "kind": "lesson",
+          "title": "The perfect, one step back",
+          "summary": "Perfect stem + κ + -ειν, -εις, -ει: πεπιστεύκεισαν, “they had believed”. A tense to recognise more than to produce.",
+          "teachesConceptIds": [
+            "tense:plup",
+            "pat:plup.act:sg",
+            "pat:plup.act:pl"
+          ],
+          "steps": [
+            {
+              "id": "s6-act-1:concept:tense:plup",
+              "kind": "explain",
+              "title": "The pluperfect tense",
+              "body": [
+                "The pluperfect is the perfect moved back into the past: a state that existed at a past moment because of something done before it. “I had loosed.”",
+                "It is rare: fewer than a hundred forms in the whole New Testament, most of them from a handful of verbs. You need to recognise it more than produce it.",
+                "It is built on the perfect stem, keeps the reduplication, and may add an augment in front. In the New Testament the augment is often left off."
+              ],
+              "conceptId": "tense:plup"
+            },
+            {
+              "id": "s6-act-1:concept:pat:plup.act:sg",
+              "kind": "explain",
+              "title": "Pluperfect active — singular",
+              "body": [
+                "Pluperfect active = (augment) + reduplication + stem + κ + the endings -ειν, -εις, -ει.",
+                "πε-πιστευ-κ-ειν → πεπιστεύκειν, “I had believed”. The tell-tale sign is ει after the κ.",
+                "Singular endings: -κειν (I), -κεις (you (sg.)), -κει (he/she/it)."
+              ],
+              "conceptId": "pat:plup.act:sg"
+            },
+            {
+              "id": "s6-act-1:concept:pat:plup.act:pl",
+              "kind": "explain",
+              "title": "Pluperfect active — plural",
+              "body": [
+                "Plural: -ειμεν, -ειτε, -εισαν: πεπιστεύκεισαν, “they had believed” (Acts 14:23).",
+                "Plural endings: -κειμεν (we), -κειτε (you (pl.)), -κεισαν (they)."
+              ],
+              "conceptId": "pat:plup.act:pl"
+            },
+            {
+              "id": "s6-act-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: πεπιστεύκεισαν",
+              "body": [
+                "πεπιστεύκεισαν — “they had believed”"
+              ],
+              "formId": "pisteuo.plup.act.3pl"
+            },
+            {
+              "id": "s6-act-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.plup.act.3pl",
+              "guided": {
+                "prompt": "In πεπιστεύκεισαν, which piece is the personal ending?",
+                "options": [
+                  "πε",
+                  "πιστευ",
+                  "κ",
+                  "εισαν"
+                ],
+                "answer": 3,
+                "why": "εισαν is the personal ending; with it the form means “they had believed”."
+              }
+            },
+            {
+              "id": "s6-act-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: δεδώκει",
+              "body": [
+                "δεδώκει — “he/she/it had given”"
+              ],
+              "formId": "didomi.plup.act.3sg"
+            },
+            {
+              "id": "s6-act-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "didomi.plup.act.3sg",
+              "guided": {
+                "prompt": "In δεδώκει, which piece is the personal ending?",
+                "options": [
+                  "δε",
+                  "δω",
+                  "κ",
+                  "ει"
+                ],
+                "answer": 3,
+                "why": "ει is the personal ending; with it the form means “he/she/it had given”."
+              }
+            },
+            {
+              "id": "s6-act-1:worked:2",
+              "kind": "worked",
+              "title": "Worked example: εἱστήκει",
+              "body": [
+                "εἱστήκει — “he/she/it was standing”"
+              ],
+              "formId": "histemi.plup.act.3sg"
+            },
+            {
+              "id": "s6-act-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "δέδωκεν / δεδώκει. Which is “he had given”?",
+                "options": [
+                  "δέδωκεν",
+                  "δεδώκει"
+                ],
+                "answer": 1,
+                "why": "-κει is the pluperfect: “he had given”. δέδωκεν is perfect, “he has given”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "pat:plup.act:sg",
+              "pat:plup.act:pl"
+            ],
+            "focusParadigms": [
+              "plup.act",
+              "perf.act"
+            ]
+          }
+        },
+        {
+          "id": "s6-act-2",
+          "position": 2,
+          "kind": "lesson",
+          "title": "ᾔδειν, ἐληλύθει: pluperfects without κ",
+          "summary": "The pluperfect of second perfects, and ᾔδειν, the everyday past of οἶδα: “I knew”.",
+          "teachesConceptIds": [
+            "pat:plup2.act:sg",
+            "pat:plup2.act:pl",
+            "irr:oida.plup",
+            "stem:meno.perf"
+          ],
+          "steps": [
+            {
+              "id": "s6-act-2:concept:pat:plup2.act:sg",
+              "kind": "explain",
+              "title": "Second pluperfect active — singular",
+              "body": [
+                "Verbs with a second perfect (no κ) have a pluperfect without κ too: ἐληλύθει, “he had come”.",
+                "The endings are the same: -ειν, -εις, -ει.",
+                "Singular endings: -ειν (I), -εις (you (sg.)), -ει (he/she/it)."
+              ],
+              "conceptId": "pat:plup2.act:sg"
+            },
+            {
+              "id": "s6-act-2:concept:pat:plup2.act:pl",
+              "kind": "explain",
+              "title": "Second pluperfect active — plural",
+              "body": [
+                "Plural: -ειμεν, -ειτε, -εισαν.",
+                "Plural endings: -ειμεν (we), -ειτε (you (pl.)), -εισαν (they)."
+              ],
+              "conceptId": "pat:plup2.act:pl"
+            },
+            {
+              "id": "s6-act-2:concept:irr:oida.plup",
+              "kind": "explain",
+              "title": "οἶδα: pluperfect ᾔδειν",
+              "body": [
+                "The pluperfect of οἶδα is its simple past: ᾔδειν, “I knew”. The stem is ᾐδ- with the pluperfect endings -ειν, -εις, -ει."
+              ],
+              "conceptId": "irr:oida.plup"
+            },
+            {
+              "id": "s6-act-2:concept:stem:meno.perf",
+              "kind": "explain",
+              "title": "μένω: pluperfect μεμενήκειν",
+              "body": [
+                "Without augment, as often in the New Testament: μεμενήκεισαν (1 John 2:19)."
+              ],
+              "conceptId": "stem:meno.perf"
+            },
+            {
+              "id": "s6-act-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ᾔδει",
+              "body": [
+                "ᾔδει — “he/she/it knew”"
+              ],
+              "formId": "oida.plup.act.3sg"
+            },
+            {
+              "id": "s6-act-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "oida.plup.act.3sg",
+              "guided": {
+                "prompt": "In ᾔδει, which piece is the personal ending?",
+                "options": [
+                  "ᾐδ",
+                  "ει"
+                ],
+                "answer": 1,
+                "why": "ει is the personal ending; with it the form means “he/she/it knew”."
+              }
+            },
+            {
+              "id": "s6-act-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐληλύθει",
+              "body": [
+                "ἐληλύθει — “he/she/it had come”"
+              ],
+              "formId": "erchomai.plup.act.3sg"
+            },
+            {
+              "id": "s6-act-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "erchomai.plup.act.3sg",
+              "guided": {
+                "prompt": "In ἐληλύθει, which piece is the personal ending?",
+                "options": [
+                  "ἐλ",
+                  "ηλυθ",
+                  "ει"
+                ],
+                "answer": 2,
+                "why": "ει is the personal ending; with it the form means “he/she/it had come”."
+              }
+            },
+            {
+              "id": "s6-act-2:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἐγεγόνει",
+              "body": [
+                "ἐγεγόνει — “he/she/it had become”"
+              ],
+              "formId": "ginomai.plup.act.3sg"
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "pat:plup2.act:sg",
+              "pat:plup2.act:pl"
+            ],
+            "focusParadigms": [
+              "plup.act",
+              "perf.act"
+            ]
+          }
+        },
+        {
+          "id": "s6-act-3",
+          "position": 3,
+          "kind": "lesson",
+          "title": "Going up and going down",
+          "summary": "ἀναβαίνω and καταβαίνω: two compounds of one verb, with the root aorist -έβην.",
+          "introLexemeIds": [
+            "anabaino",
+            "katabaino"
+          ],
+          "teachesConceptIds": [
+            "stem:baino.be"
+          ],
+          "steps": [
+            {
+              "id": "s6-act-3:lex:anabaino",
+              "kind": "lexeme",
+              "title": "New verb: ἀναβαίνω",
+              "lexemeId": "anabaino"
+            },
+            {
+              "id": "s6-act-3:lex:katabaino",
+              "kind": "lexeme",
+              "title": "New verb: καταβαίνω",
+              "lexemeId": "katabaino"
+            },
+            {
+              "id": "s6-act-3:concept:stem:baino.be",
+              "kind": "explain",
+              "title": "ἀναβαίνω: future ἀναβήσομαι",
+              "body": [
+                "Outside the present the compounds of βαίνω use the root βη-: future -βήσομαι (middle in form, active in meaning), root aorist -έβην, perfect -βέβηκα."
+              ],
+              "conceptId": "stem:baino.be"
+            },
+            {
+              "id": "s6-act-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἀνέβη",
+              "body": [
+                "ἀνέβη — “he/she/it went up”"
+              ],
+              "formId": "anabaino.aor.act.3sg"
+            },
+            {
+              "id": "s6-act-3:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "anabaino.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἀνέβη, which piece is the no personal ending?",
+                "options": [
+                  "ἀνα",
+                  "ἐ",
+                  "βη",
+                  "–"
+                ],
+                "answer": 3,
+                "why": "– is the no personal ending; with it the form means “he/she/it went up”."
+              }
+            },
+            {
+              "id": "s6-act-3:worked:1",
+              "kind": "worked",
+              "title": "Worked example: καταβήσεται",
+              "body": [
+                "καταβήσεται — “he/she/it will go down”"
+              ],
+              "formId": "katabaino.fut.mid.3sg"
+            },
+            {
+              "id": "s6-act-3:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "katabaino.fut.mid.3sg",
+              "guided": {
+                "prompt": "In καταβήσεται, which piece is the personal ending?",
+                "options": [
+                  "κατα",
+                  "βη",
+                  "σ",
+                  "ε",
+                  "ται"
+                ],
+                "answer": 4,
+                "why": "ται is the personal ending; with it the form means “he/she/it will go down”."
+              }
+            },
+            {
+              "id": "s6-act-3:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἀναβέβηκα",
+              "body": [
+                "ἀναβέβηκα — “I have gone up”"
+              ],
+              "formId": "anabaino.perf.act.1sg"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "pres.act",
+              "impf.act",
+              "aor.act",
+              "fut.mid",
+              "perf.act"
+            ]
+          }
+        },
+        {
+          "id": "s6-act-4",
+          "position": 4,
+          "kind": "lesson",
+          "title": "Going in and going out",
+          "summary": "εἰσέρχομαι and ἐξέρχομαι: ἔρχομαι with a prefix, in every tense you know.",
+          "introLexemeIds": [
+            "eiserchomai",
+            "exerchomai"
+          ],
+          "steps": [
+            {
+              "id": "s6-act-4:lex:eiserchomai",
+              "kind": "lexeme",
+              "title": "New verb: εἰσέρχομαι",
+              "lexemeId": "eiserchomai"
+            },
+            {
+              "id": "s6-act-4:lex:exerchomai",
+              "kind": "lexeme",
+              "title": "New verb: ἐξέρχομαι",
+              "lexemeId": "exerchomai"
+            },
+            {
+              "id": "s6-act-4:worked:0",
+              "kind": "worked",
+              "title": "Worked example: εἰσῆλθεν",
+              "body": [
+                "εἰσῆλθεν — “he/she/it entered”"
+              ],
+              "formId": "eiserchomai.aor.act.3sg"
+            },
+            {
+              "id": "s6-act-4:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "eiserchomai.aor.act.3sg",
+              "guided": {
+                "prompt": "In εἰσῆλθεν, which piece is the ending?",
+                "options": [
+                  "εἰσ",
+                  "ἐ",
+                  "ἐλθ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it entered”."
+              }
+            },
+            {
+              "id": "s6-act-4:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐξεληλύθει",
+              "body": [
+                "ἐξεληλύθει — “he/she/it had gone out”"
+              ],
+              "formId": "exerchomai.plup.act.3sg"
+            },
+            {
+              "id": "s6-act-4:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "exerchomai.plup.act.3sg",
+              "guided": {
+                "prompt": "In ἐξεληλύθει, which piece is the personal ending?",
+                "options": [
+                  "ἐξ",
+                  "ἐλ",
+                  "ηλυθ",
+                  "ει"
+                ],
+                "answer": 3,
+                "why": "ει is the personal ending; with it the form means “he/she/it had gone out”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "pres.mp",
+              "aor.act",
+              "fut.mid",
+              "perf.act",
+              "plup.act",
+              "impf.mp"
+            ]
+          }
+        },
+        {
+          "id": "s6-act-5",
+          "position": 5,
+          "kind": "lesson",
+          "title": "Going away and coming near",
+          "summary": "ἀπέρχομαι and προσέρχομαι complete the family of ἔρχομαι.",
+          "introLexemeIds": [
+            "aperchomai",
+            "proserchomai"
+          ],
+          "steps": [
+            {
+              "id": "s6-act-5:lex:aperchomai",
+              "kind": "lexeme",
+              "title": "New verb: ἀπέρχομαι",
+              "lexemeId": "aperchomai"
+            },
+            {
+              "id": "s6-act-5:lex:proserchomai",
+              "kind": "lexeme",
+              "title": "New verb: προσέρχομαι",
+              "lexemeId": "proserchomai"
+            },
+            {
+              "id": "s6-act-5:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἀπῆλθεν",
+              "body": [
+                "ἀπῆλθεν — “he/she/it went away”"
+              ],
+              "formId": "aperchomai.aor.act.3sg"
+            },
+            {
+              "id": "s6-act-5:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "aperchomai.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἀπῆλθεν, which piece is the ending?",
+                "options": [
+                  "ἀπ",
+                  "ἐ",
+                  "ἐλθ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it went away”."
+              }
+            },
+            {
+              "id": "s6-act-5:worked:1",
+              "kind": "worked",
+              "title": "Worked example: προσῆλθον",
+              "body": [
+                "προσῆλθον — “they approached”"
+              ],
+              "formId": "proserchomai.aor.act.3pl"
+            },
+            {
+              "id": "s6-act-5:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "proserchomai.aor.act.3pl",
+              "guided": {
+                "prompt": "In προσῆλθον, which piece is the personal ending?",
+                "options": [
+                  "προσ",
+                  "ἐ",
+                  "ἐλθ",
+                  "ο",
+                  "ν"
+                ],
+                "answer": 4,
+                "why": "ν is the personal ending; with it the form means “they approached”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "aor.act",
+              "fut.mid",
+              "perf.act",
+              "pres.mp",
+              "impf.mp",
+              "plup.act"
+            ]
+          }
+        },
+        {
+          "id": "s6-act-6",
+          "position": 6,
+          "kind": "lesson",
+          "title": "Worshiping: προσκυνέω",
+          "summary": "A compound contract verb that uses nothing you have not seen.",
+          "introLexemeIds": [
+            "proskyneo"
+          ],
+          "steps": [
+            {
+              "id": "s6-act-6:lex:proskyneo",
+              "kind": "lexeme",
+              "title": "New verb: προσκυνέω",
+              "lexemeId": "proskyneo"
+            },
+            {
+              "id": "s6-act-6:worked:0",
+              "kind": "worked",
+              "title": "Worked example: προσεκύνει",
+              "body": [
+                "προσεκύνει — “he/she/it was worshiping”"
+              ],
+              "formId": "proskyneo.impf.act.3sg"
+            },
+            {
+              "id": "s6-act-6:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "proskyneo.impf.act.3sg",
+              "guided": {
+                "prompt": "In προσεκύνει, which piece is the ending?",
+                "options": [
+                  "προσ",
+                  "ἐ",
+                  "κυνε",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it was worshiping”."
+              }
+            },
+            {
+              "id": "s6-act-6:worked:1",
+              "kind": "worked",
+              "title": "Worked example: προσεκύνησαν",
+              "body": [
+                "προσεκύνησαν — “they worshiped”"
+              ],
+              "formId": "proskyneo.aor.act.3pl"
+            },
+            {
+              "id": "s6-act-6:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "proskyneo.aor.act.3pl",
+              "guided": {
+                "prompt": "In προσεκύνησαν, which piece is the personal ending?",
+                "options": [
+                  "προσ",
+                  "ἐ",
+                  "κυνη",
+                  "σ",
+                  "αν"
+                ],
+                "answer": 4,
+                "why": "αν is the personal ending; with it the form means “they worshiped”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "focusParadigms": [
+              "pres.act",
+              "impf.act",
+              "fut.act",
+              "aor.act"
+            ]
+          }
+        },
+        {
+          "id": "s6-act-7",
+          "position": 7,
+          "kind": "capstone",
+          "title": "Reading the pluperfect active in the New Testament",
+          "summary": "Pluperfect against perfect, aorist and imperfect, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "plup.act",
+              "perf.act",
+              "aor.act",
+              "impf.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s6-act-1",
+                "tokenId": "n40027018001"
+              },
+              {
+                "passageId": "cap-s6-act-2",
+                "tokenId": "n43020011003"
+              },
+              {
+                "passageId": "cap-s6-act-3",
+                "tokenId": "n43011030003"
+              },
+              {
+                "passageId": "cap-s6-act-4",
+                "tokenId": "n42022013005"
+              },
+              {
+                "passageId": "cap-s6-act-5",
+                "tokenId": "n44014023016"
+              },
+              {
+                "passageId": "cap-s6-act-6",
+                "tokenId": "n43020009003"
+              },
+              {
+                "passageId": "cap-s6-act-7",
+                "tokenId": "n41014044001"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-mp",
+      "title": "Pluperfect middle/passive",
+      "voice": "mp",
+      "sharedNote": "The pluperfect middle and passive share one set of forms, like the perfect. Among the sixty verbs of this course the New Testament has a single such form, ἐβέβλητο (Luke 16:20), so the reading passages of this part also draw on the perfect middle/passive, which is built on the same stem.",
+      "lessons": [
+        {
+          "id": "s6-mp-1",
+          "position": 8,
+          "kind": "lesson",
+          "title": "It had been done: -μην, -σο, -το on the perfect stem",
+          "summary": "ἐβέβλητο, “he had been laid”: (augment +) reduplication + stem + secondary middle/passive endings.",
+          "teachesConceptIds": [
+            "pat:plup.mp:sg",
+            "pat:plup.mp:pl"
+          ],
+          "steps": [
+            {
+              "id": "s6-mp-1:concept:pat:plup.mp:sg",
+              "kind": "explain",
+              "title": "Pluperfect middle/passive — singular",
+              "body": [
+                "Pluperfect middle/passive = (augment) + reduplication + stem + the secondary endings -μην, -σο, -το, attached directly.",
+                "ἐβέβλητο, “he had been laid” (Luke 16:20). Middle and passive share these forms.",
+                "Singular endings: -μην (I), -σο (you (sg.)), -το (he/she/it)."
+              ],
+              "conceptId": "pat:plup.mp:sg"
+            },
+            {
+              "id": "s6-mp-1:concept:pat:plup.mp:pl",
+              "kind": "explain",
+              "title": "Pluperfect middle/passive — plural",
+              "body": [
+                "Plural: -μεθα, -σθε, -ντο.",
+                "Plural endings: -μεθα (we), -σθε (you (pl.)), -ντο (they)."
+              ],
+              "conceptId": "pat:plup.mp:pl"
+            },
+            {
+              "id": "s6-mp-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐβέβλητο",
+              "body": [
+                "ἐβέβλητο — “he/she/it had been thrown”"
+              ],
+              "formId": "ballo.plup.mp.3sg"
+            },
+            {
+              "id": "s6-mp-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "ballo.plup.mp.3sg",
+              "guided": {
+                "prompt": "In ἐβέβλητο, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "βε",
+                  "βλη",
+                  "το"
+                ],
+                "answer": 3,
+                "why": "το is the personal ending; with it the form means “he/she/it had been thrown”."
+              }
+            },
+            {
+              "id": "s6-mp-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: βέβληται",
+              "body": [
+                "βέβληται — “he/she/it has been thrown”"
+              ],
+              "formId": "ballo.perf.mp.3sg"
+            },
+            {
+              "id": "s6-mp-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "ballo.perf.mp.3sg",
+              "guided": {
+                "prompt": "In βέβληται, which piece is the personal ending?",
+                "options": [
+                  "βε",
+                  "βλη",
+                  "ται"
+                ],
+                "answer": 2,
+                "why": "ται is the personal ending; with it the form means “he/she/it has been thrown”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "pat:plup.mp:sg",
+              "pat:plup.mp:pl"
+            ],
+            "focusParadigms": [
+              "plup.mp",
+              "perf.mp"
+            ]
+          }
+        },
+        {
+          "id": "s6-mp-2",
+          "position": 9,
+          "kind": "lesson",
+          "title": "Going and praying",
+          "summary": "πορεύομαι and προσεύχομαι: middle and passive forms, active meanings.",
+          "introLexemeIds": [
+            "poreuomai",
+            "proseuchomai"
+          ],
+          "steps": [
+            {
+              "id": "s6-mp-2:lex:poreuomai",
+              "kind": "lexeme",
+              "title": "New verb: πορεύομαι",
+              "lexemeId": "poreuomai"
+            },
+            {
+              "id": "s6-mp-2:lex:proseuchomai",
+              "kind": "lexeme",
+              "title": "New verb: προσεύχομαι",
+              "lexemeId": "proseuchomai"
+            },
+            {
+              "id": "s6-mp-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐπορεύθη",
+              "body": [
+                "ἐπορεύθη — “he/she/it went”"
+              ],
+              "formId": "poreuomai.aor.pas.3sg"
+            },
+            {
+              "id": "s6-mp-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "poreuomai.aor.pas.3sg",
+              "guided": {
+                "prompt": "In ἐπορεύθη, which piece is the no personal ending?",
+                "options": [
+                  "ἐ",
+                  "πορευ",
+                  "θη",
+                  "–"
+                ],
+                "answer": 3,
+                "why": "– is the no personal ending; with it the form means “he/she/it went”."
+              }
+            },
+            {
+              "id": "s6-mp-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: προσηύχετο",
+              "body": [
+                "προσηύχετο — “he/she/it was praying”"
+              ],
+              "formId": "proseuchomai.impf.mp.3sg"
+            },
+            {
+              "id": "s6-mp-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "proseuchomai.impf.mp.3sg",
+              "guided": {
+                "prompt": "In προσηύχετο, which piece is the personal ending?",
+                "options": [
+                  "προσ",
+                  "ἐ",
+                  "εὐχ",
+                  "ε",
+                  "το"
+                ],
+                "answer": 4,
+                "why": "το is the personal ending; with it the form means “he/she/it was praying”."
+              }
+            },
+            {
+              "id": "s6-mp-2:worked:2",
+              "kind": "worked",
+              "title": "Worked example: προσηύξατο",
+              "body": [
+                "προσηύξατο — “he/she/it prayed”"
+              ],
+              "formId": "proseuchomai.aor.mid.3sg"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "pres.mp",
+              "impf.mp",
+              "fut.mid",
+              "aor.pas",
+              "aor.mid"
+            ]
+          }
+        },
+        {
+          "id": "s6-mp-3",
+          "position": 10,
+          "kind": "lesson",
+          "title": "Being able: δύναμαι",
+          "summary": "Endings straight onto the stem, like a μι-verb, and an aorist that is passive in form: ἠδυνήθην.",
+          "introLexemeIds": [
+            "dynamai"
+          ],
+          "teachesConceptIds": [
+            "pat:impf.mi.mp:sg",
+            "pat:impf.mi.mp:pl",
+            "stem:dynamai.aor"
+          ],
+          "steps": [
+            {
+              "id": "s6-mp-3:lex:dynamai",
+              "kind": "lexeme",
+              "title": "New verb: δύναμαι",
+              "lexemeId": "dynamai"
+            },
+            {
+              "id": "s6-mp-3:concept:pat:impf.mi.mp:sg",
+              "kind": "explain",
+              "title": "Imperfect middle/passive without a connecting vowel — singular",
+              "body": [
+                "The same verbs form their imperfect with the secondary endings attached directly: -μην, -σο, -το.",
+                "Singular endings: -μην (I), -σο (you (sg.)), -το (he/she/it)."
+              ],
+              "conceptId": "pat:impf.mi.mp:sg"
+            },
+            {
+              "id": "s6-mp-3:concept:pat:impf.mi.mp:pl",
+              "kind": "explain",
+              "title": "Imperfect middle/passive without a connecting vowel — plural",
+              "body": [
+                "Plural: -μεθα, -σθε, -ντο.",
+                "Plural endings: -μεθα (we), -σθε (you (pl.)), -ντο (they)."
+              ],
+              "conceptId": "pat:impf.mi.mp:pl"
+            },
+            {
+              "id": "s6-mp-3:concept:stem:dynamai.aor",
+              "kind": "explain",
+              "title": "δύναμαι: aorist ἠδυνήθην",
+              "body": [
+                "The aorist of δύναμαι is passive in form and begins with ἠ-: ἠδυνήθην, “I could”."
+              ],
+              "conceptId": "stem:dynamai.aor"
+            },
+            {
+              "id": "s6-mp-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: δύναται",
+              "body": [
+                "δύναται — “he/she/it is able”"
+              ],
+              "formId": "dynamai.pres.mp.3sg"
+            },
+            {
+              "id": "s6-mp-3:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "dynamai.pres.mp.3sg",
+              "guided": {
+                "prompt": "In δύναται, which piece is the personal ending?",
+                "options": [
+                  "δυνα",
+                  "ται"
+                ],
+                "answer": 1,
+                "why": "ται is the personal ending; with it the form means “he/she/it is able”."
+              }
+            },
+            {
+              "id": "s6-mp-3:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐδύνατο",
+              "body": [
+                "ἐδύνατο — “he/she/it was able”"
+              ],
+              "formId": "dynamai.impf.mp.3sg"
+            },
+            {
+              "id": "s6-mp-3:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "dynamai.impf.mp.3sg",
+              "guided": {
+                "prompt": "In ἐδύνατο, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "δυνα",
+                  "το"
+                ],
+                "answer": 2,
+                "why": "το is the personal ending; with it the form means “he/she/it was able”."
+              }
+            },
+            {
+              "id": "s6-mp-3:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἠδυνήθησαν",
+              "body": [
+                "ἠδυνήθησαν — “they could”"
+              ],
+              "formId": "dynamai.aor.pas.3pl"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:impf.mi.mp:sg",
+              "pat:impf.mi.mp:pl"
+            ],
+            "focusParadigms": [
+              "pres.mp",
+              "impf.mp",
+              "fut.mid",
+              "aor.pas"
+            ]
+          }
+        },
+        {
+          "id": "s6-mp-4",
+          "position": 11,
+          "kind": "capstone",
+          "title": "Reading the perfect system in the New Testament",
+          "summary": "Perfect and pluperfect, active and middle/passive, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "plup.mp",
+              "perf.mp",
+              "plup.act",
+              "perf.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s6-mp-1",
+                "tokenId": "n42016020006"
+              },
+              {
+                "passageId": "cap-s6-mp-2",
+                "tokenId": "n46001031003"
+              },
+              {
+                "passageId": "cap-s6-mp-3",
+                "tokenId": "n48004023009"
+              },
+              {
+                "passageId": "cap-s6-mp-4",
+                "tokenId": "n66019013007"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-challenge",
+      "title": "Course challenge",
+      "voice": "challenge",
+      "lessons": [
+        {
+          "id": "s6-challenge",
+          "position": 12,
+          "kind": "challenge",
+          "title": "The whole indicative",
+          "summary": "Six tenses, every voice, all sixty verbs: the final cumulative challenge.",
+          "steps": null,
+          "practice": {
+            "items": 18,
+            "focusParadigms": [
+              "plup.act",
+              "plup.mp",
+              "perf.act",
+              "perf.mp",
+              "aor.act",
+              "aor.mid",
+              "aor.pas",
+              "fut.act",
+              "fut.mid",
+              "fut.pas",
+              "impf.act",
+              "impf.mp",
+              "pres.act",
+              "pres.mp"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s6-act-3",
+                "tokenId": "n43011030003"
+              },
+              {
+                "passageId": "cap-s6-mp-1",
+                "tokenId": "n42016020006"
+              },
+              {
+                "passageId": "cap-s5-mp-1",
+                "tokenId": "n60001016002"
+              },
+              {
+                "passageId": "cap-s4-act-2",
+                "tokenId": "n40012009004"
+              },
+              {
+                "passageId": "cap-s3-mid-1",
+                "tokenId": "n40005008010"
+              },
+              {
+                "passageId": "cap-s2-act-2",
+                "tokenId": "n42015011005"
+              },
+              {
+                "passageId": "cap-s1-act-1",
+                "tokenId": "n43010027008"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "24.13.1"
+  ATLAS_VERSION: v1.3.0
+  ATLAS_SHA256: 10d7913e3dce43ab99b8d71534a4cbadaf11a16dc293adf3b91d10e83a0ac70b
+
+jobs:
+  go:
+    name: Go (fmt, vet, unit + PostgreSQL integration, race)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: koine
+          POSTGRES_PASSWORD: koine-ci
+          POSTGRES_DB: koinedidasko_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U koine -d koinedidasko_test"
+          --health-interval 2s --health-timeout 2s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://koine:koine-ci@127.0.0.1:5432/koinedidasko_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l cmd internal content)" || (gofmt -l cmd internal content; exit 1)
+      - run: go vet ./...
+      # The integration suite applies the committed migration SQL to an empty
+      # database before it runs, so this is also the empty-schema migration test.
+      - run: go test -race -count=1 ./...
+
+  content:
+    name: Content (deterministic build, strict validation)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Rebuild the bundle from authoring sources
+        run: go run ./cmd/content build
+      - name: The committed bundle must equal the rebuilt one
+        run: git diff --exit-code -- content/bundle
+      - name: Validate as a candidate
+        run: go run ./cmd/content validate --report bundle-validation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-validation-report
+          path: bundle-validation.json
+
+  frontend:
+    name: Frontend (typecheck, lint, unit, build)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    name: Migrations, contract drift and browser end-to-end
+    runs-on: ubuntu-24.04
+    needs: [go, content, frontend]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: koine
+          POSTGRES_PASSWORD: koine-ci
+          POSTGRES_DB: koinedidasko_e2e
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U koine -d koinedidasko_e2e"
+          --health-interval 2s --health-timeout 2s --health-retries 30
+    env:
+      E2E_DATABASE_URL: postgres://koine:koine-ci@127.0.0.1:5432/koinedidasko_e2e?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install Atlas (pinned by checksum)
+        run: |
+          curl -fsSL -o atlas "https://release.ariga.io/atlas/atlas-community-linux-amd64-${ATLAS_VERSION}"
+          echo "${ATLAS_SHA256}  atlas" | sha256sum -c -
+          sudo install -m 0755 atlas /usr/local/bin/atlas
+      - name: Build the single binary with the embedded frontend
+        run: make build
+      - name: Apply migrations with the release command
+        run: DATABASE_URL="$E2E_DATABASE_URL" ./bin/manage db migrate
+      - name: Install end-to-end dependencies
+        working-directory: e2e
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Browser suite (starts the server; includes the OpenAPI/client drift check)
+        working-directory: e2e
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 7
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-24.04
+    needs: [go, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: koinedidasko:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  release-gate:
+    # Reported on every run, and REQUIRED to pass before any production deploy
+    # (docs/RELEASE_CHECKLIST.md). It fails until every editorial review unit
+    # is approved by a named reviewer and no linguistic question is open.
+    name: Production content gate (editorial review)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go run ./cmd/content validate --release

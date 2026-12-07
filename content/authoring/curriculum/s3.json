@@ -1,0 +1,83 @@
+{
+  "id": "s3",
+  "title": "Future indicative",
+  "summary": "Ten of the most common verbs in the New Testament and the tense of what will be: the marker σ, liquid futures, middle futures with active meaning, and the passive θησ.",
+  "subsections": [
+    {
+      "id": "s3-act", "title": "Future active", "voice": "act",
+      "lessons": [
+        {"id": "s3-act-1", "title": "One small σ: I will, you will, he will", "summary": "The future is the present with σ in front of the ending: πιστεύω → πιστεύσω.",
+         "teaches": ["tense:fut", "pat:fut.act:sg"], "worked": ["pisteuo.fut.act.1sg", "akouo.fut.act.3sg"], "focus": ["fut.act"], "items": 10,
+         "guided": [
+           {"prompt": "πιστεύει / πιστεύσει. Which is future?", "options": ["πιστεύει", "πιστεύσει"], "answer": 1, "why": "The σ before the ending marks the future: πιστεύσει, “he will believe”."}
+         ]},
+        {"id": "s3-act-2", "title": "We will, you will, they will; and when σ meets a consonant", "summary": "The plural, and the fusions ψ and ξ: γράψω, διδάξω, ἕξω.",
+         "teaches": ["pat:fut.act:pl", "rule:stop-sigma", "stem:didasko.didak", "stem:echo.fut"], "worked": ["grapho.fut.act.1sg", "doxazo.fut.act.3sg", "echo.fut.act.3sg"], "focus": ["fut.act"], "items": 12,
+         "guided": [
+           {"prompt": "πέμψω hides which two letters in its ψ?", "options": ["π + σ", "κ + σ", "τ + σ"], "answer": 0, "why": "A lip consonant (π, β, φ) + σ is written ψ: πεμπ-σ-ω → πέμψω."}
+         ]},
+        {"id": "s3-act-3", "title": "Contract verbs in the future", "summary": "No contraction before σ: the stem vowel lengthens instead. λαλήσω, ἀγαπήσω, ποιήσω; and καλέσω, which does not.",
+         "teaches": ["rule:contract-lengthening", "stem:kaleo.short"], "worked": ["laleo.fut.act.1sg", "agapao.fut.act.2sg", "kaleo.fut.act.1sg"], "focus": ["fut.act"], "items": 12},
+        {"id": "s3-act-4", "title": "Saying and taking", "summary": "λέγω and λαμβάνω, two of the most frequent verbs, in the tenses you know.",
+         "lexemes": ["lego", "lambano"], "worked": ["lego.impf.act.3sg"], "focus": ["pres.act", "impf.act", "pres.mp"], "items": 12},
+        {"id": "s3-act-5", "title": "Liquid futures: judging and raising", "summary": "Stems in λ, μ, ν, ρ avoid σ. Their future looks like a contract verb: κρινῶ, μενῶ, ἐγερῶ; and λέγω borrows ἐρῶ.",
+         "lexemes": ["krino", "egeiro"], "teaches": ["rule:liquid-future", "pat:fut.liq.act:sg", "pat:fut.liq.act:pl", "stem:lego.fut", "stem:egeiro.eger"],
+         "worked": ["meno.fut.act.3sg", "krino.fut.act.1pl", "lego.fut.act.1sg"], "focus": ["fut.act", "pres.act"], "items": 14,
+         "guided": [
+           {"prompt": "μένει and μενεῖ differ only in accent. Which is future?", "options": ["μένει", "μενεῖ"], "answer": 1, "why": "μενεῖ comes from μεν-ε-ει with contraction, so the accent falls on the contracted syllable: “he will remain”."}
+         ]},
+        {"id": "s3-act-6", "title": "Saving and sending out", "summary": "σῴζω and ἀποστέλλω, whose future stems are shorter than their present stems.",
+         "lexemes": ["sozo", "apostello"], "teaches": ["stem:sozo.so", "stem:apostello.stel"], "worked": ["sozo.fut.act.3sg", "apostello.fut.act.1sg"], "focus": ["pres.act", "fut.act"], "items": 12},
+        {"id": "s3-act-7", "title": "Giving: δίδωμι, a μι-verb", "summary": "A new kind of present with endings added straight to the stem, and a future built on the short root: δώσω.",
+         "lexemes": ["didomi"], "teaches": ["pat:pres.mi.act:sg", "pat:pres.mi.act:pl", "stem:didomi.do", "stem:didomi.impf"],
+         "worked": ["didomi.pres.act.1sg", "didomi.pres.act.1pl", "didomi.fut.act.1sg"], "focus": ["pres.act", "fut.act", "impf.act"], "items": 14},
+        {"id": "s3-act-8", "title": "Seeing: ὁράω", "summary": "A contract verb in -άω in the present. Its future is on the way in the next subsection.",
+         "lexemes": ["horao"], "worked": ["horao.pres.act.1sg"], "focus": ["pres.act", "fut.act"], "items": 10},
+        {"id": "s3-act-9", "title": "Reading the future active in the New Testament", "summary": "Present, imperfect and future across twenty-eight verbs, ending with a verb to parse in a real verse.",
+         "focus": ["fut.act", "pres.act", "impf.act"], "items": 12,
+         "capstones": [{"passage": "cap-s3-act-1"}, {"passage": "cap-s3-act-2"}, {"passage": "cap-s3-act-3"}, {"passage": "cap-s3-act-4"}, {"passage": "cap-s3-act-5"}]}
+      ]
+    },
+    {
+      "id": "s3-mid", "title": "Future middle", "voice": "mid",
+      "lessons": [
+        {"id": "s3-mid-1", "title": "Coming and becoming: middle forms, active meaning", "summary": "ἔρχομαι and γίνομαι have no active present. Meet verbs that are middle in form only, and δίδωμι’s middle/passive.",
+         "lexemes": ["erchomai", "ginomai"], "teaches": ["voice:deponent", "pat:pres.mi.mp:sg", "pat:pres.mi.mp:pl"],
+         "worked": ["erchomai.pres.mp.3sg", "ginomai.impf.mp.3sg", "didomi.pres.mp.3sg"], "focus": ["pres.mp", "impf.mp"], "items": 14},
+        {"id": "s3-mid-2", "title": "The future middle: -σομαι", "summary": "σ + the middle endings you know. Most of these futures simply mean “I will …”: ἐλεύσομαι, λήμψομαι, ὄψομαι, γενήσομαι.",
+         "teaches": ["pat:fut.mid:sg", "pat:fut.mid:pl", "stem:erchomai.fut", "stem:ginomai.gen", "stem:lambano.fut", "stem:horao.op"],
+         "worked": ["akouo.fut.mid.1sg", "lambano.fut.mid.3sg", "horao.fut.mid.3pl"], "focus": ["fut.mid"], "items": 14,
+         "guided": [
+           {"prompt": "ὄψονται is middle in form. How do you translate it?", "options": ["they will be seen", "they will see", "they see themselves"], "answer": 1, "why": "The future of ὁράω is middle in form but active in meaning: “they will see”. “They will be seen” is the passive ὀφθήσονται."}
+         ]},
+        {"id": "s3-mid-3", "title": "εἰμί in the future: ἔσται", "summary": "“I will be”: middle endings on the stem ἐσ-.",
+         "teaches": ["irr:eimi.fut"], "worked": ["eimi.fut.mid.1sg", "eimi.fut.mid.3sg"], "focus": ["fut.mid"], "items": 10},
+        {"id": "s3-mid-4", "title": "Reading the future middle in the New Testament", "summary": "Active and middle futures side by side, ending with a verb to parse in a real verse.",
+         "focus": ["fut.mid", "fut.act", "pres.mp"], "items": 12,
+         "capstones": [{"passage": "cap-s3-mid-1"}, {"passage": "cap-s3-mid-2"}, {"passage": "cap-s3-mid-3"}, {"passage": "cap-s3-mid-4"}, {"passage": "cap-s3-mid-5"}]}
+      ]
+    },
+    {
+      "id": "s3-pas", "title": "Future passive", "voice": "pas",
+      "lessons": [
+        {"id": "s3-pas-1", "title": "The future passive: θησ", "summary": "“I will be loosed”: stem + θησ + the middle endings. In the future, unlike the present, the passive has forms of its own.",
+         "teaches": ["pat:fut.pas:sg", "pat:fut.pas:pl", "rule:stop-theta", "stem:kaleo.kle", "stem:krino.kri"],
+         "worked": ["lyo.fut.pas.3sg", "sozo.fut.pas.3sg", "kaleo.fut.pas.3pl", "horao.fut.pas.3sg"], "focus": ["fut.pas"], "items": 14,
+         "guided": [
+           {"prompt": "σώσει / σωθήσεται. Which means “he will be saved”?", "options": ["σώσει", "σωθήσεται"], "answer": 1, "why": "θησ marks the future passive: σωθήσεται. σώσει is active, “he will save”."}
+         ]},
+        {"id": "s3-pas-2", "title": "Reading the future passive in the New Testament", "summary": "All three future voices, ending with a verb to parse in a real verse.",
+         "focus": ["fut.pas", "fut.act", "fut.mid"], "items": 12,
+         "capstones": [{"passage": "cap-s3-pas-1"}, {"passage": "cap-s3-pas-2"}, {"passage": "cap-s3-pas-3"}, {"passage": "cap-s3-pas-4"}]}
+      ]
+    },
+    {
+      "id": "s3-challenge", "title": "Section challenge", "voice": "challenge",
+      "lessons": [
+        {"id": "s3-challenge", "title": "Future indicative challenge", "summary": "Present, imperfect and future in every voice, all thirty verbs. Pass it to open the aorist.",
+         "focus": ["fut.act", "fut.mid", "fut.pas", "pres.act", "impf.act", "pres.mp", "impf.mp"], "items": 16,
+         "capstones": [{"passage": "cap-s3-act-3"}, {"passage": "cap-s3-mid-1"}, {"passage": "cap-s3-pas-1"}, {"passage": "cap-s3-mid-2"}]}
+      ]
+    }
+  ]
+}

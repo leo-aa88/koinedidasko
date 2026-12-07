@@ -1,0 +1,604 @@
+[
+  {
+    "id": "pisteuo",
+    "lemma": "πιστεύω",
+    "section": 1,
+    "order": 1,
+    "ntLemma": "πιστεύω",
+    "lxxLemmas": [
+      "πιστεύω"
+    ]
+  },
+  {
+    "id": "lyo",
+    "lemma": "λύω",
+    "section": 1,
+    "order": 2,
+    "ntLemma": "λύω",
+    "lxxLemmas": [
+      "λύω"
+    ]
+  },
+  {
+    "id": "akouo",
+    "lemma": "ἀκούω",
+    "section": 1,
+    "order": 3,
+    "ntLemma": "ἀκούω",
+    "lxxLemmas": [
+      "ἀκούω"
+    ]
+  },
+  {
+    "id": "grapho",
+    "lemma": "γράφω",
+    "section": 1,
+    "order": 4,
+    "ntLemma": "γράφω",
+    "lxxLemmas": [
+      "γράφω"
+    ]
+  },
+  {
+    "id": "blepo",
+    "lemma": "βλέπω",
+    "section": 1,
+    "order": 5,
+    "ntLemma": "βλέπω",
+    "lxxLemmas": [
+      "βλέπω"
+    ]
+  },
+  {
+    "id": "pempo",
+    "lemma": "πέμπω",
+    "section": 1,
+    "order": 6,
+    "ntLemma": "πέμπω",
+    "lxxLemmas": [
+      "πέμπω"
+    ]
+  },
+  {
+    "id": "meno",
+    "lemma": "μένω",
+    "section": 1,
+    "order": 7,
+    "ntLemma": "μένω",
+    "lxxLemmas": [
+      "μένω"
+    ]
+  },
+  {
+    "id": "laleo",
+    "lemma": "λαλέω",
+    "section": 1,
+    "order": 8,
+    "ntLemma": "λαλέω",
+    "lxxLemmas": [
+      "λαλέω"
+    ]
+  },
+  {
+    "id": "agapao",
+    "lemma": "ἀγαπάω",
+    "section": 1,
+    "order": 9,
+    "ntLemma": "ἀγαπάω",
+    "lxxLemmas": [
+      "ἀγαπάω"
+    ]
+  },
+  {
+    "id": "eimi",
+    "lemma": "εἰμί",
+    "section": 1,
+    "order": 10,
+    "ntLemma": "εἰμί",
+    "lxxLemmas": [
+      "εἰμί"
+    ]
+  },
+  {
+    "id": "echo",
+    "lemma": "ἔχω",
+    "section": 2,
+    "order": 1,
+    "ntLemma": "ἔχω",
+    "lxxLemmas": [
+      "ἔχω"
+    ]
+  },
+  {
+    "id": "thelo",
+    "lemma": "θέλω",
+    "section": 2,
+    "order": 2,
+    "ntLemma": "θέλω",
+    "lxxLemmas": [
+      "θέλω"
+    ]
+  },
+  {
+    "id": "poieo",
+    "lemma": "ποιέω",
+    "section": 2,
+    "order": 3,
+    "ntLemma": "ποιέω",
+    "lxxLemmas": [
+      "ποιέω"
+    ]
+  },
+  {
+    "id": "zeteo",
+    "lemma": "ζητέω",
+    "section": 2,
+    "order": 4,
+    "ntLemma": "ζητέω",
+    "lxxLemmas": [
+      "ζητέω"
+    ]
+  },
+  {
+    "id": "akoloutheo",
+    "lemma": "ἀκολουθέω",
+    "section": 2,
+    "order": 5,
+    "ntLemma": "ἀκολουθέω",
+    "lxxLemmas": [
+      "ἀκολουθέω"
+    ]
+  },
+  {
+    "id": "tereo",
+    "lemma": "τηρέω",
+    "section": 2,
+    "order": 6,
+    "ntLemma": "τηρέω",
+    "lxxLemmas": [
+      "τηρέω"
+    ]
+  },
+  {
+    "id": "doxazo",
+    "lemma": "δοξάζω",
+    "section": 2,
+    "order": 7,
+    "ntLemma": "δοξάζω",
+    "lxxLemmas": [
+      "δοξάζω"
+    ]
+  },
+  {
+    "id": "kaleo",
+    "lemma": "καλέω",
+    "section": 2,
+    "order": 8,
+    "ntLemma": "καλέω",
+    "lxxLemmas": [
+      "καλέω"
+    ]
+  },
+  {
+    "id": "peripateo",
+    "lemma": "περιπατέω",
+    "section": 2,
+    "order": 9,
+    "ntLemma": "περιπατέω",
+    "lxxLemmas": [
+      "περιπατέω"
+    ]
+  },
+  {
+    "id": "didasko",
+    "lemma": "διδάσκω",
+    "section": 2,
+    "order": 10,
+    "ntLemma": "διδάσκω",
+    "lxxLemmas": [
+      "διδάσκω"
+    ]
+  },
+  {
+    "id": "lego",
+    "lemma": "λέγω",
+    "section": 3,
+    "order": 1,
+    "ntLemma": "λέγω",
+    "lxxLemmas": [
+      "λέγω"
+    ]
+  },
+  {
+    "id": "erchomai",
+    "lemma": "ἔρχομαι",
+    "section": 3,
+    "order": 2,
+    "ntLemma": "ἔρχομαι",
+    "lxxLemmas": [
+      "ἔρχομαι"
+    ]
+  },
+  {
+    "id": "ginomai",
+    "lemma": "γίνομαι",
+    "section": 3,
+    "order": 3,
+    "ntLemma": "γίνομαι",
+    "lxxLemmas": [
+      "γίνομαι"
+    ]
+  },
+  {
+    "id": "lambano",
+    "lemma": "λαμβάνω",
+    "section": 3,
+    "order": 4,
+    "ntLemma": "λαμβάνω",
+    "lxxLemmas": [
+      "λαμβάνω"
+    ]
+  },
+  {
+    "id": "horao",
+    "lemma": "ὁράω",
+    "section": 3,
+    "order": 5,
+    "ntLemma": "ὁράω",
+    "lxxLemmas": [
+      "ὁράω"
+    ]
+  },
+  {
+    "id": "didomi",
+    "lemma": "δίδωμι",
+    "section": 3,
+    "order": 6,
+    "ntLemma": "δίδωμι",
+    "lxxLemmas": [
+      "δίδωμι"
+    ]
+  },
+  {
+    "id": "sozo",
+    "lemma": "σῴζω",
+    "section": 3,
+    "order": 7,
+    "ntLemma": "σῴζω",
+    "lxxLemmas": [
+      "σῴζω"
+    ],
+    "mappingNote": "Both corpora use σῴζω (with iota subscript); the TDD candidate spelling σώζω is not used."
+  },
+  {
+    "id": "krino",
+    "lemma": "κρίνω",
+    "section": 3,
+    "order": 8,
+    "ntLemma": "κρίνω",
+    "lxxLemmas": [
+      "κρίνω"
+    ]
+  },
+  {
+    "id": "egeiro",
+    "lemma": "ἐγείρω",
+    "section": 3,
+    "order": 9,
+    "ntLemma": "ἐγείρω",
+    "lxxLemmas": [
+      "ἐγείρω"
+    ]
+  },
+  {
+    "id": "apostello",
+    "lemma": "ἀποστέλλω",
+    "section": 3,
+    "order": 10,
+    "ntLemma": "ἀποστέλλω",
+    "lxxLemmas": [
+      "ἀποστέλλω"
+    ]
+  },
+  {
+    "id": "ginosko",
+    "lemma": "γινώσκω",
+    "section": 4,
+    "order": 1,
+    "ntLemma": "γινώσκω",
+    "lxxLemmas": [
+      "γινώσκω"
+    ]
+  },
+  {
+    "id": "heurisko",
+    "lemma": "εὑρίσκω",
+    "section": 4,
+    "order": 2,
+    "ntLemma": "εὑρίσκω",
+    "lxxLemmas": [
+      "εὑρίσκω"
+    ]
+  },
+  {
+    "id": "ballo",
+    "lemma": "βάλλω",
+    "section": 4,
+    "order": 3,
+    "ntLemma": "βάλλω",
+    "lxxLemmas": [
+      "βάλλω"
+    ]
+  },
+  {
+    "id": "esthio",
+    "lemma": "ἐσθίω",
+    "section": 4,
+    "order": 4,
+    "ntLemma": "ἐσθίω",
+    "lxxLemmas": [
+      "ἐσθίω"
+    ]
+  },
+  {
+    "id": "pino",
+    "lemma": "πίνω",
+    "section": 4,
+    "order": 5,
+    "ntLemma": "πίνω",
+    "lxxLemmas": [
+      "πίνω"
+    ]
+  },
+  {
+    "id": "apothnesko",
+    "lemma": "ἀποθνῄσκω",
+    "section": 4,
+    "order": 6,
+    "ntLemma": "ἀποθνῄσκω",
+    "lxxLemmas": [
+      "ἀποθνήσκω"
+    ],
+    "mappingNote": "lxx-morph follows the LSJ headword ἀποθνήσκω (no iota subscript); SBLGNT/MACULA spells ἀποθνῄσκω. Same lexeme, different orthography."
+  },
+  {
+    "id": "phero",
+    "lemma": "φέρω",
+    "section": 4,
+    "order": 7,
+    "ntLemma": "φέρω",
+    "lxxLemmas": [
+      "φέρω"
+    ]
+  },
+  {
+    "id": "ago",
+    "lemma": "ἄγω",
+    "section": 4,
+    "order": 8,
+    "ntLemma": "ἄγω",
+    "lxxLemmas": [
+      "ἄγω"
+    ]
+  },
+  {
+    "id": "apokrinomai",
+    "lemma": "ἀποκρίνομαι",
+    "section": 4,
+    "order": 9,
+    "ntLemma": "ἀποκρίνομαι",
+    "lxxLemmas": [
+      "ἀποκρίνομαι"
+    ]
+  },
+  {
+    "id": "aphiemi",
+    "lemma": "ἀφίημι",
+    "section": 4,
+    "order": 10,
+    "ntLemma": "ἀφίημι",
+    "lxxLemmas": [
+      "ἀφίημι"
+    ]
+  },
+  {
+    "id": "oida",
+    "lemma": "οἶδα",
+    "section": 5,
+    "order": 1,
+    "ntLemma": "οἶδα",
+    "lxxLemmas": [
+      "οἶδα"
+    ]
+  },
+  {
+    "id": "histemi",
+    "lemma": "ἵστημι",
+    "section": 5,
+    "order": 2,
+    "ntLemma": "ἵστημι",
+    "lxxLemmas": [
+      "ἵστημι"
+    ]
+  },
+  {
+    "id": "tithemi",
+    "lemma": "τίθημι",
+    "section": 5,
+    "order": 3,
+    "ntLemma": "τίθημι",
+    "lxxLemmas": [
+      "τίθημι"
+    ]
+  },
+  {
+    "id": "pleroo",
+    "lemma": "πληρόω",
+    "section": 5,
+    "order": 4,
+    "ntLemma": "πληρόω",
+    "lxxLemmas": [
+      "πληρόω"
+    ]
+  },
+  {
+    "id": "gennao",
+    "lemma": "γεννάω",
+    "section": 5,
+    "order": 5,
+    "ntLemma": "γεννάω",
+    "lxxLemmas": [
+      "γεννάω"
+    ]
+  },
+  {
+    "id": "martyreo",
+    "lemma": "μαρτυρέω",
+    "section": 5,
+    "order": 6,
+    "ntLemma": "μαρτυρέω",
+    "lxxLemmas": [
+      "μαρτυρέω"
+    ]
+  },
+  {
+    "id": "dechomai",
+    "lemma": "δέχομαι",
+    "section": 5,
+    "order": 7,
+    "ntLemma": "δέχομαι",
+    "lxxLemmas": [
+      "δέχομαι"
+    ]
+  },
+  {
+    "id": "dokeo",
+    "lemma": "δοκέω",
+    "section": 5,
+    "order": 8,
+    "ntLemma": "δοκέω",
+    "lxxLemmas": [
+      "δοκέω"
+    ]
+  },
+  {
+    "id": "paradidomi",
+    "lemma": "παραδίδωμι",
+    "section": 5,
+    "order": 9,
+    "ntLemma": "παραδίδωμι",
+    "lxxLemmas": [
+      "παραδίδωμι"
+    ]
+  },
+  {
+    "id": "anoigo",
+    "lemma": "ἀνοίγω",
+    "section": 5,
+    "order": 10,
+    "ntLemma": "ἀνοίγω",
+    "lxxLemmas": [
+      "ἀνοίγω"
+    ]
+  },
+  {
+    "id": "anabaino",
+    "lemma": "ἀναβαίνω",
+    "section": 6,
+    "order": 1,
+    "ntLemma": "ἀναβαίνω",
+    "lxxLemmas": [
+      "ἀναβαίνω"
+    ]
+  },
+  {
+    "id": "katabaino",
+    "lemma": "καταβαίνω",
+    "section": 6,
+    "order": 2,
+    "ntLemma": "καταβαίνω",
+    "lxxLemmas": [
+      "καταβαίνω"
+    ]
+  },
+  {
+    "id": "eiserchomai",
+    "lemma": "εἰσέρχομαι",
+    "section": 6,
+    "order": 3,
+    "ntLemma": "εἰσέρχομαι",
+    "lxxLemmas": [
+      "εἰσέρχομαι"
+    ]
+  },
+  {
+    "id": "exerchomai",
+    "lemma": "ἐξέρχομαι",
+    "section": 6,
+    "order": 4,
+    "ntLemma": "ἐξέρχομαι",
+    "lxxLemmas": [
+      "ἐξέρχομαι"
+    ]
+  },
+  {
+    "id": "aperchomai",
+    "lemma": "ἀπέρχομαι",
+    "section": 6,
+    "order": 5,
+    "ntLemma": "ἀπέρχομαι",
+    "lxxLemmas": [
+      "ἀπέρχομαι"
+    ]
+  },
+  {
+    "id": "proserchomai",
+    "lemma": "προσέρχομαι",
+    "section": 6,
+    "order": 6,
+    "ntLemma": "προσέρχομαι",
+    "lxxLemmas": [
+      "προσέρχομαι"
+    ]
+  },
+  {
+    "id": "poreuomai",
+    "lemma": "πορεύομαι",
+    "section": 6,
+    "order": 7,
+    "ntLemma": "πορεύομαι",
+    "lxxLemmas": [
+      "πορεύομαι"
+    ]
+  },
+  {
+    "id": "dynamai",
+    "lemma": "δύναμαι",
+    "section": 6,
+    "order": 8,
+    "ntLemma": "δύναμαι",
+    "lxxLemmas": [
+      "δύναμαι"
+    ]
+  },
+  {
+    "id": "proseuchomai",
+    "lemma": "προσεύχομαι",
+    "section": 6,
+    "order": 9,
+    "ntLemma": "προσεύχομαι",
+    "lxxLemmas": [
+      "προσεύχομαι"
+    ]
+  },
+  {
+    "id": "proskyneo",
+    "lemma": "προσκυνέω",
+    "section": 6,
+    "order": 10,
+    "ntLemma": "προσκυνέω",
+    "lxxLemmas": [
+      "προσκυνέω"
+    ]
+  }
+]

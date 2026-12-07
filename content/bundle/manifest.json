@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0-candidate",
+  "releaseStatus": "candidate",
+  "hash": "35ff06f5c56a6e0afda1c71e358151a2fea3e020f79d7fb08a8fc1be3af11559",
+  "files": {
+    "build-audit.json": "8e94f74db241b55c7cf388b60521bb9ced61309f7c08470607cf61e280a02601",
+    "concepts.json": "60aeec58207be7d405c2411f5819bd82f4e00ff6241634215a0472aefec55e92",
+    "editorial-review.json": "d224e1e6f206e2f818f9bb75e470227fa9e67a12d0676489a6a7951a87c8084f",
+    "forms.json": "6aa2c918cac858abe21312629f3ea5d58a7ffde2102b287f35637ee11c6ebb7e",
+    "lexemes.json": "d13e87f4ef560c5a847bd2682da67b352b2a8b2cd1bde6344fa537bf66b927de",
+    "passages.json": "d0d0711c81bae52f5dd91de59f2c90fd3a0c45f92026350771362ff6e87ecac6",
+    "sections/s01.json": "6179ccfb00cd66c7f88aa0ecdfce695962537a37ca06d62450214de202ca1a55",
+    "sections/s02.json": "d5144b43d9956bcf0c5bbb4c306858a87cbaa099be765d226f21582b3fb1e87a",
+    "sections/s03.json": "20ad5979196dcd3389d6cb5b17818ffded86d0cb3fa986c3948b8c466bef86e8",
+    "sections/s04.json": "780d5e73458b857bc36e8cb874c0c8b1139bfd2dea6411e34e92e5c457b3f871",
+    "sections/s05.json": "cb829fa0e0b8f77f0aba7262d9728ac2652f394c5ebd074d9abe1a764e9ff52c",
+    "sections/s06.json": "0043152db142dfabbf99e20b6272028252b7e942257678795318207bf38bfd48",
+    "templates.json": "a155c66231145582b79a2e1914358b7da93038e19fecd5f64dbf4ca483b05640"
+  },
+  "corpora": [
+    {
+      "id": "macula-greek-sblgnt",
+      "name": "MACULA Greek Linguistic Datasets — SBLGNT word-level TSV",
+      "edition": "SBL Greek New Testament (SBLGNT) v1.2 text, including John 7:53–8:11 (pericope adulterae), as distributed in MACULA Greek",
+      "repository": "https://github.com/Clear-Bible/macula-greek",
+      "pinnedRevision": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+      "checksum": "sha256-of-pinned-file-list:950f2f94d915652b155a2fa4c9925ee51959ac2ab3ea18af77e4f5f572c2e6bd",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0). Greek text: SBL Greek New Testament, © 2010 Society of Biblical Literature and Logos Bible Software (CC BY 4.0).",
+      "inclusionPolicy": "All 27 books and every token of the TSV are read, including the pericope adulterae (John 7:53–8:11), because it is part of the pinned edition. A lemma count is the number of tokens whose `lemma` column equals the mapped lemma, in every mood and inflection.",
+      "modifications": "Text and lemma are normalized to Unicode NFC (105 tokens in John 8 are not NFC upstream). No other change.",
+      "mappingVersion": 1
+    },
+    {
+      "id": "lxx-morph-rahlfs1935",
+      "name": "OpenScriptorium lxx-morph — word-level morphology of the Rahlfs Septuagint",
+      "edition": "Rahlfs, Septuaginta (1935), diplomatic transcription derived from the Eliran Wong public-domain digital edition, with lxx-morph lemma and morphology",
+      "repository": "https://github.com/OpenScriptorium/lxx-morph",
+      "pinnedRevision": "c91f6b1e8fb3ba37df701e6ae31f675ace71a2b2",
+      "checksum": "sha256-of-pinned-file-list:c190f6f25684f180523b8ba9ea9d55c8d155a66606cec06e35c7801970e8f2d0",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "lxx-morph, OpenScriptorium, https://github.com/OpenScriptorium/lxx-morph (data CC BY 4.0). Text: A. Rahlfs, Septuaginta (1935), public domain.",
+      "inclusionPolicy": "One text per book, so every verse is counted once: the final per-book <book>.json files with role `counted` (53 files). Parallel recensions and the Odes are role `excluded-variant` with a reason each; their tokens are reported separately and never added. A lemma count is the number of tokens with pos `verb` or `participle` whose `lemma` equals a mapped lemma. Morphology in this dataset is produced by Morpheus plus automated disambiguation and corrections; counts are edition- and snapshot-specific and are not asserted to be free of tagging errors.",
+      "modifications": "Lemmas are normalized to Unicode NFC for comparison. No other change.",
+      "mappingVersion": 1
+    }
+  ],
+  "counts": {
+    "concepts": 145,
+    "forms": 2193,
+    "lessons": 88,
+    "lexemes": 60,
+    "passages": 131,
+    "sections": 6
+  },
+  "conventions": [
+    "Segmentation: a form is shown as prefix + augment + reduplication + stem + tense marker + connecting vowel + personal ending. Where a connecting vowel and ending have fused on the surface (e.g. -ω, -εις, -ει, -ουσι(ν), -ῃ, -ου) they are shown as one piece and the underlying pair is given in a step, never as separable surface letters.",
+    "First aorist and perfect: σ and κ are shown as the tense markers and α as part of the ending set (-α, -ας, -ε(ν), -αμεν, -ατε, -αν). The alternative analysis with markers σα / κα and bare secondary endings is equally defensible; this one was chosen so that sigmatic, liquid, kappa and second-perfect forms share one ending set.",
+    "Voice: forms whose middle and passive are spelled alike (present, imperfect, perfect, pluperfect) carry the single morphological label middle/passive. A token in a passage additionally carries the corpus's contextual voice.",
+    "Movable ν: forms that take it are displayed with ν (the usual New Testament spelling) and cited as -σι(ν), -ε(ν); both spellings are accepted.",
+    "Accents and breathings are part of the displayed word. Typed answers that differ only in accents or breathings are accepted with corrective feedback; iota subscript and letters are never ignored.",
+    "Form inventory: a paradigm is included only when at least one of its cells is attested for that verb in the pinned SBLGNT (exceptions carry a written justification). Cells that are not themselves attested are regular members of the pattern and are labelled as such."
+  ]
+}

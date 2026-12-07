@@ -1,0 +1,113 @@
+# Release checklist
+
+A public launch needs every box below ticked. Boxes are ticked only by the
+person who did the work, with a date. **As of 2026-12-07 the release is blocked
+at sections 1 and 4**: no qualified reviewer has read the content and nothing
+has been provisioned.
+
+Status key: `[x]` done and verified · `[ ]` not done.
+
+## 1. Linguistic and editorial review (blocking, external)
+
+The validator proves the content is internally consistent and agrees with the
+pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
+
+- [ ] A named, qualified Koine Greek reader is appointed as reviewer.
+- [ ] Every review unit is approved in `content/authoring/editorial-review.json`
+      (an entry is added only by, or on the written instruction of, the reviewer
+      named in it). Units today: **793 pending, 0 approved**.
+
+  | Kind | Units | What the reviewer checks |
+  | --- | --- | --- |
+  | Verb card (`lexeme:*`) | 60 | headword, glosses, first-person gloss, notes, the count wording |
+  | Paradigm (`paradigm:*`) | 369 | every spelling and accent, every brick boundary and label, every named sound change, the English rendering |
+  | Passage (`passage:*`) | 131 | excerpt bounds, the highlighted token and its parse, the teaching translation, any closest-form justification |
+  | Concept (`concept:*`) | 145 | the explanation text and its examples |
+  | Lesson (`lesson:*`) | 88 | order, pacing, that each step is needed and sufficient for the practice that follows |
+
+- [ ] Every open linguistic question is resolved (answer recorded, content
+      changed if needed, entry removed from `openQuestions`). Open today: **16**.
+
+  | Id | Question |
+  | --- | --- |
+  | `q-segmentation-convention` | The brick convention: σ/κ as tense marker with α-endings; connecting vowel + ending shown as one block where they have fused |
+  | `q-unattested-accents` | Accent and breathing of the 1,208 regular forms that do not occur in the SBLGNT (letters are proven by the build; accents follow the recessive rule) |
+  | `q-lyo-pres-mp` | λύω present middle/passive is a model paradigm with no NT token (6 forms); keep, or replace with an attested verb |
+  | `q-akouo-sigma` | Wording "inserts σ before θη" for ἠκούσθην |
+  | `q-passive-glosses` | Shared middle/passive forms are drilled with the passive rendering only; check verb by verb |
+  | `q-practice-glosses` | Single-word drill glosses: γεννάω "father", ἀφίημι "forgive", ἀποστέλλω "send out", δύναμαι aorist "could", τίθημι "place", ἄγω "lead", φέρω "bring" |
+  | `q-histemi-glosses` | ἵστημι transitive/intransitive gloss split; ἕστηκα "I stand", εἱστήκειν "I was standing" |
+  | `q-eipamen` | εἴπομεν shown, εἴπαμεν and εἴπετε accepted, though only εἴπατε is attested |
+  | `q-aspect-wording` | Learner-level statements about aspect in the six tense explanations and practice cues |
+  | `q-s6-mp-capstones` | Pluperfect middle/passive has one NT token among the sixty verbs (ἐβέβλητο, Luke 16:20); perfect middle/passive passages serve as parallel capstones |
+  | `q-lxx-policy` | One LXX text per book, Odes excluded; and the wording shown to learners |
+  | `q-krino-luke-19-22` | κρίνω printed with present accent, tagged future in MACULA; token ignored |
+  | `q-pino-rev-18-3` | πέπτωκαν filed under πίνω in MACULA; counted, not taught |
+  | `q-katabaino-katabibazo` | καταβιβασθήσῃ filed under καταβαίνω; counted, not taught |
+  | `q-histemi-john-8-44` | ἔστηκεν (John 8:44) and ἱστάνομεν (Romans 3:31) filed under ἵστημι; not taught |
+  | `q-exerchomai-voice-tag` | Two ἐξήρχοντο tokens tagged with different voices; treated as one form |
+
+- [ ] Corrections from the review are applied in `content/authoring/`, the
+      bundle is rebuilt, and `make content-validate` reports 0 errors.
+- [ ] `content/authoring/release.json` is changed to `"releaseStatus": "released"`
+      with a non-candidate `contentVersion`, by the owner, after the reviewer's
+      sign-off.
+- [ ] `make content-release-gate` exits 0.
+
+```bash
+make content-release-gate
+```
+
+Today this prints 23 release blockers (the status line, five review-unit groups,
+sixteen questions, and the six unanchored λύω forms) and exits 1.
+
+## 2. Software (done locally; re-verify on the release commit)
+
+- [x] `make lint` clean.
+- [x] `make test-go` passes (unit + PostgreSQL integration, race detector).
+- [x] `make test-frontend` passes.
+- [x] `make content-build` reproduces the committed bundle byte for byte.
+- [x] `make build && make e2e` passes (includes the OpenAPI/client drift check).
+- [x] `make docker` builds the image.
+- [ ] The same checks are green in GitHub Actions on the release commit (the
+      workflow exists; it has never run because nothing has been pushed).
+
+## 3. Owner decisions
+
+- [ ] Fly organisation, app name, region and Managed Postgres plan, with the
+      cost checked against Fly's current price list.
+- [ ] Sender address and Resend account; DMARC reporting address.
+- [ ] A privacy notice (what is stored: email address, learning history; backup
+      retention; how to delete an account) and terms, linked from the footer.
+- [ ] A licence for the application code and for the authored content.
+- [ ] Whether Cloudflare stays DNS-only (the runbook's default) or proxies.
+
+## 4. Provisioning and staging (not started; needs credentials and approval)
+
+Follow [`DEPLOYMENT.md`](DEPLOYMENT.md). Nothing in it has been executed.
+
+- [ ] Fly app and Managed Postgres created; `DATABASE_URL` attached.
+- [ ] `APP_SECRET` and `RESEND_API_KEY` set as Fly secrets.
+- [ ] Resend domain verified (SPF, DKIM), DMARC published, **click and open
+      tracking disabled**.
+- [ ] Staging app deployed with `KOINE_STAGING=1`; the staging smoke checklist
+      in the runbook completed, including a real sign-in email.
+- [ ] Backup listed and a restore drill completed; date recorded.
+
+## 5. Production launch
+
+- [ ] Sections 1–4 complete.
+- [ ] `KOINE_STAGING` is **not** set on the production app.
+- [ ] `CONTENT_EXPECTED_HASH` in `fly.toml` equals the released bundle's hash.
+- [ ] `fly deploy`; release migration succeeded; logs show `content loaded` with
+      the released version.
+- [ ] Certificate issued for `koinedidasko.com`; `http://` redirects to
+      `https://`; `/readyz` is 200.
+- [ ] Production smoke: sign in with a real mailbox, complete lesson 1, sign out.
+- [ ] The preview banner is absent.
+
+## 6. After launch
+
+- [ ] Watch `fly logs` and `/metrics` for the first day.
+- [ ] Look at the "hardest items" query in the runbook after the first hundred
+      sessions; unusual error rates are content bugs until proven otherwise.

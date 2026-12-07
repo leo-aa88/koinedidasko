@@ -1,0 +1,240 @@
+[
+  {
+    "id": "echo",
+    "glosses": ["to have", "to hold"],
+    "firstPerson": "I have",
+    "morphClass": "ω-verb with irregular past and future stems",
+    "english": {"base": "have", "s": "has", "past": "had", "pp": "had", "ing": "having", "style": "simple"},
+    "senseNote": "ἔχω changes its look from tense to tense: imperfect εἶχον, future ἕξω (with a rough breathing), aorist ἔσχον.",
+    "intro": {"passage": "intro-echo", "worked": "echo.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "ἐχ", "forms": "ἔχω ἔχεις ἔχει ἔχομεν ἔχετε ἔχουσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "ἐχ", "head": "εἰχ", "stemConcept": "stem:echo.impf",
+       "headNote": "ἔχω is one of a few verbs whose augment turns ε into ει instead of η: ἐ + ἐχ → εἰχ.",
+       "note": "The imperfect of ἔχω begins with εἰ-, not ἠ-: εἶχον, “I had”.",
+       "forms": "εἶχον εἶχες εἶχε(ν) εἴχομεν εἴχετε εἶχον/εἴχοσαν"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "ἑχ", "stemFrom": "ἐχ", "stemConcept": "stem:echo.fut",
+       "stemNote": "In the future ἔχω takes a rough breathing: ἑχ- + σ → ἕξω.",
+       "forms": "ἕξω ἕξεις ἕξει ἕξομεν ἕξετε ἕξουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor2.act", "aug": "ἐ", "stem": "σχ", "stemConcept": "stem:echo.aor",
+       "note": "The aorist of ἔχω is a second aorist on the short stem σχ-: ἔσχον, “I had, I got”.",
+       "forms": "ἔσχον ἔσχες ἔσχε(ν) ἔσχομεν ἔσχετε ἔσχον"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "ἐ", "stem": "σχη", "stemConcept": "stem:echo.perf",
+       "note": "The perfect is built on σχη-, with ἐ- standing in for reduplication: ἔσχηκα, “I have had”.",
+       "forms": "ἔσχηκα ἔσχηκας ἔσχηκε(ν) ἐσχήκαμεν ἐσχήκατε ἐσχήκασι(ν)"}
+    ]
+  },
+  {
+    "id": "thelo",
+    "glosses": ["to want", "to wish", "to be willing"],
+    "firstPerson": "I want",
+    "morphClass": "ω-verb; past tenses begin with η-",
+    "english": {"base": "want", "s": "wants", "past": "wanted", "pp": "wanted", "ing": "wanting", "style": "simple"},
+    "intro": {"passage": "intro-thelo", "worked": "thelo.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "θελ", "forms": "θέλω θέλεις θέλει θέλομεν θέλετε θέλουσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "θελ", "head": "ἠθελ", "stemConcept": "stem:thelo.past",
+       "headNote": "θέλω takes η- as its augment, as if it began with a vowel (an older form of the verb was ἐθέλω).",
+       "note": "The past tenses of θέλω begin with ἠ-: imperfect ἤθελον, aorist ἠθέλησα.",
+       "forms": "ἤθελον ἤθελες ἤθελε(ν) ἠθέλομεν ἠθέλετε ἤθελον"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "θελη", "head": "ἠθελη", "stemFrom": "θελ", "stemConcept": "stem:thelo.past",
+       "stemNote": "Outside the present θέλω adds η to its stem: θελη-.",
+       "headNote": "θέλω takes η- as its augment, as if it began with a vowel (an older form of the verb was ἐθέλω).",
+       "note": "The past tenses of θέλω begin with ἠ-: imperfect ἤθελον, aorist ἠθέλησα.",
+       "forms": "ἠθέλησα ἠθέλησας ἠθέλησε(ν) ἠθελήσαμεν ἠθελήσατε ἠθέλησαν"}
+    ]
+  },
+  {
+    "id": "poieo",
+    "glosses": ["to do", "to make"],
+    "firstPerson": "I do",
+    "headwordNote": "Dictionaries list this verb uncontracted, ποιέω. In real texts you will read the contracted ποιῶ.",
+    "morphClass": "contract verb in -έω",
+    "english": {"base": "do", "s": "does", "past": "did", "pp": "done", "ing": "doing"},
+    "senseNote": "ποιέω covers both “do” and “make”. Its middle is used with a noun for a single idea: ποιοῦμαι μνείαν, “I make mention”.",
+    "intro": {
+      "passage": "intro-poieo", "worked": "poieo.pres.act.1sg",
+      "difference": "The passage shows ποιῶ, the same “I do” as the dictionary form, in its real, contracted spelling.",
+      "explanation": "The uncontracted ποιέω is a dictionary convention and never occurs in the New Testament. Stem ποιε- plus -ω contract: ε + ω → ῶ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "ποιε", "forms": "ποιῶ ποιεῖς ποιεῖ ποιοῦμεν ποιεῖτε ποιοῦσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "ποιε", "forms": "ποιοῦμαι ποιῇ ποιεῖται ποιούμεθα ποιεῖσθε ποιοῦνται"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "ποιε", "forms": "ἐποίουν ἐποίεις ἐποίει ἐποιοῦμεν ἐποιεῖτε ἐποίουν"},
+      {"key": "impf.mp", "pattern": "impf.mp", "aug": "ἐ", "stem": "ποιε", "forms": "ἐποιούμην ἐποιοῦ ἐποιεῖτο ἐποιούμεθα ἐποιεῖσθε ἐποιοῦντο"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "ποιη", "stemFrom": "ποιε", "stemRule": "contract-lengthening", "forms": "ποιήσω ποιήσεις ποιήσει ποιήσομεν ποιήσετε ποιήσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "ποιη", "stemFrom": "ποιε", "stemRule": "contract-lengthening", "forms": "ἐποίησα ἐποίησας ἐποίησε(ν) ἐποιήσαμεν ἐποιήσατε ἐποίησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "πε", "stem": "ποιη", "stemFrom": "ποιε", "stemRule": "contract-lengthening", "forms": "πεποίηκα πεποίηκας πεποίηκε(ν) πεποιήκαμεν πεποιήκατε πεποιήκασι(ν)"},
+      {"key": "plup.act", "pattern": "plup.act", "redup": "πε", "stem": "ποιη", "stemFrom": "ποιε", "stemRule": "contract-lengthening",
+       "forms": "πεποιήκειν πεποιήκεις πεποιήκει πεποιήκειμεν πεποιήκειτε πεποιήκεισαν",
+       "note": "Without augment, as often in the New Testament: πεποιήκεισαν (Mark 15:7)."}
+    ]
+  },
+  {
+    "id": "zeteo",
+    "glosses": ["to seek", "to look for", "to try (to)"],
+    "firstPerson": "I seek",
+    "headwordNote": "Dictionaries list this verb uncontracted, ζητέω. In real texts you will read the contracted ζητῶ.",
+    "morphClass": "contract verb in -έω",
+    "english": {"base": "seek", "s": "seeks", "past": "sought", "pp": "sought", "ing": "seeking"},
+    "intro": {
+      "passage": "intro-zeteo", "worked": "zeteo.pres.act.1sg",
+      "difference": "The passage shows ζητῶ, the same “I seek” as the dictionary form, in its real, contracted spelling.",
+      "explanation": "The uncontracted ζητέω is a dictionary convention and never occurs in the New Testament. Stem ζητε- plus -ω contract: ε + ω → ῶ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "ζητε", "forms": "ζητῶ ζητεῖς ζητεῖ ζητοῦμεν ζητεῖτε ζητοῦσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "ζητε", "forms": "ζητοῦμαι ζητῇ ζητεῖται ζητούμεθα ζητεῖσθε ζητοῦνται"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "ζητε", "forms": "ἐζήτουν ἐζήτεις ἐζήτει ἐζητοῦμεν ἐζητεῖτε ἐζήτουν"},
+      {"key": "impf.mp", "pattern": "impf.mp", "aug": "ἐ", "stem": "ζητε", "forms": "ἐζητούμην ἐζητοῦ ἐζητεῖτο ἐζητούμεθα ἐζητεῖσθε ἐζητοῦντο"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "ζητη", "stemFrom": "ζητε", "stemRule": "contract-lengthening", "forms": "ζητήσω ζητήσεις ζητήσει ζητήσομεν ζητήσετε ζητήσουσι(ν)"},
+      {"key": "fut.pas", "pattern": "fut.pas", "stem": "ζητη", "stemFrom": "ζητε", "stemRule": "contract-lengthening", "forms": "ζητηθήσομαι ζητηθήσῃ ζητηθήσεται ζητηθησόμεθα ζητηθήσεσθε ζητηθήσονται"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "ζητη", "stemFrom": "ζητε", "stemRule": "contract-lengthening", "forms": "ἐζήτησα ἐζήτησας ἐζήτησε(ν) ἐζητήσαμεν ἐζητήσατε ἐζήτησαν"}
+    ]
+  },
+  {
+    "id": "akoloutheo",
+    "glosses": ["to follow", "to accompany"],
+    "firstPerson": "I follow",
+    "headwordNote": "Dictionaries list this verb uncontracted, ἀκολουθέω. In real texts its present forms are contracted: ἀκολουθῶ, ἀκολουθεῖ.",
+    "morphClass": "contract verb in -έω; begins with a vowel",
+    "english": {"base": "follow", "s": "follows", "past": "followed", "pp": "followed", "ing": "following"},
+    "senseNote": "The person followed stands in the dative: ἠκολούθει αὐτῷ, “he was following him”.",
+    "intro": {
+      "passage": "intro-akoloutheo", "worked": "akoloutheo.pres.act.3sg",
+      "difference": "The passage shows ἀκολουθεῖ, “he follows”, the 3rd person singular, not the dictionary form.",
+      "explanation": "Neither the dictionary spelling ἀκολουθέω nor the contracted first person ἀκολουθῶ occurs in the New Testament, so the card shows the present form that does. Stem ἀκολουθε- plus -ει contract: ε + ει → εῖ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "ἀκολουθε", "forms": "ἀκολουθῶ ἀκολουθεῖς ἀκολουθεῖ ἀκολουθοῦμεν ἀκολουθεῖτε ἀκολουθοῦσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "ἀκολουθε", "head": "ἠκολουθε", "forms": "ἠκολούθουν ἠκολούθεις ἠκολούθει ἠκολουθοῦμεν ἠκολουθεῖτε ἠκολούθουν"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "ἀκολουθη", "stemFrom": "ἀκολουθε", "stemRule": "contract-lengthening", "forms": "ἀκολουθήσω ἀκολουθήσεις ἀκολουθήσει ἀκολουθήσομεν ἀκολουθήσετε ἀκολουθήσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "ἀκολουθη", "head": "ἠκολουθη", "stemFrom": "ἀκολουθε", "stemRule": "contract-lengthening", "forms": "ἠκολούθησα ἠκολούθησας ἠκολούθησε(ν) ἠκολουθήσαμεν ἠκολουθήσατε ἠκολούθησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "ἐ", "stem": "ἀκολουθη", "head": "ἠκολουθη", "stemFrom": "ἀκολουθε", "stemRule": "contract-lengthening", "forms": "ἠκολούθηκα ἠκολούθηκας ἠκολούθηκε(ν) ἠκολουθήκαμεν ἠκολουθήκατε ἠκολουθήκασι(ν)"}
+    ]
+  },
+  {
+    "id": "tereo",
+    "glosses": ["to keep", "to guard", "to observe"],
+    "firstPerson": "I keep",
+    "headwordNote": "Dictionaries list this verb uncontracted, τηρέω. In real texts you will read the contracted τηρῶ.",
+    "morphClass": "contract verb in -έω",
+    "english": {"base": "keep", "s": "keeps", "past": "kept", "pp": "kept", "ing": "keeping"},
+    "intro": {
+      "passage": "intro-tereo", "worked": "tereo.pres.act.1sg",
+      "difference": "The passage shows τηρῶ, the same “I keep” as the dictionary form, in its real, contracted spelling.",
+      "explanation": "The uncontracted τηρέω is a dictionary convention and never occurs in the New Testament. Stem τηρε- plus -ω contract: ε + ω → ῶ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "τηρε", "forms": "τηρῶ τηρεῖς τηρεῖ τηροῦμεν τηρεῖτε τηροῦσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "τηρε", "forms": "ἐτήρουν ἐτήρεις ἐτήρει ἐτηροῦμεν ἐτηρεῖτε ἐτήρουν"},
+      {"key": "impf.mp", "pattern": "impf.mp", "aug": "ἐ", "stem": "τηρε", "forms": "ἐτηρούμην ἐτηροῦ ἐτηρεῖτο ἐτηρούμεθα ἐτηρεῖσθε ἐτηροῦντο"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "τηρη", "stemFrom": "τηρε", "stemRule": "contract-lengthening", "forms": "τηρήσω τηρήσεις τηρήσει τηρήσομεν τηρήσετε τηρήσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "τηρη", "stemFrom": "τηρε", "stemRule": "contract-lengthening", "forms": "ἐτήρησα ἐτήρησας ἐτήρησε(ν) ἐτηρήσαμεν ἐτηρήσατε ἐτήρησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "τε", "stem": "τηρη", "stemFrom": "τηρε", "stemRule": "contract-lengthening", "forms": "τετήρηκα τετήρηκας τετήρηκε(ν) τετηρήκαμεν τετηρήκατε τετηρήκασι(ν)/τετήρηκαν"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "τε", "stem": "τηρη", "stemFrom": "τηρε", "stemRule": "contract-lengthening", "forms": "τετήρημαι τετήρησαι τετήρηται τετηρήμεθα τετήρησθε τετήρηνται"}
+    ]
+  },
+  {
+    "id": "doxazo",
+    "glosses": ["to glorify", "to praise", "to honor"],
+    "firstPerson": "I glorify",
+    "morphClass": "ω-verb in -άζω (stem ends in a dental sound)",
+    "english": {"base": "glorify", "s": "glorifies", "past": "glorified", "pp": "glorified", "ing": "glorifying"},
+    "intro": {"passage": "intro-doxazo", "worked": "doxazo.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "δοξαζ", "forms": "δοξάζω δοξάζεις δοξάζει δοξάζομεν δοξάζετε δοξάζουσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "δοξαζ", "forms": "δοξάζομαι δοξάζῃ δοξάζεται δοξαζόμεθα δοξάζεσθε δοξάζονται"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "δοξαζ", "forms": "ἐδόξαζον ἐδόξαζες ἐδόξαζε(ν) ἐδοξάζομεν ἐδοξάζετε ἐδόξαζον"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "δοξαζ", "forms": "δοξάσω δοξάσεις δοξάσει δοξάσομεν δοξάσετε δοξάσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "δοξαζ", "forms": "ἐδόξασα ἐδόξασας ἐδόξασε(ν) ἐδοξάσαμεν ἐδοξάσατε ἐδόξασαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "δοξαζ", "forms": "ἐδοξάσθην ἐδοξάσθης ἐδοξάσθη ἐδοξάσθημεν ἐδοξάσθητε ἐδοξάσθησαν"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "δε", "stem": "δοξαζ", "forms": "δεδόξασμαι δεδόξασαι δεδόξασται δεδοξάσμεθα δεδόξασθε -",
+       "gaps": {"3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"}}
+    ]
+  },
+  {
+    "id": "kaleo",
+    "glosses": ["to call", "to name", "to invite"],
+    "firstPerson": "I call",
+    "headwordNote": "Dictionaries list this verb uncontracted, καλέω. In real texts its present forms are contracted: καλῶ, καλεῖ.",
+    "morphClass": "contract verb in -έω with a short-vowel future and a stem κλη-",
+    "english": {"base": "call", "s": "calls", "past": "called", "pp": "called", "ing": "calling"},
+    "senseNote": "Two surprises: the ε stays short before σ (καλέσω, ἐκάλεσα), and the passive and perfect use the short stem κλη- (ἐκλήθην, κέκληκα).",
+    "intro": {
+      "passage": "intro-kaleo", "worked": "kaleo.pres.act.3sg",
+      "difference": "The passage shows καλεῖ, “he calls”, the 3rd person singular, not the dictionary form.",
+      "explanation": "Neither the dictionary spelling καλέω nor the contracted first person καλῶ occurs in the New Testament, so the card shows a present form that does. Stem καλε- plus -ει contract: ε + ει → εῖ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "καλε", "forms": "καλῶ καλεῖς καλεῖ καλοῦμεν καλεῖτε καλοῦσι(ν)"},
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "καλε", "forms": "καλοῦμαι καλῇ καλεῖται καλούμεθα καλεῖσθε καλοῦνται"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "καλε", "forms": "ἐκάλουν ἐκάλεις ἐκάλει ἐκαλοῦμεν ἐκαλεῖτε ἐκάλουν"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "καλε", "stemConcept": "stem:kaleo.short",
+       "note": "καλέω keeps its ε short before σ: future καλέσω and aorist ἐκάλεσα, not καλήσω.",
+       "forms": "καλέσω καλέσεις καλέσει καλέσομεν καλέσετε καλέσουσι(ν)"},
+      {"key": "fut.pas", "pattern": "fut.pas", "stem": "κλη", "stemFrom": "καλε", "stemConcept": "stem:kaleo.kle",
+       "stemNote": "In the passive and the perfect καλέω uses the short stem κλη-.",
+       "note": "The passive and perfect of καλέω are built on κλη-: κληθήσομαι, ἐκλήθην, κέκληκα, κέκλημαι.",
+       "forms": "κληθήσομαι κληθήσῃ κληθήσεται κληθησόμεθα κληθήσεσθε κληθήσονται"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "καλε", "stemConcept": "stem:kaleo.short",
+       "note": "καλέω keeps its ε short before σ: future καλέσω and aorist ἐκάλεσα, not καλήσω.",
+       "forms": "ἐκάλεσα ἐκάλεσας ἐκάλεσε(ν) ἐκαλέσαμεν ἐκαλέσατε ἐκάλεσαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "κλη", "stemFrom": "καλε", "stemConcept": "stem:kaleo.kle",
+       "stemNote": "In the passive and the perfect καλέω uses the short stem κλη-.",
+       "note": "The passive and perfect of καλέω are built on κλη-: κληθήσομαι, ἐκλήθην, κέκληκα, κέκλημαι.",
+       "forms": "ἐκλήθην ἐκλήθης ἐκλήθη ἐκλήθημεν ἐκλήθητε ἐκλήθησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "redup": "κε", "stem": "κλη", "stemFrom": "καλε", "stemConcept": "stem:kaleo.kle",
+       "stemNote": "In the passive and the perfect καλέω uses the short stem κλη-.",
+       "note": "The passive and perfect of καλέω are built on κλη-: κληθήσομαι, ἐκλήθην, κέκληκα, κέκλημαι.",
+       "forms": "κέκληκα κέκληκας κέκληκε(ν) κεκλήκαμεν κεκλήκατε κεκλήκασι(ν)"},
+      {"key": "perf.mp", "pattern": "perf.mp", "redup": "κε", "stem": "κλη", "stemFrom": "καλε", "stemConcept": "stem:kaleo.kle",
+       "stemNote": "In the passive and the perfect καλέω uses the short stem κλη-.",
+       "note": "The passive and perfect of καλέω are built on κλη-: κληθήσομαι, ἐκλήθην, κέκληκα, κέκλημαι.",
+       "forms": "κέκλημαι κέκλησαι κέκληται κεκλήμεθα κέκλησθε κέκληνται"}
+    ]
+  },
+  {
+    "id": "peripateo",
+    "glosses": ["to walk", "to walk around", "to live (conduct one’s life)"],
+    "firstPerson": "I walk",
+    "headwordNote": "A compound verb: the prefix περι- (“around”) plus πατέω. Dictionaries list it uncontracted; in real texts its present forms are contracted: περιπατῶ, περιπατεῖ.",
+    "morphClass": "compound contract verb in -έω",
+    "english": {"base": "walk", "s": "walks", "past": "walked", "pp": "walked", "ing": "walking"},
+    "intro": {
+      "passage": "intro-peripateo", "worked": "peripateo.pres.act.1pl",
+      "difference": "The passage shows περιπατοῦμεν, “we walk”, the 1st person plural, not the dictionary form.",
+      "explanation": "Neither the dictionary spelling περιπατέω nor the contracted first person singular περιπατῶ occurs in the New Testament, so the card shows a present form that does. Stem πατε- plus -ομεν contract: ε + ο → οῦ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "pre": "περι", "stem": "πατε", "forms": "περιπατῶ περιπατεῖς περιπατεῖ περιπατοῦμεν περιπατεῖτε περιπατοῦσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "pre": "περι", "aug": "ἐ", "stem": "πατε", "forms": "περιεπάτουν περιεπάτεις περιεπάτει περιεπατοῦμεν περιεπατεῖτε περιεπάτουν"},
+      {"key": "fut.act", "pattern": "fut.act", "pre": "περι", "stem": "πατη", "stemFrom": "πατε", "stemRule": "contract-lengthening", "forms": "περιπατήσω περιπατήσεις περιπατήσει περιπατήσομεν περιπατήσετε περιπατήσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "pre": "περι", "aug": "ἐ", "stem": "πατη", "stemFrom": "πατε", "stemRule": "contract-lengthening", "forms": "περιεπάτησα περιεπάτησας περιεπάτησε(ν) περιεπατήσαμεν περιεπατήσατε περιεπάτησαν"}
+    ]
+  },
+  {
+    "id": "didasko",
+    "glosses": ["to teach"],
+    "firstPerson": "I teach",
+    "morphClass": "ω-verb in -σκω; other tenses use the stem διδακ-",
+    "english": {"base": "teach", "s": "teaches", "past": "taught", "pp": "taught", "ing": "teaching"},
+    "intro": {"passage": "intro-didasko", "worked": "didasko.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "stem": "διδασκ", "forms": "διδάσκω διδάσκεις διδάσκει διδάσκομεν διδάσκετε διδάσκουσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "aug": "ἐ", "stem": "διδασκ", "forms": "ἐδίδασκον ἐδίδασκες ἐδίδασκε(ν) ἐδιδάσκομεν ἐδιδάσκετε ἐδίδασκον"},
+      {"key": "fut.act", "pattern": "fut.act", "stem": "διδακ", "stemFrom": "διδασκ", "stemConcept": "stem:didasko.didak",
+       "stemNote": "The σκ belongs to the present only; the other tenses are built on διδακ-.",
+       "note": "Outside the present διδάσκω uses the stem διδακ-: διδάξω, ἐδίδαξα, ἐδιδάχθην.",
+       "forms": "διδάξω διδάξεις διδάξει διδάξομεν διδάξετε διδάξουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "aug": "ἐ", "stem": "διδακ", "stemFrom": "διδασκ", "stemConcept": "stem:didasko.didak",
+       "stemNote": "The σκ belongs to the present only; the other tenses are built on διδακ-.",
+       "note": "Outside the present διδάσκω uses the stem διδακ-: διδάξω, ἐδίδαξα, ἐδιδάχθην.",
+       "forms": "ἐδίδαξα ἐδίδαξας ἐδίδαξε(ν) ἐδιδάξαμεν ἐδιδάξατε ἐδίδαξαν"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "διδακ", "stemFrom": "διδασκ", "stemConcept": "stem:didasko.didak",
+       "stemNote": "The σκ belongs to the present only; the other tenses are built on διδακ-.",
+       "note": "Outside the present διδάσκω uses the stem διδακ-: διδάξω, ἐδίδαξα, ἐδιδάχθην.",
+       "forms": "ἐδιδάχθην ἐδιδάχθης ἐδιδάχθη ἐδιδάχθημεν ἐδιδάχθητε ἐδιδάχθησαν"}
+    ]
+  }
+]

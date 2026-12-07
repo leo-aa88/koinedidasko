@@ -1,0 +1,84 @@
+# Task checklist
+
+Milestones from [`TDD.md`](../TDD.md) §15, with what was done and what blocks
+the rest. Requirement-level traceability is in
+[`ACCEPTANCE_MATRIX.md`](ACCEPTANCE_MATRIX.md); launch steps are in
+[`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md).
+
+## P0 — Foundations
+
+- [x] Inspect the repository and the pinned Gombit version (v0.10.0); record
+      what was read and the deviations ([ADR 0001](adr/0001-stack-and-pinned-versions.md)).
+- [x] Scaffold with `gombit new` (PostgreSQL, cookie mode, minimal UI); remove
+      the example feature.
+- [x] Local PostgreSQL (`compose.yaml`), `.env.example`, `Makefile`.
+- [x] Select corpora, check licences, pin revisions and checksums
+      (`content/sources.lock.json`, [ADR 0004](adr/0004-lxx-book-policy.md)).
+- [x] Corpus import with audit report; Greek normalisation policy
+      (`internal/greek`, `internal/corpus`, `cmd/content`).
+- [x] Content schema, loader with manifest hash, strict validator
+      ([ADR 0003](adr/0003-content-pipeline-and-form-inventory.md)).
+
+## P1 — First section, end to end
+
+- [x] Authoring format: explicit spellings plus declared bricks; the build
+      proves each form from its bricks and rules.
+- [x] Section 1 content: ten verbs, cards, explanations, worked examples.
+- [x] Magic-link sign-in ([ADR 0002](adr/0002-magic-link-auth-adapter.md)).
+- [x] Exercise engine (12 kinds), grading, diagnostic feedback, remedial items.
+- [x] Sessions, checkpoint, unlock; lesson and practice pages.
+- [ ] Try the first section with real beginners before finalising wording.
+      **Not done:** no learner has used it.
+
+## P2 — Review, resilience, hardening
+
+- [x] Review targets, evidence and scheduler ([ADR 0006](adr/0006-review-targets-and-evidence.md)).
+- [x] Review page with filters; progress page; verb reference.
+- [x] XP, streaks (time-zone aware), achievements.
+- [x] Idempotent and race-safe answering; resume; second-tab handling.
+- [x] Rate limits, CSRF, Origin guard, secure cookies, fail-closed production
+      configuration ([`SECURITY.md`](SECURITY.md)).
+- [x] Settings, account deletion.
+- [x] Accessibility: keyboard paths, focus, `lang` marking, axe smoke test.
+
+## P3 — All six sections
+
+- [x] Sections 2–6 authored: 60 verbs, 369 paradigms, 2,193 forms.
+- [x] 131 passages (60 introductions, 71 capstones) with original translations.
+- [x] 88 lessons; every voice subsection ends in a capstone; every section in a
+      challenge.
+- [x] Two-way corpus cross-check clean; validator: 0 errors.
+- [x] Corpus/analysis disagreements recorded as open questions, not hidden.
+
+## P4 — Verification and delivery
+
+- [x] Unit, integration (PostgreSQL) and browser suites; results recorded in
+      the acceptance matrix.
+- [x] Production content gate ([ADR 0005](adr/0005-production-content-gate.md)).
+- [x] Dockerfile, `fly.toml`, CI workflow, deployment and recovery runbook.
+- [x] README, attribution, content-authoring guide, security notes, release
+      checklist.
+- [ ] Manual content QA by a qualified Koine reader. **Blocked: external.**
+- [ ] Staging deployment and smoke test. **Blocked: needs Fly and Resend
+      credentials and the owner's approval to create paid resources.**
+- [ ] Production launch. **Blocked by the two items above.**
+
+## Blockers, by kind
+
+| Kind | Blocker | Who can clear it |
+| --- | --- | --- |
+| Linguistic review | 793 review units unapproved; 16 open questions | a qualified Koine Greek reviewer, appointed by the owner |
+| Owner decision | Fly organisation/region/plan; sender address; privacy notice and terms; code and content licences | owner |
+| External access | Fly.io, Resend and Cloudflare accounts | owner |
+| Verification still owed | CI has never run on GitHub; no real email sent; no restore drill; no screen-reader pass; no learner trial | after push / after provisioning |
+
+## Decision log
+
+| Decision | Record |
+| --- | --- |
+| Framework envelope, health paths, env aliases, one `cmd/content` tool | ADR 0001 |
+| Own magic-link adapter; framework CSRF reused; no JWT | ADR 0002 |
+| Authored paradigms proven by assembly; a paradigm is included only if at least one of its cells is attested in the NT (one flagged exception: λύω present middle/passive) | ADR 0003 |
+| LXX: one text per book, Odes excluded | ADR 0004 |
+| Candidate content cannot be served in production | ADR 0005 |
+| Review targets per verb, paradigm cell, tense, voice and rule | ADR 0006 |

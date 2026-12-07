@@ -1,0 +1,980 @@
+[
+  {
+    "id": "orient:verb",
+    "type": "context",
+    "title": "What one Greek verb tells you",
+    "explanation": [
+      "An English verb needs helpers: “we are writing” takes three words. A Greek verb packs the same information into one word, γράφομεν, by snapping pieces together like LEGO bricks.",
+      "The dictionary form of a verb is called its lemma (γράφω, “I write”). Take off the ending and you have the stem (γραφ-), the brick that carries the meaning.",
+      "The ending tells you the person (who: I/we = 1st, you = 2nd, he/she/it/they = 3rd) and the number (singular = one, plural = more than one). Greek rarely needs a separate word for “I” or “we”.",
+      "Other bricks tell you the tense (the time and the way the action is viewed) and the voice (whether the subject does the action or receives it). The mood says how the statement is meant; in this course every form is indicative, the mood of plain statements and questions."
+    ]
+  },
+  {
+    "id": "tense:pres",
+    "type": "tense",
+    "title": "The present tense",
+    "explanation": [
+      "The present indicative speaks about the present time. English has two presents, “I write” and “I am writing”; Greek uses one form, γράφω, for both.",
+      "A Greek tense also carries aspect, the way the speaker views the action. The present usually views an action as in progress or as generally true, but that is a tendency read from context, not a rule that every present is “continuous”.",
+      "In this course a present is glossed “I am loosing” for most verbs and “I believe” for verbs that describe a state. Either English present is a fair rendering."
+    ]
+  },
+  {
+    "id": "voice:act",
+    "type": "voice",
+    "title": "The active voice",
+    "explanation": [
+      "Voice tells you how the subject relates to the action. In the active voice the subject does it: “I send”, “they hear”.",
+      "The active is the voice of the dictionary form of most verbs, so it is where we start."
+    ]
+  },
+  {
+    "id": "pat:pres.act",
+    "type": "pattern",
+    "title": "Present active endings",
+    "prereqs": [
+      "orient:verb",
+      "tense:pres",
+      "voice:act"
+    ],
+    "explanation": [
+      "A present active form is two bricks: the present stem and an ending. λυ- + -ω → λύω, “I loose”; λυ- + -εις → λύεις, “you loose”; λυ- + -ει → λύει, “he, she or it looses”.",
+      "Each ending is really a connecting vowel (ο or ε) plus a personal ending. In the singular the two have melted together, so you learn them as single pieces: -ω, -εις, -ει.",
+      "One Greek form covers “he”, “she” and “it”: the context tells you which."
+    ],
+    "explanationPl": [
+      "In the plural the connecting vowel stays visible: λυ- + ο + μεν → λύομεν, “we loose”; λυ- + ε + τε → λύετε, “you (all) loose”.",
+      "The “they” form hides an older -νσι: ο + νσι became -ουσι. Before a vowel or at the end of a sentence it usually adds a movable ν: λύουσιν. Both spellings are the same form.",
+      "Greek keeps “you” singular and “you” plural apart: λύεις speaks to one person, λύετε to several."
+    ],
+    "examples": [
+      "lyo.pres.act.1sg",
+      "lyo.pres.act.3sg",
+      "lyo.pres.act.1pl",
+      "lyo.pres.act.3pl"
+    ]
+  },
+  {
+    "id": "rule:contract-e",
+    "type": "rule",
+    "title": "Contract verbs in -έω",
+    "prereqs": [
+      "pat:pres.act:sg",
+      "pat:pres.act:pl"
+    ],
+    "explanation": [
+      "Some stems end in a vowel that cannot stand next to the vowel of the ending. The two vowels contract into one long sound, and the verb is called a contract verb.",
+      "When the stem ends in ε (λαλε-): ε + ε → ει, ε + ο → ου, and ε disappears into a long vowel or diphthong (ε + ω → ω, ε + ει → ει, ε + ου → ου).",
+      "So the endings are the ones you know, slightly disguised: λαλῶ, λαλεῖς, λαλεῖ, λαλοῦμεν, λαλεῖτε, λαλοῦσι(ν). The circumflex accent (῀) often marks the spot where two vowels became one.",
+      "Dictionaries print the uncontracted λαλέω so that you can see the stem vowel. You will never meet that spelling in a text."
+    ],
+    "examples": [
+      "laleo.pres.act.1sg",
+      "laleo.pres.act.1pl",
+      "laleo.pres.act.2pl"
+    ]
+  },
+  {
+    "id": "rule:contract-a",
+    "type": "rule",
+    "title": "Contract verbs in -άω",
+    "prereqs": [
+      "rule:contract-e"
+    ],
+    "explanation": [
+      "When the stem ends in α (ἀγαπα-), the contraction follows two simple habits: α + an o-sound (ο, ω, ου) → ω; α + an e-sound (ε, η) → long α.",
+      "An ι in the ending is not lost. It slips under the α as an iota subscript: α + ει → ᾳ.",
+      "So: ἀγαπῶ, ἀγαπᾷς, ἀγαπᾷ, ἀγαπῶμεν, ἀγαπᾶτε, ἀγαπῶσι(ν)."
+    ],
+    "examples": [
+      "agapao.pres.act.1sg",
+      "agapao.pres.act.3sg",
+      "agapao.pres.act.2pl"
+    ]
+  },
+  {
+    "id": "rule:contract-o",
+    "type": "rule",
+    "title": "Contract verbs in -όω",
+    "prereqs": [
+      "rule:contract-e",
+      "pat:impf.act:sg",
+      "rule:contract-lengthening"
+    ],
+    "explanation": [
+      "When the stem ends in ο (πληρο-): ο + a short vowel (ε, ο) or ου → ου; ο + ω → ω; ο + any combination with ι (ει, ῃ) → οι.",
+      "In the New Testament you meet this mostly in the imperfect: ἐ-πληρο-ε → ἐπλήρου, “he was fulfilling”; ἐ-πληρο-ε-το → ἐπληροῦτο, “it was being fulfilled”; ἐπληροῦντο, “they were being filled”.",
+      "Outside the present and imperfect nothing contracts: the ο lengthens to ω before a consonant marker (πληρώσω, ἐπλήρωσα, πεπλήρωται)."
+    ],
+    "examples": [
+      "pleroo.impf.act.3sg",
+      "pleroo.impf.mp.3sg"
+    ]
+  },
+  {
+    "id": "irr:eimi.pres",
+    "type": "stem",
+    "title": "εἰμί, “I am”: present",
+    "explanation": [
+      "The verb “to be” is the most common verb in the New Testament and the least regular. It does not use the ω-verb endings, so learn its six present forms as whole words: εἰμί, εἶ, ἐστί(ν), ἐσμέν, ἐστέ, εἰσί(ν).",
+      "You can still hear familiar endings inside them: -μεν for “we” (ἐσμέν), -τε for “you all” (ἐστέ), -σι(ν) for “they” (εἰσίν).",
+      "εἰμί has no voice contrast to learn and takes no direct object. Its forms are usually enclitic: they lean on the previous word and may be printed without their own accent, as in ἐγώ εἰμι, “I am”."
+    ],
+    "examples": [
+      "eimi.pres.act.1sg",
+      "eimi.pres.act.3sg",
+      "eimi.pres.act.3pl"
+    ]
+  },
+  {
+    "id": "voice:mp",
+    "type": "voice",
+    "title": "Middle and passive: one set of forms",
+    "explanation": [
+      "Besides the active, Greek has two more voices. In the passive the subject receives the action: “I am being loosed”. In the middle the subject acts with a special involvement in the action, for itself or on itself. English has no single way to say that, and the middle is by no means always reflexive.",
+      "In the present tense the middle and the passive are spelled exactly alike. λύεται can be passive (“it is being loosed”) or middle. The form does not decide; the context does.",
+      "So we label these forms middle/passive and never ask you to choose between the two for a word on its own. In practice glosses we use the passive rendering, which is the more common reading for these verbs.",
+      "Some verbs have only middle/passive forms but an ordinary active meaning, such as ἔρχομαι, “I come”. You will meet them from Section 3 on."
+    ]
+  },
+  {
+    "id": "pat:pres.mp",
+    "type": "pattern",
+    "title": "Present middle/passive endings",
+    "prereqs": [
+      "voice:mp",
+      "pat:pres.act:sg"
+    ],
+    "explanation": [
+      "The middle/passive uses the same present stem and the same connecting vowels (ο before μ and ν, ε elsewhere) but its own personal endings: -μαι, -σαι, -ται.",
+      "λυ- + ο + μαι → λύομαι, “I am being loosed”. λυ- + ε + ται → λύεται, “he, she or it is being loosed”.",
+      "The “you” form hides its ending: in λυ-ε-σαι the σ dropped out between the two vowels and ε + αι contracted, leaving λύῃ. Notice the iota subscript."
+    ],
+    "explanationPl": [
+      "Plural: λυ- + ο + μεθα → λυόμεθα, “we are being loosed”; λυ- + ε + σθε → λύεσθε, “you (all) are being loosed”; λυ- + ο + νται → λύονται, “they are being loosed”.",
+      "A quick test for middle/passive: look for -μαι, -ται, -μεθα, -σθε or -νται at the end of the word."
+    ],
+    "examples": [
+      "lyo.pres.mp.1sg",
+      "pisteuo.pres.mp.3sg",
+      "lyo.pres.mp.1pl",
+      "lyo.pres.mp.3pl"
+    ]
+  },
+  {
+    "id": "tense:impf",
+    "type": "tense",
+    "title": "The imperfect tense",
+    "explanation": [
+      "The imperfect speaks about the past and, like the present, usually views the action as in progress, repeated or attempted: “I was loosing”, “I used to loose”.",
+      "It is built on the same stem as the present. Two things mark it as past: an augment in front of the stem, and a different set of endings called secondary endings.",
+      "English often has to choose between “was doing”, “used to do” and “kept doing”. Greek leaves that to context; our practice gloss is “was …ing”."
+    ]
+  },
+  {
+    "id": "rule:augment-syllabic",
+    "type": "rule",
+    "title": "The augment: ἐ- before a consonant",
+    "prereqs": [
+      "tense:impf"
+    ],
+    "explanation": [
+      "The augment is the sign of past time in the indicative. When the stem begins with a consonant, the augment is simply the syllable ἐ- placed in front: λυ- → ἐ-λυ-.",
+      "ἐ + λυ + ο + ν → ἔλυον, “I was loosing”. Because the word grew a syllable at the front, the accent can move back onto the augment.",
+      "Only past tenses of the indicative carry an augment. If you see ἐ- before a stem you know, think “past”."
+    ],
+    "examples": [
+      "lyo.impf.act.1sg",
+      "pisteuo.impf.act.1pl"
+    ]
+  },
+  {
+    "id": "rule:augment-temporal",
+    "type": "rule",
+    "title": "The augment: lengthening a first vowel",
+    "prereqs": [
+      "rule:augment-syllabic"
+    ],
+    "explanation": [
+      "A stem that begins with a vowel takes no separate ἐ-. Instead the augment lengthens that first vowel: α → η, ε → η, ο → ω. A diphthong lengthens its first part: αι → ῃ, οι → ῳ, ευ → ηυ.",
+      "ἀκου- → ἠκου-: ἤκουον, “I was hearing”. ἀγαπα- → ἠγαπα-: ἠγάπα, “he was loving”.",
+      "When you meet a past form beginning with η or ω, try shortening that vowel to find the dictionary form."
+    ],
+    "examples": [
+      "akouo.impf.act.1sg",
+      "agapao.impf.act.3sg"
+    ]
+  },
+  {
+    "id": "rule:compound-augment",
+    "type": "rule",
+    "title": "The augment in compound verbs",
+    "prereqs": [
+      "rule:augment-syllabic"
+    ],
+    "explanation": [
+      "Many verbs are compounds: a preposition used as a prefix plus a simple verb, such as περι-πατέω, “walk around”, or ἀπο-στέλλω, “send away”.",
+      "The augment belongs to the verb, not to the prefix, so it goes between them: περι-ε-πάτει, “he was walking”.",
+      "A prefix that ends in a vowel usually drops that vowel before the augment: ἀπο + ἐ → ἀπε- (ἀπέστειλα). περί and πρό keep theirs. ἐκ becomes ἐξ before a vowel: ἐξ-ῆλθον."
+    ],
+    "examples": [
+      "peripateo.impf.act.3sg"
+    ]
+  },
+  {
+    "id": "pat:impf.act",
+    "type": "pattern",
+    "title": "Imperfect active endings",
+    "prereqs": [
+      "tense:impf",
+      "rule:augment-syllabic",
+      "pat:pres.act:pl"
+    ],
+    "explanation": [
+      "Imperfect active = augment + present stem + connecting vowel + secondary ending.",
+      "Singular: ἐ-λυ-ο-ν → ἔλυον, “I was loosing”; ἐ-λυ-ε-ς → ἔλυες, “you were loosing”; ἐ-λυ-ε → ἔλυε(ν), “he, she or it was loosing”. The 3rd singular has no ending at all, only the connecting vowel, and may add a movable ν.",
+      "Compare the present: λύω / ἔλυον, λύεις / ἔλυες, λύει / ἔλυε(ν)."
+    ],
+    "explanationPl": [
+      "Plural: ἐ-λυ-ο-μεν → ἐλύομεν, “we were loosing”; ἐ-λυ-ε-τε → ἐλύετε, “you (all) were loosing”; ἐ-λυ-ο-ν → ἔλυον, “they were loosing”.",
+      "ἔλυον is both “I was loosing” and “they were loosing”: the two forms are spelled alike, and only the context tells them apart.",
+      "-μεν and -τε are the same as in the present. The augment alone tells ἐλύομεν from λύομεν."
+    ],
+    "examples": [
+      "lyo.impf.act.1sg",
+      "lyo.impf.act.3sg",
+      "lyo.impf.act.1pl",
+      "lyo.impf.act.3pl"
+    ]
+  },
+  {
+    "id": "pat:impf.mp",
+    "type": "pattern",
+    "title": "Imperfect middle/passive endings",
+    "prereqs": [
+      "pat:impf.act:sg",
+      "pat:pres.mp:sg"
+    ],
+    "explanation": [
+      "Imperfect middle/passive = augment + present stem + connecting vowel + secondary middle/passive ending: -μην, -σο, -το.",
+      "ἐ-λυ-ο-μην → ἐλυόμην, “I was being loosed”; ἐ-λυ-ε-το → ἐλύετο, “he, she or it was being loosed”.",
+      "As in the present, the “you” form lost its σ between vowels: ἐ-λυ-ε-σο → ἐλύου.",
+      "As in the present, the same forms serve for middle and passive."
+    ],
+    "explanationPl": [
+      "Plural: ἐλυόμεθα, “we were being loosed”; ἐλύεσθε, “you (all) were being loosed”; ἐλύοντο, “they were being loosed”.",
+      "-μεθα and -σθε are the same as in the present; -ντο answers to present -νται."
+    ],
+    "examples": [
+      "lyo.impf.mp.1sg",
+      "lyo.impf.mp.3sg",
+      "lyo.impf.mp.3pl"
+    ]
+  },
+  {
+    "id": "irr:eimi.impf",
+    "type": "stem",
+    "title": "εἰμί: “I was”",
+    "prereqs": [
+      "irr:eimi.pres",
+      "tense:impf"
+    ],
+    "explanation": [
+      "The past of εἰμί is again learned whole: ἤμην, ἦς, ἦν, ἦμεν, ἦτε, ἦσαν.",
+      "ἦν, “he, she or it was”, is one of the most common words in the Gospels. Two forms have alternatives you will also meet: ἦσθα beside ἦς, and ἤμεθα beside ἦμεν.",
+      "εἰμί has no aorist. Its imperfect simply states a past state, so do not read “was being” into ἦν."
+    ],
+    "examples": [
+      "eimi.impf.act.3sg",
+      "eimi.impf.act.3pl"
+    ]
+  },
+  {
+    "id": "tense:fut",
+    "type": "tense",
+    "title": "The future tense",
+    "explanation": [
+      "The future indicative speaks about what will happen: “I will loose”. Of all the Greek tenses it is the one that is mostly about time.",
+      "It needs no augment (it is not past) and uses the present endings you already know. What marks it is a tense marker, usually σ, placed between stem and ending.",
+      "Several very common verbs have a future that is middle in form but active in meaning, and a few build their future on a completely different stem. These are flagged on their verb cards."
+    ]
+  },
+  {
+    "id": "pat:fut.act",
+    "type": "pattern",
+    "title": "Future active endings",
+    "prereqs": [
+      "tense:fut",
+      "pat:pres.act:pl"
+    ],
+    "explanation": [
+      "Future active = stem + σ + present active endings: λυ-σ-ω → λύσω, “I will loose”; πιστεύσω, “I will believe”.",
+      "The only difference from the present is the σ: πιστεύω / πιστεύσω, πιστεύεις / πιστεύσεις, πιστεύει / πιστεύσει."
+    ],
+    "explanationPl": [
+      "Plural: πιστεύσομεν, “we will believe”; πιστεύσετε, “you (all) will believe”; πιστεύσουσι(ν), “they will believe”."
+    ],
+    "examples": [
+      "pisteuo.fut.act.1sg",
+      "pisteuo.fut.act.3sg",
+      "pisteuo.fut.act.1pl"
+    ]
+  },
+  {
+    "id": "rule:stop-sigma",
+    "type": "rule",
+    "title": "When σ meets a consonant: ψ, ξ and a vanishing dental",
+    "prereqs": [
+      "pat:fut.act:sg"
+    ],
+    "explanation": [
+      "A stem that ends in a stop consonant reacts with the σ of the tense marker.",
+      "Lips (π, β, φ) + σ → ψ: γραφ-σ-ω → γράψω, “I will write”; πεμπ-σ-ω → πέμψω.",
+      "Throat (κ, γ, χ) + σ → ξ: ἀγ-σ-ω → ἄξω, “I will lead”.",
+      "Teeth (τ, δ, θ, and ζ) simply drop out before σ: δοξαζ-σ-ω → δοξάσω, “I will glorify”.",
+      "So when a form has ψ or ξ just before the ending, undo the fusion in your head: ψ = π/β/φ + σ, ξ = κ/γ/χ + σ."
+    ],
+    "examples": [
+      "grapho.fut.act.1sg",
+      "blepo.fut.act.2pl"
+    ]
+  },
+  {
+    "id": "rule:contract-lengthening",
+    "type": "rule",
+    "title": "Contract verbs outside the present: the vowel lengthens",
+    "prereqs": [
+      "pat:fut.act:sg",
+      "rule:contract-e"
+    ],
+    "explanation": [
+      "Contract verbs contract only where their stem vowel meets a vowel, that is, in the present and imperfect. Before a tense marker that begins with a consonant there is nothing to contract with.",
+      "Instead the stem vowel lengthens: ε → η, α → η, ο → ω. λαλε- → λαλη-: λαλήσω, “I will speak”. ἀγαπα- → ἀγαπη-: ἀγαπήσω. πληρο- → πληρω-: πληρώσω.",
+      "This lengthened stem is used for every tense built with a consonant marker: future, aorist, perfect and the aorist passive.",
+      "A few verbs keep the short vowel, such as καλέω (future καλέσω); their cards say so."
+    ],
+    "examples": [
+      "laleo.fut.act.1sg",
+      "agapao.fut.act.2sg"
+    ]
+  },
+  {
+    "id": "rule:liquid-future",
+    "type": "rule",
+    "title": "Liquid futures: no σ, but a contraction",
+    "prereqs": [
+      "pat:fut.act:pl",
+      "rule:contract-e"
+    ],
+    "explanation": [
+      "Stems ending in λ, μ, ν or ρ (called liquids and nasals) do not like a following σ. Their future marker is εσ, and its σ then drops out between vowels.",
+      "What is left, ε, contracts with the ending exactly as in a verb like λαλέω: μεν-ε-ω → μενῶ, “I will remain”; μενεῖς, μενεῖ, μενοῦμεν, μενεῖτε, μενοῦσι(ν).",
+      "The result can look very like the present. Often only the accent tells them apart: μένει, “he remains”; μενεῖ, “he will remain”. Some liquid verbs also shorten the stem in the future: ἀποστέλλω → ἀποστελῶ."
+    ],
+    "examples": [
+      "meno.fut.act.1sg",
+      "meno.fut.act.3sg"
+    ]
+  },
+  {
+    "id": "pat:fut.liq.act",
+    "type": "pattern",
+    "title": "Liquid future active",
+    "prereqs": [
+      "rule:liquid-future"
+    ],
+    "explanation": [
+      "A liquid future is the stem + εσ + present active endings, after the σ has dropped and ε has contracted: μενῶ, μενεῖς, μενεῖ.",
+      "The endings look exactly like those of an -έω contract verb in the present."
+    ],
+    "explanationPl": [
+      "Plural: μενοῦμεν, μενεῖτε, μενοῦσι(ν)."
+    ],
+    "examples": [
+      "meno.fut.act.1sg",
+      "meno.fut.act.2pl"
+    ]
+  },
+  {
+    "id": "pat:fut.liq.mid",
+    "type": "pattern",
+    "title": "Liquid future middle",
+    "prereqs": [
+      "rule:liquid-future",
+      "pat:fut.mid:sg"
+    ],
+    "explanation": [
+      "The liquid future also has middle forms, used by verbs whose future is middle with active meaning: ἀποθανοῦμαι, “I will die”.",
+      "Stem + εσ + middle endings, contracted: -οῦμαι, -ῇ, -εῖται."
+    ],
+    "explanationPl": [
+      "Plural: -ούμεθα, -εῖσθε, -οῦνται."
+    ]
+  },
+  {
+    "id": "voice:deponent",
+    "type": "voice",
+    "title": "Middle in form, active in meaning",
+    "prereqs": [
+      "voice:mp",
+      "pat:pres.mp:pl"
+    ],
+    "explanation": [
+      "Some very common verbs have no active forms in one or more tenses. They use middle/passive endings, yet their meaning is plainly active: ἔρχομαι, “I come”; γίνομαι, “I become”.",
+      "Their dictionary form shows it: it ends in -ομαι instead of -ω. Grammars often call such verbs deponent.",
+      "You already know every ending they use. Parse ἔρχεται as middle/passive in form, and translate it “he comes”.",
+      "A verb can be like this in only one tense. ἀκούω is active in the present, but one of its futures is the middle ἀκούσομαι, “I will hear”."
+    ],
+    "examples": [
+      "erchomai.pres.mp.1sg",
+      "erchomai.pres.mp.3sg"
+    ]
+  },
+  {
+    "id": "pat:fut.mid",
+    "type": "pattern",
+    "title": "Future middle endings",
+    "prereqs": [
+      "pat:fut.act:sg",
+      "pat:pres.mp:sg"
+    ],
+    "explanation": [
+      "Future middle = stem + σ + the present middle/passive endings: -σομαι, -σῃ, -σεται.",
+      "Unlike the present, the future has separate middle and passive forms, so these are middle only.",
+      "Most future middles you will meet belong to verbs whose future is middle in form but active in meaning: ἀκούσομαι, “I will hear”; λήμψομαι, “I will receive”; γνώσομαι, “I will know”."
+    ],
+    "explanationPl": [
+      "Plural: -σόμεθα, -σεσθε, -σονται."
+    ],
+    "examples": [
+      "akouo.fut.mid.1sg",
+      "akouo.fut.mid.3pl"
+    ]
+  },
+  {
+    "id": "irr:eimi.fut",
+    "type": "stem",
+    "title": "εἰμί: “I will be”",
+    "prereqs": [
+      "irr:eimi.pres",
+      "pat:fut.mid:sg"
+    ],
+    "explanation": [
+      "The future of εἰμί is middle in form and active in meaning: ἔσομαι, ἔσῃ, ἔσται, ἐσόμεθα, ἔσεσθε, ἔσονται.",
+      "It is the stem ἐσ- with the endings you have just learned. One form is shortened: ἔσται, “he, she or it will be”, not ἔσεται."
+    ],
+    "examples": [
+      "eimi.fut.mid.1sg",
+      "eimi.fut.mid.3sg"
+    ]
+  },
+  {
+    "id": "rule:stop-theta",
+    "type": "rule",
+    "title": "When θ meets a consonant",
+    "prereqs": [
+      "rule:stop-sigma"
+    ],
+    "explanation": [
+      "The passive marker θη also reacts with a stop at the end of the stem.",
+      "Lips (π, β) + θ → φθ: πεμπ-θη → ἐπέμφθην, “I was sent”. Throat (κ, γ) + θ → χθ: ἀγ-θη → ἤχθην, “I was led”. Teeth (τ, δ, θ, ζ) + θ → σθ: δοξαζ-θη → ἐδοξάσθην, “I was glorified”.",
+      "The first consonant takes on the breathy quality of θ so that the two can be pronounced together."
+    ],
+    "examples": [
+      "pempo.aor.pas.3sg"
+    ]
+  },
+  {
+    "id": "pat:fut.pas",
+    "type": "pattern",
+    "title": "Future passive endings",
+    "prereqs": [
+      "pat:fut.mid:sg"
+    ],
+    "explanation": [
+      "Future passive = stem + θησ + the middle/passive endings: λυ-θησ-ο-μαι → λυθήσομαι, “I will be loosed”.",
+      "The marker θησ is the passive sign θη plus the future σ. These forms are passive only."
+    ],
+    "explanationPl": [
+      "Plural: λυθησόμεθα, λυθήσεσθε, λυθήσονται."
+    ],
+    "examples": [
+      "lyo.fut.pas.3sg",
+      "lyo.fut.pas.3pl"
+    ]
+  },
+  {
+    "id": "pat:fut2.pas",
+    "type": "pattern",
+    "title": "Second future passive",
+    "prereqs": [
+      "pat:fut.pas:sg"
+    ],
+    "explanation": [
+      "A few verbs build their passive without θ. Their future passive marker is ησ instead of θησ; the endings are the same.",
+      "There is no difference in meaning. Which verbs do this must be learned with the verb."
+    ],
+    "explanationPl": [
+      "Plural: -ησόμεθα, -ήσεσθε, -ήσονται."
+    ]
+  },
+  {
+    "id": "tense:aor",
+    "type": "tense",
+    "title": "The aorist tense",
+    "explanation": [
+      "The aorist is the ordinary past tense of Greek narrative: “I loosed”. It presents the action as a whole, without commenting on how long it took or whether it was repeated.",
+      "That does not make it “instantaneous” or “once for all”. “He reigned forty years” is naturally an aorist in Greek. The aorist simply reports that something happened; the imperfect invites you to watch it happening.",
+      "Compare: ἔγραφον, “I was writing” (imperfect) and ἔγραψα, “I wrote” (aorist). Being past, the aorist indicative has an augment.",
+      "Greek verbs form the aorist in more than one way. The differences are only in the form; all of them mean the same thing."
+    ]
+  },
+  {
+    "id": "pat:aor1.act",
+    "type": "pattern",
+    "title": "First aorist active",
+    "prereqs": [
+      "tense:aor",
+      "rule:augment-syllabic",
+      "pat:fut.act:sg"
+    ],
+    "explanation": [
+      "The first, or sigmatic, aorist = augment + stem + σ + a set of endings built on α: -α, -ας, -ε(ν).",
+      "ἐ-λυ-σ-α → ἔλυσα, “I loosed”; ἔλυσας, “you loosed”; ἔλυσε(ν), “he, she or it loosed”.",
+      "The σ behaves just as in the future: γραφ-σ → γραψ (ἔγραψα), and contract verbs lengthen their vowel (ἐλάλησα)."
+    ],
+    "explanationPl": [
+      "Plural: ἐλύσαμεν, “we loosed”; ἐλύσατε, “you (all) loosed”; ἔλυσαν, “they loosed”.",
+      "Look for σα before the ending. Only the 3rd singular, ἔλυσε(ν), has ε instead of α."
+    ],
+    "examples": [
+      "lyo.aor.act.1sg",
+      "grapho.aor.act.1sg",
+      "pisteuo.aor.act.3pl"
+    ]
+  },
+  {
+    "id": "rule:liquid-aorist",
+    "type": "rule",
+    "title": "Liquid aorists: no σ, a longer stem vowel",
+    "prereqs": [
+      "pat:aor1.act:sg",
+      "rule:liquid-future"
+    ],
+    "explanation": [
+      "Stems in λ, μ, ν, ρ avoid σ in the aorist too. The σ is dropped and, to make up for it, the vowel of the stem lengthens: μεν- → μειν-.",
+      "The α endings stay: ἔμεινα, “I remained”; ἔμεινας; ἔμεινε(ν). You recognise a liquid aorist by α endings without σ after λ, μ, ν or ρ."
+    ],
+    "examples": [
+      "meno.aor.act.1sg",
+      "meno.aor.act.3sg"
+    ]
+  },
+  {
+    "id": "pat:aor.liq.act",
+    "type": "pattern",
+    "title": "Liquid aorist active",
+    "prereqs": [
+      "rule:liquid-aorist"
+    ],
+    "explanation": [
+      "Augment + lengthened liquid stem + the α endings, with no σ: ἔμεινα, ἔμεινας, ἔμεινε(ν)."
+    ],
+    "explanationPl": [
+      "Plural: ἐμείναμεν, ἐμείνατε, ἔμειναν."
+    ],
+    "examples": [
+      "meno.aor.act.1sg",
+      "meno.aor.act.1pl"
+    ]
+  },
+  {
+    "id": "pat:aor.liq.mid",
+    "type": "pattern",
+    "title": "Liquid aorist middle",
+    "prereqs": [
+      "rule:liquid-aorist",
+      "pat:impf.mp:sg"
+    ],
+    "explanation": [
+      "In the aorist, as in the future, the middle and the passive part company: each has its own forms. These are middle only.",
+      "A liquid aorist middle is augment + liquid stem + middle endings built on α, with no σ: -άμην, -ω, -ατο. ἀπ-ε-κριν-άμην → ἀπεκρινάμην, “I answered”; ἀπεκρίνατο, “he answered”.",
+      "The “you” form again hides a lost σ: -α-σο → -ω."
+    ],
+    "explanationPl": [
+      "Plural: -άμεθα, -ασθε, -αντο."
+    ]
+  },
+  {
+    "id": "pat:aor.k.act",
+    "type": "pattern",
+    "title": "Kappa aorists",
+    "prereqs": [
+      "pat:aor1.act:sg"
+    ],
+    "explanation": [
+      "Three very common μι-verbs use κ where other verbs use σ: ἔδωκα, “I gave”; ἔθηκα, “I put”; ἀφῆκα, “I let go, forgave”.",
+      "The endings are the ordinary α endings. Do not mistake these for perfects: a perfect has reduplication (δέδωκα), an aorist has an augment (ἔδωκα)."
+    ],
+    "explanationPl": [
+      "Plural: ἐδώκαμεν, ἐδώκατε, ἔδωκαν."
+    ]
+  },
+  {
+    "id": "pat:aor2.act",
+    "type": "pattern",
+    "title": "Second aorist active",
+    "prereqs": [
+      "tense:aor",
+      "pat:impf.act:sg"
+    ],
+    "explanation": [
+      "Many of the commonest verbs form a second aorist: no σ at all. Instead the aorist has its own stem, different from the present stem, and takes the same endings as the imperfect.",
+      "λαμβάνω, “I take”: present stem λαμβαν-, aorist stem λαβ-. ἔλαβον is aorist, “I took”; ἐλάμβανον is imperfect, “I was taking”. Only the stem tells them apart.",
+      "So a second aorist stem has to be learned with its verb, just as English speakers learn take / took. The verb cards list it.",
+      "In the New Testament second aorists sometimes borrow α endings from the first aorist: εἶπαν beside εἶπον, “they said”. Both are accepted."
+    ],
+    "explanationPl": [
+      "Plural: ἐλάβομεν, “we took”; ἐλάβετε, “you (all) took”; ἔλαβον, “they took”. As in the imperfect, the 1st singular and 3rd plural are spelled alike."
+    ]
+  },
+  {
+    "id": "rule:aor2-alpha",
+    "type": "rule",
+    "title": "Second aorists with α endings",
+    "prereqs": [
+      "pat:aor2.act:sg",
+      "pat:aor1.act:sg"
+    ],
+    "explanation": [
+      "In the Greek of the New Testament the two kinds of aorist were growing together. A second-aorist stem is often given the α endings of the first aorist.",
+      "So beside εἶπον you will read εἶπα, “I said”; εἶπας, “you said”; εἶπαν, “they said”. Beside ἦλθον, “they came”, you will read ἦλθαν.",
+      "Nothing changes in the meaning. Recognise the stem (εἰπ-, ἐλθ-, ἰδ-) and either set of endings will make sense."
+    ],
+    "examples": [
+      "lego.aor.act.3pl",
+      "lego.aor.act.2sg"
+    ]
+  },
+  {
+    "id": "pat:aor.root.act",
+    "type": "pattern",
+    "title": "Root aorists",
+    "prereqs": [
+      "pat:aor2.act:sg"
+    ],
+    "explanation": [
+      "A few verbs add the endings straight onto a long-vowel aorist stem, with no connecting vowel: ἔβην, “I went”; ἔγνων, “I came to know”; ἔστην, “I stood”.",
+      "The endings are -ν, -ς, none: ἔγνων, ἔγνως, ἔγνω."
+    ],
+    "explanationPl": [
+      "Plural: -μεν, -τε, -σαν: ἔγνωμεν, ἔγνωτε, ἔγνωσαν."
+    ]
+  },
+  {
+    "id": "pat:aor1.mid",
+    "type": "pattern",
+    "title": "First aorist middle",
+    "prereqs": [
+      "pat:aor1.act:sg",
+      "pat:impf.mp:sg"
+    ],
+    "explanation": [
+      "In the aorist, as in the future, the middle and the passive part company: each has its own forms. These are middle only.",
+      "First aorist middle = augment + stem + σ + α middle endings: -σάμην, -σω, -σατο. The “you” form again hides a lost σ: -σα-σο → -σω.",
+      "Most aorist middles in this course belong to verbs that are middle in form but active in meaning: ἐδεξάμην, “I received”; ἠρξάμην, “I began”."
+    ],
+    "explanationPl": [
+      "Plural: -σάμεθα, -σασθε, -σαντο."
+    ]
+  },
+  {
+    "id": "pat:aor2.mid",
+    "type": "pattern",
+    "title": "Second aorist middle",
+    "prereqs": [
+      "pat:aor2.act:sg",
+      "pat:impf.mp:sg"
+    ],
+    "explanation": [
+      "In the aorist, as in the future, the middle and the passive part company: each has its own forms. These are middle only.",
+      "Second aorist middle = augment + second aorist stem + the imperfect middle/passive endings: ἐγενόμην, “I became”; ἐγένου; ἐγένετο.",
+      "ἐγένετο, “it happened, it came to be”, is one of the most frequent verb forms in the New Testament."
+    ],
+    "explanationPl": [
+      "Plural: ἐγενόμεθα, ἐγένεσθε, ἐγένοντο."
+    ]
+  },
+  {
+    "id": "pat:aor.pas",
+    "type": "pattern",
+    "title": "Aorist passive",
+    "prereqs": [
+      "tense:aor",
+      "voice:mp"
+    ],
+    "explanation": [
+      "Aorist passive = augment + stem + θη + endings: ἐ-λυ-θη-ν → ἐλύθην, “I was loosed”; ἐλύθης; ἐλύθη.",
+      "Surprisingly, the endings are active-looking: -ν, -ς, none. It is the marker θη that says “passive”.",
+      "Some verbs use these passive forms with an active meaning: ἀπεκρίθη, “he answered”; ἐπορεύθη, “he went”."
+    ],
+    "explanationPl": [
+      "Plural: ἐλύθημεν, ἐλύθητε, ἐλύθησαν."
+    ],
+    "examples": [
+      "lyo.aor.pas.3sg",
+      "lyo.aor.pas.3pl"
+    ]
+  },
+  {
+    "id": "pat:aor2.pas",
+    "type": "pattern",
+    "title": "Second aorist passive",
+    "prereqs": [
+      "pat:aor.pas:sg"
+    ],
+    "explanation": [
+      "Some verbs form the aorist passive with η alone, without θ: ἐγράφην, “I was written”; ἐγράφη, “it was written”.",
+      "The endings and the meaning are exactly those of the ordinary aorist passive."
+    ],
+    "explanationPl": [
+      "Plural: -ημεν, -ητε, -ησαν."
+    ],
+    "examples": [
+      "grapho.aor.pas.3sg"
+    ]
+  },
+  {
+    "id": "tense:perf",
+    "type": "tense",
+    "title": "The perfect tense",
+    "explanation": [
+      "The perfect describes a present state that results from a completed action: γέγραπται, “it has been written” and therefore stands written.",
+      "English “I have loosed” is the usual gloss, but the Greek perfect leans more on the lasting result than the English one does. How much weight to give the past action and how much the present state is decided by the verb and the context.",
+      "Its sign is reduplication: the first consonant of the stem is repeated with ε in front of the stem, λυ- → λε-λυ-. The perfect is not a past tense in form, so it has no augment."
+    ]
+  },
+  {
+    "id": "rule:reduplication",
+    "type": "rule",
+    "title": "Reduplication",
+    "prereqs": [
+      "tense:perf"
+    ],
+    "explanation": [
+      "To reduplicate, repeat the first consonant of the stem and add ε: λυ- → λελυ-, πιστευ- → πεπιστευ-, γραφ- → γεγραφ-.",
+      "A breathy consonant is repeated as its plain partner: φ → πε-φ…, θ → τε-θ…, χ → κε-χ…",
+      "Reduplication stays in every form of the perfect and pluperfect. It is the quickest way to spot them."
+    ],
+    "examples": [
+      "pisteuo.perf.act.1sg",
+      "lyo.perf.mp.3sg"
+    ]
+  },
+  {
+    "id": "rule:reduplication-vocalic",
+    "type": "rule",
+    "title": "Reduplication of a stem that begins with a vowel",
+    "prereqs": [
+      "rule:reduplication",
+      "rule:augment-temporal"
+    ],
+    "explanation": [
+      "A stem that begins with a vowel has no consonant to repeat. Its first vowel lengthens instead, exactly as for the augment: ἀγαπα- → ἠγαπη-: ἠγάπηκα, “I have loved”.",
+      "So a perfect of such a verb can look like an aorist at the front. Look at the other end of the word: κα marks a perfect, σα an aorist (ἠγάπηκα / ἠγάπησα)."
+    ],
+    "examples": [
+      "agapao.perf.act.1pl"
+    ]
+  },
+  {
+    "id": "pat:perf.act",
+    "type": "pattern",
+    "title": "Perfect active",
+    "prereqs": [
+      "tense:perf",
+      "rule:reduplication",
+      "pat:aor1.act:sg"
+    ],
+    "explanation": [
+      "Perfect active = reduplication + stem + κ + α endings: πε-πιστευ-κ-α → πεπίστευκα, “I have believed”; πεπίστευκας; πεπίστευκε(ν).",
+      "The endings are those of the first aorist, with κ in place of σ."
+    ],
+    "explanationPl": [
+      "Plural: πεπιστεύκαμεν, πεπιστεύκατε, πεπιστεύκασι(ν). Only the “they” form differs from the aorist: -κασι(ν), not -σαν."
+    ],
+    "examples": [
+      "pisteuo.perf.act.1sg",
+      "pisteuo.perf.act.1pl"
+    ]
+  },
+  {
+    "id": "pat:perf2.act",
+    "type": "pattern",
+    "title": "Second perfect active",
+    "prereqs": [
+      "pat:perf.act:sg"
+    ],
+    "explanation": [
+      "Some verbs form the perfect active without κ: γέγραφα, “I have written”; γέγονα, “I have become”; ἐλήλυθα, “I have come”.",
+      "The endings are the same α endings. Second perfects often change the vowel of the stem, so they are listed on the verb cards."
+    ],
+    "explanationPl": [
+      "Plural: -αμεν, -ατε, -ασι(ν)."
+    ],
+    "examples": [
+      "grapho.perf.act.1sg"
+    ]
+  },
+  {
+    "id": "pat:perf.mp",
+    "type": "pattern",
+    "title": "Perfect middle/passive",
+    "prereqs": [
+      "tense:perf",
+      "rule:reduplication",
+      "pat:pres.mp:sg"
+    ],
+    "explanation": [
+      "Perfect middle/passive = reduplication + stem + the endings -μαι, -σαι, -ται, attached directly. There is no tense marker and no connecting vowel.",
+      "λέ-λυ-μαι → λέλυμαι, “I have been loosed”; λέλυσαι; λέλυται.",
+      "Because there is no connecting vowel, the “you” form keeps its σ here: λέλυσαι. As in the present, middle and passive share these forms."
+    ],
+    "explanationPl": [
+      "Plural: λελύμεθα, λέλυσθε, λέλυνται."
+    ],
+    "examples": [
+      "lyo.perf.mp.1sg",
+      "lyo.perf.mp.3sg",
+      "lyo.perf.mp.3pl"
+    ]
+  },
+  {
+    "id": "rule:stop-assimilation",
+    "type": "rule",
+    "title": "Perfect middle/passive of consonant stems",
+    "prereqs": [
+      "pat:perf.mp:sg",
+      "rule:stop-sigma"
+    ],
+    "explanation": [
+      "With no vowel between stem and ending, a stem-final consonant runs straight into μ, σ, τ or σθ and adapts to it.",
+      "For a lip consonant (π, β, φ): before μ → μμ (γέγραμμαι), before σ → ψ (γέγραψαι), before τ → πτ (γέγραπται), before σθ → φθ (γέγραφθε).",
+      "Throat consonants give γμ, ξ, κτ, χθ; teeth give σμ, σ, στ, σθ.",
+      "The 3rd plural -νται cannot follow a consonant. Greek uses a two-word expression instead, which this course does not drill.",
+      "γέγραπται, “it is written”, introduces Scripture quotations throughout the New Testament."
+    ],
+    "examples": [
+      "grapho.perf.mp.3sg"
+    ]
+  },
+  {
+    "id": "tense:plup",
+    "type": "tense",
+    "title": "The pluperfect tense",
+    "explanation": [
+      "The pluperfect is the perfect moved back into the past: a state that existed at a past moment because of something done before it. “I had loosed.”",
+      "It is rare: fewer than a hundred forms in the whole New Testament, most of them from a handful of verbs. You need to recognise it more than produce it.",
+      "It is built on the perfect stem, keeps the reduplication, and may add an augment in front. In the New Testament the augment is often left off."
+    ]
+  },
+  {
+    "id": "pat:plup.act",
+    "type": "pattern",
+    "title": "Pluperfect active",
+    "prereqs": [
+      "tense:plup",
+      "pat:perf.act:sg"
+    ],
+    "explanation": [
+      "Pluperfect active = (augment) + reduplication + stem + κ + the endings -ειν, -εις, -ει.",
+      "πε-πιστευ-κ-ειν → πεπιστεύκειν, “I had believed”. The tell-tale sign is ει after the κ."
+    ],
+    "explanationPl": [
+      "Plural: -ειμεν, -ειτε, -εισαν: πεπιστεύκεισαν, “they had believed” (Acts 14:23)."
+    ],
+    "examples": [
+      "pisteuo.plup.act.3pl"
+    ]
+  },
+  {
+    "id": "pat:plup2.act",
+    "type": "pattern",
+    "title": "Second pluperfect active",
+    "prereqs": [
+      "pat:plup.act:sg",
+      "pat:perf2.act:sg"
+    ],
+    "explanation": [
+      "Verbs with a second perfect (no κ) have a pluperfect without κ too: ἐληλύθει, “he had come”.",
+      "The endings are the same: -ειν, -εις, -ει."
+    ],
+    "explanationPl": [
+      "Plural: -ειμεν, -ειτε, -εισαν."
+    ]
+  },
+  {
+    "id": "pat:plup.mp",
+    "type": "pattern",
+    "title": "Pluperfect middle/passive",
+    "prereqs": [
+      "tense:plup",
+      "pat:perf.mp:sg",
+      "pat:impf.mp:sg"
+    ],
+    "explanation": [
+      "Pluperfect middle/passive = (augment) + reduplication + stem + the secondary endings -μην, -σο, -το, attached directly.",
+      "ἐβέβλητο, “he had been laid” (Luke 16:20). Middle and passive share these forms."
+    ],
+    "explanationPl": [
+      "Plural: -μεθα, -σθε, -ντο."
+    ]
+  },
+  {
+    "id": "pat:pres.mi.act",
+    "type": "pattern",
+    "title": "μι-verbs: present active",
+    "prereqs": [
+      "pat:pres.act:pl"
+    ],
+    "explanation": [
+      "A small group of very common verbs has a dictionary form in -μι instead of -ω: δίδωμι, “I give”; τίθημι, “I put”; ἵστημι, “I set, stand”.",
+      "In the present they add their endings directly to the stem, with no connecting vowel: -μι, -ς, -σι(ν). The stem vowel is long in the singular: δίδω-μι, δίδω-ς, δίδω-σι(ν).",
+      "Their present stem also begins with a kind of reduplication using ι (δι-δω-), which the other tenses do not have."
+    ],
+    "explanationPl": [
+      "Plural: the stem vowel is short and the endings are -μεν, -τε, -ασι(ν): δίδομεν, δίδοτε, διδόασι(ν)."
+    ]
+  },
+  {
+    "id": "pat:pres.mi.mp",
+    "type": "pattern",
+    "title": "Present middle/passive without a connecting vowel",
+    "prereqs": [
+      "pat:pres.mp:sg"
+    ],
+    "explanation": [
+      "A few verbs add the middle/passive endings directly to the stem, with no connecting vowel: δύνα-μαι, “I am able”; δύνα-σαι; δύνα-ται.",
+      "Because there is no connecting vowel, the “you” form keeps its σ: δύνασαι."
+    ],
+    "explanationPl": [
+      "Plural: δυνάμεθα, δύνασθε, δύνανται."
+    ]
+  },
+  {
+    "id": "pat:impf.mi.mp",
+    "type": "pattern",
+    "title": "Imperfect middle/passive without a connecting vowel",
+    "prereqs": [
+      "pat:impf.mp:sg",
+      "pat:pres.mi.mp:sg"
+    ],
+    "explanation": [
+      "The same verbs form their imperfect with the secondary endings attached directly: -μην, -σο, -το."
+    ],
+    "explanationPl": [
+      "Plural: -μεθα, -σθε, -ντο."
+    ]
+  }
+]

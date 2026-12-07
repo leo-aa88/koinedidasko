@@ -1,0 +1,1902 @@
+{
+  "id": "s4",
+  "order": 4,
+  "tense": "aor",
+  "title": "Aorist indicative",
+  "summary": "Ten more verbs and the everyday past tense of Greek narrative: first, liquid, kappa, second and root aorists, the aorist middle, and the passive θη.",
+  "introLexemeIds": [
+    "ginosko",
+    "heurisko",
+    "ballo",
+    "esthio",
+    "pino",
+    "apothnesko",
+    "phero",
+    "ago",
+    "apokrinomai",
+    "aphiemi"
+  ],
+  "subsections": [
+    {
+      "id": "s4-act",
+      "title": "Aorist active",
+      "voice": "act",
+      "lessons": [
+        {
+          "id": "s4-act-1",
+          "position": 1,
+          "kind": "lesson",
+          "title": "The simple past: σ and α",
+          "summary": "The first aorist: augment + stem + σ + α endings. ἔλυσα, “I loosed”.",
+          "teachesConceptIds": [
+            "tense:aor",
+            "pat:aor1.act:sg"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-1:concept:tense:aor",
+              "kind": "explain",
+              "title": "The aorist tense",
+              "body": [
+                "The aorist is the ordinary past tense of Greek narrative: “I loosed”. It presents the action as a whole, without commenting on how long it took or whether it was repeated.",
+                "That does not make it “instantaneous” or “once for all”. “He reigned forty years” is naturally an aorist in Greek. The aorist simply reports that something happened; the imperfect invites you to watch it happening.",
+                "Compare: ἔγραφον, “I was writing” (imperfect) and ἔγραψα, “I wrote” (aorist). Being past, the aorist indicative has an augment.",
+                "Greek verbs form the aorist in more than one way. The differences are only in the form; all of them mean the same thing."
+              ],
+              "conceptId": "tense:aor"
+            },
+            {
+              "id": "s4-act-1:concept:pat:aor1.act:sg",
+              "kind": "explain",
+              "title": "First aorist active — singular",
+              "body": [
+                "The first, or sigmatic, aorist = augment + stem + σ + a set of endings built on α: -α, -ας, -ε(ν).",
+                "ἐ-λυ-σ-α → ἔλυσα, “I loosed”; ἔλυσας, “you loosed”; ἔλυσε(ν), “he, she or it loosed”.",
+                "The σ behaves just as in the future: γραφ-σ → γραψ (ἔγραψα), and contract verbs lengthen their vowel (ἐλάλησα).",
+                "Singular endings: -σα (I), -σας (you (sg.)), -σε(ν) (he/she/it)."
+              ],
+              "conceptId": "pat:aor1.act:sg"
+            },
+            {
+              "id": "s4-act-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔλυσα",
+              "body": [
+                "ἔλυσα — “I loosed”"
+              ],
+              "formId": "lyo.aor.act.1sg"
+            },
+            {
+              "id": "s4-act-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.aor.act.1sg",
+              "guided": {
+                "prompt": "In ἔλυσα, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "λυ",
+                  "σ",
+                  "α"
+                ],
+                "answer": 3,
+                "why": "α is the personal ending; with it the form means “I loosed”."
+              }
+            },
+            {
+              "id": "s4-act-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐπίστευσεν",
+              "body": [
+                "ἐπίστευσεν — “he/she/it believed”"
+              ],
+              "formId": "pisteuo.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἐπίστευσεν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "πιστευ",
+                  "σ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it believed”."
+              }
+            },
+            {
+              "id": "s4-act-1:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἔγραψα",
+              "body": [
+                "ἔγραψα — “I wrote”"
+              ],
+              "formId": "grapho.aor.act.1sg"
+            },
+            {
+              "id": "s4-act-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "ἔγραφον / ἔγραψα. Which simply reports “I wrote”?",
+                "options": [
+                  "ἔγραφον",
+                  "ἔγραψα"
+                ],
+                "answer": 1,
+                "why": "ἔγραψα is aorist: it states the act as a whole. ἔγραφον is imperfect, “I was writing”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "pat:aor1.act:sg"
+            ],
+            "focusParadigms": [
+              "aor.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-2",
+          "position": 2,
+          "kind": "lesson",
+          "title": "We, you, they: aorist against imperfect",
+          "summary": "The plural of the first aorist, and choosing between the two past tenses.",
+          "teachesConceptIds": [
+            "pat:aor1.act:pl"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-2:concept:pat:aor1.act:pl",
+              "kind": "explain",
+              "title": "First aorist active — plural",
+              "body": [
+                "Plural: ἐλύσαμεν, “we loosed”; ἐλύσατε, “you (all) loosed”; ἔλυσαν, “they loosed”.",
+                "Look for σα before the ending. Only the 3rd singular, ἔλυσε(ν), has ε instead of α.",
+                "Plural endings: -σαμεν (we), -σατε (you (pl.)), -σαν (they)."
+              ],
+              "conceptId": "pat:aor1.act:pl"
+            },
+            {
+              "id": "s4-act-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἠκούσαμεν",
+              "body": [
+                "ἠκούσαμεν — “we heard”"
+              ],
+              "formId": "akouo.aor.act.1pl"
+            },
+            {
+              "id": "s4-act-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "akouo.aor.act.1pl",
+              "guided": {
+                "prompt": "In ἠκούσαμεν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "ἀκου",
+                  "σ",
+                  "αμεν"
+                ],
+                "answer": 3,
+                "why": "αμεν is the personal ending; with it the form means “we heard”."
+              }
+            },
+            {
+              "id": "s4-act-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐλάλησαν",
+              "body": [
+                "ἐλάλησαν — “they spoke”"
+              ],
+              "formId": "laleo.aor.act.3pl"
+            },
+            {
+              "id": "s4-act-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "laleo.aor.act.3pl",
+              "guided": {
+                "prompt": "In ἐλάλησαν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "λαλη",
+                  "σ",
+                  "αν"
+                ],
+                "answer": 3,
+                "why": "αν is the personal ending; with it the form means “they spoke”."
+              }
+            },
+            {
+              "id": "s4-act-2:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "Does an aorist tell you the action was instantaneous?",
+                "options": [
+                  "Yes, always",
+                  "No: it only presents the action as a whole"
+                ],
+                "answer": 1,
+                "why": "The aorist leaves duration unstated. A reign of forty years can be told with an aorist."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "pat:aor1.act:pl"
+            ],
+            "focusParadigms": [
+              "aor.act",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-3",
+          "position": 3,
+          "kind": "lesson",
+          "title": "Aorists without σ: liquid stems",
+          "summary": "After λ, μ, ν, ρ the σ is dropped and the stem vowel lengthens: ἔμεινα, ἔκρινα, ἤγειρα, ἀπέστειλα.",
+          "teachesConceptIds": [
+            "rule:liquid-aorist",
+            "pat:aor.liq.act:sg",
+            "pat:aor.liq.act:pl"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-3:concept:rule:liquid-aorist",
+              "kind": "explain",
+              "title": "Liquid aorists: no σ, a longer stem vowel",
+              "body": [
+                "Stems in λ, μ, ν, ρ avoid σ in the aorist too. The σ is dropped and, to make up for it, the vowel of the stem lengthens: μεν- → μειν-.",
+                "The α endings stay: ἔμεινα, “I remained”; ἔμεινας; ἔμεινε(ν). You recognise a liquid aorist by α endings without σ after λ, μ, ν or ρ."
+              ],
+              "conceptId": "rule:liquid-aorist"
+            },
+            {
+              "id": "s4-act-3:concept:pat:aor.liq.act:sg",
+              "kind": "explain",
+              "title": "Liquid aorist active — singular",
+              "body": [
+                "Augment + lengthened liquid stem + the α endings, with no σ: ἔμεινα, ἔμεινας, ἔμεινε(ν).",
+                "Singular endings: -α (I), -ας (you (sg.)), -ε(ν) (he/she/it)."
+              ],
+              "conceptId": "pat:aor.liq.act:sg"
+            },
+            {
+              "id": "s4-act-3:concept:pat:aor.liq.act:pl",
+              "kind": "explain",
+              "title": "Liquid aorist active — plural",
+              "body": [
+                "Plural: ἐμείναμεν, ἐμείνατε, ἔμειναν.",
+                "Plural endings: -αμεν (we), -ατε (you (pl.)), -αν (they)."
+              ],
+              "conceptId": "pat:aor.liq.act:pl"
+            },
+            {
+              "id": "s4-act-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔμεινεν",
+              "body": [
+                "ἔμεινεν — “he/she/it remained”"
+              ],
+              "formId": "meno.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-3:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "meno.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἔμεινεν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "μειν",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it remained”."
+              }
+            },
+            {
+              "id": "s4-act-3:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀπέστειλεν",
+              "body": [
+                "ἀπέστειλεν — “he/she/it sent out”"
+              ],
+              "formId": "apostello.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-3:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "apostello.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἀπέστειλεν, which piece is the personal ending?",
+                "options": [
+                  "ἀπο",
+                  "ἐ",
+                  "στειλ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it sent out”."
+              }
+            },
+            {
+              "id": "s4-act-3:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἤγειρεν",
+              "body": [
+                "ἤγειρεν — “he/she/it raised”"
+              ],
+              "formId": "egeiro.aor.act.3sg"
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "rule:liquid-aorist",
+              "pat:aor.liq.act:sg",
+              "pat:aor.liq.act:pl"
+            ],
+            "focusParadigms": [
+              "aor.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-4",
+          "position": 4,
+          "kind": "lesson",
+          "title": "ἔδωκα: an aorist with κ",
+          "summary": "δίδωμι uses κ where other verbs use σ. Do not mistake it for a perfect.",
+          "teachesConceptIds": [
+            "pat:aor.k.act:sg",
+            "pat:aor.k.act:pl"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-4:concept:pat:aor.k.act:sg",
+              "kind": "explain",
+              "title": "Kappa aorists — singular",
+              "body": [
+                "Three very common μι-verbs use κ where other verbs use σ: ἔδωκα, “I gave”; ἔθηκα, “I put”; ἀφῆκα, “I let go, forgave”.",
+                "The endings are the ordinary α endings. Do not mistake these for perfects: a perfect has reduplication (δέδωκα), an aorist has an augment (ἔδωκα).",
+                "Singular endings: -κα (I), -κας (you (sg.)), -κε(ν) (he/she/it)."
+              ],
+              "conceptId": "pat:aor.k.act:sg"
+            },
+            {
+              "id": "s4-act-4:concept:pat:aor.k.act:pl",
+              "kind": "explain",
+              "title": "Kappa aorists — plural",
+              "body": [
+                "Plural: ἐδώκαμεν, ἐδώκατε, ἔδωκαν.",
+                "Plural endings: -καμεν (we), -κατε (you (pl.)), -καν (they)."
+              ],
+              "conceptId": "pat:aor.k.act:pl"
+            },
+            {
+              "id": "s4-act-4:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔδωκα",
+              "body": [
+                "ἔδωκα — “I gave”"
+              ],
+              "formId": "didomi.aor.act.1sg"
+            },
+            {
+              "id": "s4-act-4:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "didomi.aor.act.1sg",
+              "guided": {
+                "prompt": "In ἔδωκα, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "δω",
+                  "κ",
+                  "α"
+                ],
+                "answer": 3,
+                "why": "α is the personal ending; with it the form means “I gave”."
+              }
+            },
+            {
+              "id": "s4-act-4:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἔδωκαν",
+              "body": [
+                "ἔδωκαν — “they gave”"
+              ],
+              "formId": "didomi.aor.act.3pl"
+            },
+            {
+              "id": "s4-act-4:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "didomi.aor.act.3pl",
+              "guided": {
+                "prompt": "In ἔδωκαν, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "δω",
+                  "κ",
+                  "αν"
+                ],
+                "answer": 3,
+                "why": "αν is the personal ending; with it the form means “they gave”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "requiredConceptIds": [
+              "pat:aor.k.act:sg",
+              "pat:aor.k.act:pl"
+            ],
+            "focusParadigms": [
+              "aor.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-5",
+          "position": 5,
+          "kind": "lesson",
+          "title": "Second aorists: a new stem, familiar endings",
+          "summary": "ἔλαβον, ἦλθον, ἔσχον: no σ at all. The stem changes and the endings are those of the imperfect.",
+          "teachesConceptIds": [
+            "pat:aor2.act:sg",
+            "pat:aor2.act:pl",
+            "stem:lambano.aor",
+            "stem:erchomai.aor",
+            "stem:echo.aor"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-5:concept:pat:aor2.act:sg",
+              "kind": "explain",
+              "title": "Second aorist active — singular",
+              "body": [
+                "Many of the commonest verbs form a second aorist: no σ at all. Instead the aorist has its own stem, different from the present stem, and takes the same endings as the imperfect.",
+                "λαμβάνω, “I take”: present stem λαμβαν-, aorist stem λαβ-. ἔλαβον is aorist, “I took”; ἐλάμβανον is imperfect, “I was taking”. Only the stem tells them apart.",
+                "So a second aorist stem has to be learned with its verb, just as English speakers learn take / took. The verb cards list it.",
+                "In the New Testament second aorists sometimes borrow α endings from the first aorist: εἶπαν beside εἶπον, “they said”. Both are accepted.",
+                "Singular endings: -ον (I), -ες (you (sg.)), -ε(ν) (he/she/it)."
+              ],
+              "conceptId": "pat:aor2.act:sg"
+            },
+            {
+              "id": "s4-act-5:concept:pat:aor2.act:pl",
+              "kind": "explain",
+              "title": "Second aorist active — plural",
+              "body": [
+                "Plural: ἐλάβομεν, “we took”; ἐλάβετε, “you (all) took”; ἔλαβον, “they took”. As in the imperfect, the 1st singular and 3rd plural are spelled alike.",
+                "Plural endings: -ομεν (we), -ετε (you (pl.)), -ον (they)."
+              ],
+              "conceptId": "pat:aor2.act:pl"
+            },
+            {
+              "id": "s4-act-5:concept:stem:lambano.aor",
+              "kind": "explain",
+              "title": "λαμβάνω: aorist ἔλαβον",
+              "body": [
+                "The aorist of λαμβάνω is a second aorist on the short stem λαβ-: ἔλαβον, “I took”. Compare the imperfect ἐλάμβανον, “I was taking”."
+              ],
+              "conceptId": "stem:lambano.aor"
+            },
+            {
+              "id": "s4-act-5:concept:stem:erchomai.aor",
+              "kind": "explain",
+              "title": "ἔρχομαι: aorist ἦλθον",
+              "body": [
+                "The aorist of ἔρχομαι is active in form and uses the root ἐλθ-: ἦλθον, “I came”. α endings also occur (ἤλθαμεν, ἦλθαν)."
+              ],
+              "conceptId": "stem:erchomai.aor"
+            },
+            {
+              "id": "s4-act-5:concept:stem:echo.aor",
+              "kind": "explain",
+              "title": "ἔχω: aorist ἔσχον",
+              "body": [
+                "The aorist of ἔχω is a second aorist on the short stem σχ-: ἔσχον, “I had, I got”."
+              ],
+              "conceptId": "stem:echo.aor"
+            },
+            {
+              "id": "s4-act-5:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔλαβον",
+              "body": [
+                "ἔλαβον — “I took”"
+              ],
+              "formId": "lambano.aor.act.1sg"
+            },
+            {
+              "id": "s4-act-5:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lambano.aor.act.1sg",
+              "guided": {
+                "prompt": "In ἔλαβον, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "λαβ",
+                  "ο",
+                  "ν"
+                ],
+                "answer": 3,
+                "why": "ν is the personal ending; with it the form means “I took”."
+              }
+            },
+            {
+              "id": "s4-act-5:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἦλθεν",
+              "body": [
+                "ἦλθεν — “he/she/it came”"
+              ],
+              "formId": "erchomai.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-5:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "erchomai.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἦλθεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "ἐλθ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it came”."
+              }
+            },
+            {
+              "id": "s4-act-5:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἔσχεν",
+              "body": [
+                "ἔσχεν — “he/she/it had”"
+              ],
+              "formId": "echo.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-5:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "ἐλάμβανον / ἔλαβον. What tells them apart?",
+                "options": [
+                  "The endings",
+                  "The stem: λαμβαν- is present, λαβ- is aorist",
+                  "The augment"
+                ],
+                "answer": 1,
+                "why": "Both have the augment and the same endings. Only the stem shows which is imperfect and which is aorist."
+              }
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:aor2.act:sg",
+              "pat:aor2.act:pl"
+            ],
+            "focusParadigms": [
+              "aor.act",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-6",
+          "position": 6,
+          "kind": "lesson",
+          "title": "εἶπον and εἶδον, and the spreading α",
+          "summary": "The aorists of λέγω and ὁράω, and why you will read εἶπαν as often as εἶπον.",
+          "teachesConceptIds": [
+            "rule:aor2-alpha",
+            "stem:lego.aor",
+            "stem:horao.aor"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-6:concept:rule:aor2-alpha",
+              "kind": "explain",
+              "title": "Second aorists with α endings",
+              "body": [
+                "In the Greek of the New Testament the two kinds of aorist were growing together. A second-aorist stem is often given the α endings of the first aorist.",
+                "So beside εἶπον you will read εἶπα, “I said”; εἶπας, “you said”; εἶπαν, “they said”. Beside ἦλθον, “they came”, you will read ἦλθαν.",
+                "Nothing changes in the meaning. Recognise the stem (εἰπ-, ἐλθ-, ἰδ-) and either set of endings will make sense."
+              ],
+              "conceptId": "rule:aor2-alpha"
+            },
+            {
+              "id": "s4-act-6:concept:stem:lego.aor",
+              "kind": "explain",
+              "title": "λέγω: aorist εἶπον",
+              "body": [
+                "The aorist of λέγω comes from the root εἰπ-: εἶπον, “I said”. It shows no separate augment, and in the New Testament it very often takes α endings (εἶπα, εἶπας, εἶπαν)."
+              ],
+              "conceptId": "stem:lego.aor"
+            },
+            {
+              "id": "s4-act-6:concept:stem:horao.aor",
+              "kind": "explain",
+              "title": "ὁράω: aorist εἶδον",
+              "body": [
+                "The aorist of ὁράω comes from the root ἰδ-: εἶδον, “I saw”. α endings also occur (εἴδαμεν, εἶδαν)."
+              ],
+              "conceptId": "stem:horao.aor"
+            },
+            {
+              "id": "s4-act-6:worked:0",
+              "kind": "worked",
+              "title": "Worked example: εἶπεν",
+              "body": [
+                "εἶπεν — “he/she/it said”"
+              ],
+              "formId": "lego.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-6:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lego.aor.act.3sg",
+              "guided": {
+                "prompt": "In εἶπεν, which piece is the ending?",
+                "options": [
+                  "εἰπ",
+                  "ε(ν)"
+                ],
+                "answer": 1,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it said”."
+              }
+            },
+            {
+              "id": "s4-act-6:worked:1",
+              "kind": "worked",
+              "title": "Worked example: εἶπαν",
+              "body": [
+                "εἶπαν — “they said”"
+              ],
+              "formId": "lego.aor.act.3pl"
+            },
+            {
+              "id": "s4-act-6:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lego.aor.act.3pl",
+              "guided": {
+                "prompt": "In εἶπαν, which piece is the personal ending?",
+                "options": [
+                  "εἰπ",
+                  "αν"
+                ],
+                "answer": 1,
+                "why": "αν is the personal ending; with it the form means “they said”."
+              }
+            },
+            {
+              "id": "s4-act-6:worked:2",
+              "kind": "worked",
+              "title": "Worked example: εἶδον",
+              "body": [
+                "εἶδον — “I saw”"
+              ],
+              "formId": "horao.aor.act.1sg"
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "rule:aor2-alpha"
+            ],
+            "focusParadigms": [
+              "aor.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-7",
+          "position": 7,
+          "kind": "lesson",
+          "title": "Knowing and finding",
+          "summary": "γινώσκω and εὑρίσκω, with the root aorist ἔγνων and the second aorist εὗρον.",
+          "introLexemeIds": [
+            "ginosko",
+            "heurisko"
+          ],
+          "teachesConceptIds": [
+            "pat:aor.root.act:sg",
+            "pat:aor.root.act:pl",
+            "stem:ginosko.gno",
+            "stem:heurisko.heur"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-7:lex:ginosko",
+              "kind": "lexeme",
+              "title": "New verb: γινώσκω",
+              "lexemeId": "ginosko"
+            },
+            {
+              "id": "s4-act-7:lex:heurisko",
+              "kind": "lexeme",
+              "title": "New verb: εὑρίσκω",
+              "lexemeId": "heurisko"
+            },
+            {
+              "id": "s4-act-7:concept:pat:aor.root.act:sg",
+              "kind": "explain",
+              "title": "Root aorists — singular",
+              "body": [
+                "A few verbs add the endings straight onto a long-vowel aorist stem, with no connecting vowel: ἔβην, “I went”; ἔγνων, “I came to know”; ἔστην, “I stood”.",
+                "The endings are -ν, -ς, none: ἔγνων, ἔγνως, ἔγνω.",
+                "Singular endings: -ν (I), -ς (you (sg.)), - (he/she/it)."
+              ],
+              "conceptId": "pat:aor.root.act:sg"
+            },
+            {
+              "id": "s4-act-7:concept:pat:aor.root.act:pl",
+              "kind": "explain",
+              "title": "Root aorists — plural",
+              "body": [
+                "Plural: -μεν, -τε, -σαν: ἔγνωμεν, ἔγνωτε, ἔγνωσαν.",
+                "Plural endings: -μεν (we), -τε (you (pl.)), -σαν (they)."
+              ],
+              "conceptId": "pat:aor.root.act:pl"
+            },
+            {
+              "id": "s4-act-7:concept:stem:ginosko.gno",
+              "kind": "explain",
+              "title": "γινώσκω: future γνώσομαι",
+              "body": [
+                "Outside the present γινώσκω uses the root γνω-: future γνώσομαι (middle in form, active in meaning), aorist ἔγνων, perfect ἔγνωκα."
+              ],
+              "conceptId": "stem:ginosko.gno"
+            },
+            {
+              "id": "s4-act-7:concept:stem:heurisko.heur",
+              "kind": "explain",
+              "title": "εὑρίσκω: future εὑρήσω",
+              "body": [
+                "Outside the present εὑρίσκω uses the stem εὑρ-: future εὑρήσω, aorist εὗρον, perfect εὕρηκα, passive εὑρέθην."
+              ],
+              "conceptId": "stem:heurisko.heur"
+            },
+            {
+              "id": "s4-act-7:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔγνω",
+              "body": [
+                "ἔγνω — “he/she/it knew”"
+              ],
+              "formId": "ginosko.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-7:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "ginosko.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἔγνω, which piece is the no personal ending?",
+                "options": [
+                  "ἐ",
+                  "γνω",
+                  "–"
+                ],
+                "answer": 2,
+                "why": "– is the no personal ending; with it the form means “he/she/it knew”."
+              }
+            },
+            {
+              "id": "s4-act-7:worked:1",
+              "kind": "worked",
+              "title": "Worked example: εὗρεν",
+              "body": [
+                "εὗρεν — “he/she/it found”"
+              ],
+              "formId": "heurisko.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-7:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "heurisko.aor.act.3sg",
+              "guided": {
+                "prompt": "In εὗρεν, which piece is the ending?",
+                "options": [
+                  "εὑρ",
+                  "ε(ν)"
+                ],
+                "answer": 1,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it found”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:aor.root.act:sg",
+              "pat:aor.root.act:pl"
+            ],
+            "focusParadigms": [
+              "pres.act",
+              "aor.act",
+              "fut.act",
+              "fut.mid",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-8",
+          "position": 8,
+          "kind": "lesson",
+          "title": "Throwing and dying",
+          "summary": "βάλλω and ἀποθνῄσκω: second aorists ἔβαλον and ἀπέθανον, and a liquid future in the middle, ἀποθανοῦμαι.",
+          "introLexemeIds": [
+            "ballo",
+            "apothnesko"
+          ],
+          "teachesConceptIds": [
+            "stem:ballo.bal",
+            "stem:apothnesko.than",
+            "pat:fut.liq.mid:sg",
+            "pat:fut.liq.mid:pl"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-8:lex:ballo",
+              "kind": "lexeme",
+              "title": "New verb: βάλλω",
+              "lexemeId": "ballo"
+            },
+            {
+              "id": "s4-act-8:lex:apothnesko",
+              "kind": "lexeme",
+              "title": "New verb: ἀποθνῄσκω",
+              "lexemeId": "apothnesko"
+            },
+            {
+              "id": "s4-act-8:concept:stem:ballo.bal",
+              "kind": "explain",
+              "title": "βάλλω: future βαλῶ",
+              "body": [
+                "Only the present stem of βάλλω has λλ. Future βαλῶ and aorist ἔβαλον use βαλ-."
+              ],
+              "conceptId": "stem:ballo.bal"
+            },
+            {
+              "id": "s4-act-8:concept:stem:apothnesko.than",
+              "kind": "explain",
+              "title": "ἀποθνῄσκω: future ἀποθανοῦμαι",
+              "body": [
+                "The future and aorist of ἀποθνῄσκω use the root θαν-. The future is a liquid future, middle in form and active in meaning: ἀποθανοῦμαι, “I will die”."
+              ],
+              "conceptId": "stem:apothnesko.than"
+            },
+            {
+              "id": "s4-act-8:concept:pat:fut.liq.mid:sg",
+              "kind": "explain",
+              "title": "Liquid future middle — singular",
+              "body": [
+                "The liquid future also has middle forms, used by verbs whose future is middle with active meaning: ἀποθανοῦμαι, “I will die”.",
+                "Stem + εσ + middle endings, contracted: -οῦμαι, -ῇ, -εῖται.",
+                "Singular endings: -εσομαι (I), -εσῃ (you (sg.)), -εσεται (he/she/it)."
+              ],
+              "conceptId": "pat:fut.liq.mid:sg"
+            },
+            {
+              "id": "s4-act-8:concept:pat:fut.liq.mid:pl",
+              "kind": "explain",
+              "title": "Liquid future middle — plural",
+              "body": [
+                "Plural: -ούμεθα, -εῖσθε, -οῦνται.",
+                "Plural endings: -εσομεθα (we), -εσεσθε (you (pl.)), -εσονται (they)."
+              ],
+              "conceptId": "pat:fut.liq.mid:pl"
+            },
+            {
+              "id": "s4-act-8:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔβαλεν",
+              "body": [
+                "ἔβαλεν — “he/she/it threw”"
+              ],
+              "formId": "ballo.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-8:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "ballo.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἔβαλεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "βαλ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it threw”."
+              }
+            },
+            {
+              "id": "s4-act-8:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀπέθανεν",
+              "body": [
+                "ἀπέθανεν — “he/she/it died”"
+              ],
+              "formId": "apothnesko.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-8:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "apothnesko.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἀπέθανεν, which piece is the ending?",
+                "options": [
+                  "ἀπο",
+                  "ἐ",
+                  "θαν",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it died”."
+              }
+            },
+            {
+              "id": "s4-act-8:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἀποθανεῖται",
+              "body": [
+                "ἀποθανεῖται — “he/she/it will die”"
+              ],
+              "formId": "apothnesko.fut.mid.3sg"
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:fut.liq.mid:sg",
+              "pat:fut.liq.mid:pl"
+            ],
+            "focusParadigms": [
+              "pres.act",
+              "aor.act",
+              "fut.act",
+              "fut.mid",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-9",
+          "position": 9,
+          "kind": "lesson",
+          "title": "Eating and drinking",
+          "summary": "ἐσθίω and πίνω: aorists ἔφαγον and ἔπιον, and two odd futures, φάγομαι and πίομαι.",
+          "introLexemeIds": [
+            "esthio",
+            "pino"
+          ],
+          "teachesConceptIds": [
+            "stem:esthio.phag",
+            "stem:pino.pi"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-9:lex:esthio",
+              "kind": "lexeme",
+              "title": "New verb: ἐσθίω",
+              "lexemeId": "esthio"
+            },
+            {
+              "id": "s4-act-9:lex:pino",
+              "kind": "lexeme",
+              "title": "New verb: πίνω",
+              "lexemeId": "pino"
+            },
+            {
+              "id": "s4-act-9:concept:stem:esthio.phag",
+              "kind": "explain",
+              "title": "ἐσθίω: future φάγομαι",
+              "body": [
+                "The future and aorist of ἐσθίω come from the root φαγ-. The future is middle in form with no σ at all, and its “you” form is the uncontracted φάγεσαι: φάγομαι, “I will eat”."
+              ],
+              "conceptId": "stem:esthio.phag"
+            },
+            {
+              "id": "s4-act-9:concept:stem:pino.pi",
+              "kind": "explain",
+              "title": "πίνω: future πίομαι",
+              "body": [
+                "The future and aorist of πίνω use the root πι-, without ν. The future is middle in form with no σ, and its “you” form is the uncontracted πίεσαι: πίομαι, “I will drink”."
+              ],
+              "conceptId": "stem:pino.pi"
+            },
+            {
+              "id": "s4-act-9:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔφαγον",
+              "body": [
+                "ἔφαγον — “I ate”"
+              ],
+              "formId": "esthio.aor.act.1sg"
+            },
+            {
+              "id": "s4-act-9:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "esthio.aor.act.1sg",
+              "guided": {
+                "prompt": "In ἔφαγον, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "φαγ",
+                  "ο",
+                  "ν"
+                ],
+                "answer": 3,
+                "why": "ν is the personal ending; with it the form means “I ate”."
+              }
+            },
+            {
+              "id": "s4-act-9:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἔπιεν",
+              "body": [
+                "ἔπιεν — “he/she/it drank”"
+              ],
+              "formId": "pino.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-9:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pino.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἔπιεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "πι",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it drank”."
+              }
+            },
+            {
+              "id": "s4-act-9:worked:2",
+              "kind": "worked",
+              "title": "Worked example: φάγεται",
+              "body": [
+                "φάγεται — “he/she/it will eat”"
+              ],
+              "formId": "esthio.fut.mid.3sg"
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "aor.act",
+              "fut.mid",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-10",
+          "position": 10,
+          "kind": "lesson",
+          "title": "Bringing and leading",
+          "summary": "φέρω borrows οἴσω and ἤνεγκα; ἄγω repeats its stem in ἤγαγον.",
+          "introLexemeIds": [
+            "phero",
+            "ago"
+          ],
+          "teachesConceptIds": [
+            "stem:phero.fut",
+            "stem:phero.aor",
+            "stem:ago.aor"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-10:lex:phero",
+              "kind": "lexeme",
+              "title": "New verb: φέρω",
+              "lexemeId": "phero"
+            },
+            {
+              "id": "s4-act-10:lex:ago",
+              "kind": "lexeme",
+              "title": "New verb: ἄγω",
+              "lexemeId": "ago"
+            },
+            {
+              "id": "s4-act-10:concept:stem:phero.fut",
+              "kind": "explain",
+              "title": "φέρω: future οἴσω",
+              "body": [
+                "The future of φέρω comes from a different root, οἰ-: οἴσω, “I will bring”."
+              ],
+              "conceptId": "stem:phero.fut"
+            },
+            {
+              "id": "s4-act-10:concept:stem:phero.aor",
+              "kind": "explain",
+              "title": "φέρω: aorist ἤνεγκα",
+              "body": [
+                "The aorist of φέρω comes from the root ἐνεγκ- and takes α endings without σ: ἤνεγκα, “I brought”. Its passive is ἠνέχθην."
+              ],
+              "conceptId": "stem:phero.aor"
+            },
+            {
+              "id": "s4-act-10:concept:stem:ago.aor",
+              "kind": "explain",
+              "title": "ἄγω: aorist ἤγαγον",
+              "body": [
+                "The aorist of ἄγω repeats its stem: ἀγ-αγ-, augmented ἠγαγ-: ἤγαγον, “I led”."
+              ],
+              "conceptId": "stem:ago.aor"
+            },
+            {
+              "id": "s4-act-10:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἤνεγκεν",
+              "body": [
+                "ἤνεγκεν — “he/she/it brought”"
+              ],
+              "formId": "phero.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-10:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "phero.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἤνεγκεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "ἐνεγκ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it brought”."
+              }
+            },
+            {
+              "id": "s4-act-10:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἤγαγεν",
+              "body": [
+                "ἤγαγεν — “he/she/it led”"
+              ],
+              "formId": "ago.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-10:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "ago.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἤγαγεν, which piece is the ending?",
+                "options": [
+                  "ἐ",
+                  "ἀγαγ",
+                  "ε(ν)"
+                ],
+                "answer": 2,
+                "why": "ε(ν) is the ending; with it the form means “he/she/it led”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "aor.act",
+              "fut.act",
+              "impf.act"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-11",
+          "position": 11,
+          "kind": "lesson",
+          "title": "Letting go and forgiving: ἀφίημι",
+          "summary": "A compound μι-verb with a present of its own and a κ-aorist, ἀφῆκα.",
+          "introLexemeIds": [
+            "aphiemi"
+          ],
+          "teachesConceptIds": [
+            "stem:aphiemi.pres",
+            "stem:aphiemi.he"
+          ],
+          "steps": [
+            {
+              "id": "s4-act-11:lex:aphiemi",
+              "kind": "lexeme",
+              "title": "New verb: ἀφίημι",
+              "lexemeId": "aphiemi"
+            },
+            {
+              "id": "s4-act-11:concept:stem:aphiemi.pres",
+              "kind": "explain",
+              "title": "ἀφίημι: present ἀφίημι",
+              "body": [
+                "The present of ἀφίημι mixes μι-verb forms (ἀφίημι, ἀφίησιν) with ω-verb forms (ἀφίομεν, ἀφίουσιν), and its “you” form is ἀφεῖς. Learn the six forms as they are."
+              ],
+              "conceptId": "stem:aphiemi.pres"
+            },
+            {
+              "id": "s4-act-11:concept:stem:aphiemi.he",
+              "kind": "explain",
+              "title": "ἀφίημι: future ἀφήσω",
+              "body": [
+                "Outside the present ἀφίημι is built on the tiny root ἡ-/ἑ-: future ἀφήσω, aorist ἀφῆκα (with κ, like ἔδωκα), passive ἀφέθην."
+              ],
+              "conceptId": "stem:aphiemi.he"
+            },
+            {
+              "id": "s4-act-11:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἀφίημι",
+              "body": [
+                "ἀφίημι — “I am forgiving”"
+              ],
+              "formId": "aphiemi.pres.act.1sg"
+            },
+            {
+              "id": "s4-act-11:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀφῆκεν",
+              "body": [
+                "ἀφῆκεν — “he/she/it forgave”"
+              ],
+              "formId": "aphiemi.aor.act.3sg"
+            },
+            {
+              "id": "s4-act-11:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "aphiemi.aor.act.3sg",
+              "guided": {
+                "prompt": "In ἀφῆκεν, which piece is the personal ending?",
+                "options": [
+                  "ἀφ",
+                  "η",
+                  "κ",
+                  "ε(ν)"
+                ],
+                "answer": 3,
+                "why": "ε(ν) is the personal ending; with it the form means “he/she/it forgave”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "pres.act",
+              "aor.act",
+              "fut.act",
+              "pres.mp"
+            ]
+          }
+        },
+        {
+          "id": "s4-act-12",
+          "position": 12,
+          "kind": "capstone",
+          "title": "Reading the aorist active in the New Testament",
+          "summary": "Every kind of aorist active next to the imperfect and the future, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "aor.act",
+              "impf.act",
+              "fut.act",
+              "pres.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s4-act-1",
+                "tokenId": "n48003006003"
+              },
+              {
+                "passageId": "cap-s4-act-2",
+                "tokenId": "n40012009004"
+              },
+              {
+                "passageId": "cap-s4-act-3",
+                "tokenId": "n43005027003"
+              },
+              {
+                "passageId": "cap-s4-act-4",
+                "tokenId": "n42020032005"
+              },
+              {
+                "passageId": "cap-s4-act-5",
+                "tokenId": "n42022009003"
+              },
+              {
+                "passageId": "cap-s4-act-6",
+                "tokenId": "n43013028004"
+              },
+              {
+                "passageId": "cap-s4-act-7",
+                "tokenId": "n44010008005"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-mid",
+      "title": "Aorist middle",
+      "voice": "mid",
+      "lessons": [
+        {
+          "id": "s4-mid-1",
+          "position": 13,
+          "kind": "lesson",
+          "title": "ἐγένετο and ἀπεκρίνατο: the aorist middle",
+          "summary": "Meet ἀποκρίνομαι, and two aorist middles with active meaning: the second aorist ἐγενόμην and the liquid aorist ἀπεκρινάμην.",
+          "introLexemeIds": [
+            "apokrinomai"
+          ],
+          "teachesConceptIds": [
+            "pat:aor2.mid:sg",
+            "pat:aor2.mid:pl",
+            "pat:aor.liq.mid:sg",
+            "pat:aor.liq.mid:pl"
+          ],
+          "steps": [
+            {
+              "id": "s4-mid-1:lex:apokrinomai",
+              "kind": "lexeme",
+              "title": "New verb: ἀποκρίνομαι",
+              "lexemeId": "apokrinomai"
+            },
+            {
+              "id": "s4-mid-1:concept:pat:aor2.mid:sg",
+              "kind": "explain",
+              "title": "Second aorist middle — singular",
+              "body": [
+                "In the aorist, as in the future, the middle and the passive part company: each has its own forms. These are middle only.",
+                "Second aorist middle = augment + second aorist stem + the imperfect middle/passive endings: ἐγενόμην, “I became”; ἐγένου; ἐγένετο.",
+                "ἐγένετο, “it happened, it came to be”, is one of the most frequent verb forms in the New Testament.",
+                "Singular endings: -ομην (I), -ου (you (sg.)), -ετο (he/she/it)."
+              ],
+              "conceptId": "pat:aor2.mid:sg"
+            },
+            {
+              "id": "s4-mid-1:concept:pat:aor2.mid:pl",
+              "kind": "explain",
+              "title": "Second aorist middle — plural",
+              "body": [
+                "Plural: ἐγενόμεθα, ἐγένεσθε, ἐγένοντο.",
+                "Plural endings: -ομεθα (we), -εσθε (you (pl.)), -οντο (they)."
+              ],
+              "conceptId": "pat:aor2.mid:pl"
+            },
+            {
+              "id": "s4-mid-1:concept:pat:aor.liq.mid:sg",
+              "kind": "explain",
+              "title": "Liquid aorist middle — singular",
+              "body": [
+                "In the aorist, as in the future, the middle and the passive part company: each has its own forms. These are middle only.",
+                "A liquid aorist middle is augment + liquid stem + middle endings built on α, with no σ: -άμην, -ω, -ατο. ἀπ-ε-κριν-άμην → ἀπεκρινάμην, “I answered”; ἀπεκρίνατο, “he answered”.",
+                "The “you” form again hides a lost σ: -α-σο → -ω.",
+                "Singular endings: -αμην (I), -ω (you (sg.)), -ατο (he/she/it)."
+              ],
+              "conceptId": "pat:aor.liq.mid:sg"
+            },
+            {
+              "id": "s4-mid-1:concept:pat:aor.liq.mid:pl",
+              "kind": "explain",
+              "title": "Liquid aorist middle — plural",
+              "body": [
+                "Plural: -άμεθα, -ασθε, -αντο.",
+                "Plural endings: -αμεθα (we), -ασθε (you (pl.)), -αντο (they)."
+              ],
+              "conceptId": "pat:aor.liq.mid:pl"
+            },
+            {
+              "id": "s4-mid-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐγένετο",
+              "body": [
+                "ἐγένετο — “he/she/it became”"
+              ],
+              "formId": "ginomai.aor.mid.3sg"
+            },
+            {
+              "id": "s4-mid-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "ginomai.aor.mid.3sg",
+              "guided": {
+                "prompt": "In ἐγένετο, which piece is the personal ending?",
+                "options": [
+                  "ἐ",
+                  "γεν",
+                  "ε",
+                  "το"
+                ],
+                "answer": 3,
+                "why": "το is the personal ending; with it the form means “he/she/it became”."
+              }
+            },
+            {
+              "id": "s4-mid-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀπεκρίνατο",
+              "body": [
+                "ἀπεκρίνατο — “he/she/it answered”"
+              ],
+              "formId": "apokrinomai.aor.mid.3sg"
+            },
+            {
+              "id": "s4-mid-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "apokrinomai.aor.mid.3sg",
+              "guided": {
+                "prompt": "In ἀπεκρίνατο, which piece is the personal ending?",
+                "options": [
+                  "ἀπο",
+                  "ἐ",
+                  "κριν",
+                  "ατο"
+                ],
+                "answer": 3,
+                "why": "ατο is the personal ending; with it the form means “he/she/it answered”."
+              }
+            },
+            {
+              "id": "s4-mid-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "ἐγένετο is middle in form. How do you translate it?",
+                "options": [
+                  "it was become",
+                  "it happened / it came to be",
+                  "it made itself"
+                ],
+                "answer": 1,
+                "why": "γίνομαι is middle in form with active meaning: ἐγένετο, “it happened, it came to be”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:aor2.mid:sg",
+              "pat:aor2.mid:pl",
+              "pat:aor.liq.mid:sg",
+              "pat:aor.liq.mid:pl"
+            ],
+            "focusParadigms": [
+              "aor.mid",
+              "pres.mp"
+            ]
+          }
+        },
+        {
+          "id": "s4-mid-2",
+          "position": 14,
+          "kind": "capstone",
+          "title": "Reading the aorist middle in the New Testament",
+          "summary": "Aorist active and middle together, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "aor.mid",
+              "aor.act",
+              "fut.mid"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s4-mid-1",
+                "tokenId": "n43001006001"
+              },
+              {
+                "passageId": "cap-s4-mid-2",
+                "tokenId": "n43005017003"
+              },
+              {
+                "passageId": "cap-s4-mid-3",
+                "tokenId": "n44026019005"
+              },
+              {
+                "passageId": "cap-s4-mid-4",
+                "tokenId": "n43007043003"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-pas",
+      "title": "Aorist passive",
+      "voice": "pas",
+      "lessons": [
+        {
+          "id": "s4-pas-1",
+          "position": 15,
+          "kind": "lesson",
+          "title": "The aorist passive: θη",
+          "summary": "“I was loosed”: augment + stem + θη + active-looking endings. ἐλύθην, ἐσώθη, ἐδόθη.",
+          "teachesConceptIds": [
+            "pat:aor.pas:sg",
+            "pat:aor.pas:pl",
+            "stem:ballo.ble"
+          ],
+          "steps": [
+            {
+              "id": "s4-pas-1:concept:pat:aor.pas:sg",
+              "kind": "explain",
+              "title": "Aorist passive — singular",
+              "body": [
+                "Aorist passive = augment + stem + θη + endings: ἐ-λυ-θη-ν → ἐλύθην, “I was loosed”; ἐλύθης; ἐλύθη.",
+                "Surprisingly, the endings are active-looking: -ν, -ς, none. It is the marker θη that says “passive”.",
+                "Some verbs use these passive forms with an active meaning: ἀπεκρίθη, “he answered”; ἐπορεύθη, “he went”.",
+                "Singular endings: -θην (I), -θης (you (sg.)), -θη (he/she/it)."
+              ],
+              "conceptId": "pat:aor.pas:sg"
+            },
+            {
+              "id": "s4-pas-1:concept:pat:aor.pas:pl",
+              "kind": "explain",
+              "title": "Aorist passive — plural",
+              "body": [
+                "Plural: ἐλύθημεν, ἐλύθητε, ἐλύθησαν.",
+                "Plural endings: -θημεν (we), -θητε (you (pl.)), -θησαν (they)."
+              ],
+              "conceptId": "pat:aor.pas:pl"
+            },
+            {
+              "id": "s4-pas-1:concept:stem:ballo.ble",
+              "kind": "explain",
+              "title": "βάλλω: future βληθήσομαι",
+              "body": [
+                "The passive and perfect of βάλλω use the stem βλη-: ἐβλήθην, βληθήσομαι, βέβληται."
+              ],
+              "conceptId": "stem:ballo.ble"
+            },
+            {
+              "id": "s4-pas-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐλύθη",
+              "body": [
+                "ἐλύθη — “he/she/it was loosed”"
+              ],
+              "formId": "lyo.aor.pas.3sg"
+            },
+            {
+              "id": "s4-pas-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lyo.aor.pas.3sg",
+              "guided": {
+                "prompt": "In ἐλύθη, which piece is the no personal ending?",
+                "options": [
+                  "ἐ",
+                  "λυ",
+                  "θη",
+                  "–"
+                ],
+                "answer": 3,
+                "why": "– is the no personal ending; with it the form means “he/she/it was loosed”."
+              }
+            },
+            {
+              "id": "s4-pas-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἐσώθη",
+              "body": [
+                "ἐσώθη — “he/she/it was saved”"
+              ],
+              "formId": "sozo.aor.pas.3sg"
+            },
+            {
+              "id": "s4-pas-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "sozo.aor.pas.3sg",
+              "guided": {
+                "prompt": "In ἐσώθη, which piece is the no personal ending?",
+                "options": [
+                  "ἐ",
+                  "σω",
+                  "θη",
+                  "–"
+                ],
+                "answer": 3,
+                "why": "– is the no personal ending; with it the form means “he/she/it was saved”."
+              }
+            },
+            {
+              "id": "s4-pas-1:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἐπέμφθη",
+              "body": [
+                "ἐπέμφθη — “he/she/it was sent”"
+              ],
+              "formId": "pempo.aor.pas.3sg"
+            },
+            {
+              "id": "s4-pas-1:worked:3",
+              "kind": "worked",
+              "title": "Worked example: ἐβλήθη",
+              "body": [
+                "ἐβλήθη — “he/she/it was thrown”"
+              ],
+              "formId": "ballo.aor.pas.3sg"
+            },
+            {
+              "id": "s4-pas-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "ἔσωσεν / ἐσώθη. Which means “he was saved”?",
+                "options": [
+                  "ἔσωσεν",
+                  "ἐσώθη"
+                ],
+                "answer": 1,
+                "why": "θη marks the aorist passive: ἐσώθη. ἔσωσεν is active, “he saved”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 14,
+            "requiredConceptIds": [
+              "pat:aor.pas:sg",
+              "pat:aor.pas:pl"
+            ],
+            "focusParadigms": [
+              "aor.pas"
+            ]
+          }
+        },
+        {
+          "id": "s4-pas-2",
+          "position": 16,
+          "kind": "lesson",
+          "title": "Passives without θ, and passives that are not passive",
+          "summary": "ἐγράφη and ἀπεστάλη drop the θ; ἀπεκρίθη and ἐγενήθη look passive but mean “he answered”, “he became”.",
+          "teachesConceptIds": [
+            "pat:aor2.pas:sg",
+            "pat:aor2.pas:pl",
+            "stem:apostello.stal"
+          ],
+          "steps": [
+            {
+              "id": "s4-pas-2:concept:pat:aor2.pas:sg",
+              "kind": "explain",
+              "title": "Second aorist passive — singular",
+              "body": [
+                "Some verbs form the aorist passive with η alone, without θ: ἐγράφην, “I was written”; ἐγράφη, “it was written”.",
+                "The endings and the meaning are exactly those of the ordinary aorist passive.",
+                "Singular endings: -ην (I), -ης (you (sg.)), -η (he/she/it)."
+              ],
+              "conceptId": "pat:aor2.pas:sg"
+            },
+            {
+              "id": "s4-pas-2:concept:pat:aor2.pas:pl",
+              "kind": "explain",
+              "title": "Second aorist passive — plural",
+              "body": [
+                "Plural: -ημεν, -ητε, -ησαν.",
+                "Plural endings: -ημεν (we), -ητε (you (pl.)), -ησαν (they)."
+              ],
+              "conceptId": "pat:aor2.pas:pl"
+            },
+            {
+              "id": "s4-pas-2:concept:stem:apostello.stal",
+              "kind": "explain",
+              "title": "ἀποστέλλω: aorist ἀπεστάλην",
+              "body": [
+                "The passive and perfect of ἀποστέλλω use the stem σταλ-: ἀπεστάλην, “I was sent” (a second aorist passive, without θ), and ἀπέσταλκα, “I have sent”."
+              ],
+              "conceptId": "stem:apostello.stal"
+            },
+            {
+              "id": "s4-pas-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἐγράφη",
+              "body": [
+                "ἐγράφη — “he/she/it was written”"
+              ],
+              "formId": "grapho.aor.pas.3sg"
+            },
+            {
+              "id": "s4-pas-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "grapho.aor.pas.3sg",
+              "guided": {
+                "prompt": "In ἐγράφη, which piece is the no personal ending?",
+                "options": [
+                  "ἐ",
+                  "γραφ",
+                  "η",
+                  "–"
+                ],
+                "answer": 3,
+                "why": "– is the no personal ending; with it the form means “he/she/it was written”."
+              }
+            },
+            {
+              "id": "s4-pas-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἀπεστάλην",
+              "body": [
+                "ἀπεστάλην — “I was sent out”"
+              ],
+              "formId": "apostello.aor.pas.1sg"
+            },
+            {
+              "id": "s4-pas-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "apostello.aor.pas.1sg",
+              "guided": {
+                "prompt": "In ἀπεστάλην, which piece is the personal ending?",
+                "options": [
+                  "ἀπο",
+                  "ἐ",
+                  "σταλ",
+                  "η",
+                  "ν"
+                ],
+                "answer": 4,
+                "why": "ν is the personal ending; with it the form means “I was sent out”."
+              }
+            },
+            {
+              "id": "s4-pas-2:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἀπεκρίθη",
+              "body": [
+                "ἀπεκρίθη — “he/she/it answered”"
+              ],
+              "formId": "apokrinomai.aor.pas.3sg"
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "requiredConceptIds": [
+              "pat:aor2.pas:sg",
+              "pat:aor2.pas:pl"
+            ],
+            "focusParadigms": [
+              "aor.pas"
+            ]
+          }
+        },
+        {
+          "id": "s4-pas-3",
+          "position": 17,
+          "kind": "capstone",
+          "title": "Reading the aorist passive in the New Testament",
+          "summary": "All three aorist voices, ending with a verb to parse in a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 14,
+            "focusParadigms": [
+              "aor.pas",
+              "aor.act",
+              "aor.mid",
+              "fut.pas"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s4-pas-1",
+                "tokenId": "n43016031001"
+              },
+              {
+                "passageId": "cap-s4-pas-2",
+                "tokenId": "n42024034004"
+              },
+              {
+                "passageId": "cap-s4-pas-3",
+                "tokenId": "n49004007005"
+              },
+              {
+                "passageId": "cap-s4-pas-4",
+                "tokenId": "n45004023002"
+              },
+              {
+                "passageId": "cap-s4-pas-5",
+                "tokenId": "n46015005003"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-challenge",
+      "title": "Section challenge",
+      "voice": "challenge",
+      "lessons": [
+        {
+          "id": "s4-challenge",
+          "position": 18,
+          "kind": "challenge",
+          "title": "Aorist indicative challenge",
+          "summary": "Aorist against imperfect and future, in every voice, across forty verbs. Pass it to open the perfect.",
+          "steps": null,
+          "practice": {
+            "items": 18,
+            "focusParadigms": [
+              "aor.act",
+              "aor.mid",
+              "aor.pas",
+              "impf.act",
+              "fut.act",
+              "fut.mid",
+              "fut.pas",
+              "pres.act",
+              "impf.mp",
+              "pres.mp"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s4-act-2",
+                "tokenId": "n40012009004"
+              },
+              {
+                "passageId": "cap-s4-mid-1",
+                "tokenId": "n43001006001"
+              },
+              {
+                "passageId": "cap-s4-pas-3",
+                "tokenId": "n49004007005"
+              },
+              {
+                "passageId": "cap-s4-act-3",
+                "tokenId": "n43005027003"
+              },
+              {
+                "passageId": "cap-s4-pas-1",
+                "tokenId": "n43016031001"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

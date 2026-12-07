@@ -1,0 +1,19 @@
+# Local development services. Not used in production (Fly Managed Postgres).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: koine
+      POSTGRES_PASSWORD: koine-dev-only
+      POSTGRES_DB: koinedidasko
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U koine -d koinedidasko"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+volumes:
+  pgdata:

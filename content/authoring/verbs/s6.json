@@ -1,0 +1,201 @@
+[
+  {
+    "id": "anabaino",
+    "glosses": ["to go up", "to ascend", "to come up"],
+    "firstPerson": "I go up",
+    "headwordNote": "A compound verb: ἀνα- (“up”) plus βαίνω (“go”).",
+    "morphClass": "compound ω-verb; root βη- outside the present, with a root aorist",
+    "english": {"base": "go up", "s": "goes up", "past": "went up", "pp": "gone up", "ing": "going up"},
+    "intro": {"passage": "intro-anabaino", "worked": "anabaino.pres.act.1sg"},
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "pre": "ἀνα", "stem": "βαιν", "forms": "ἀναβαίνω ἀναβαίνεις ἀναβαίνει ἀναβαίνομεν ἀναβαίνετε ἀναβαίνουσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "pre": "ἀν", "preFrom": "ἀνα", "aug": "ἐ", "stem": "βαιν", "forms": "ἀνέβαινον ἀνέβαινες ἀνέβαινε(ν) ἀνεβαίνομεν ἀνεβαίνετε ἀνέβαινον"},
+      {"key": "fut.mid", "pattern": "fut.mid", "pre": "ἀνα", "stem": "βη", "stemFrom": "βαιν", "stemConcept": "stem:baino.be",
+       "stemNote": "Outside the present βαίνω uses its root βη-.",
+       "note": "Outside the present the compounds of βαίνω use the root βη-: future -βήσομαι (middle in form, active in meaning), root aorist -έβην, perfect -βέβηκα.",
+       "forms": "ἀναβήσομαι ἀναβήσῃ ἀναβήσεται ἀναβησόμεθα ἀναβήσεσθε ἀναβήσονται"},
+      {"key": "aor.act", "pattern": "aor.root.act", "pre": "ἀν", "preFrom": "ἀνα", "aug": "ἐ", "stem": "βη", "stemConcept": "stem:baino.be",
+       "note": "Outside the present the compounds of βαίνω use the root βη-: future -βήσομαι (middle in form, active in meaning), root aorist -έβην, perfect -βέβηκα.",
+       "forms": "ἀνέβην ἀνέβης ἀνέβη ἀνέβημεν ἀνέβητε ἀνέβησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "pre": "ἀνα", "redup": "βε", "stem": "βη", "stemConcept": "stem:baino.be",
+       "note": "Outside the present the compounds of βαίνω use the root βη-: future -βήσομαι (middle in form, active in meaning), root aorist -έβην, perfect -βέβηκα.",
+       "forms": "ἀναβέβηκα ἀναβέβηκας ἀναβέβηκε(ν) ἀναβεβήκαμεν ἀναβεβήκατε ἀναβεβήκασι(ν)"}
+    ]
+  },
+  {
+    "id": "katabaino",
+    "glosses": ["to go down", "to descend", "to come down"],
+    "firstPerson": "I go down",
+    "headwordNote": "A compound verb: κατα- (“down”) plus βαίνω (“go”). It works exactly like ἀναβαίνω.",
+    "morphClass": "compound ω-verb; root βη- outside the present, with a root aorist",
+    "english": {"base": "go down", "s": "goes down", "past": "went down", "pp": "gone down", "ing": "going down"},
+    "intro": {
+      "passage": "intro-katabaino", "worked": "katabaino.pres.act.3sg",
+      "difference": "The passage shows καταβαίνει, “he goes down”, the 3rd person singular, not the dictionary form καταβαίνω, “I go down”.",
+      "explanation": "The first-person form καταβαίνω does not occur in the New Testament, so the card shows the present active form that does. It has the same stem and the ending -ει for “he, she or it”."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "pre": "κατα", "stem": "βαιν", "forms": "καταβαίνω καταβαίνεις καταβαίνει καταβαίνομεν καταβαίνετε καταβαίνουσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "pre": "κατ", "preFrom": "κατα", "aug": "ἐ", "stem": "βαιν", "forms": "κατέβαινον κατέβαινες κατέβαινε(ν) κατεβαίνομεν κατεβαίνετε κατέβαινον"},
+      {"key": "fut.mid", "pattern": "fut.mid", "pre": "κατα", "stem": "βη", "stemFrom": "βαιν", "stemConcept": "stem:baino.be",
+       "stemNote": "Outside the present βαίνω uses its root βη-.",
+       "forms": "καταβήσομαι καταβήσῃ καταβήσεται καταβησόμεθα καταβήσεσθε καταβήσονται"},
+      {"key": "aor.act", "pattern": "aor.root.act", "pre": "κατ", "preFrom": "κατα", "aug": "ἐ", "stem": "βη", "stemConcept": "stem:baino.be",
+       "forms": "κατέβην κατέβης κατέβη κατέβημεν κατέβητε κατέβησαν"},
+      {"key": "perf.act", "pattern": "perf.act", "pre": "κατα", "redup": "βε", "stem": "βη", "stemConcept": "stem:baino.be",
+       "forms": "καταβέβηκα καταβέβηκας καταβέβηκε(ν) καταβεβήκαμεν καταβεβήκατε καταβεβήκασι(ν)"}
+    ]
+  },
+  {
+    "id": "eiserchomai",
+    "glosses": ["to enter", "to go in", "to come in"],
+    "firstPerson": "I enter",
+    "headwordNote": "A compound of ἔρχομαι with εἰσ- (“into”). Every form is the matching form of ἔρχομαι with the prefix in front.",
+    "morphClass": "compound of ἔρχομαι",
+    "english": {"base": "enter", "s": "enters", "past": "entered", "pp": "entered", "ing": "entering"},
+    "intro": {
+      "passage": "intro-eiserchomai", "worked": "eiserchomai.pres.mp.3sg",
+      "difference": "The passage shows εἰσέρχεται, “he enters”, the 3rd person singular, not the dictionary form εἰσέρχομαι, “I enter”.",
+      "explanation": "The first-person form εἰσέρχομαι does not occur in the New Testament, so the card shows a present form that does: the prefix εἰσ- plus ἔρχεται, “he comes”."
+    },
+    "paradigms": [
+      {"key": "pres.mp", "pattern": "pres.mp", "pre": "εἰσ", "stem": "ἐρχ", "sense": "active", "forms": "εἰσέρχομαι εἰσέρχῃ εἰσέρχεται εἰσερχόμεθα εἰσέρχεσθε εἰσέρχονται"},
+      {"key": "fut.mid", "pattern": "fut.mid", "pre": "εἰσ", "stem": "ἐλευθ", "stemConcept": "stem:erchomai.fut", "forms": "εἰσελεύσομαι εἰσελεύσῃ εἰσελεύσεται εἰσελευσόμεθα εἰσελεύσεσθε εἰσελεύσονται"},
+      {"key": "aor.act", "pattern": "aor2.act", "pre": "εἰσ", "aug": "ἐ", "stem": "ἐλθ", "head": "ἠλθ", "stemConcept": "stem:erchomai.aor", "forms": "εἰσῆλθον εἰσῆλθες εἰσῆλθε(ν) εἰσήλθομεν εἰσήλθατε@a/εἰσήλθετε εἰσῆλθον"},
+      {"key": "perf.act", "pattern": "perf2.act", "pre": "εἰσ", "redup": "ἐλ", "stem": "ηλυθ", "stemConcept": "stem:erchomai.perf", "forms": "εἰσελήλυθα εἰσελήλυθας εἰσελήλυθε(ν) εἰσεληλύθαμεν εἰσεληλύθατε εἰσεληλύθασι(ν)"}
+    ]
+  },
+  {
+    "id": "exerchomai",
+    "glosses": ["to go out", "to come out"],
+    "firstPerson": "I go out",
+    "headwordNote": "A compound of ἔρχομαι with ἐκ- (“out of”), which is written ἐξ- before a vowel.",
+    "morphClass": "compound of ἔρχομαι",
+    "english": {"base": "go out", "s": "goes out", "past": "went out", "pp": "gone out", "ing": "going out"},
+    "intro": {
+      "passage": "intro-exerchomai", "worked": "exerchomai.pres.mp.3sg",
+      "difference": "The passage shows ἐξέρχεται, “it goes out”, the 3rd person singular, not the dictionary form ἐξέρχομαι, “I go out”.",
+      "explanation": "The first-person form ἐξέρχομαι does not occur in the New Testament, so the card shows a present form that does: the prefix ἐξ- plus ἔρχεται, “he comes”."
+    },
+    "paradigms": [
+      {"key": "pres.mp", "pattern": "pres.mp", "pre": "ἐξ", "stem": "ἐρχ", "sense": "active", "forms": "ἐξέρχομαι ἐξέρχῃ ἐξέρχεται ἐξερχόμεθα ἐξέρχεσθε ἐξέρχονται"},
+      {"key": "impf.mp", "pattern": "impf.mp", "pre": "ἐξ", "aug": "ἐ", "stem": "ἐρχ", "head": "ἠρχ", "sense": "active", "corpusVoices": ["mid", "pas", "act"],
+       "forms": "ἐξηρχόμην ἐξήρχου ἐξήρχετο ἐξηρχόμεθα ἐξήρχεσθε ἐξήρχοντο"},
+      {"key": "fut.mid", "pattern": "fut.mid", "pre": "ἐξ", "stem": "ἐλευθ", "stemConcept": "stem:erchomai.fut", "forms": "ἐξελεύσομαι ἐξελεύσῃ ἐξελεύσεται ἐξελευσόμεθα ἐξελεύσεσθε ἐξελεύσονται"},
+      {"key": "aor.act", "pattern": "aor2.act", "pre": "ἐξ", "aug": "ἐ", "stem": "ἐλθ", "head": "ἠλθ", "stemConcept": "stem:erchomai.aor", "forms": "ἐξῆλθον ἐξῆλθες ἐξῆλθε(ν) ἐξήλθομεν ἐξήλθατε@a/ἐξήλθετε ἐξῆλθον/ἐξῆλθαν"},
+      {"key": "perf.act", "pattern": "perf2.act", "pre": "ἐξ", "redup": "ἐλ", "stem": "ηλυθ", "stemConcept": "stem:erchomai.perf", "forms": "ἐξελήλυθα ἐξελήλυθας ἐξελήλυθε(ν) ἐξεληλύθαμεν ἐξεληλύθατε ἐξεληλύθασι(ν)"},
+      {"key": "plup.act", "pattern": "plup2.act", "pre": "ἐξ", "redup": "ἐλ", "stem": "ηλυθ", "stemConcept": "stem:erchomai.perf", "forms": "ἐξεληλύθειν ἐξεληλύθεις ἐξεληλύθει ἐξεληλύθειμεν ἐξεληλύθειτε ἐξεληλύθεισαν"}
+    ]
+  },
+  {
+    "id": "aperchomai",
+    "glosses": ["to go away", "to depart", "to go off"],
+    "firstPerson": "I go away",
+    "headwordNote": "A compound of ἔρχομαι with ἀπο- (“away from”), shortened to ἀπ- before a vowel. No present indicative of it occurs in the New Testament; its aorist ἀπῆλθεν is very common.",
+    "morphClass": "compound of ἔρχομαι",
+    "english": {"base": "go away", "s": "goes away", "past": "went away", "pp": "gone away", "ing": "going away"},
+    "intro": {
+      "passage": "intro-aperchomai", "worked": "aperchomai.aor.act.1sg",
+      "difference": "The passage shows ἀπῆλθον, “I went away”, an aorist, not the dictionary form ἀπέρχομαι, “I go away”.",
+      "explanation": "No present indicative of ἀπέρχομαι occurs in the New Testament, so the card shows its first-person aorist: the prefix ἀπ- plus ἦλθον, “I came, went”, the aorist of ἔρχομαι."
+    },
+    "paradigms": [
+      {"key": "fut.mid", "pattern": "fut.mid", "pre": "ἀπ", "stem": "ἐλευθ", "stemConcept": "stem:erchomai.fut", "forms": "ἀπελεύσομαι ἀπελεύσῃ ἀπελεύσεται ἀπελευσόμεθα ἀπελεύσεσθε ἀπελεύσονται"},
+      {"key": "aor.act", "pattern": "aor2.act", "pre": "ἀπ", "aug": "ἐ", "stem": "ἐλθ", "head": "ἠλθ", "stemConcept": "stem:erchomai.aor", "forms": "ἀπῆλθον/ἀπῆλθα ἀπῆλθες ἀπῆλθε(ν) ἀπήλθομεν ἀπήλθετε ἀπῆλθον/ἀπῆλθαν"},
+      {"key": "perf.act", "pattern": "perf2.act", "pre": "ἀπ", "redup": "ἐλ", "stem": "ηλυθ", "stemConcept": "stem:erchomai.perf", "forms": "ἀπελήλυθα ἀπελήλυθας ἀπελήλυθε(ν) ἀπεληλύθαμεν ἀπεληλύθατε ἀπεληλύθασι(ν)"},
+      {"key": "plup.act", "pattern": "plup2.act", "pre": "ἀπ", "redup": "ἐλ", "stem": "ηλυθ", "stemConcept": "stem:erchomai.perf", "forms": "ἀπεληλύθειν ἀπεληλύθεις ἀπεληλύθει ἀπεληλύθειμεν ἀπεληλύθειτε ἀπεληλύθεισαν"}
+    ]
+  },
+  {
+    "id": "proserchomai",
+    "glosses": ["to approach", "to come to", "to go to"],
+    "firstPerson": "I approach",
+    "headwordNote": "A compound of ἔρχομαι with προσ- (“to, toward”).",
+    "morphClass": "compound of ἔρχομαι",
+    "english": {"base": "approach", "s": "approaches", "past": "approached", "pp": "approached", "ing": "approaching"},
+    "intro": {
+      "passage": "intro-proserchomai", "worked": "proserchomai.pres.mp.3pl",
+      "difference": "The passage shows προσέρχονται, “they approach”, the 3rd person plural, not the dictionary form προσέρχομαι, “I approach”.",
+      "explanation": "The first-person form προσέρχομαι does not occur in the New Testament, so the card shows a present form that does: the prefix προσ- plus ἔρχονται, “they come”."
+    },
+    "paradigms": [
+      {"key": "pres.mp", "pattern": "pres.mp", "pre": "προσ", "stem": "ἐρχ", "sense": "active", "forms": "προσέρχομαι προσέρχῃ προσέρχεται προσερχόμεθα προσέρχεσθε προσέρχονται"},
+      {"key": "impf.mp", "pattern": "impf.mp", "pre": "προσ", "aug": "ἐ", "stem": "ἐρχ", "head": "ἠρχ", "sense": "active", "forms": "προσηρχόμην προσήρχου προσήρχετο προσηρχόμεθα προσήρχεσθε προσήρχοντο"},
+      {"key": "aor.act", "pattern": "aor2.act", "pre": "προσ", "aug": "ἐ", "stem": "ἐλθ", "head": "ἠλθ", "stemConcept": "stem:erchomai.aor", "forms": "προσῆλθον προσῆλθες προσῆλθε(ν) προσήλθομεν προσήλθετε προσῆλθον/προσῆλθαν"},
+      {"key": "perf.act", "pattern": "perf2.act", "pre": "προσ", "redup": "ἐλ", "stem": "ηλυθ", "stemConcept": "stem:erchomai.perf", "forms": "προσελήλυθα προσελήλυθας προσελήλυθε(ν) προσεληλύθαμεν προσεληλύθατε προσεληλύθασι(ν)"}
+    ]
+  },
+  {
+    "id": "poreuomai",
+    "glosses": ["to go", "to travel", "to proceed"],
+    "firstPerson": "I go",
+    "headwordNote": "A middle/passive dictionary form with active meaning, like ἔρχομαι.",
+    "morphClass": "middle and passive forms only, regular vowel stem",
+    "english": {"base": "go", "s": "goes", "past": "went", "pp": "gone", "ing": "going"},
+    "senseNote": "Its aorist is passive in form: ἐπορεύθη, “he went”.",
+    "intro": {"passage": "intro-poreuomai", "worked": "poreuomai.pres.mp.1sg"},
+    "paradigms": [
+      {"key": "pres.mp", "pattern": "pres.mp", "stem": "πορευ", "sense": "active", "forms": "πορεύομαι πορεύῃ πορεύεται πορευόμεθα πορεύεσθε πορεύονται"},
+      {"key": "impf.mp", "pattern": "impf.mp", "aug": "ἐ", "stem": "πορευ", "sense": "active", "forms": "ἐπορευόμην ἐπορεύου ἐπορεύετο ἐπορευόμεθα ἐπορεύεσθε ἐπορεύοντο"},
+      {"key": "fut.mid", "pattern": "fut.mid", "stem": "πορευ", "forms": "πορεύσομαι πορεύσῃ πορεύσεται πορευσόμεθα πορεύσεσθε πορεύσονται"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "πορευ", "sense": "active", "forms": "ἐπορεύθην ἐπορεύθης ἐπορεύθη ἐπορεύθημεν ἐπορεύθητε ἐπορεύθησαν"}
+    ]
+  },
+  {
+    "id": "dynamai",
+    "glosses": ["to be able", "can"],
+    "firstPerson": "I am able",
+    "headwordNote": "A middle/passive dictionary form with active meaning. Like a μι-verb it adds its endings straight to the stem δυνα-, with no connecting vowel.",
+    "morphClass": "middle-only verb without a connecting vowel",
+    "english": {"base": "be able", "s": "is able", "past": "was able", "pp": "been able", "ing": "being able", "style": "be"},
+    "senseNote": "It is completed by an infinitive: οὐ δύναμαι ἐλθεῖν, “I am not able to come”. Its past forms begin with either ἐ- or ἠ-.",
+    "intro": {"passage": "intro-dynamai", "worked": "dynamai.pres.mp.1sg"},
+    "paradigms": [
+      {"key": "pres.mp", "pattern": "pres.mi.mp", "stem": "δυνα", "forms": "δύναμαι δύνασαι/δύνῃ δύναται δυνάμεθα δύνασθε δύνανται"},
+      {"key": "impf.mp", "pattern": "impf.mi.mp", "aug": "ἐ", "stem": "δυνα", "forms": "ἐδυνάμην ἐδύνασο ἐδύνατο/ἠδύνατο ἐδυνάμεθα ἐδύνασθε ἐδύναντο/ἠδύναντο",
+       "note": "The augment of δύναμαι is sometimes ἠ- instead of ἐ-: ἐδύνατο and ἠδύνατο both mean “he was able”."},
+      {"key": "fut.mid", "pattern": "fut.mid", "stem": "δυνη", "stemFrom": "δυνα", "stemRule": "contract-lengthening", "forms": "δυνήσομαι δυνήσῃ δυνήσεται δυνησόμεθα δυνήσεσθε δυνήσονται"},
+      {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "δυνη", "head": "ἠδυνη", "stemFrom": "δυνα", "stemRule": "contract-lengthening", "sense": "active", "stemConcept": "stem:dynamai.aor",
+       "headNote": "In the aorist δύναμαι takes ἠ- as its augment.",
+       "note": "The aorist of δύναμαι is passive in form and begins with ἠ-: ἠδυνήθην, “I could”.",
+       "en": ["I could", "you (sg.) could", "he/she/it could", "we could", "you (pl.) could", "they could"],
+       "forms": "ἠδυνήθην ἠδυνήθης ἠδυνήθη ἠδυνήθημεν ἠδυνήθητε ἠδυνήθησαν"}
+    ]
+  },
+  {
+    "id": "proseuchomai",
+    "glosses": ["to pray"],
+    "firstPerson": "I pray",
+    "headwordNote": "A compound (προσ- + εὔχομαι) with middle/passive forms and active meaning.",
+    "morphClass": "compound, middle forms only; stem ending in the velar χ",
+    "english": {"base": "pray", "s": "prays", "past": "prayed", "pp": "prayed", "ing": "praying"},
+    "senseNote": "In the past tenses the augment lengthens ευ to ηυ after the prefix: προσηύχετο, προσηύξατο.",
+    "intro": {"passage": "intro-proseuchomai", "worked": "proseuchomai.pres.mp.1sg"},
+    "paradigms": [
+      {"key": "pres.mp", "pattern": "pres.mp", "pre": "προσ", "stem": "εὐχ", "sense": "active", "forms": "προσεύχομαι προσεύχῃ προσεύχεται προσευχόμεθα προσεύχεσθε προσεύχονται"},
+      {"key": "impf.mp", "pattern": "impf.mp", "pre": "προσ", "aug": "ἐ", "stem": "εὐχ", "head": "ηὐχ", "sense": "active", "forms": "προσηυχόμην προσηύχου προσηύχετο προσηυχόμεθα προσηύχεσθε προσηύχοντο"},
+      {"key": "fut.mid", "pattern": "fut.mid", "pre": "προσ", "stem": "εὐχ", "forms": "προσεύξομαι προσεύξῃ προσεύξεται προσευξόμεθα προσεύξεσθε προσεύξονται"},
+      {"key": "aor.mid", "pattern": "aor1.mid", "pre": "προσ", "aug": "ἐ", "stem": "εὐχ", "head": "ηὐχ", "forms": "προσηυξάμην προσηύξω προσηύξατο προσηυξάμεθα προσηύξασθε προσηύξαντο"}
+    ]
+  },
+  {
+    "id": "proskyneo",
+    "glosses": ["to worship", "to bow down before"],
+    "firstPerson": "I worship",
+    "headwordNote": "A compound contract verb (προσ- + κυνέω). Dictionaries list it uncontracted; in real texts its present forms are contracted.",
+    "morphClass": "compound contract verb in -έω",
+    "english": {"base": "worship", "s": "worships", "past": "worshiped", "pp": "worshiped", "ing": "worshiping"},
+    "senseNote": "The one worshiped usually stands in the dative: προσεκύνησαν αὐτῷ, “they worshiped him”.",
+    "intro": {
+      "passage": "intro-proskyneo", "worked": "proskyneo.pres.act.1pl",
+      "difference": "The passage shows προσκυνοῦμεν, “we worship”, the 1st person plural, not the dictionary form.",
+      "explanation": "Neither the dictionary spelling προσκυνέω nor the contracted first person singular προσκυνῶ occurs in the New Testament, so the card shows a present form that does. Stem κυνε- plus -ομεν contract: ε + ο → οῦ."
+    },
+    "paradigms": [
+      {"key": "pres.act", "pattern": "pres.act", "pre": "προσ", "stem": "κυνε", "forms": "προσκυνῶ προσκυνεῖς προσκυνεῖ προσκυνοῦμεν προσκυνεῖτε προσκυνοῦσι(ν)"},
+      {"key": "impf.act", "pattern": "impf.act", "pre": "προσ", "aug": "ἐ", "stem": "κυνε", "forms": "προσεκύνουν προσεκύνεις προσεκύνει προσεκυνοῦμεν προσεκυνεῖτε προσεκύνουν"},
+      {"key": "fut.act", "pattern": "fut.act", "pre": "προσ", "stem": "κυνη", "stemFrom": "κυνε", "stemRule": "contract-lengthening", "forms": "προσκυνήσω προσκυνήσεις προσκυνήσει προσκυνήσομεν προσκυνήσετε προσκυνήσουσι(ν)"},
+      {"key": "aor.act", "pattern": "aor1.act", "pre": "προσ", "aug": "ἐ", "stem": "κυνη", "stemFrom": "κυνε", "stemRule": "contract-lengthening", "forms": "προσεκύνησα προσεκύνησας προσεκύνησε(ν) προσεκυνήσαμεν προσεκυνήσατε προσεκύνησαν"}
+    ]
+  }
+]

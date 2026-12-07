@@ -1,0 +1,64 @@
+/*
+ * Design tokens. Parchment and marble neutrals, a deep Aegean blue for
+ * structure and a terracotta accent for the one thing to do next.
+ * Every text/background pair used in the app meets WCAG AA.
+ */
+:root {
+  color-scheme: light;
+
+  --c-marble: #f6f1e7;
+  --c-paper: #fffdf9;
+  --c-sand: #ede5d4;
+  --c-ink: #1e2733;
+  --c-ink-soft: #4a5463;
+  --c-line: #d8cdb9;
+  --c-line-strong: #a89877;
+
+  --c-aegean: #1b4b70;
+  --c-aegean-deep: #123650;
+  --c-aegean-tint: #e2edf4;
+  --c-terracotta: #a84a24;
+  --c-terracotta-deep: #863716;
+  --c-terracotta-tint: #f7e6dc;
+
+  --c-olive: #4f5f24;
+  --c-olive-tint: #eaf0d8;
+  --c-gold: #7a5a06;
+  --c-gold-tint: #f6ecc9;
+  --c-plum: #6b3a66;
+  --c-plum-tint: #f1e4ef;
+  --c-teal: #1c625c;
+  --c-teal-tint: #dcefec;
+  --c-slate: #46546a;
+  --c-slate-tint: #e7ebf1;
+
+  --c-ok: #1d6842;
+  --c-ok-tint: #e1f1e6;
+  --c-no: #9a2a22;
+  --c-no-tint: #f9e5e1;
+  --c-focus: #1b4b70;
+
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-greek: "Gentium Plus", "GFS Didot", "New Athena Unicode", "Palatino Linotype", "Times New Roman", serif;
+  --font-display: "Gentium Plus", Georgia, "Times New Roman", serif;
+
+  --radius: 12px;
+  --radius-small: 8px;
+  --shadow: 0 1px 2px rgb(30 39 51 / 8%), 0 4px 14px rgb(30 39 51 / 6%);
+  --gutter: 0.75rem;
+  --tabbar-h: 3.75rem;
+  --content-w: 46rem;
+}
+
+@media (min-width: 400px) {
+  :root {
+    --gutter: 1rem;
+  }
+}
+
+@media (min-width: 760px) {
+  :root {
+    --gutter: 1.5rem;
+    --tabbar-h: 0rem;
+  }
+}
