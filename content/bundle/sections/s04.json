@@ -27,7 +27,7 @@
           "position": 1,
           "kind": "lesson",
           "title": "The simple past: σ and α",
-          "summary": "The first aorist: augment + stem + σ + α endings. ἔλυσα, “I loosed”.",
+          "summary": "The first aorist: augment + stem + σ + α endings. ἔλυσα, “I released”.",
           "teachesConceptIds": [
             "tense:aor",
             "pat:aor1.act:sg"
@@ -38,7 +38,7 @@
               "kind": "explain",
               "title": "The aorist tense",
               "body": [
-                "The aorist is the ordinary past tense of Greek narrative: “I loosed”. It presents the action as a whole, without commenting on how long it took or whether it was repeated.",
+                "The aorist is the ordinary past tense of Greek narrative: “I released”. It presents the action as a whole, without commenting on how long it took or whether it was repeated.",
                 "That does not make it “instantaneous” or “once for all”. “He reigned forty years” is naturally an aorist in Greek. The aorist simply reports that something happened; the imperfect invites you to watch it happening.",
                 "Compare: ἔγραφον, “I was writing” (imperfect) and ἔγραψα, “I wrote” (aorist). Being past, the aorist indicative has an augment.",
                 "Greek verbs form the aorist in more than one way. The differences are only in the form; all of them mean the same thing."
@@ -51,7 +51,7 @@
               "title": "First aorist active — singular",
               "body": [
                 "The first, or sigmatic, aorist = augment + stem + σ + a set of endings built on α: -α, -ας, -ε(ν).",
-                "ἐ-λυ-σ-α → ἔλυσα, “I loosed”; ἔλυσας, “you loosed”; ἔλυσε(ν), “he, she or it loosed”.",
+                "ἐ-λυ-σ-α → ἔλυσα, “I released”; ἔλυσας, “you released”; ἔλυσε(ν), “he, she or it released”.",
                 "The σ behaves just as in the future: γραφ-σ → γραψ (ἔγραψα), and contract verbs lengthen their vowel (ἐλάλησα).",
                 "Singular endings: -σα (I), -σας (you (sg.)), -σε(ν) (he/she/it)."
               ],
@@ -62,7 +62,7 @@
               "kind": "worked",
               "title": "Worked example: ἔλυσα",
               "body": [
-                "ἔλυσα — “I loosed”"
+                "ἔλυσα — “I released”"
               ],
               "formId": "lyo.aor.act.1sg"
             },
@@ -80,7 +80,7 @@
                   "α"
                 ],
                 "answer": 3,
-                "why": "α is the personal ending; with it the form means “I loosed”."
+                "why": "α is the personal ending; with it the form means “I released”."
               }
             },
             {
@@ -158,7 +158,7 @@
               "kind": "explain",
               "title": "First aorist active — plural",
               "body": [
-                "Plural: ἐλύσαμεν, “we loosed”; ἐλύσατε, “you (all) loosed”; ἔλυσαν, “they loosed”.",
+                "Plural: ἐλύσαμεν, “we released”; ἐλύσατε, “you (all) released”; ἔλυσαν, “they released”.",
                 "Look for σα before the ending. Only the 3rd singular, ἔλυσε(ν), has ε instead of α.",
                 "Plural endings: -σαμεν (we), -σατε (you (pl.)), -σαν (they)."
               ],
@@ -1555,7 +1555,7 @@
           "position": 15,
           "kind": "lesson",
           "title": "The aorist passive: θη",
-          "summary": "“I was loosed”: augment + stem + θη + active-looking endings. ἐλύθην, ἐσώθη, ἐδόθη.",
+          "summary": "“I was released”: augment + stem + θη + active-looking endings. ἐλύθην, ἐσώθη, ἐδόθη.",
           "teachesConceptIds": [
             "pat:aor.pas:sg",
             "pat:aor.pas:pl",
@@ -1567,7 +1567,7 @@
               "kind": "explain",
               "title": "Aorist passive — singular",
               "body": [
-                "Aorist passive = augment + stem + θη + endings: ἐ-λυ-θη-ν → ἐλύθην, “I was loosed”; ἐλύθης; ἐλύθη.",
+                "Aorist passive = augment + stem + θη + endings: ἐ-λυ-θη-ν → ἐλύθην, “I was released”; ἐλύθης; ἐλύθη.",
                 "Surprisingly, the endings are active-looking: -ν, -ς, none. It is the marker θη that says “passive”.",
                 "Some verbs use these passive forms with an active meaning: ἀπεκρίθη, “he answered”; ἐπορεύθη, “he went”.",
                 "Singular endings: -θην (I), -θης (you (sg.)), -θη (he/she/it)."
@@ -1598,7 +1598,7 @@
               "kind": "worked",
               "title": "Worked example: ἐλύθη",
               "body": [
-                "ἐλύθη — “he/she/it was loosed”"
+                "ἐλύθη — “he/she/it was released”"
               ],
               "formId": "lyo.aor.pas.3sg"
             },
@@ -1616,7 +1616,7 @@
                   "–"
                 ],
                 "answer": 3,
-                "why": "– is the no personal ending; with it the form means “he/she/it was loosed”."
+                "why": "– is the no personal ending; with it the form means “he/she/it was released”."
               }
             },
             {

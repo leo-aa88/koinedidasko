@@ -27,7 +27,7 @@ Test locations: Go tests are `internal/<package>/*_test.go`; integration tests
 | A8 | LEGO-style assembly with the real phonological changes | `internal/authoring/{patterns,assemble}.go`; `Decomposition` on every form; `Brick`, `WorkedExample` components | build proves pieces + rules spell each of the 2,193 forms; `TestAssembleProvesTheAuthoredSpelling`, `TestSoundChangeTables` | ✅ |
 | A9 | Forms agree with the corpus | two-way cross-check at build: every attested indicative token of the 60 verbs is in a paradigm or explicitly ignored with a reason; every form marked attested occurs | `content build` (fails otherwise); validator | ✅ |
 | A10 | Translations are original; licences and attribution stored | `content/ATTRIBUTION.md`, `sources.lock.json`, manifest, `/sources` page | validator (sources, licences present); e2e `01-journey` (/sources shows revision and licence) | ✅ |
-| A11 | **Greek accuracy and pedagogy of all shipped material** | 793 review units, 16 open questions in `editorial-review.json` | **human review; none has taken place.** Release gate fails by design | 🟡 blocked |
+| A11 | **Greek accuracy and pedagogy of all shipped material** | 793 review units, 17 open questions in `editorial-review.json` | **human review; none has taken place.** Release gate fails by design | 🟡 blocked |
 
 ## B. Exercises
 
@@ -131,8 +131,8 @@ Node 24.13.1, PostgreSQL 16 in Docker, Chromium via Playwright 1.57.
 | `TEST_DATABASE_URL=… go test -race -count=1 ./...` | all 10 packages with tests `ok`; 67 tests passed, 0 failed, 0 skipped (PostgreSQL suite included; `TestWholeCourse`: "walked 88 lessons, 6 sections, 60 verbs") |
 | `npm run typecheck`, `npm run lint`, `npm test` in `frontend/` | clean; 27 tests in 3 files passed |
 | `go run ./cmd/content build` | all 14 bundle files byte-identical to the previous build |
-| `go run ./cmd/content validate` | exit 0: `0 errors, 6 warnings, 23 release blockers; 478436 items and 704 session plans checked` |
-| `go run ./cmd/content validate --release` | **exit 1, as intended**: "valid candidate but NOT release-ready: 23 release blocker(s)" |
+| `go run ./cmd/content validate` | exit 0: `0 errors, 6 warnings, 24 release blockers; 478436 items and 704 session plans checked` |
+| `go run ./cmd/content validate --release` | **exit 1, as intended**: "valid candidate but NOT release-ready: 24 release blocker(s)" |
 | `make build` | `bin/server`, `bin/manage` built |
 | `npx playwright test` in `e2e/` | **15 passed, 0 failed** in 5.5 min (13 desktop Chromium, 2 emulated Pixel 7); includes `manage client check`: no contract drift |
 | `docker build -t koinedidasko:local .` | built; 54 MB; runs as `nonroot` |

@@ -612,5 +612,31 @@ func TestWholeCourse(t *testing.T) {
 			t.Errorf("exercise kind %s never appeared in the course", tpl.Kind)
 		}
 	}
+	// At the end of the course every kind of piece has been met.
+	me := decode[api.MeView](t, want(t, c.do("GET", "/api/v1/me", nil), 200))
+	if got := strings.Join(me.Stats.PieceKinds, " "); got != "preverb augment reduplication stem tense vowel ending" {
+		t.Errorf("piece kinds at the end of the course: %q", got)
+	}
 	t.Logf("walked %d lessons, %d sections, %d verbs", len(bundle.Lessons()), len(cur.Sections), cur.VerbsIntroduced)
+}
+
+// The colour key grows with the learner: a beginner is shown only the pieces
+// of the lesson they are on.
+func TestPieceKindsFollowTheCourse(t *testing.T) {
+	c, _ := signedIn(t)
+	kinds := func() string {
+		me := decode[api.MeView](t, want(t, c.do("GET", "/api/v1/me", nil), 200))
+		if me.Stats.PieceKinds == nil {
+			t.Fatal("pieceKinds must be a list, never null")
+		}
+		return strings.Join(me.Stats.PieceKinds, " ")
+	}
+	if got := kinds(); got != "stem ending" {
+		t.Fatalf("a new learner sees %q, want only stem and ending", got)
+	}
+	passLesson(t, c, first())
+	// The second lesson adds the plural endings, where the connecting vowel shows.
+	if got := kinds(); got != "stem vowel ending" {
+		t.Fatalf("on the second lesson: %q", got)
+	}
 }

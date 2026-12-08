@@ -22,13 +22,13 @@
   },
   {
     "id": "lyo",
-    "glosses": ["to loose", "to untie", "to release", "to destroy"],
-    "firstPerson": "I loose",
+    "glosses": ["to release", "to untie", "to loose", "to destroy"],
+    "firstPerson": "I release",
     "morphClass": "ω-verb, regular vowel stem (the classic model verb)",
-    "english": {"base": "loose", "s": "looses", "past": "loosed", "pp": "loosed", "ing": "loosing"},
+    "english": {"base": "release", "s": "releases", "past": "released", "pp": "released", "ing": "releasing"},
     "intro": {
       "passage": "intro-lyo", "worked": "lyo.pres.act.2pl",
-      "difference": "The passage shows λύετε, “you (pl.) are untying”, the 2nd person plural, not the dictionary form λύω, “I loose”.",
+      "difference": "The passage shows λύετε, “you (pl.) are untying”, the 2nd person plural, not the dictionary form λύω, “I release”.",
       "explanation": "The first-person form λύω happens not to occur in the New Testament, so the card shows a real sister form built on the same stem λυ-. Only the ending differs: -ετε says “you (plural)” where -ω says “I”."
     },
     "paradigms": [

@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"sort"
+	"sync"
 	"time"
 
 	"github.com/google/uuid"
@@ -50,6 +51,9 @@ type Service struct {
 	Limit Limiter
 	// Seed returns a fresh session seed.
 	Seed func() int64
+
+	// kindsAt caches pieceKinds by lesson position (the bundle is immutable).
+	kindsAt sync.Map
 }
 
 func (s *Service) now() time.Time { return s.Now().UTC() }

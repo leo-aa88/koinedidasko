@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 
 import { useAuth, useMe } from "../auth/AuthContext";
-import { CandidateBanner } from "../components/CandidateBanner";
+import { Brand } from "../components/Brand";
 import { BookIcon, FlameIcon, PathIcon, ProgressIcon, ReviewIcon, SettingsIcon, StarIcon } from "../components/Icons";
 import { useRouteFocus } from "./useRouteFocus";
 
@@ -39,15 +39,9 @@ export function AppLayout({ children }: { children?: ReactNode }) {
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <CandidateBanner />
       <header className="app-header">
         <div className="app-header__inner">
-          <Link to="/learn" className="brand" aria-label="Koine Didasko, your learning path">
-            <span className="brand__mark" lang="grc" aria-hidden="true">
-              κδ
-            </span>
-            <span className="brand__name">Koine Didasko</span>
-          </Link>
+          <Brand to="/learn" label="Koine Didasko, your learning path" />
           <nav className="main-nav" aria-label="Main">
             <ul className="main-nav__list">
               {NAV.map((item) => (

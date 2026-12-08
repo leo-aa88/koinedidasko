@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import { RequireAuth } from "../auth/RequireAuth";
 import { AdaptiveLayout } from "../layouts/AdaptiveLayout";
 import { AppLayout } from "../layouts/AppLayout";
+import { FocusLayout } from "../layouts/FocusLayout";
 import { PublicLayout } from "../layouts/PublicLayout";
 import { CheckEmailPage } from "../pages/CheckEmailPage";
 import { ConfirmPage } from "../pages/ConfirmPage";
@@ -30,13 +31,15 @@ export function AppRouter() {
         <Route element={<RequireAuth />}>
           <Route element={<AppLayout />}>
             <Route path="learn" element={<LearnPage />} />
-            <Route path="learn/lesson/:id" element={<LessonPage />} />
-            <Route path="session/:id" element={<SessionPage />} />
             <Route path="review" element={<ReviewPage />} />
             <Route path="progress" element={<ProgressPage />} />
             <Route path="verbs" element={<VerbsPage />} />
             <Route path="verbs/:id" element={<VerbDetailPage />} />
             <Route path="settings" element={<SettingsPage />} />
+          </Route>
+          <Route element={<FocusLayout />}>
+            <Route path="learn/lesson/:id" element={<LessonPage />} />
+            <Route path="session/:id" element={<SessionPage />} />
           </Route>
         </Route>
         <Route element={<AdaptiveLayout />}>

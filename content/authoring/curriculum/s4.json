@@ -6,7 +6,7 @@
     {
       "id": "s4-act", "title": "Aorist active", "voice": "act",
       "lessons": [
-        {"id": "s4-act-1", "title": "The simple past: σ and α", "summary": "The first aorist: augment + stem + σ + α endings. ἔλυσα, “I loosed”.",
+        {"id": "s4-act-1", "title": "The simple past: σ and α", "summary": "The first aorist: augment + stem + σ + α endings. ἔλυσα, “I released”.",
          "teaches": ["tense:aor", "pat:aor1.act:sg"], "worked": ["lyo.aor.act.1sg", "pisteuo.aor.act.3sg", "grapho.aor.act.1sg"], "focus": ["aor.act"], "items": 10,
          "guided": [
            {"prompt": "ἔγραφον / ἔγραψα. Which simply reports “I wrote”?", "options": ["ἔγραφον", "ἔγραψα"], "answer": 1, "why": "ἔγραψα is aorist: it states the act as a whole. ἔγραφον is imperfect, “I was writing”."}
@@ -65,7 +65,7 @@
     {
       "id": "s4-pas", "title": "Aorist passive", "voice": "pas",
       "lessons": [
-        {"id": "s4-pas-1", "title": "The aorist passive: θη", "summary": "“I was loosed”: augment + stem + θη + active-looking endings. ἐλύθην, ἐσώθη, ἐδόθη.",
+        {"id": "s4-pas-1", "title": "The aorist passive: θη", "summary": "“I was released”: augment + stem + θη + active-looking endings. ἐλύθην, ἐσώθη, ἐδόθη.",
          "teaches": ["pat:aor.pas:sg", "pat:aor.pas:pl", "stem:ballo.ble"], "worked": ["lyo.aor.pas.3sg", "sozo.aor.pas.3sg", "pempo.aor.pas.3sg", "ballo.aor.pas.3sg"], "focus": ["aor.pas"], "items": 14,
          "guided": [
            {"prompt": "ἔσωσεν / ἐσώθη. Which means “he was saved”?", "options": ["ἔσωσεν", "ἐσώθη"], "answer": 1, "why": "θη marks the aorist passive: ἐσώθη. ἔσωσεν is active, “he saved”."}

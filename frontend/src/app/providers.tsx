@@ -2,7 +2,6 @@ import { useEffect, useMemo, type ReactNode } from "react";
 
 import { ApiClientContext, bootstrapCSRF, createAppClient } from "../api/client";
 import { AuthProvider } from "../auth/AuthContext";
-import { ReleaseStatusProvider } from "./releaseStatus";
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const client = useMemo(() => createAppClient(), []);
@@ -11,9 +10,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   }, []);
   return (
     <ApiClientContext.Provider value={client}>
-      <AuthProvider>
-        <ReleaseStatusProvider>{children}</ReleaseStatusProvider>
-      </AuthProvider>
+      <AuthProvider>{children}</AuthProvider>
     </ApiClientContext.Provider>
   );
 }

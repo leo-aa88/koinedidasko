@@ -75,12 +75,12 @@
     "section": 1,
     "order": 2,
     "glosses": [
-      "to loose",
-      "to untie",
       "to release",
+      "to untie",
+      "to loose",
       "to destroy"
     ],
-    "firstPerson": "I loose",
+    "firstPerson": "I release",
     "morphClass": "ω-verb, regular vowel stem (the classic model verb)",
     "frequency": {
       "nt": {
@@ -128,7 +128,7 @@
         "negativeQuery": "Queried all 42 tokens of the lemma λύω in macula-greek-sblgnt for the spelling λύω (case and contextual grave/acute folded): 0 indicative first-person-singular tokens.",
         "shownForm": "λύετε",
         "shownAnalysis": "present active indicative, 2nd person plural",
-        "difference": "The passage shows λύετε, “you (pl.) are untying”, the 2nd person plural, not the dictionary form λύω, “I loose”.",
+        "difference": "The passage shows λύετε, “you (pl.) are untying”, the 2nd person plural, not the dictionary form λύω, “I release”.",
         "explanation": "The first-person form λύω happens not to occur in the New Testament, so the card shows a real sister form built on the same stem λυ-. Only the ending differs: -ετε says “you (plural)” where -ω says “I”."
       },
       "workedFormId": "lyo.pres.act.2pl"

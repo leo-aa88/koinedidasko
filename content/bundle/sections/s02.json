@@ -39,7 +39,7 @@
               "kind": "explain",
               "title": "The imperfect tense",
               "body": [
-                "The imperfect speaks about the past and, like the present, usually views the action as in progress, repeated or attempted: “I was loosing”, “I used to loose”.",
+                "The imperfect speaks about the past and, like the present, usually views the action as in progress, repeated or attempted: “I was releasing”, “I used to release”.",
                 "It is built on the same stem as the present. Two things mark it as past: an augment in front of the stem, and a different set of endings called secondary endings.",
                 "English often has to choose between “was doing”, “used to do” and “kept doing”. Greek leaves that to context; our practice gloss is “was …ing”."
               ],
@@ -51,7 +51,7 @@
               "title": "The augment: ἐ- before a consonant",
               "body": [
                 "The augment is the sign of past time in the indicative. When the stem begins with a consonant, the augment is simply the syllable ἐ- placed in front: λυ- → ἐ-λυ-.",
-                "ἐ + λυ + ο + ν → ἔλυον, “I was loosing”. Because the word grew a syllable at the front, the accent can move back onto the augment.",
+                "ἐ + λυ + ο + ν → ἔλυον, “I was releasing”. Because the word grew a syllable at the front, the accent can move back onto the augment.",
                 "Only past tenses of the indicative carry an augment. If you see ἐ- before a stem you know, think “past”."
               ],
               "conceptId": "rule:augment-syllabic"
@@ -62,7 +62,7 @@
               "title": "Imperfect active endings — singular",
               "body": [
                 "Imperfect active = augment + present stem + connecting vowel + secondary ending.",
-                "Singular: ἐ-λυ-ο-ν → ἔλυον, “I was loosing”; ἐ-λυ-ε-ς → ἔλυες, “you were loosing”; ἐ-λυ-ε → ἔλυε(ν), “he, she or it was loosing”. The 3rd singular has no ending at all, only the connecting vowel, and may add a movable ν.",
+                "Singular: ἐ-λυ-ο-ν → ἔλυον, “I was releasing”; ἐ-λυ-ε-ς → ἔλυες, “you were releasing”; ἐ-λυ-ε → ἔλυε(ν), “he, she or it was releasing”. The 3rd singular has no ending at all, only the connecting vowel, and may add a movable ν.",
                 "Compare the present: λύω / ἔλυον, λύεις / ἔλυες, λύει / ἔλυε(ν).",
                 "Singular endings: -ον (I), -ες (you (sg.)), -ε(ν) (he/she/it)."
               ],
@@ -73,7 +73,7 @@
               "kind": "worked",
               "title": "Worked example: ἔλυον",
               "body": [
-                "ἔλυον — “I was loosing”"
+                "ἔλυον — “I was releasing”"
               ],
               "formId": "lyo.impf.act.1sg"
             },
@@ -91,7 +91,7 @@
                   "ν"
                 ],
                 "answer": 3,
-                "why": "ν is the personal ending; with it the form means “I was loosing”."
+                "why": "ν is the personal ending; with it the form means “I was releasing”."
               }
             },
             {
@@ -161,8 +161,8 @@
               "kind": "explain",
               "title": "Imperfect active endings — plural",
               "body": [
-                "Plural: ἐ-λυ-ο-μεν → ἐλύομεν, “we were loosing”; ἐ-λυ-ε-τε → ἐλύετε, “you (all) were loosing”; ἐ-λυ-ο-ν → ἔλυον, “they were loosing”.",
-                "ἔλυον is both “I was loosing” and “they were loosing”: the two forms are spelled alike, and only the context tells them apart.",
+                "Plural: ἐ-λυ-ο-μεν → ἐλύομεν, “we were releasing”; ἐ-λυ-ε-τε → ἐλύετε, “you (all) were releasing”; ἐ-λυ-ο-ν → ἔλυον, “they were releasing”.",
+                "ἔλυον is both “I was releasing” and “they were releasing”: the two forms are spelled alike, and only the context tells them apart.",
                 "-μεν and -τε are the same as in the present. The augment alone tells ἐλύομεν from λύομεν.",
                 "Plural endings: -ομεν (we), -ετε (you (pl.)), -ον (they)."
               ],
@@ -173,7 +173,7 @@
               "kind": "worked",
               "title": "Worked example: ἐλύομεν",
               "body": [
-                "ἐλύομεν — “we were loosing”"
+                "ἐλύομεν — “we were releasing”"
               ],
               "formId": "lyo.impf.act.1pl"
             },
@@ -191,7 +191,7 @@
                   "μεν"
                 ],
                 "answer": 3,
-                "why": "μεν is the personal ending; with it the form means “we were loosing”."
+                "why": "μεν is the personal ending; with it the form means “we were releasing”."
               }
             },
             {
@@ -227,8 +227,8 @@
               "guided": {
                 "prompt": "ἔλυον can mean:",
                 "options": [
-                  "only “I was loosing”",
-                  "only “they were loosing”",
+                  "only “I was releasing”",
+                  "only “they were releasing”",
                   "either: the two forms are spelled alike"
                 ],
                 "answer": 2,
@@ -807,7 +807,7 @@
               "title": "Imperfect middle/passive endings — singular",
               "body": [
                 "Imperfect middle/passive = augment + present stem + connecting vowel + secondary middle/passive ending: -μην, -σο, -το.",
-                "ἐ-λυ-ο-μην → ἐλυόμην, “I was being loosed”; ἐ-λυ-ε-το → ἐλύετο, “he, she or it was being loosed”.",
+                "ἐ-λυ-ο-μην → ἐλυόμην, “I was being released”; ἐ-λυ-ε-το → ἐλύετο, “he, she or it was being released”.",
                 "As in the present, the “you” form lost its σ between vowels: ἐ-λυ-ε-σο → ἐλύου.",
                 "As in the present, the same forms serve for middle and passive.",
                 "Singular endings: -ομην (I), -ου (you (sg.)), -ετο (he/she/it)."
@@ -819,7 +819,7 @@
               "kind": "worked",
               "title": "Worked example: ἐλύετο",
               "body": [
-                "ἐλύετο — “he/she/it was being loosed”"
+                "ἐλύετο — “he/she/it was being released”"
               ],
               "formId": "lyo.impf.mp.3sg"
             },
@@ -837,7 +837,7 @@
                   "το"
                 ],
                 "answer": 3,
-                "why": "το is the personal ending; with it the form means “he/she/it was being loosed”."
+                "why": "το is the personal ending; with it the form means “he/she/it was being released”."
               }
             },
             {
@@ -892,7 +892,7 @@
               "kind": "explain",
               "title": "Imperfect middle/passive endings — plural",
               "body": [
-                "Plural: ἐλυόμεθα, “we were being loosed”; ἐλύεσθε, “you (all) were being loosed”; ἐλύοντο, “they were being loosed”.",
+                "Plural: ἐλυόμεθα, “we were being released”; ἐλύεσθε, “you (all) were being released”; ἐλύοντο, “they were being released”.",
                 "-μεθα and -σθε are the same as in the present; -ντο answers to present -νται.",
                 "Plural endings: -ομεθα (we), -εσθε (you (pl.)), -οντο (they)."
               ],

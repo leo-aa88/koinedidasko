@@ -9,7 +9,9 @@ import { useAuth } from "../auth/AuthContext";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { RichText } from "../components/Greek";
 import { InfoIcon } from "../components/Icons";
+import { PiecesKey } from "../components/PiecesKey";
 import { ErrorState, InlineAlert, Loading } from "../components/States";
+import { FocusExit } from "../layouts/FocusLayout";
 import { usePageTitle } from "../lib/usePageTitle";
 import { ItemPlayer } from "./session/ItemPlayer";
 import { SummaryPanel } from "./session/SummaryPanel";
@@ -112,38 +114,49 @@ function SessionPlayer({ sessionId }: { sessionId: string }) {
 
   const answered = current.position + (item?.feedback ? 1 : 0);
   const total = Math.max(current.total, 1);
+  const titled = Boolean(current.lessonTitle);
   return (
     <div className="session">
-      <header className="session__head">
-        <div className="session__titles">
-          <p className="eyebrow">{KIND_LABEL[current.kind]}</p>
-          <h1 className="session__title">
-            {current.lessonTitle ? <RichText text={current.lessonTitle} /> : KIND_LABEL[current.kind]}
-          </h1>
-        </div>
+      <FocusExit>
         {active ? (
           <button
             type="button"
-            className="btn btn--ghost btn--small"
+            className="focus-exit"
             onClick={() => {
               setEndError(null);
               setEndOpen(true);
             }}
             data-testid="end-session"
           >
-            End session
+            Exit practice
           </button>
+        ) : (
+          <Link className="focus-exit" to="/learn">
+            Back to path
+          </Link>
+        )}
+      </FocusExit>
+      <header className="strip">
+        <div className="strip__where">
+          {titled ? (
+            <p className="strip__section">
+              <strong>{KIND_LABEL[current.kind]}</strong>
+            </p>
+          ) : null}
+          <h1 className="strip__title">
+            {current.lessonTitle ? <RichText text={current.lessonTitle} /> : KIND_LABEL[current.kind]}
+          </h1>
+        </div>
+        {active ? (
+          <div className="strip__progress session__progress">
+            <progress className="bar bar--accent" value={Math.min(answered, total)} max={total} aria-label="Session progress" />
+            <p className="strip__count session__count" aria-live="polite">
+              <span className="sr-only">Question </span>
+              {Math.min(current.position + 1, total)} of {current.total}
+            </p>
+          </div>
         ) : null}
       </header>
-
-      {active ? (
-        <div className="session__progress">
-          <progress className="bar bar--accent" value={Math.min(answered, total)} max={total} aria-label="Session progress" />
-          <p className="session__count" aria-live="polite">
-            Question {Math.min(current.position + 1, total)} of {current.total}
-          </p>
-        </div>
-      ) : null}
 
       {movedNotice ? (
         <InlineAlert tone="info">
@@ -165,14 +178,32 @@ function SessionPlayer({ sessionId }: { sessionId: string }) {
       ) : null}
 
       {active && item ? (
-        <ItemPlayer
-          key={item.id}
-          sessionId={current.id}
-          item={item}
-          focusOnMount={advanced}
-          onSession={handleSession}
-          onConflict={handleConflict}
-        />
+        <div className="focus-grid">
+          <div className="focus-grid__main">
+            <ItemPlayer
+              key={item.id}
+              sessionId={current.id}
+              item={item}
+              focusOnMount={advanced}
+              onSession={handleSession}
+              onConflict={handleConflict}
+            />
+          </div>
+          <aside className="focus-grid__aside" aria-label="Reference">
+            <PiecesKey />
+            <section className="aside-block" aria-labelledby="practice-rules-title">
+              <h2 id="practice-rules-title" className="aside-block__title aside-block__title--italic">
+                How practice works
+              </h2>
+              <ul className="aside-list">
+                <li>No timer. Take the time you need.</li>
+                <li>Every answer gets an explanation.</li>
+                <li>A hint is always there; a hinted answer just does not count as an independent success.</li>
+                <li>Anything you miss comes back in a fresh question.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
       ) : null}
 
       {active && !item ? (

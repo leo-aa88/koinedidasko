@@ -1,6 +1,6 @@
 {
   "contentVersion": "0.1.0-candidate",
-  "hash": "35ff06f5c56a6e0afda1c71e358151a2fea3e020f79d7fb08a8fc1be3af11559",
+  "hash": "de1bfe6e914c65993b6219d82d7bd362a07f06f396c8d0023539ec7aee208c1c",
   "valid": true,
   "releaseReady": false,
   "errors": [],
@@ -146,6 +146,11 @@
       "code": "open-question",
       "subject": "q-aspect-wording",
       "message": "Tense explanations: Review the learner-level statements about aspect in the six tense explanations (present, imperfect, future, aorist, perfect, pluperfect) and in the practice cues (“past, simply stated”, “completed, with a lasting result” …)."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-lyo-gloss",
+      "message": "λύω: At the owner's request (2026-12-07) λύω is glossed and drilled as “release” (“I am releasing”, “I was released”), with “untie” and the traditional “loose” as further glosses, because “loose” is not contemporary English. Confirm that “release” is an acceptable primary gloss across the tenses and voices drilled."
     },
     {
       "code": "unverified-forms",

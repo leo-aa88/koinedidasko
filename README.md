@@ -10,7 +10,7 @@ back for spaced review.
 > and tested. The Greek content was authored for this project and has been
 > checked mechanically against the pinned corpora, but **no qualified Koine
 > Greek reviewer has approved it yet**. The release gate fails on purpose; the
-> site runs in *preview mode*, with a banner on every page saying so. See
+> site runs in *preview mode*; its Sources page states the review status. See
 > [Release status](#release-status).
 
 The design contract is [`TDD.md`](TDD.md). Decisions and deviations are in
@@ -184,7 +184,7 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 | --- | --- |
 | Software | complete for the MVP scope; all automated suites pass locally |
 | Content | complete as a **candidate**: 60 verbs, 88 lessons, all capstones; 0 validation errors |
-| Linguistic review | **not done.** 793 review units are unapproved and 16 linguistic questions are open; `make content-release-gate` fails and lists them |
+| Linguistic review | **not done.** 793 review units are unapproved and 17 linguistic questions are open; `make content-release-gate` fails and lists them |
 | Deployment | Fly app and database are provisioned in São Paulo and `main` deploys automatically, in preview mode. The first deploy waits for the owner's Resend key and DNS records ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)); no real email has been sent yet |
 
 ## Known limitations
@@ -199,6 +199,9 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 - The database is on Fly's Developer plan: one daily backup kept for one day
   and no point-in-time restore. Move to a larger plan before real learners
   depend on their progress.
+- The interface follows the owner's reference designs (cream page, serif type,
+  pastel pieces). Screens other than the landing page, lessons and practice
+  share the palette and type but have not had the same design attention.
 - English practice glosses are deliberately simple (one rendering per form;
   shared middle/passive forms are drilled with the passive rendering). The
   cases this simplifies are listed as open questions for the reviewer.

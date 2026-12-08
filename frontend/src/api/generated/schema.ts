@@ -817,6 +817,7 @@ export interface components {
             due: number;
             /** Format: int64 */
             longestStreak: number;
+            pieceKinds: string[] | null;
             /** Format: int64 */
             sessionsToday: number;
             /** Format: int64 */

@@ -1,15 +1,14 @@
 /*
- * The LEGO bricks. Each kind of piece has a colour, its own border style
- * and a patterned band along the base, and always carries its text label:
- * colour is never the only cue.
+ * The pieces of a verb. Each kind is a soft pastel tile with its name
+ * underneath; the name is always shown, so colour is never the only cue.
  */
 .brick-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 1.25rem 0;
-  margin: 0.5rem 0 0.75rem;
-  padding: 0.6rem 0 0;
+  gap: 1rem 0.6rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0;
   list-style: none;
 }
 
@@ -19,15 +18,11 @@
 
 .brick {
   --brick: var(--c-slate);
-  --brick-bg: var(--c-slate-tint);
-  --brick-band: linear-gradient(transparent, transparent);
-  --brick-band-size: 100% 0.5rem;
-  --brick-band-repeat: no-repeat;
-  --brick-border: solid;
+  --brick-bg: var(--c-sand);
   display: inline-flex;
   flex-direction: column;
   align-items: stretch;
-  min-width: 3.4rem;
+  min-width: 4.4rem;
   max-width: 100%;
   font-family: var(--font-ui);
 }
@@ -37,19 +32,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.6rem;
-  margin-right: -2px;
-  padding: 0.2rem 0.85rem 0.7rem;
-  border: 2px var(--brick-border) var(--brick);
-  border-radius: 7px;
+  min-height: 4.4rem;
+  padding: 0.35rem 1.35rem 0.45rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-small);
   background-color: var(--brick-bg);
-  background-image: var(--brick-band);
-  background-size: var(--brick-band-size);
-  background-position: left bottom;
-  background-repeat: var(--brick-band-repeat);
   color: var(--c-ink);
-  font-size: 1.75rem;
-  line-height: 1.35;
+  font-size: 2.3rem;
+  line-height: 1.3;
   white-space: nowrap;
 }
 
@@ -58,120 +48,73 @@
   line-height: inherit;
 }
 
-/* Two studs on top of every brick. */
-.brick__body::before,
-.brick__body::after {
-  content: "";
-  position: absolute;
-  top: -0.5rem;
-  width: 24%;
-  max-width: 1.5rem;
-  height: 0.45rem;
-  border-radius: 3px 3px 0 0;
-  background: var(--brick);
-}
-
-.brick__body::before {
-  left: 16%;
-}
-
-.brick__body::after {
-  right: 16%;
-}
-
 .brick__label {
-  margin-top: 0.3rem;
+  margin-top: 0.45rem;
   padding: 0 0.2rem;
   color: var(--c-ink);
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 1.02rem;
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
 .brick--stem {
-  --brick: var(--c-aegean);
-  --brick-bg: var(--c-aegean-tint);
-  --brick-band: linear-gradient(var(--c-aegean), var(--c-aegean));
+  --brick: var(--c-sage);
+  --brick-bg: var(--c-sage-tint);
 }
 
 .brick--ending {
-  --brick: var(--c-terracotta);
-  --brick-bg: var(--c-terracotta-tint);
-  --brick-band: repeating-linear-gradient(45deg, var(--c-terracotta) 0 3px, transparent 3px 8px);
+  --brick: var(--c-rose);
+  --brick-bg: var(--c-rose-tint);
 }
 
 .brick--vowel {
   --brick: var(--c-gold);
   --brick-bg: var(--c-gold-tint);
-  --brick-band: radial-gradient(circle at center, var(--c-gold) 0 2px, transparent 2.5px);
-  --brick-band-size: 0.5rem 0.5rem;
-  --brick-band-repeat: repeat-x;
-  --brick-border: dashed;
 }
 
 .brick--tense {
   --brick: var(--c-olive);
   --brick-bg: var(--c-olive-tint);
-  --brick-band: repeating-linear-gradient(90deg, var(--c-olive) 0 3px, transparent 3px 8px);
 }
 
 .brick--augment {
   --brick: var(--c-plum);
   --brick-bg: var(--c-plum-tint);
-  --brick-band: repeating-linear-gradient(-45deg, var(--c-plum) 0 3px, transparent 3px 8px);
-  --brick-border: dashed;
 }
 
 .brick--reduplication {
   --brick: var(--c-teal);
   --brick-bg: var(--c-teal-tint);
-  --brick-band: repeating-linear-gradient(0deg, var(--c-teal) 0 2px, transparent 2px 4px);
 }
 
 .brick--preverb {
   --brick: var(--c-slate);
   --brick-bg: var(--c-slate-tint);
-  --brick-band: repeating-linear-gradient(45deg, var(--c-slate) 0 2px, transparent 2px 6px),
-    repeating-linear-gradient(-45deg, var(--c-slate) 0 2px, transparent 2px 6px);
-  --brick-border: dotted;
 }
 
 .brick--whole {
   --brick: var(--c-aegean-deep);
   --brick-bg: var(--c-paper);
-  --brick-border: double;
 }
 
 .brick--whole .brick__body {
-  border-width: 5px;
-  padding-bottom: 0.3rem;
+  border-color: var(--c-line-strong);
 }
 
 .brick--plain {
   --brick: var(--c-slate);
-  --brick-bg: var(--c-paper);
+  --brick-bg: var(--c-sand);
 }
 
-.brick--plain .brick__body {
-  padding-bottom: 0.3rem;
-}
-
-/* The piece a question is asking about: raised, thick outline, and labelled. */
+/* The piece a question is asking about: an accent outline, heavier text. */
 .brick--emphasis .brick__body {
   z-index: 1;
-  border-width: 4px;
   border-color: var(--c-terracotta);
-  background-color: var(--c-terracotta-tint);
-  box-shadow: 0 0 0 3px var(--c-paper), 0 0 0 5px var(--c-terracotta);
+  box-shadow: 0 0 0 3px var(--c-terracotta-tint);
   font-weight: 700;
 }
 
-.brick--emphasis .brick__body::before,
-.brick--emphasis .brick__body::after {
-  background: var(--c-terracotta);
-}
 
 .brick--emphasis .brick__label {
   margin-top: 0.55rem;

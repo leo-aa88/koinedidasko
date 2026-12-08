@@ -197,6 +197,50 @@ type Stats struct {
 	LongestStreak int `json:"longestStreak"`
 	SessionsToday int `json:"sessionsToday"`
 	Due           int `json:"due"`
+	// PieceKinds lists, in display order, the kinds of verb piece (stem,
+	// ending, augment …) that occur in what the learner has been taught up to
+	// and including the lesson they are on. The interface shows its colour key
+	// for these only, so a beginner is not shown pieces they have not met.
+	PieceKinds []string `json:"pieceKinds"`
+}
+
+// pieceOrder is the order of the pieces in a Greek verb, left to right.
+var pieceOrder = []string{"preverb", "augment", "reduplication", "stem", "tense", "vowel", "ending"}
+
+// pieceKinds returns the kinds of piece taught through the learner's current
+// lesson: the first lesson not yet completed, or the last one when the course
+// is finished. The answer depends only on that lesson's position, so it is
+// computed once per position.
+func (s *Service) pieceKinds(prog map[string]store.LessonProgress) []string {
+	lessons := s.B.Lessons()
+	if len(lessons) == 0 {
+		return []string{}
+	}
+	at := len(lessons) - 1
+	for i, ref := range lessons {
+		if p, ok := prog[ref.Lesson.ID]; !ok || p.Status != LessonCompleted {
+			at = i
+			break
+		}
+	}
+	if cached, ok := s.kindsAt.Load(at); ok {
+		return cached.([]string)
+	}
+	lex, con := s.B.TaughtThrough(at)
+	seen := map[string]bool{}
+	for _, f := range s.Eng.EligibleForms(exercise.Scope{Lexemes: lex, Concepts: con}) {
+		for _, b := range f.Decomposition.Blocks {
+			seen[b.Kind] = true
+		}
+	}
+	kinds := []string{}
+	for _, k := range pieceOrder {
+		if seen[k] {
+			kinds = append(kinds, k)
+		}
+	}
+	s.kindsAt.Store(at, kinds)
+	return kinds
 }
 
 // Stats computes XP, streak and due count.
@@ -228,6 +272,11 @@ func (s *Service) Stats(ctx context.Context, user store.User) (Stats, error) {
 		return st, err
 	}
 	st.Due = int(due)
+	prog, err := s.progressMap(db, user.ID)
+	if err != nil {
+		return st, err
+	}
+	st.PieceKinds = s.pieceKinds(prog)
 	return st, nil
 }
 

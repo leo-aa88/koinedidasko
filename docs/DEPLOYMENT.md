@@ -112,8 +112,8 @@ to `main` deploys by itself.
 
 In a private browser window:
 
-1. <https://koinedidasko.com> loads, with the "Preview content — not yet
-   reviewed" banner.
+1. <https://koinedidasko.com> loads. *Sources, licences and methods* in the
+   footer shows the review status ("Preview content").
 2. Enter your own email address. The message arrives from
    `login@koinedidasko.com`; the link opens `/auth/confirm`; **Continue** signs
    you in. Opening the same link a second time is refused.
@@ -146,9 +146,10 @@ when a check fails.
 The Greek content has not been approved by a qualified reviewer
 ([`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md)). A production server refuses to
 serve unreviewed content ([ADR 0005](adr/0005-production-content-gate.md)). The
-Fly secret `KOINE_STAGING=1` is the explicit override: the site runs, and every
-page carries the "Preview content — not yet reviewed" banner. The owner chose to
-publish the preview on 2026-12-07.
+Fly secret `KOINE_STAGING=1` is the explicit override: the site runs, and the
+*Sources* page (linked from every footer) says the content is a preview that
+has not been reviewed. The owner chose to publish the preview on 2026-12-07 and
+to remove the page-top banner on 2026-12-08.
 
 When the review is complete and `make content-release-gate` passes:
 

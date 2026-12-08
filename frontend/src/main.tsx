@@ -7,6 +7,7 @@ import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/bricks.css";
 import "./styles/pages.css";
+import "./styles/focus.css";
 
 import { AppProviders } from "./app/providers";
 import { AppRouter } from "./app/router";

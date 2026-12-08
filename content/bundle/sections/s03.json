@@ -38,7 +38,7 @@
               "kind": "explain",
               "title": "The future tense",
               "body": [
-                "The future indicative speaks about what will happen: “I will loose”. Of all the Greek tenses it is the one that is mostly about time.",
+                "The future indicative speaks about what will happen: “I will release”. Of all the Greek tenses it is the one that is mostly about time.",
                 "It needs no augment (it is not past) and uses the present endings you already know. What marks it is a tense marker, usually σ, placed between stem and ending.",
                 "Several very common verbs have a future that is middle in form but active in meaning, and a few build their future on a completely different stem. These are flagged on their verb cards."
               ],
@@ -49,7 +49,7 @@
               "kind": "explain",
               "title": "Future active endings — singular",
               "body": [
-                "Future active = stem + σ + present active endings: λυ-σ-ω → λύσω, “I will loose”; πιστεύσω, “I will believe”.",
+                "Future active = stem + σ + present active endings: λυ-σ-ω → λύσω, “I will release”; πιστεύσω, “I will believe”.",
                 "The only difference from the present is the σ: πιστεύω / πιστεύσω, πιστεύεις / πιστεύσεις, πιστεύει / πιστεύσει.",
                 "Singular endings: -σω (I), -σεις (you (sg.)), -σει (he/she/it)."
               ],
@@ -1321,7 +1321,7 @@
           "position": 14,
           "kind": "lesson",
           "title": "The future passive: θησ",
-          "summary": "“I will be loosed”: stem + θησ + the middle endings. In the future, unlike the present, the passive has forms of its own.",
+          "summary": "“I will be released”: stem + θησ + the middle endings. In the future, unlike the present, the passive has forms of its own.",
           "teachesConceptIds": [
             "pat:fut.pas:sg",
             "pat:fut.pas:pl",
@@ -1335,7 +1335,7 @@
               "kind": "explain",
               "title": "Future passive endings — singular",
               "body": [
-                "Future passive = stem + θησ + the middle/passive endings: λυ-θησ-ο-μαι → λυθήσομαι, “I will be loosed”.",
+                "Future passive = stem + θησ + the middle/passive endings: λυ-θησ-ο-μαι → λυθήσομαι, “I will be released”.",
                 "The marker θησ is the passive sign θη plus the future σ. These forms are passive only.",
                 "Singular endings: -θησομαι (I), -θησῃ (you (sg.)), -θησεται (he/she/it)."
               ],
@@ -1385,7 +1385,7 @@
               "kind": "worked",
               "title": "Worked example: λυθήσεται",
               "body": [
-                "λυθήσεται — “he/she/it will be loosed”"
+                "λυθήσεται — “he/she/it will be released”"
               ],
               "formId": "lyo.fut.pas.3sg"
             },
@@ -1403,7 +1403,7 @@
                   "ται"
                 ],
                 "answer": 3,
-                "why": "ται is the personal ending; with it the form means “he/she/it will be loosed”."
+                "why": "ται is the personal ending; with it the form means “he/she/it will be released”."
               }
             },
             {

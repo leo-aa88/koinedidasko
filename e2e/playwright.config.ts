@@ -23,7 +23,7 @@ export default defineConfig({
     actionTimeout: 15_000, baseURL: ORIGIN, trace: "retain-on-failure", screenshot: "only-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /mobile\.spec\.ts/ },
-    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /mobile\.spec\.ts/ },
+    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /(mobile|screenshots)\.spec\.ts/ },
   ],
   webServer: {
     command: "../bin/server",

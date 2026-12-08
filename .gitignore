@@ -10,3 +10,4 @@ bin/
 internal/web/static/*
 !internal/web/static/.keep
 .corpus-cache/
+docs/design/

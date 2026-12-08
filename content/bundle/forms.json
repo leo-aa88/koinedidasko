@@ -3516,8 +3516,8 @@
     },
     "sense": "active",
     "english": [
-      "I am loosing",
-      "I loose"
+      "I am releasing",
+      "I release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -3577,8 +3577,8 @@
     },
     "sense": "active",
     "english": [
-      "you (sg.) are loosing",
-      "you (sg.) loose"
+      "you (sg.) are releasing",
+      "you (sg.) release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -3638,8 +3638,8 @@
     },
     "sense": "active",
     "english": [
-      "he/she/it is loosing",
-      "he/she/it looses"
+      "he/she/it is releasing",
+      "he/she/it releases"
     ],
     "applicability": "regular",
     "provenance": {
@@ -3699,8 +3699,8 @@
     },
     "sense": "active",
     "english": [
-      "we are loosing",
-      "we loose"
+      "we are releasing",
+      "we release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -3760,8 +3760,8 @@
     },
     "sense": "active",
     "english": [
-      "you (pl.) are loosing",
-      "you (pl.) loose"
+      "you (pl.) are releasing",
+      "you (pl.) release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -3825,8 +3825,8 @@
     },
     "sense": "active",
     "english": [
-      "they are loosing",
-      "they loose"
+      "they are releasing",
+      "they release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -3886,8 +3886,8 @@
     },
     "sense": "passive",
     "english": [
-      "I am being loosed",
-      "I am loosed"
+      "I am being released",
+      "I am released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -3945,8 +3945,8 @@
     },
     "sense": "passive",
     "english": [
-      "you (sg.) are being loosed",
-      "you (sg.) are loosed"
+      "you (sg.) are being released",
+      "you (sg.) are released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4004,8 +4004,8 @@
     },
     "sense": "passive",
     "english": [
-      "he/she/it is being loosed",
-      "he/she/it is loosed"
+      "he/she/it is being released",
+      "he/she/it is released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4063,8 +4063,8 @@
     },
     "sense": "passive",
     "english": [
-      "we are being loosed",
-      "we are loosed"
+      "we are being released",
+      "we are released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4122,8 +4122,8 @@
     },
     "sense": "passive",
     "english": [
-      "you (pl.) are being loosed",
-      "you (pl.) are loosed"
+      "you (pl.) are being released",
+      "you (pl.) are released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4181,8 +4181,8 @@
     },
     "sense": "passive",
     "english": [
-      "they are being loosed",
-      "they are loosed"
+      "they are being released",
+      "they are released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4240,8 +4240,8 @@
     },
     "sense": "active",
     "english": [
-      "I was loosing",
-      "I used to loose"
+      "I was releasing",
+      "I used to release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4305,8 +4305,8 @@
     },
     "sense": "active",
     "english": [
-      "you (sg.) were loosing",
-      "you (sg.) used to loose"
+      "you (sg.) were releasing",
+      "you (sg.) used to release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4373,8 +4373,8 @@
     },
     "sense": "active",
     "english": [
-      "he/she/it was loosing",
-      "he/she/it used to loose"
+      "he/she/it was releasing",
+      "he/she/it used to release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4440,8 +4440,8 @@
     },
     "sense": "active",
     "english": [
-      "we were loosing",
-      "we used to loose"
+      "we were releasing",
+      "we used to release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4505,8 +4505,8 @@
     },
     "sense": "active",
     "english": [
-      "you (pl.) were loosing",
-      "you (pl.) used to loose"
+      "you (pl.) were releasing",
+      "you (pl.) used to release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4570,8 +4570,8 @@
     },
     "sense": "active",
     "english": [
-      "they were loosing",
-      "they used to loose"
+      "they were releasing",
+      "they used to release"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4635,7 +4635,7 @@
     },
     "sense": "passive",
     "english": [
-      "I was being loosed"
+      "I was being released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4699,7 +4699,7 @@
     },
     "sense": "passive",
     "english": [
-      "you (sg.) were being loosed"
+      "you (sg.) were being released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4763,7 +4763,7 @@
     },
     "sense": "passive",
     "english": [
-      "he/she/it was being loosed"
+      "he/she/it was being released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4829,7 +4829,7 @@
     },
     "sense": "passive",
     "english": [
-      "we were being loosed"
+      "we were being released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4893,7 +4893,7 @@
     },
     "sense": "passive",
     "english": [
-      "you (pl.) were being loosed"
+      "you (pl.) were being released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -4957,7 +4957,7 @@
     },
     "sense": "passive",
     "english": [
-      "they were being loosed"
+      "they were being released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5021,7 +5021,7 @@
     },
     "sense": "passive",
     "english": [
-      "I will be loosed"
+      "I will be released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5085,7 +5085,7 @@
     },
     "sense": "passive",
     "english": [
-      "you (sg.) will be loosed"
+      "you (sg.) will be released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5149,7 +5149,7 @@
     },
     "sense": "passive",
     "english": [
-      "he/she/it will be loosed"
+      "he/she/it will be released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5215,7 +5215,7 @@
     },
     "sense": "passive",
     "english": [
-      "we will be loosed"
+      "we will be released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5279,7 +5279,7 @@
     },
     "sense": "passive",
     "english": [
-      "you (pl.) will be loosed"
+      "you (pl.) will be released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5343,7 +5343,7 @@
     },
     "sense": "passive",
     "english": [
-      "they will be loosed"
+      "they will be released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5408,7 +5408,7 @@
     },
     "sense": "active",
     "english": [
-      "I loosed"
+      "I released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5472,7 +5472,7 @@
     },
     "sense": "active",
     "english": [
-      "you (sg.) loosed"
+      "you (sg.) released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5539,7 +5539,7 @@
     },
     "sense": "active",
     "english": [
-      "he/she/it loosed"
+      "he/she/it released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5605,7 +5605,7 @@
     },
     "sense": "active",
     "english": [
-      "we loosed"
+      "we released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5669,7 +5669,7 @@
     },
     "sense": "active",
     "english": [
-      "you (pl.) loosed"
+      "you (pl.) released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5733,7 +5733,7 @@
     },
     "sense": "active",
     "english": [
-      "they loosed"
+      "they released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5797,7 +5797,7 @@
     },
     "sense": "passive",
     "english": [
-      "I was loosed"
+      "I was released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5862,7 +5862,7 @@
     },
     "sense": "passive",
     "english": [
-      "you (sg.) were loosed"
+      "you (sg.) were released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5927,7 +5927,7 @@
     },
     "sense": "passive",
     "english": [
-      "he/she/it was loosed"
+      "he/she/it was released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -5993,7 +5993,7 @@
     },
     "sense": "passive",
     "english": [
-      "we were loosed"
+      "we were released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -6058,7 +6058,7 @@
     },
     "sense": "passive",
     "english": [
-      "you (pl.) were loosed"
+      "you (pl.) were released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -6123,7 +6123,7 @@
     },
     "sense": "passive",
     "english": [
-      "they were loosed"
+      "they were released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -6189,7 +6189,7 @@
     },
     "sense": "passive",
     "english": [
-      "I have been loosed"
+      "I have been released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -6248,7 +6248,7 @@
     },
     "sense": "passive",
     "english": [
-      "you (sg.) have been loosed"
+      "you (sg.) have been released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -6309,7 +6309,7 @@
     },
     "sense": "passive",
     "english": [
-      "he/she/it has been loosed"
+      "he/she/it has been released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -6368,7 +6368,7 @@
     },
     "sense": "passive",
     "english": [
-      "we have been loosed"
+      "we have been released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -6427,7 +6427,7 @@
     },
     "sense": "passive",
     "english": [
-      "you (pl.) have been loosed"
+      "you (pl.) have been released"
     ],
     "applicability": "regular",
     "provenance": {
@@ -6486,7 +6486,7 @@
     },
     "sense": "passive",
     "english": [
-      "they have been loosed"
+      "they have been released"
     ],
     "applicability": "regular",
     "provenance": {

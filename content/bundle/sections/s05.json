@@ -40,7 +40,7 @@
               "title": "The perfect tense",
               "body": [
                 "The perfect describes a present state that results from a completed action: γέγραπται, “it has been written” and therefore stands written.",
-                "English “I have loosed” is the usual gloss, but the Greek perfect leans more on the lasting result than the English one does. How much weight to give the past action and how much the present state is decided by the verb and the context.",
+                "English “I have released” is the usual gloss, but the Greek perfect leans more on the lasting result than the English one does. How much weight to give the past action and how much the present state is decided by the verb and the context.",
                 "Its sign is reduplication: the first consonant of the stem is repeated with ε in front of the stem, λυ- → λε-λυ-. The perfect is not a past tense in form, so it has no augment."
               ],
               "conceptId": "tense:perf"
@@ -1177,7 +1177,7 @@
               "title": "Perfect middle/passive — singular",
               "body": [
                 "Perfect middle/passive = reduplication + stem + the endings -μαι, -σαι, -ται, attached directly. There is no tense marker and no connecting vowel.",
-                "λέ-λυ-μαι → λέλυμαι, “I have been loosed”; λέλυσαι; λέλυται.",
+                "λέ-λυ-μαι → λέλυμαι, “I have been released”; λέλυσαι; λέλυται.",
                 "Because there is no connecting vowel, the “you” form keeps its σ here: λέλυσαι. As in the present, middle and passive share these forms.",
                 "Singular endings: -μαι (I), -σαι (you (sg.)), -ται (he/she/it)."
               ],
@@ -1198,7 +1198,7 @@
               "kind": "worked",
               "title": "Worked example: λέλυται",
               "body": [
-                "λέλυται — “he/she/it has been loosed”"
+                "λέλυται — “he/she/it has been released”"
               ],
               "formId": "lyo.perf.mp.3sg"
             },
@@ -1215,7 +1215,7 @@
                   "ται"
                 ],
                 "answer": 2,
-                "why": "ται is the personal ending; with it the form means “he/she/it has been loosed”."
+                "why": "ται is the personal ending; with it the form means “he/she/it has been released”."
               }
             },
             {

@@ -124,10 +124,10 @@ func TestChoiceGradingAndDiagnostics(t *testing.T) {
 
 func TestHomographsAreNeverUnfair(t *testing.T) {
 	sc := scopeAt(t, "s2-act-2") // imperfect active taught
-	// ἔλυον is both “I was loosing” and “they were loosing”.
+	// ἔλυον is both “I was releasing” and “they were releasing”.
 	it := gen(t, sc, exercise.Request{Kind: exercise.KindG2E, FormID: "lyo.impf.act.1sg"})
 	for _, tx := range texts(it) {
-		if tx == "they were loosing" {
+		if tx == "they were releasing" {
 			t.Fatalf("the other true meaning of ἔλυον is offered as a wrong option: %v", texts(it))
 		}
 	}

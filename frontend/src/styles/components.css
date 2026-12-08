@@ -5,12 +5,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.1rem;
-  border: 2px solid transparent;
-  border-radius: 999px;
+  min-height: 2.9rem;
+  padding: 0.55rem 1.3rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-small);
   background: transparent;
-  font-weight: 700;
+  font-size: 1.08rem;
+  font-weight: 500;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -26,7 +27,7 @@
 .btn--primary {
   background: var(--c-aegean);
   border-color: var(--c-aegean);
-  color: #fff;
+  color: var(--c-paper);
 }
 
 .btn--primary:hover:not(:disabled) {
@@ -38,7 +39,8 @@
 .btn--accent {
   background: var(--c-terracotta);
   border-color: var(--c-terracotta);
-  color: #fff;
+  color: var(--c-paper);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 25%) inset, 0 2px 6px rgb(138 79 6 / 22%);
 }
 
 .btn--accent:hover:not(:disabled) {
@@ -475,14 +477,9 @@ fieldset {
    and a filled dot, so the state never rests on colour alone. */
 .choices {
   display: grid;
-  gap: 0.6rem;
-  margin: 0.75rem 0;
-}
-
-@media (min-width: 560px) {
-  .choices {
-    grid-template-columns: 1fr 1fr;
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
 }
 
 .choice {
@@ -506,49 +503,50 @@ fieldset {
   cursor: default;
 }
 
+/* An answer tile: soft lavender, centred text; the chosen one gets an accent
+   outline, a lighter fill and a tick, so the choice never rests on colour. */
 .choice__text {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  min-height: 3.4rem;
+  justify-content: center;
+  min-height: 4.25rem;
   height: 100%;
-  padding: 0.6rem 0.9rem;
-  border: 2px solid var(--c-line-strong);
+  padding: 0.7rem 1.1rem;
+  border: 2px solid transparent;
   border-radius: var(--radius);
-  background: var(--c-paper);
-  font-size: 1.05rem;
-  line-height: 1.35;
-}
-
-.choice__text::before {
-  content: "";
-  flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
-  border: 2px solid var(--c-ink-soft);
-  border-radius: 50%;
-  background: #fff;
+  background: var(--c-plum-tint);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .choice__text .greek {
-  font-size: 1.45rem;
+  font-size: 1.7rem;
+  line-height: 1.3;
 }
 
 .choice__input:hover:not(:disabled) + .choice__text {
-  border-color: var(--c-aegean);
+  border-color: var(--c-plum);
 }
 
 .choice__input:checked + .choice__text {
-  border-color: var(--c-aegean);
-  border-width: 3px;
-  padding: calc(0.6rem - 1px) calc(0.9rem - 1px);
-  background: var(--c-aegean-tint);
-  font-weight: 700;
+  border-color: var(--c-terracotta);
+  background: var(--c-paper);
+  box-shadow: 0 0 0 3px var(--c-terracotta-tint);
 }
 
-.choice__input:checked + .choice__text::before {
-  border-color: var(--c-aegean);
-  background: radial-gradient(circle, var(--c-aegean) 0 45%, #fff 50%);
+.choice__input:checked + .choice__text::after {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  right: 0.7rem;
+  width: 0.8rem;
+  height: 0.45rem;
+  border-left: 2.5px solid var(--c-terracotta);
+  border-bottom: 2.5px solid var(--c-terracotta);
+  transform: rotate(-45deg);
 }
 
 .choice__input:focus-visible + .choice__text,
@@ -570,32 +568,37 @@ fieldset {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0.3rem 0.9rem;
-  border: 2px solid var(--c-line-strong);
-  border-radius: 999px;
-  background: var(--c-paper);
+  min-height: 2.9rem;
+  padding: 0.35rem 1rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-small);
+  background: var(--c-plum-tint);
 }
 
 .pill__text .greek {
   font-size: 1.3rem;
 }
 
+.pill__input:hover:not(:disabled) + .pill__text {
+  border-color: var(--c-plum);
+}
+
 .pill__input:checked + .pill__text {
-  border-color: var(--c-aegean);
-  background: var(--c-aegean);
-  color: #fff;
-  font-weight: 700;
+  border-color: var(--c-terracotta);
+  background: var(--c-paper);
+  box-shadow: 0 0 0 3px var(--c-terracotta-tint);
+  font-weight: 600;
 }
 
 .pill__input:checked + .pill__text::before {
   content: "";
   width: 0.7rem;
   height: 0.4rem;
-  border-left: 3px solid #fff;
-  border-bottom: 3px solid #fff;
+  border-left: 2.5px solid var(--c-terracotta);
+  border-bottom: 2.5px solid var(--c-terracotta);
   transform: rotate(-45deg) translate(1px, -1px);
 }
+
 
 .pill__input:disabled:not(:checked) + .pill__text {
   opacity: 0.6;
@@ -647,8 +650,8 @@ fieldset {
 .bar {
   display: block;
   width: 100%;
-  height: 0.65rem;
-  border: 1px solid var(--c-line-strong);
+  height: 0.7rem;
+  border: 0;
   border-radius: 999px;
   overflow: hidden;
   background: var(--c-sand);

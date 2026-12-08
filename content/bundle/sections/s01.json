@@ -70,7 +70,7 @@
               "body": [
                 "The present indicative speaks about the present time. English has two presents, “I write” and “I am writing”; Greek uses one form, γράφω, for both.",
                 "A Greek tense also carries aspect, the way the speaker views the action. The present usually views an action as in progress or as generally true, but that is a tendency read from context, not a rule that every present is “continuous”.",
-                "In this course a present is glossed “I am loosing” for most verbs and “I believe” for verbs that describe a state. Either English present is a fair rendering."
+                "In this course a present is glossed “I am releasing” for most verbs and “I believe” for verbs that describe a state. Either English present is a fair rendering."
               ],
               "conceptId": "tense:pres"
             },
@@ -89,7 +89,7 @@
               "kind": "explain",
               "title": "Present active endings — singular",
               "body": [
-                "A present active form is two bricks: the present stem and an ending. λυ- + -ω → λύω, “I loose”; λυ- + -εις → λύεις, “you loose”; λυ- + -ει → λύει, “he, she or it looses”.",
+                "A present active form is two bricks: the present stem and an ending. λυ- + -ω → λύω, “I release”; λυ- + -εις → λύεις, “you release”; λυ- + -ει → λύει, “he, she or it releases”.",
                 "Each ending is really a connecting vowel (ο or ε) plus a personal ending. In the singular the two have melted together, so you learn them as single pieces: -ω, -εις, -ει.",
                 "One Greek form covers “he”, “she” and “it”: the context tells you which.",
                 "Singular endings: -ω (I), -εις (you (sg.)), -ει (he/she/it)."
@@ -101,7 +101,7 @@
               "kind": "worked",
               "title": "Worked example: λύω",
               "body": [
-                "λύω — “I am loosing”"
+                "λύω — “I am releasing”"
               ],
               "formId": "lyo.pres.act.1sg"
             },
@@ -117,7 +117,7 @@
                   "ω"
                 ],
                 "answer": 1,
-                "why": "ω is the ending; with it the form means “I am loosing”."
+                "why": "ω is the ending; with it the form means “I am releasing”."
               }
             },
             {
@@ -185,7 +185,7 @@
               "kind": "explain",
               "title": "Present active endings — plural",
               "body": [
-                "In the plural the connecting vowel stays visible: λυ- + ο + μεν → λύομεν, “we loose”; λυ- + ε + τε → λύετε, “you (all) loose”.",
+                "In the plural the connecting vowel stays visible: λυ- + ο + μεν → λύομεν, “we release”; λυ- + ε + τε → λύετε, “you (all) release”.",
                 "The “they” form hides an older -νσι: ο + νσι became -ουσι. Before a vowel or at the end of a sentence it usually adds a movable ν: λύουσιν. Both spellings are the same form.",
                 "Greek keeps “you” singular and “you” plural apart: λύεις speaks to one person, λύετε to several.",
                 "Plural endings: -ομεν (we), -ετε (you (pl.)), -ουσι(ν) (they)."
@@ -197,7 +197,7 @@
               "kind": "worked",
               "title": "Worked example: λύομεν",
               "body": [
-                "λύομεν — “we are loosing”"
+                "λύομεν — “we are releasing”"
               ],
               "formId": "lyo.pres.act.1pl"
             },
@@ -214,7 +214,7 @@
                   "μεν"
                 ],
                 "answer": 2,
-                "why": "μεν is the personal ending; with it the form means “we are loosing”."
+                "why": "μεν is the personal ending; with it the form means “we are releasing”."
               }
             },
             {
@@ -751,8 +751,8 @@
               "kind": "explain",
               "title": "Middle and passive: one set of forms",
               "body": [
-                "Besides the active, Greek has two more voices. In the passive the subject receives the action: “I am being loosed”. In the middle the subject acts with a special involvement in the action, for itself or on itself. English has no single way to say that, and the middle is by no means always reflexive.",
-                "In the present tense the middle and the passive are spelled exactly alike. λύεται can be passive (“it is being loosed”) or middle. The form does not decide; the context does.",
+                "Besides the active, Greek has two more voices. In the passive the subject receives the action: “I am being released”. In the middle the subject acts with a special involvement in the action, for itself or on itself. English has no single way to say that, and the middle is by no means always reflexive.",
+                "In the present tense the middle and the passive are spelled exactly alike. λύεται can be passive (“it is being released”) or middle. The form does not decide; the context does.",
                 "So we label these forms middle/passive and never ask you to choose between the two for a word on its own. In practice glosses we use the passive rendering, which is the more common reading for these verbs.",
                 "Some verbs have only middle/passive forms but an ordinary active meaning, such as ἔρχομαι, “I come”. You will meet them from Section 3 on."
               ],
@@ -764,7 +764,7 @@
               "title": "Present middle/passive endings — singular",
               "body": [
                 "The middle/passive uses the same present stem and the same connecting vowels (ο before μ and ν, ε elsewhere) but its own personal endings: -μαι, -σαι, -ται.",
-                "λυ- + ο + μαι → λύομαι, “I am being loosed”. λυ- + ε + ται → λύεται, “he, she or it is being loosed”.",
+                "λυ- + ο + μαι → λύομαι, “I am being released”. λυ- + ε + ται → λύεται, “he, she or it is being released”.",
                 "The “you” form hides its ending: in λυ-ε-σαι the σ dropped out between the two vowels and ε + αι contracted, leaving λύῃ. Notice the iota subscript.",
                 "Singular endings: -ομαι (I), -ῃ (you (sg.)), -εται (he/she/it)."
               ],
@@ -775,7 +775,7 @@
               "kind": "worked",
               "title": "Worked example: λύομαι",
               "body": [
-                "λύομαι — “I am being loosed”"
+                "λύομαι — “I am being released”"
               ],
               "formId": "lyo.pres.mp.1sg"
             },
@@ -792,7 +792,7 @@
                   "μαι"
                 ],
                 "answer": 2,
-                "why": "μαι is the personal ending; with it the form means “I am being loosed”."
+                "why": "μαι is the personal ending; with it the form means “I am being released”."
               }
             },
             {
@@ -861,7 +861,7 @@
               "kind": "explain",
               "title": "Present middle/passive endings — plural",
               "body": [
-                "Plural: λυ- + ο + μεθα → λυόμεθα, “we are being loosed”; λυ- + ε + σθε → λύεσθε, “you (all) are being loosed”; λυ- + ο + νται → λύονται, “they are being loosed”.",
+                "Plural: λυ- + ο + μεθα → λυόμεθα, “we are being released”; λυ- + ε + σθε → λύεσθε, “you (all) are being released”; λυ- + ο + νται → λύονται, “they are being released”.",
                 "A quick test for middle/passive: look for -μαι, -ται, -μεθα, -σθε or -νται at the end of the word.",
                 "Plural endings: -ομεθα (we), -εσθε (you (pl.)), -ονται (they)."
               ],
@@ -872,7 +872,7 @@
               "kind": "worked",
               "title": "Worked example: λυόμεθα",
               "body": [
-                "λυόμεθα — “we are being loosed”"
+                "λυόμεθα — “we are being released”"
               ],
               "formId": "lyo.pres.mp.1pl"
             },
@@ -889,7 +889,7 @@
                   "μεθα"
                 ],
                 "answer": 2,
-                "why": "μεθα is the personal ending; with it the form means “we are being loosed”."
+                "why": "μεθα is the personal ending; with it the form means “we are being released”."
               }
             },
             {

@@ -12,10 +12,26 @@ import { initialDraft, inputModeOf, responseOf, type Draft } from "./draft";
 import { FeedbackPanel } from "./FeedbackPanel";
 import { AssembleInput, ChoiceInput, DecomposeBlocks, ParseInput, PromptGreek, TypedInput } from "./inputs";
 
+/** The short name of each kind of question; the instruction follows it. */
+const KIND_TITLE: Record<string, string> = {
+  lexical_choice: "Choose the meaning",
+  greek_to_english: "Translate the form",
+  english_to_greek: "Find the Greek",
+  assemble: "Build the verb",
+  decompose: "Name the piece",
+  stem_choice: "Choose the stem",
+  ending_choice: "Choose the ending",
+  grammar_choice: "Choose the right form",
+  transform: "Change the form",
+  conjugate: "Write the form",
+  parse: "Parse the verb",
+  nt_parse: "Parse it in Scripture",
+};
+
 const INCOMPLETE: Record<string, string> = {
   choice: "Choose an answer first.",
   parse: "Choose one option in every group first.",
-  assemble: "Place at least one brick first.",
+  assemble: "Place at least one piece first.",
   typed: "Type your answer first.",
 };
 
@@ -138,9 +154,12 @@ export function ItemPlayer({
           <RepeatIcon size={16} /> A second look at something you missed. It earns no XP.
         </p>
       ) : null}
-      <h2 id="question-title" className="question__instruction" tabIndex={-1} ref={headingRef}>
-        <RichText text={prompt.instruction} />
+      <h2 id="question-title" className="question__title" tabIndex={-1} ref={headingRef}>
+        {KIND_TITLE[prompt.kind] ?? "Practice"}
       </h2>
+      <p className="question__instruction">
+        <RichText text={prompt.instruction} />
+      </p>
 
       {prompt.passage ? (
         <Passage
@@ -175,6 +194,7 @@ export function ItemPlayer({
             pieces={prompt.pieces ?? []}
             value={draft.pieceIds}
             disabled={locked}
+            result={feedback ? (feedback.correct ? "right" : "wrong") : undefined}
             onChange={(pieceIds) => edit({ pieceIds })}
           />
         ) : null}
@@ -219,31 +239,31 @@ export function ItemPlayer({
 
         {hasFeedback ? null : (
           <>
-            {item.hint ? null : (
-              <p className="question__hint-note" id="hint-note">
-                Stuck? A hint is always available, but a hinted answer does not count as an independent success.
-              </p>
-            )}
             <div className="action-bar">
               <button
+                type="submit"
+                className="btn btn--accent btn--large"
+                disabled={busy !== null || mode === "unsupported"}
+                data-testid="submit"
+              >
+                {busy === "answer" ? "Checking…" : "Check answer"} <ArrowRightIcon />
+              </button>
+              <button
                 type="button"
-                className="btn btn--ghost"
+                className="link-btn"
                 onClick={revealHint}
                 disabled={busy !== null || Boolean(item.hint)}
                 aria-describedby={item.hint ? undefined : "hint-note"}
                 data-testid="hint"
               >
-                <LightbulbIcon /> {busy === "hint" ? "Hint…" : item.hint ? "Hint shown" : "Hint"}
-              </button>
-              <button
-                type="submit"
-                className="btn btn--primary btn--grow"
-                disabled={busy !== null || mode === "unsupported"}
-                data-testid="submit"
-              >
-                {busy === "answer" ? "Checking…" : "Submit"}
+                {busy === "hint" ? "Finding a hint…" : item.hint ? "Hint shown" : "Need a hint?"}
               </button>
             </div>
+            {item.hint ? null : (
+              <p className="question__hint-note" id="hint-note">
+                A hint is always available, but a hinted answer does not count as an independent success.
+              </p>
+            )}
           </>
         )}
       </form>
@@ -254,7 +274,7 @@ export function ItemPlayer({
           <div className="action-bar">
             <button
               type="button"
-              className="btn btn--primary btn--grow"
+              className="btn btn--accent btn--large"
               onClick={proceed}
               disabled={busy !== null}
               data-testid="continue"

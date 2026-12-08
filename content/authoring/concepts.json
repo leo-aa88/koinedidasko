@@ -17,7 +17,7 @@
     "explanation": [
       "The present indicative speaks about the present time. English has two presents, “I write” and “I am writing”; Greek uses one form, γράφω, for both.",
       "A Greek tense also carries aspect, the way the speaker views the action. The present usually views an action as in progress or as generally true, but that is a tendency read from context, not a rule that every present is “continuous”.",
-      "In this course a present is glossed “I am loosing” for most verbs and “I believe” for verbs that describe a state. Either English present is a fair rendering."
+      "In this course a present is glossed “I am releasing” for most verbs and “I believe” for verbs that describe a state. Either English present is a fair rendering."
     ]
   },
   {
@@ -39,12 +39,12 @@
       "voice:act"
     ],
     "explanation": [
-      "A present active form is two bricks: the present stem and an ending. λυ- + -ω → λύω, “I loose”; λυ- + -εις → λύεις, “you loose”; λυ- + -ει → λύει, “he, she or it looses”.",
+      "A present active form is two bricks: the present stem and an ending. λυ- + -ω → λύω, “I release”; λυ- + -εις → λύεις, “you release”; λυ- + -ει → λύει, “he, she or it releases”.",
       "Each ending is really a connecting vowel (ο or ε) plus a personal ending. In the singular the two have melted together, so you learn them as single pieces: -ω, -εις, -ει.",
       "One Greek form covers “he”, “she” and “it”: the context tells you which."
     ],
     "explanationPl": [
-      "In the plural the connecting vowel stays visible: λυ- + ο + μεν → λύομεν, “we loose”; λυ- + ε + τε → λύετε, “you (all) loose”.",
+      "In the plural the connecting vowel stays visible: λυ- + ο + μεν → λύομεν, “we release”; λυ- + ε + τε → λύετε, “you (all) release”.",
       "The “they” form hides an older -νσι: ο + νσι became -ουσι. Before a vowel or at the end of a sentence it usually adds a movable ν: λύουσιν. Both spellings are the same form.",
       "Greek keeps “you” singular and “you” plural apart: λύεις speaks to one person, λύετε to several."
     ],
@@ -132,8 +132,8 @@
     "type": "voice",
     "title": "Middle and passive: one set of forms",
     "explanation": [
-      "Besides the active, Greek has two more voices. In the passive the subject receives the action: “I am being loosed”. In the middle the subject acts with a special involvement in the action, for itself or on itself. English has no single way to say that, and the middle is by no means always reflexive.",
-      "In the present tense the middle and the passive are spelled exactly alike. λύεται can be passive (“it is being loosed”) or middle. The form does not decide; the context does.",
+      "Besides the active, Greek has two more voices. In the passive the subject receives the action: “I am being released”. In the middle the subject acts with a special involvement in the action, for itself or on itself. English has no single way to say that, and the middle is by no means always reflexive.",
+      "In the present tense the middle and the passive are spelled exactly alike. λύεται can be passive (“it is being released”) or middle. The form does not decide; the context does.",
       "So we label these forms middle/passive and never ask you to choose between the two for a word on its own. In practice glosses we use the passive rendering, which is the more common reading for these verbs.",
       "Some verbs have only middle/passive forms but an ordinary active meaning, such as ἔρχομαι, “I come”. You will meet them from Section 3 on."
     ]
@@ -148,11 +148,11 @@
     ],
     "explanation": [
       "The middle/passive uses the same present stem and the same connecting vowels (ο before μ and ν, ε elsewhere) but its own personal endings: -μαι, -σαι, -ται.",
-      "λυ- + ο + μαι → λύομαι, “I am being loosed”. λυ- + ε + ται → λύεται, “he, she or it is being loosed”.",
+      "λυ- + ο + μαι → λύομαι, “I am being released”. λυ- + ε + ται → λύεται, “he, she or it is being released”.",
       "The “you” form hides its ending: in λυ-ε-σαι the σ dropped out between the two vowels and ε + αι contracted, leaving λύῃ. Notice the iota subscript."
     ],
     "explanationPl": [
-      "Plural: λυ- + ο + μεθα → λυόμεθα, “we are being loosed”; λυ- + ε + σθε → λύεσθε, “you (all) are being loosed”; λυ- + ο + νται → λύονται, “they are being loosed”.",
+      "Plural: λυ- + ο + μεθα → λυόμεθα, “we are being released”; λυ- + ε + σθε → λύεσθε, “you (all) are being released”; λυ- + ο + νται → λύονται, “they are being released”.",
       "A quick test for middle/passive: look for -μαι, -ται, -μεθα, -σθε or -νται at the end of the word."
     ],
     "examples": [
@@ -167,7 +167,7 @@
     "type": "tense",
     "title": "The imperfect tense",
     "explanation": [
-      "The imperfect speaks about the past and, like the present, usually views the action as in progress, repeated or attempted: “I was loosing”, “I used to loose”.",
+      "The imperfect speaks about the past and, like the present, usually views the action as in progress, repeated or attempted: “I was releasing”, “I used to release”.",
       "It is built on the same stem as the present. Two things mark it as past: an augment in front of the stem, and a different set of endings called secondary endings.",
       "English often has to choose between “was doing”, “used to do” and “kept doing”. Greek leaves that to context; our practice gloss is “was …ing”."
     ]
@@ -181,7 +181,7 @@
     ],
     "explanation": [
       "The augment is the sign of past time in the indicative. When the stem begins with a consonant, the augment is simply the syllable ἐ- placed in front: λυ- → ἐ-λυ-.",
-      "ἐ + λυ + ο + ν → ἔλυον, “I was loosing”. Because the word grew a syllable at the front, the accent can move back onto the augment.",
+      "ἐ + λυ + ο + ν → ἔλυον, “I was releasing”. Because the word grew a syllable at the front, the accent can move back onto the augment.",
       "Only past tenses of the indicative carry an augment. If you see ἐ- before a stem you know, think “past”."
     ],
     "examples": [
@@ -233,12 +233,12 @@
     ],
     "explanation": [
       "Imperfect active = augment + present stem + connecting vowel + secondary ending.",
-      "Singular: ἐ-λυ-ο-ν → ἔλυον, “I was loosing”; ἐ-λυ-ε-ς → ἔλυες, “you were loosing”; ἐ-λυ-ε → ἔλυε(ν), “he, she or it was loosing”. The 3rd singular has no ending at all, only the connecting vowel, and may add a movable ν.",
+      "Singular: ἐ-λυ-ο-ν → ἔλυον, “I was releasing”; ἐ-λυ-ε-ς → ἔλυες, “you were releasing”; ἐ-λυ-ε → ἔλυε(ν), “he, she or it was releasing”. The 3rd singular has no ending at all, only the connecting vowel, and may add a movable ν.",
       "Compare the present: λύω / ἔλυον, λύεις / ἔλυες, λύει / ἔλυε(ν)."
     ],
     "explanationPl": [
-      "Plural: ἐ-λυ-ο-μεν → ἐλύομεν, “we were loosing”; ἐ-λυ-ε-τε → ἐλύετε, “you (all) were loosing”; ἐ-λυ-ο-ν → ἔλυον, “they were loosing”.",
-      "ἔλυον is both “I was loosing” and “they were loosing”: the two forms are spelled alike, and only the context tells them apart.",
+      "Plural: ἐ-λυ-ο-μεν → ἐλύομεν, “we were releasing”; ἐ-λυ-ε-τε → ἐλύετε, “you (all) were releasing”; ἐ-λυ-ο-ν → ἔλυον, “they were releasing”.",
+      "ἔλυον is both “I was releasing” and “they were releasing”: the two forms are spelled alike, and only the context tells them apart.",
       "-μεν and -τε are the same as in the present. The augment alone tells ἐλύομεν from λύομεν."
     ],
     "examples": [
@@ -258,12 +258,12 @@
     ],
     "explanation": [
       "Imperfect middle/passive = augment + present stem + connecting vowel + secondary middle/passive ending: -μην, -σο, -το.",
-      "ἐ-λυ-ο-μην → ἐλυόμην, “I was being loosed”; ἐ-λυ-ε-το → ἐλύετο, “he, she or it was being loosed”.",
+      "ἐ-λυ-ο-μην → ἐλυόμην, “I was being released”; ἐ-λυ-ε-το → ἐλύετο, “he, she or it was being released”.",
       "As in the present, the “you” form lost its σ between vowels: ἐ-λυ-ε-σο → ἐλύου.",
       "As in the present, the same forms serve for middle and passive."
     ],
     "explanationPl": [
-      "Plural: ἐλυόμεθα, “we were being loosed”; ἐλύεσθε, “you (all) were being loosed”; ἐλύοντο, “they were being loosed”.",
+      "Plural: ἐλυόμεθα, “we were being released”; ἐλύεσθε, “you (all) were being released”; ἐλύοντο, “they were being released”.",
       "-μεθα and -σθε are the same as in the present; -ντο answers to present -νται."
     ],
     "examples": [
@@ -295,7 +295,7 @@
     "type": "tense",
     "title": "The future tense",
     "explanation": [
-      "The future indicative speaks about what will happen: “I will loose”. Of all the Greek tenses it is the one that is mostly about time.",
+      "The future indicative speaks about what will happen: “I will release”. Of all the Greek tenses it is the one that is mostly about time.",
       "It needs no augment (it is not past) and uses the present endings you already know. What marks it is a tense marker, usually σ, placed between stem and ending.",
       "Several very common verbs have a future that is middle in form but active in meaning, and a few build their future on a completely different stem. These are flagged on their verb cards."
     ]
@@ -309,7 +309,7 @@
       "pat:pres.act:pl"
     ],
     "explanation": [
-      "Future active = stem + σ + present active endings: λυ-σ-ω → λύσω, “I will loose”; πιστεύσω, “I will believe”.",
+      "Future active = stem + σ + present active endings: λυ-σ-ω → λύσω, “I will release”; πιστεύσω, “I will believe”.",
       "The only difference from the present is the σ: πιστεύω / πιστεύσω, πιστεύεις / πιστεύσεις, πιστεύει / πιστεύσει."
     ],
     "explanationPl": [
@@ -493,7 +493,7 @@
       "pat:fut.mid:sg"
     ],
     "explanation": [
-      "Future passive = stem + θησ + the middle/passive endings: λυ-θησ-ο-μαι → λυθήσομαι, “I will be loosed”.",
+      "Future passive = stem + θησ + the middle/passive endings: λυ-θησ-ο-μαι → λυθήσομαι, “I will be released”.",
       "The marker θησ is the passive sign θη plus the future σ. These forms are passive only."
     ],
     "explanationPl": [
@@ -524,7 +524,7 @@
     "type": "tense",
     "title": "The aorist tense",
     "explanation": [
-      "The aorist is the ordinary past tense of Greek narrative: “I loosed”. It presents the action as a whole, without commenting on how long it took or whether it was repeated.",
+      "The aorist is the ordinary past tense of Greek narrative: “I released”. It presents the action as a whole, without commenting on how long it took or whether it was repeated.",
       "That does not make it “instantaneous” or “once for all”. “He reigned forty years” is naturally an aorist in Greek. The aorist simply reports that something happened; the imperfect invites you to watch it happening.",
       "Compare: ἔγραφον, “I was writing” (imperfect) and ἔγραψα, “I wrote” (aorist). Being past, the aorist indicative has an augment.",
       "Greek verbs form the aorist in more than one way. The differences are only in the form; all of them mean the same thing."
@@ -541,11 +541,11 @@
     ],
     "explanation": [
       "The first, or sigmatic, aorist = augment + stem + σ + a set of endings built on α: -α, -ας, -ε(ν).",
-      "ἐ-λυ-σ-α → ἔλυσα, “I loosed”; ἔλυσας, “you loosed”; ἔλυσε(ν), “he, she or it loosed”.",
+      "ἐ-λυ-σ-α → ἔλυσα, “I released”; ἔλυσας, “you released”; ἔλυσε(ν), “he, she or it released”.",
       "The σ behaves just as in the future: γραφ-σ → γραψ (ἔγραψα), and contract verbs lengthen their vowel (ἐλάλησα)."
     ],
     "explanationPl": [
-      "Plural: ἐλύσαμεν, “we loosed”; ἐλύσατε, “you (all) loosed”; ἔλυσαν, “they loosed”.",
+      "Plural: ἐλύσαμεν, “we released”; ἐλύσατε, “you (all) released”; ἔλυσαν, “they released”.",
       "Look for σα before the ending. Only the 3rd singular, ἔλυσε(ν), has ε instead of α."
     ],
     "examples": [
@@ -715,7 +715,7 @@
       "voice:mp"
     ],
     "explanation": [
-      "Aorist passive = augment + stem + θη + endings: ἐ-λυ-θη-ν → ἐλύθην, “I was loosed”; ἐλύθης; ἐλύθη.",
+      "Aorist passive = augment + stem + θη + endings: ἐ-λυ-θη-ν → ἐλύθην, “I was released”; ἐλύθης; ἐλύθη.",
       "Surprisingly, the endings are active-looking: -ν, -ς, none. It is the marker θη that says “passive”.",
       "Some verbs use these passive forms with an active meaning: ἀπεκρίθη, “he answered”; ἐπορεύθη, “he went”."
     ],
@@ -751,7 +751,7 @@
     "title": "The perfect tense",
     "explanation": [
       "The perfect describes a present state that results from a completed action: γέγραπται, “it has been written” and therefore stands written.",
-      "English “I have loosed” is the usual gloss, but the Greek perfect leans more on the lasting result than the English one does. How much weight to give the past action and how much the present state is decided by the verb and the context.",
+      "English “I have released” is the usual gloss, but the Greek perfect leans more on the lasting result than the English one does. How much weight to give the past action and how much the present state is decided by the verb and the context.",
       "Its sign is reduplication: the first consonant of the stem is repeated with ε in front of the stem, λυ- → λε-λυ-. The perfect is not a past tense in form, so it has no augment."
     ]
   },
@@ -838,7 +838,7 @@
     ],
     "explanation": [
       "Perfect middle/passive = reduplication + stem + the endings -μαι, -σαι, -ται, attached directly. There is no tense marker and no connecting vowel.",
-      "λέ-λυ-μαι → λέλυμαι, “I have been loosed”; λέλυσαι; λέλυται.",
+      "λέ-λυ-μαι → λέλυμαι, “I have been released”; λέλυσαι; λέλυται.",
       "Because there is no connecting vowel, the “you” form keeps its σ here: λέλυσαι. As in the present, middle and passive share these forms."
     ],
     "explanationPl": [
@@ -874,7 +874,7 @@
     "type": "tense",
     "title": "The pluperfect tense",
     "explanation": [
-      "The pluperfect is the perfect moved back into the past: a state that existed at a past moment because of something done before it. “I had loosed.”",
+      "The pluperfect is the perfect moved back into the past: a state that existed at a past moment because of something done before it. “I had released.”",
       "It is rare: fewer than a hundred forms in the whole New Testament, most of them from a handful of verbs. You need to recognise it more than produce it.",
       "It is built on the perfect stem, keeps the reduplication, and may add an augment in front. In the New Testament the augment is often left off."
     ]

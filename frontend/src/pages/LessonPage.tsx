@@ -3,13 +3,15 @@ import { Link, useParams } from "react-router";
 
 import { describeError, errorStatus, unwrapData } from "../api/call";
 import { useApiClient } from "../api/client";
-import type { GuidedView, LessonView, StepView } from "../api/types";
+import type { GuidedView, LessonView, LexemeCard, StepView } from "../api/types";
 import { useLoad } from "../api/useLoad";
-import { RichText } from "../components/Greek";
+import { Greek, RichText } from "../components/Greek";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, CrossIcon, LockIcon } from "../components/Icons";
 import { LexemeCardView } from "../components/LexemeCardView";
+import { PiecesKey } from "../components/PiecesKey";
 import { ErrorState, InlineAlert, Loading } from "../components/States";
 import { WorkedExample } from "../components/WorkedExample";
+import { FocusExit } from "../layouts/FocusLayout";
 import { usePageTitle } from "../lib/usePageTitle";
 import { StartFailureNotice, useStartSession } from "../lib/useStartSession";
 
@@ -89,7 +91,7 @@ function StepContent({ step }: { step: StepView }) {
   );
 }
 
-function PracticePanel({ lesson }: { lesson: LessonView }) {
+function PracticePanel({ lesson, onReread }: { lesson: LessonView; onReread: () => void }) {
   const { start, busy, failure, endActiveAndRetry } = useStartSession();
   const completed = lesson.status === "completed";
   return (
@@ -135,9 +137,9 @@ function PracticePanel({ lesson }: { lesson: LessonView }) {
                 {busy ? "Preparing…" : completed ? "Practise again" : "Start practice"} <ArrowRightIcon />
               </button>
             )}
-            <Link className="btn btn--ghost" to="/learn">
-              Back to path
-            </Link>
+            <button type="button" className="btn btn--ghost" onClick={onReread}>
+              Reread the steps
+            </button>
           </div>
         </>
       ) : (
@@ -200,23 +202,34 @@ function LessonBody({ lesson, onLesson }: { lesson: LessonView; onLesson: (lesso
     setIndex(index + 1);
   }
 
+  const total = steps.length;
+  const cards = steps.flatMap((item) => (item.lexeme ? [item.lexeme] : []));
+  // The verse in the side panel belongs to the verb met most recently; on the
+  // verb's own card the verse is already in the main column.
+  const recent = [...steps.slice(0, Math.min(index, total - 1) + 1)].reverse().find((item) => item.lexeme)?.lexeme;
+  const verse = step?.kind === "lexeme" ? undefined : (recent ?? cards[0]);
+  // Kinds of piece shown anywhere in this lesson, so its key is never short.
+  const introducing = steps.flatMap((item) =>
+    [...(item.worked?.blocks ?? []), ...(item.lexeme?.worked?.blocks ?? [])].map((block) => block.kind),
+  );
+
   return (
     <div className="lesson">
-      <header className="page-head">
-        <p className="eyebrow">
-          <Link to="/learn">Path</Link> · {lesson.sectionTitle} · {lesson.subsectionTitle}
-        </p>
-        <h1>
-          <RichText text={lesson.title} />
-        </h1>
-        <p className="lesson__summary">
-          <RichText text={lesson.summary} />
-        </p>
-        {lesson.sharedNote ? (
-          <p className="subsection__note">
-            <RichText text={lesson.sharedNote} />
+      <header className="strip">
+        <div className="strip__where">
+          <p className="strip__section">
+            <strong>{lesson.sectionTitle}</strong>
+            <span aria-hidden="true"> · </span>
+            {lesson.subsectionTitle}
           </p>
-        ) : null}
+          <h1 className="strip__title">
+            <RichText text={lesson.title} />
+          </h1>
+        </div>
+        <div className="strip__progress">
+          <progress className="bar bar--accent" value={Math.min(index + (step ? 0 : 1), total)} max={Math.max(total, 1)} aria-label="Lesson steps read" />
+          <p className="strip__count">{step ? `${index + 1} of ${total}` : "Practice"}</p>
+        </div>
       </header>
 
       {lesson.activeSessionId && step ? (
@@ -230,78 +243,100 @@ function LessonBody({ lesson, onLesson }: { lesson: LessonView; onLesson: (lesso
         </div>
       ) : null}
 
-      <nav aria-label="Lesson steps">
-        <ol className="stepper">
-          {steps.map((item, position) => {
-            const reachable = position <= frontier;
-            return (
-              <li key={item.id}>
+      <div className="focus-grid">
+        <div className="focus-grid__main" ref={contentRef}>
+          {step ? (
+            <section className="step" key={step.id} aria-labelledby="step-title">
+              <p className="eyebrow kicker">
+                Step {index + 1} of {total} · {STEP_KIND[step.kind]}
+              </p>
+              <h2 id="step-title" tabIndex={-1} className="step__title">
+                <RichText text={step.title} />
+              </h2>
+              <StepContent step={step} />
+              {error ? <InlineAlert>{error}</InlineAlert> : null}
+              <div className="action-bar">
                 <button
                   type="button"
-                  className={`stepper__dot${item.seen ? " stepper__dot--seen" : ""}`}
-                  aria-current={position === index ? "step" : undefined}
-                  disabled={!reachable || busy}
-                  onClick={() => setIndex(position)}
+                  className="btn btn--accent btn--large"
+                  onClick={() => void next()}
+                  disabled={busy}
+                  data-testid="step-next"
                 >
-                  <span className="sr-only">
-                    Step {position + 1}: {item.title}
-                    {item.seen ? " (seen)" : ""}
-                  </span>
-                  <span aria-hidden="true">{position + 1}</span>
+                  {busy ? "Saving…" : index === total - 1 ? "Finish the steps" : "Next"} <ArrowRightIcon />
                 </button>
-              </li>
-            );
-          })}
-          <li>
-            <button
-              type="button"
-              className="stepper__dot stepper__dot--practice"
-              aria-current={index === steps.length ? "step" : undefined}
-              disabled={frontier < steps.length || busy}
-              onClick={() => setIndex(steps.length)}
-            >
-              Practice
-            </button>
-          </li>
-        </ol>
-      </nav>
+                <button
+                  type="button"
+                  className="link-btn"
+                  onClick={() => setIndex(index - 1)}
+                  disabled={index === 0 || busy}
+                >
+                  <ArrowLeftIcon size={18} /> Back
+                </button>
+              </div>
+            </section>
+          ) : (
+            <PracticePanel lesson={lesson} onReread={() => setIndex(0)} />
+          )}
+        </div>
 
-      <div ref={contentRef}>
-        {step ? (
-          <section className="step" key={step.id} aria-labelledby="step-title">
-            <p className="eyebrow">
-              Step {index + 1} of {steps.length} · {STEP_KIND[step.kind]}
-            </p>
-            <h2 id="step-title" tabIndex={-1} className="step__title">
-              <RichText text={step.title} />
+        <aside className="focus-grid__aside" aria-label="About this lesson">
+          <section className="aside-block" aria-labelledby="lesson-about-title">
+            <h2 id="lesson-about-title" className="aside-block__title">
+              In this lesson
             </h2>
-            <StepContent step={step} />
-            {error ? <InlineAlert>{error}</InlineAlert> : null}
-            <div className="action-bar">
-              <button
-                type="button"
-                className="btn btn--ghost"
-                onClick={() => setIndex(index - 1)}
-                disabled={index === 0 || busy}
-              >
-                <ArrowLeftIcon /> Back
-              </button>
-              <button
-                type="button"
-                className="btn btn--primary btn--grow"
-                onClick={() => void next()}
-                disabled={busy}
-                data-testid="step-next"
-              >
-                {busy ? "Saving…" : index === steps.length - 1 ? "Finish the steps" : "Next"} <ArrowRightIcon />
-              </button>
-            </div>
+            <p>
+              <RichText text={lesson.summary} />
+            </p>
+            {lesson.sharedNote ? (
+              <p className="subsection__note">
+                <RichText text={lesson.sharedNote} />
+              </p>
+            ) : null}
+            {cards.length > 0 ? (
+              <>
+                <p className="kicker aside-block__kicker">New {cards.length === 1 ? "verb" : "verbs"}</p>
+                <ul className="aside-verbs">
+                  {cards.map((card) => (
+                    <li key={card.id} className={step?.lexeme?.id === card.id ? "aside-verbs__row aside-verbs__row--current" : "aside-verbs__row"}>
+                      <Greek className="aside-verbs__lemma">{card.lemma}</Greek>
+                      <span className="aside-verbs__gloss">{card.firstPerson}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </section>
-        ) : (
-          <PracticePanel lesson={lesson} />
-        )}
+          {verse ? <AsideVerse card={verse} /> : null}
+          <PiecesKey introducing={introducing} />
+        </aside>
       </div>
     </div>
+  );
+}
+
+/** "In Scripture": the verse in which the lesson's verb was first met. */
+function AsideVerse({ card }: { card: LexemeCard }) {
+  const passage = card.passage;
+  const tokens = passage.tokens ?? [];
+  return (
+    <section className="aside-block" aria-labelledby="aside-verse-title">
+      <h2 id="aside-verse-title" className="aside-block__title aside-block__title--italic">
+        In Scripture
+      </h2>
+      <p className="kicker aside-block__kicker">{passage.reference}</p>
+      <p className="aside-verse__greek" lang="grc">
+        {tokens.map((token, position) => (
+          <span key={position}>
+            {token.target ? <mark className="aside-verse__target">{token.surface}</mark> : token.surface}
+            {token.after}
+          </span>
+        ))}
+      </p>
+      <p className="aside-verse__english">
+        <RichText text={passage.translation} />
+      </p>
+    </section>
   );
 }
 
@@ -369,5 +404,14 @@ function LessonScreen({ lessonId }: { lessonId: string }) {
 
 export function LessonPage() {
   const { id = "" } = useParams();
-  return <LessonScreen key={id} lessonId={id} />;
+  return (
+    <>
+      <FocusExit>
+        <Link className="focus-exit" to="/learn">
+          Exit lesson
+        </Link>
+      </FocusExit>
+      <LessonScreen key={id} lessonId={id} />
+    </>
+  );
 }

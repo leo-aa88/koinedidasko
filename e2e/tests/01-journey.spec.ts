@@ -9,7 +9,6 @@ test("sign in → card → LEGO example → practice → fail → retry → unlo
 
   await test.step("local email sign-in", async () => {
     await signIn(page, email);
-    await expect(page.getByTestId("candidate-banner")).toBeVisible();
     await expect(page.getByTestId("xp-total")).toHaveText("0");
   });
 

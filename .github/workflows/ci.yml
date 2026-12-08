@@ -246,7 +246,7 @@ jobs:
             echo "::warning title=Preview flag still set::The content is released; remove the preview flag with: fly secrets unset KOINE_STAGING"
           fi
           if [ "$preview" = "true" ]; then
-            echo "::notice title=Preview deploy::Deploying unreviewed content in preview mode; the site shows the \"not yet reviewed\" banner."
+            echo "::notice title=Preview deploy::Deploying unreviewed content in preview mode; the Sources page states the review status."
           fi
       - name: Deploy (runs the migration release command, then a rolling restart)
         if: steps.setup.outputs.ready == 'true'

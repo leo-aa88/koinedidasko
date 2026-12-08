@@ -60,7 +60,7 @@
     {
       "id": "s3-pas", "title": "Future passive", "voice": "pas",
       "lessons": [
-        {"id": "s3-pas-1", "title": "The future passive: θησ", "summary": "“I will be loosed”: stem + θησ + the middle endings. In the future, unlike the present, the passive has forms of its own.",
+        {"id": "s3-pas-1", "title": "The future passive: θησ", "summary": "“I will be released”: stem + θησ + the middle endings. In the future, unlike the present, the passive has forms of its own.",
          "teaches": ["pat:fut.pas:sg", "pat:fut.pas:pl", "rule:stop-theta", "stem:kaleo.kle", "stem:krino.kri"],
          "worked": ["lyo.fut.pas.3sg", "sozo.fut.pas.3sg", "kaleo.fut.pas.3pl", "horao.fut.pas.3sg"], "focus": ["fut.pas"], "items": 14,
          "guided": [

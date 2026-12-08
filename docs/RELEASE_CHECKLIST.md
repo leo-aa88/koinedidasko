@@ -3,7 +3,7 @@
 A public launch needs every box below ticked. Boxes are ticked only by the
 person who did the work, with a date. **As of 2026-12-07 the release is blocked
 at section 1**: no qualified reviewer has read the content. The site may run in
-*preview mode* in the meantime (banner on every page; see
+*preview mode* in the meantime (review status on the Sources page; see
 [`DEPLOYMENT.md`](DEPLOYMENT.md)); a preview is not a release.
 
 Status key: `[x]` done and verified · `[ ]` not done.
@@ -27,7 +27,7 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
   | Lesson (`lesson:*`) | 88 | order, pacing, that each step is needed and sufficient for the practice that follows |
 
 - [ ] Every open linguistic question is resolved (answer recorded, content
-      changed if needed, entry removed from `openQuestions`). Open today: **16**.
+      changed if needed, entry removed from `openQuestions`). Open today: **17**.
 
   | Id | Question |
   | --- | --- |
@@ -46,6 +46,7 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
   | `q-pino-rev-18-3` | πέπτωκαν filed under πίνω in MACULA; counted, not taught |
   | `q-katabaino-katabibazo` | καταβιβασθήσῃ filed under καταβαίνω; counted, not taught |
   | `q-histemi-john-8-44` | ἔστηκεν (John 8:44) and ἱστάνομεν (Romans 3:31) filed under ἵστημι; not taught |
+  | `q-lyo-gloss` | λύω is glossed and drilled as "release" (owner's choice) instead of the traditional "loose" |
   | `q-exerchomai-voice-tag` | Two ἐξήρχοντο tokens tagged with different voices; treated as one form |
 
 - [ ] Corrections from the review are applied in `content/authoring/`, the
@@ -59,8 +60,8 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
 make content-release-gate
 ```
 
-Today this prints 23 release blockers (the status line, five review-unit groups,
-sixteen questions, and the six unanchored λύω forms) and exits 1.
+Today this prints 24 release blockers (the status line, five review-unit groups,
+seventeen questions, and the six unanchored λύω forms) and exits 1.
 
 ## 2. Software (done locally; re-verify on the release commit)
 
@@ -110,7 +111,7 @@ Follow [`DEPLOYMENT.md`](DEPLOYMENT.md), "What you must do".
 - [ ] Certificate issued for `koinedidasko.com`; `http://` redirects to
       `https://`; `/readyz` is 200.
 - [ ] Production smoke: sign in with a real mailbox, complete lesson 1, sign out.
-- [ ] The preview banner is absent.
+- [ ] The Sources page says the content has been reviewed and released.
 
 ## 6. After launch
 

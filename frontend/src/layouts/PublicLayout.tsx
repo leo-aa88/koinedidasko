@@ -1,8 +1,7 @@
 import { useRef, type ReactNode } from "react";
 import { Link, Outlet } from "react-router";
 
-import { CandidateBanner } from "../components/CandidateBanner";
-import { Meander } from "../components/Meander";
+import { Brand } from "../components/Brand";
 import { useRouteFocus } from "./useRouteFocus";
 
 /** Shell for visitors: landing, the sign-in steps and public pages. */
@@ -14,22 +13,24 @@ export function PublicLayout({ children }: { children?: ReactNode }) {
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <CandidateBanner />
-      <header className="public-header">
-        <div className="public-header__inner">
-          <Link to="/" className="brand" aria-label="Koine Didasko, home">
-            <span className="brand__mark" lang="grc" aria-hidden="true">
-              κδ
-            </span>
-            <span className="brand__name">Koine Didasko</span>
-          </Link>
-          <nav aria-label="Site">
-            <Link to="/sources" className="public-header__link">
-              Sources
-            </Link>
+      <header className="site-header">
+        <div className="site-header__inner">
+          <Brand to="/" label="Koine Didasko, home" />
+          <nav className="site-nav" aria-label="Site">
+            <a className="site-nav__link site-nav__link--wide" href="/#how">
+              How it works
+            </a>
+            <a className="site-nav__link site-nav__link--wide" href="/#curriculum">
+              Curriculum
+            </a>
+            <a className="site-nav__link" href="/#start">
+              Sign in
+            </a>
+            <a className="btn btn--accent btn--small site-nav__cta" href="/#start">
+              Start learning
+            </a>
           </nav>
         </div>
-        <Meander className="public-header__meander" />
       </header>
       <main id="main" className="main main--public" tabIndex={-1} ref={mainRef}>
         {children ?? <Outlet />}

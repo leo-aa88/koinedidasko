@@ -1,64 +1,76 @@
 /*
- * Design tokens. Parchment and marble neutrals, a deep Aegean blue for
- * structure and a terracotta accent for the one thing to do next.
+ * Design tokens. A warm cream page, deep green-black ink, an amber accent for
+ * the one thing to do next, and soft pastel tiles for the pieces of a verb.
  * Every text/background pair used in the app meets WCAG AA.
+ *
+ * The token names are historical (the first palette was Aegean blue and
+ * terracotta); read them by role:
+ *   marble / paper / sand   page, surface, sunken surface
+ *   aegean                  structure: headings, links, primary buttons
+ *   terracotta              accent: the call to action, the current item
  */
 :root {
   color-scheme: light;
 
-  --c-marble: #f6f1e7;
-  --c-paper: #fffdf9;
-  --c-sand: #ede5d4;
-  --c-ink: #1e2733;
-  --c-ink-soft: #4a5463;
-  --c-line: #d8cdb9;
-  --c-line-strong: #a89877;
+  --c-marble: #fbf5ea;
+  --c-paper: #fffdf8;
+  --c-sand: #f3e9d6;
+  --c-ink: #14302d;
+  --c-ink-soft: #4f605c;
+  --c-line: #e7dcc7;
+  --c-line-strong: #8f7d5a;
 
-  --c-aegean: #1b4b70;
-  --c-aegean-deep: #123650;
-  --c-aegean-tint: #e2edf4;
-  --c-terracotta: #a84a24;
-  --c-terracotta-deep: #863716;
-  --c-terracotta-tint: #f7e6dc;
+  --c-aegean: #17403a;
+  --c-aegean-deep: #0f2b28;
+  --c-aegean-tint: #e2efe8;
+  --c-terracotta: #a55f08;
+  --c-terracotta-deep: #8a4f06;
+  --c-terracotta-tint: #fbe9cc;
 
-  --c-olive: #4f5f24;
-  --c-olive-tint: #eaf0d8;
+  /* Verb pieces: fill (tint) and a deeper tone of the same hue for emphasis. */
+  --c-olive: #8a5a12;
+  --c-olive-tint: #fbe3bf; /* tense marker: apricot */
   --c-gold: #7a5a06;
-  --c-gold-tint: #f6ecc9;
-  --c-plum: #6b3a66;
-  --c-plum-tint: #f1e4ef;
+  --c-gold-tint: #f6eebc; /* connecting vowel: straw */
+  --c-plum: #5b4a8a;
+  --c-plum-tint: #e5def3; /* augment: lavender */
   --c-teal: #1c625c;
-  --c-teal-tint: #dcefec;
-  --c-slate: #46546a;
-  --c-slate-tint: #e7ebf1;
+  --c-teal-tint: #cfe9e5; /* reduplication: sea-glass */
+  --c-slate: #3f5873;
+  --c-slate-tint: #dbe7f3; /* preverb: sky */
+  --c-sage: #2f6b3a;
+  --c-sage-tint: #d3e8d3; /* stem: sage */
+  --c-rose: #9a3d36;
+  --c-rose-tint: #f8d6d3; /* ending: rose */
 
   --c-ok: #1d6842;
   --c-ok-tint: #e1f1e6;
   --c-no: #9a2a22;
   --c-no-tint: #f9e5e1;
-  --c-focus: #1b4b70;
+  --c-focus: #17403a;
 
-  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
   --font-greek: "Gentium Plus", "GFS Didot", "New Athena Unicode", "Palatino Linotype", "Times New Roman", serif;
-  --font-display: "Gentium Plus", Georgia, "Times New Roman", serif;
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
 
-  --radius: 12px;
-  --radius-small: 8px;
-  --shadow: 0 1px 2px rgb(30 39 51 / 8%), 0 4px 14px rgb(30 39 51 / 6%);
-  --gutter: 0.75rem;
+  --radius: 14px;
+  --radius-small: 10px;
+  --shadow: 0 1px 2px rgb(20 48 45 / 6%), 0 8px 24px rgb(20 48 45 / 6%);
+  --gutter: 1rem;
   --tabbar-h: 3.75rem;
   --content-w: 46rem;
+  --wide-w: 92rem;
 }
 
 @media (min-width: 400px) {
   :root {
-    --gutter: 1rem;
+    --gutter: 1.25rem;
   }
 }
 
 @media (min-width: 760px) {
   :root {
-    --gutter: 1.5rem;
+    --gutter: 2rem;
     --tabbar-h: 0rem;
   }
 }

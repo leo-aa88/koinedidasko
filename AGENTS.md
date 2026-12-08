@@ -133,8 +133,9 @@ learner state.
 - Do not run `fly deploy`, change Fly secrets, or create Fly resources unless
   the owner asks. Never print a secret, token or database URL.
 - The site currently runs in **preview mode** (`KOINE_STAGING=1` on Fly)
-  because the content is unreviewed. Do not remove the preview banner or the
-  production content gate.
+  because the content is unreviewed. The owner removed the page-top preview
+  banner on 2026-12-08; the review status on the Sources page and the
+  production content gate stay. Do not remove either.
 - Runbook and current state: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Practical notes
@@ -150,4 +151,14 @@ learner state.
 - Greek text is compared through `internal/greek` (NFC, accent-insensitive and
   letter-only keys). Do not compare Greek strings with `==` in new code.
 - Mark Greek in the UI with `lang="grc"`.
+- Visual language (owner's reference designs): cream page, Newsreader serif for
+  Latin text and Gentium Plus for Greek, an amber accent for the one action to
+  take, pastel tiles for verb pieces. Tokens are in
+  `frontend/src/styles/tokens.css`; lesson and practice screens use the focus
+  layout (`frontend/src/layouts/FocusLayout.tsx`, `styles/focus.css`).
+  `SHOTS=1 npx playwright test screenshots` in `e2e/` writes a PNG of every
+  screen to `e2e/shots/` for design review.
+- The colour key of verb pieces shows only the kinds the learner has met
+  (`stats.pieceKinds` from `/api/v1/me`). Never show a learner pieces or a
+  paradigm row that would give away an answer in scored practice.
 - Record a decision that departs from `TDD.md` as an ADR in `docs/adr/`.

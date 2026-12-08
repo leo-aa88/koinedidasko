@@ -7,6 +7,23 @@ import { GreekKeyboard } from "../../components/GreekKeyboard";
 import { ArrowLeftIcon, ArrowRightIcon, CrossIcon } from "../../components/Icons";
 import type { Edit } from "../../lib/greekInput";
 
+/**
+ * The colour of a piece from the name printed under it. The name is already
+ * on the tile, so the colour tells the learner nothing new.
+ */
+function kindOfLabel(label: string | undefined): string | undefined {
+  const name = (label ?? "").toLowerCase();
+  if (name.includes("stem")) return "stem";
+  if (name.includes("ending")) return "ending";
+  if (name.includes("vowel")) return "vowel";
+  if (name.includes("augment")) return "augment";
+  if (name.includes("reduplication")) return "reduplication";
+  if (name.includes("preverb") || name.includes("prefix")) return "preverb";
+  if (name.includes("marker") || name.includes("tense")) return "tense";
+  if (name.includes("whole")) return "whole";
+  return undefined;
+}
+
 /** A radio group of option cards. */
 export function ChoiceInput({
   name,
@@ -52,11 +69,14 @@ export function AssembleInput({
   pieces,
   value,
   disabled,
+  result,
   onChange,
 }: {
   pieces: PromptOption[];
   value: string[];
   disabled: boolean;
+  /** Once the server has graded the form: the row fuses, or shakes. */
+  result?: "right" | "wrong";
   onChange: (pieceIds: string[]) => void;
 }) {
   const builtRef = useRef<HTMLOListElement>(null);
@@ -93,62 +113,83 @@ export function AssembleInput({
   }
 
   return (
-    <div className="assemble">
+    <div className={`assemble${result ? ` assemble--${result}` : ""}`}>
       <div className="assemble__built-wrap">
         <p className="assemble__label" id="assemble-built-label">
           Your form
         </p>
-        {built.length === 0 ? (
-          <p className="assemble__empty">Choose bricks below to build the form, left to right.</p>
-        ) : (
-          <ol className="assemble__built" ref={builtRef} aria-labelledby="assemble-built-label">
-            {built.map((piece, index) => (
-              <li key={piece.id} className="assemble__slot" data-testid="built-piece" data-piece-id={piece.id}>
-                <Brick text={piece.text} label={piece.label} />
-                <span className="assemble__controls">
-                  <button
-                    type="button"
-                    className="icon-btn"
-                    data-action="left"
-                    aria-label={`Move ${piece.text} left`}
-                    disabled={disabled || index === 0}
-                    onClick={() => move(index, -1)}
-                  >
-                    <ArrowLeftIcon size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className="icon-btn"
-                    data-action="remove"
-                    aria-label={`Remove ${piece.text}`}
-                    disabled={disabled}
-                    onClick={() => onChange(value.filter((id) => id !== piece.id))}
-                  >
-                    <CrossIcon size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className="icon-btn"
-                    data-action="right"
-                    aria-label={`Move ${piece.text} right`}
-                    disabled={disabled || index === built.length - 1}
-                    onClick={() => move(index, 1)}
-                  >
-                    <ArrowRightIcon size={16} />
-                  </button>
-                </span>
-              </li>
-            ))}
-          </ol>
-        )}
+        <ol className="assemble__built" ref={builtRef} aria-labelledby="assemble-built-label">
+          {built.map((piece, index) => (
+            <li
+              key={piece.id}
+              className={`assemble__slot assemble__slot--filled${index === 0 ? " assemble__slot--first" : ""}${index === built.length - 1 ? " assemble__slot--last" : ""}`}
+              data-testid="built-piece"
+              data-piece-id={piece.id}
+            >
+              <Brick text={piece.text} label={piece.label} kind={kindOfLabel(piece.label)} />
+              <span className="assemble__controls">
+                <button
+                  type="button"
+                  className="icon-btn"
+                  data-action="left"
+                  aria-label={`Move ${piece.text} left`}
+                  disabled={disabled || index === 0}
+                  onClick={() => move(index, -1)}
+                >
+                  <ArrowLeftIcon size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  data-action="remove"
+                  aria-label={`Remove ${piece.text}`}
+                  disabled={disabled}
+                  onClick={() => onChange(value.filter((id) => id !== piece.id))}
+                >
+                  <CrossIcon size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  data-action="right"
+                  aria-label={`Move ${piece.text} right`}
+                  disabled={disabled || index === built.length - 1}
+                  onClick={() => move(index, 1)}
+                >
+                  <ArrowRightIcon size={16} />
+                </button>
+              </span>
+            </li>
+          ))}
+          {disabled || built.length >= pieces.length ? null : (
+            // The open slot the next piece will snap into. How many pieces the
+            // form needs is part of the question, so only one is ever shown.
+            <li className="assemble__slot assemble__slot--open" aria-hidden="true">
+              <span className="assemble__socket" />
+              <span className="brick__label">{built.length === 0 ? "first piece" : "next piece"}</span>
+            </li>
+          )}
+        </ol>
+        <p className="assemble__readout" aria-hidden="true">
+          {built.length === 0 ? (
+            "Choose a piece below. Each one snaps into the row, left to right."
+          ) : (
+            <>
+              <Greek className="assemble__running">{built.map((piece) => piece.text).join("")}</Greek>
+              <span className="assemble__names">
+                {built.map((piece) => piece.label ?? "piece").join(" + ")}
+              </span>
+            </>
+          )}
+        </p>
         <p className="sr-only" aria-live="polite">
-          {built.length === 0 ? "No bricks placed." : `Placed, in order: ${built.map((piece) => piece.text).join(", ")}.`}
+          {built.length === 0 ? "No pieces placed." : `Placed, in order: ${built.map((piece) => `${piece.text}${piece.label ? `, ${piece.label}` : ""}`).join("; ")}.`}
         </p>
       </div>
 
       <div className="assemble__tray-wrap">
         <p className="assemble__label" id="assemble-tray-label">
-          Bricks
+          Pieces
         </p>
         <ul className="assemble__tray" aria-labelledby="assemble-tray-label">
           {pieces.map((piece) => {
@@ -164,7 +205,7 @@ export function AssembleInput({
                   aria-label={`${piece.text}${piece.label ? `, ${piece.label}` : ""}${used ? " (placed)" : ""}`}
                   onClick={() => onChange([...value, piece.id])}
                 >
-                  <Brick text={piece.text} label={piece.label} />
+                  <Brick text={piece.text} label={piece.label} kind={kindOfLabel(piece.label)} />
                 </button>
               </li>
             );

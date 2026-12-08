@@ -7,7 +7,6 @@ import { useLoad } from "../api/useLoad";
 import { useMe } from "../auth/AuthContext";
 import { Greek, RichText } from "../components/Greek";
 import { ArrowRightIcon, CheckIcon, CircleIcon, HalfCircleIcon, LockIcon } from "../components/Icons";
-import { Meander } from "../components/Meander";
 import { EmptyState, ErrorState, Loading } from "../components/States";
 import { percent } from "../lib/format";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -295,7 +294,6 @@ export function LearnPage() {
           days are counted.
         </p>
       )}
-      <Meander className="learn__meander" />
       {sections.length === 0 ? (
         <EmptyState title="No lessons yet">
           <p>No sections have been published yet. Please check back soon.</p>

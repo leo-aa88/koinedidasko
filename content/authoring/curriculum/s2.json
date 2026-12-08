@@ -14,7 +14,7 @@
         {"id": "s2-act-2", "title": "We were, you were, they were …ing", "summary": "The plural of the imperfect, and present and imperfect side by side.",
          "teaches": ["pat:impf.act:pl"], "worked": ["lyo.impf.act.1pl", "grapho.impf.act.3pl"], "focus": ["impf.act", "pres.act"], "items": 10,
          "guided": [
-           {"prompt": "ἔλυον can mean:", "options": ["only “I was loosing”", "only “they were loosing”", "either: the two forms are spelled alike"], "answer": 2, "why": "1st singular and 3rd plural of the imperfect are identical. Context tells them apart."}
+           {"prompt": "ἔλυον can mean:", "options": ["only “I was releasing”", "only “they were releasing”", "either: the two forms are spelled alike"], "answer": 2, "why": "1st singular and 3rd plural of the imperfect are identical. Context tells them apart."}
          ]},
         {"id": "s2-act-3", "title": "When the verb begins with a vowel", "summary": "ἀκούω → ἤκουον: the augment lengthens the first vowel instead of adding ἐ-.",
          "teaches": ["rule:augment-temporal"], "worked": ["akouo.impf.act.1sg", "agapao.impf.act.3sg"], "focus": ["impf.act"], "items": 10},
