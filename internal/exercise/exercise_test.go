@@ -465,3 +465,83 @@ func TestEveryKindIsReachable(t *testing.T) {
 		t.Fatalf("form-based kinds generated: %v", kinds)
 	}
 }
+
+// A question must have one right answer a learner can identify from what is
+// on the screen.
+
+// "Make it 1st person" leaves singular or plural open: the instruction spells
+// out the whole target form.
+func TestTransformNamesTheWholeTarget(t *testing.T) {
+	sc := scopeAt(t, "s6-challenge")
+	view := eng.View(sc)
+	checked := 0
+	for _, f := range view.Forms() {
+		for seed := int64(1); seed <= 3; seed++ {
+			it, ok := view.Generate(exercise.Request{Kind: exercise.KindTransform, FormID: f.ID}, rand.New(rand.NewSource(seed)))
+			if !ok {
+				continue
+			}
+			target := b.Form(it.FormID)
+			if !strings.Contains(it.Prompt.Instruction, exercise.Describe(target)) {
+				t.Fatalf("%s: instruction %q does not name the target %q", it.Key, it.Prompt.Instruction, exercise.Describe(target))
+			}
+			// No other choice fits the instruction: only the answer has the
+			// target's description (ἵστημι has two aorists).
+			for _, o := range it.Prompt.Options {
+				if o.ID != it.Answer.Options[0] && len(it.Answer.Blame[o.ID]) == 0 {
+					t.Fatalf("%s: the wrong choice %q has the same description as the answer", it.Key, o.Text)
+				}
+			}
+			if !strings.Contains(it.Prompt.Cue, exercise.Describe(f)) {
+				t.Fatalf("%s: cue %q does not describe the form shown", it.Key, it.Prompt.Cue)
+			}
+			checked++
+		}
+	}
+	if checked < 1000 {
+		t.Fatalf("only %d transform items were checked", checked)
+	}
+}
+
+// A verb that shares a meaning with the one asked about ("to go": πορεύομαι
+// and ἔρχομαι) is never offered as a wrong answer, in either direction.
+func TestLexicalOptionsNeverShareAMeaning(t *testing.T) {
+	sc := scopeAt(t, "s6-challenge")
+	byText := map[string]*content.Lexeme{}
+	for i := range b.Lexemes {
+		l := &b.Lexemes[i]
+		byText[l.Lemma] = l
+		byText[l.Glosses[0]] = l
+	}
+	generated := 0
+	for i := range b.Lexemes {
+		lx := &b.Lexemes[i]
+		own := map[string]bool{}
+		for _, gl := range lx.Glosses {
+			own[gl] = true
+		}
+		for _, variant := range []string{"g2e", "e2g"} {
+			for seed := int64(1); seed <= 40; seed++ {
+				it, ok := eng.Generate(exercise.Request{Kind: exercise.KindLexical, LexemeID: lx.ID, Variant: variant}, sc, rand.New(rand.NewSource(seed)))
+				if !ok {
+					t.Fatalf("no %s lexical item for %s", variant, lx.Lemma)
+				}
+				generated++
+				for _, o := range it.Prompt.Options {
+					other := byText[o.Text]
+					if other == nil || other.ID == lx.ID || o.ID == it.Answer.Options[0] {
+						continue
+					}
+					for _, gl := range other.Glosses {
+						if own[gl] {
+							t.Fatalf("%s (%s): the wrong option %q belongs to %s, which also means %q", lx.Lemma, variant, o.Text, other.Lemma, gl)
+						}
+					}
+				}
+			}
+		}
+	}
+	if generated != 60*2*40 {
+		t.Fatalf("%d lexical items generated", generated)
+	}
+}

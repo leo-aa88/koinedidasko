@@ -50,6 +50,13 @@ type ReviewView struct {
 	ActiveSession *ActiveSession `json:"activeSession,omitempty"`
 }
 
+// pieceTargetNames are the learner-facing names of the piece targets.
+var pieceTargetNames = map[string]string{
+	content.BlockPreverb: "The prefix", content.BlockAugment: "The augment", content.BlockReduplication: "Reduplication",
+	content.BlockStem: "Finding the stem", content.BlockTense: "The tense marker", content.BlockVowel: "The connecting vowel",
+	content.BlockEnding: "The personal ending",
+}
+
 func (s *Service) describeTarget(id string) (label, tense, lexeme string) {
 	kind, rest, _ := strings.Cut(id, ":")
 	switch kind {
@@ -66,6 +73,14 @@ func (s *Service) describeTarget(id string) (label, tense, lexeme string) {
 		return "Recognising the " + content.TenseNames[rest], rest, ""
 	case "voice":
 		return "Recognising the " + content.VoiceNames[rest] + " voice", "", ""
+	case "pn":
+		if name := content.PersonNumberNames[rest]; name != "" {
+			return "Person and number: " + name, "", ""
+		}
+	case "piece":
+		if name := pieceTargetNames[rest]; name != "" {
+			return name, "", ""
+		}
 	}
 	if c := s.B.Concept(id); c != nil {
 		return c.Title, "", ""

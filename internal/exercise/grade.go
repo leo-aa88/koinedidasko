@@ -3,6 +3,7 @@ package exercise
 import (
 	"errors"
 	"fmt"
+	"strings"
 	"unicode/utf8"
 
 	"github.com/leo-aa88/koinedidasko/internal/greek"
@@ -150,15 +151,93 @@ func Grade(it *Item, r Response) Result {
 			res.Diagnostic = it.Answer.Diagnostics[r.OptionID]
 		}
 	}
-	for _, ev := range it.Evidence {
-		ok := res.Correct
-		switch ev.Field {
-		case "lemma", "tense", "voice":
-			ok = res.Fields[ev.Field]
-		case "pn":
-			ok = res.Fields["person"] && res.Fields["number"]
+	// Evidence, target by target: one mistake is charged to what was wrong,
+	// not to every dimension of the form (see Evidence).
+	blamed := map[string]bool{}
+	if !res.Correct {
+		key := r.OptionID
+		if it.Prompt.TypedInput {
+			key = greek.AccentKey(r.Text)
 		}
-		res.Outcomes = append(res.Outcomes, Outcome{Target: ev.Target, Correct: ok})
+		for _, t := range it.Answer.Blame[key] {
+			blamed[t] = true
+		}
+	}
+	placed := placedKinds(it, r)
+	for _, ev := range it.Evidence {
+		ok, record := res.Correct, true
+		switch {
+		case ev.Field == "lemma", ev.Field == "tense", ev.Field == "voice":
+			ok = res.Fields[ev.Field]
+		case ev.Field == "pn":
+			ok = res.Fields["person"] && res.Fields["number"]
+		case ev.Field == OnPositive:
+			record = res.Correct
+		case ev.Field == OnBlame:
+			record = res.Correct || blamed[ev.Target]
+		case strings.HasPrefix(ev.Field, onPieces):
+			// Kinds the form does not have are ignored; if it has none of
+			// them the target stands or falls with the whole item.
+			if !res.Correct {
+				any, all := false, true
+				for _, k := range strings.Split(strings.TrimPrefix(ev.Field, onPieces), ",") {
+					if v, present := placed[k]; present {
+						any, all = true, all && v
+					}
+				}
+				ok = any && all
+			}
+		}
+		if record {
+			res.Outcomes = append(res.Outcomes, Outcome{Target: ev.Target, Correct: ok})
+		}
 	}
 	return res
+}
+
+// placedKinds reports, for a built form, which kinds of piece the learner
+// put in place. The pieces in place are the longest run of the response that
+// keeps the answer's order; a kind is in place when all its pieces are.
+func placedKinds(it *Item, r Response) map[string]bool {
+	seq := it.Answer.Sequence
+	if len(seq) == 0 || len(it.Answer.SequenceKinds) != len(seq) {
+		return nil
+	}
+	pos := map[string]int{}
+	for i, id := range seq {
+		pos[id] = i
+	}
+	// Longest increasing subsequence of answer positions in the response.
+	type cell struct{ n, prev int }
+	var idx []int
+	for _, id := range r.PieceIDs {
+		if p, ok := pos[id]; ok {
+			idx = append(idx, p)
+		}
+	}
+	best := make([]cell, len(idx))
+	end := -1
+	for i := range idx {
+		best[i] = cell{1, -1}
+		for j := 0; j < i; j++ {
+			if idx[j] < idx[i] && best[j].n+1 > best[i].n {
+				best[i] = cell{best[j].n + 1, j}
+			}
+		}
+		if end < 0 || best[i].n > best[end].n {
+			end = i
+		}
+	}
+	inPlace := make([]bool, len(seq))
+	for i := end; i >= 0; i = best[i].prev {
+		inPlace[idx[i]] = true
+	}
+	out := map[string]bool{}
+	for i, k := range it.Answer.SequenceKinds {
+		if _, seen := out[k]; !seen {
+			out[k] = true
+		}
+		out[k] = out[k] && inPlace[i]
+	}
+	return out
 }

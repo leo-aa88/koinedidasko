@@ -12,6 +12,9 @@ const (
 	XPIndependentCorrect = 10
 	XPScoredOther        = 3
 	XPLessonPassed       = 20
+	// XPLessonExcellent is added once per lesson for a session at 90% or
+	// more. Higher accuracy earns more; it never restricts progression.
+	XPLessonExcellent = 10
 )
 
 // Achievement ids.

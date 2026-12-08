@@ -22,12 +22,21 @@ test("sign in → card → LEGO example → practice → fail → retry → unlo
     await expect(page).toHaveURL(/\/learn\/lesson\/s1-act-1$/);
   });
 
-  await test.step("lexical card: headword, counts with edition, authentic verse, translation", async () => {
+  await test.step("new verb, screen 1: the headword, its meaning and counted occurrences only", async () => {
     const main = page.getByRole("main");
-    await expect(main.locator('[lang="grc"]', { hasText: "πιστεύω" }).first()).toBeVisible();
+    await expect(main.locator(".lexeme__lemma", { hasText: "πιστεύω" })).toBeVisible();
     await expect(main.getByText("to believe", { exact: false }).first()).toBeVisible();
     await expect(main.getByText("241").first()).toBeVisible(); // NT lemma tokens, computed
     await expect(main.getByText("81").first()).toBeVisible(); // LXX lemma tokens, computed
+    // One idea per screen: no verse, no pieces and no principal parts yet.
+    await expect(main.locator(".passage")).toHaveCount(0);
+    await expect(main.locator(".brick")).toHaveCount(0);
+    await expect(main.locator(".parts")).toHaveCount(0);
+  });
+
+  await test.step("screen 2: the authentic verse and its teaching translation", async () => {
+    await nextStep(page);
+    const main = page.getByRole("main");
     await expect(main.getByText("John 9:38").first()).toBeVisible();
     // The dictionary form itself is the highlighted word of the verse.
     await expect(main.locator("mark", { hasText: "Πιστεύω" })).toBeVisible();
@@ -35,13 +44,31 @@ test("sign in → card → LEGO example → practice → fail → retry → unlo
     await expect(main.getByText("Teaching translation", { exact: false }).first()).toBeVisible();
   });
 
-  await test.step("second card is a documented closest-form exception, not an invented verse", async () => {
-    await page.getByTestId("step-next").click();
+  await test.step("screen 3: the pieces with what each contributes; principal parts stay folded away", async () => {
+    await nextStep(page);
     const main = page.getByRole("main");
-    await expect(main.locator('[lang="grc"]', { hasText: "λύω" }).first()).toBeVisible();
-    await expect(main.getByText("does not occur in the New Testament", { exact: false }).first()).toBeVisible();
+    await expect(main.locator(".brick").first()).toBeVisible();
+    await expect(main.locator(".brick__role", { hasText: "meaning: believe" })).toBeVisible();
+    const reference = main.locator("details.lexeme__reference");
+    await expect(reference).toBeVisible();
+    await expect(reference.locator(".parts")).toBeHidden();
+    await reference.locator("summary").click();
+    await expect(reference.locator(".parts")).toBeVisible();
+  });
+
+  await test.step("second verb is a documented closest-form exception, not an invented verse", async () => {
+    await nextStep(page);
+    const main = page.getByRole("main");
+    await expect(main.locator(".lexeme__lemma", { hasText: "λύω" })).toBeVisible();
+    await nextStep(page);
     await expect(main.locator("mark", { hasText: "λύετε" })).toBeVisible();
     await expect(main.getByText("Luke 19:33 (excerpt)").first()).toBeVisible();
+    // One sentence says which form is shown; the reason is one click away.
+    await expect(main.locator(".lexeme__shown > p")).toContainText("not the dictionary form");
+    const why = main.locator(".lexeme__shown details");
+    await expect(why.getByText("does not occur in the New Testament", { exact: false })).toBeHidden();
+    await why.locator("summary").click();
+    await expect(why.getByText("does not occur in the New Testament", { exact: false })).toBeVisible();
   });
 
   await test.step("explanations, worked LEGO example and guided try-it, then practice", async () => {
@@ -69,7 +96,7 @@ test("sign in → card → LEGO example → practice → fail → retry → unlo
   });
 
   let failedSession = "";
-  await test.step("a wrong answer gets diagnostic feedback; three misses fail the checkpoint", async () => {
+  await test.step("a wrong answer gets diagnostic feedback; four misses fail the checkpoint", async () => {
     failedSession = sessionIdOf(page);
     expect(await answerInUI(page, false)).toBe(false);
     const fb = page.getByTestId("feedback");
@@ -77,10 +104,12 @@ test("sign in → card → LEGO example → practice → fail → retry → unlo
     await expect(fb.locator('[lang="grc"]').first()).toBeVisible(); // the correct answer and its breakdown
     await page.getByTestId("continue").click();
     await expect(page.getByTestId("feedback")).toBeHidden();
-    const res = await playSession(page, new Set([0, 1])); // positions restart at this call: two more misses
+    const res = await playSession(page, new Set([0, 1, 2])); // positions restart at this call: three more misses
     res.kinds.forEach((k) => kinds.add(k));
     expect(res.passed).toBe("false");
-    await expect(page.getByTestId("summary")).toContainText(/80/);
+    // Four of eight missed: 50%, "Needs practice"; what was missed is promised to review, not held as a failure.
+    await expect(page.locator("#summary-title")).toHaveText("Needs practice");
+    await expect(page.getByTestId("summary")).toContainText(/70% or more opens the next lesson/);
     const cur = await curriculum(page);
     expect(cur.sections[0].subsections[0].lessons[1].status).toBe("locked");
   });

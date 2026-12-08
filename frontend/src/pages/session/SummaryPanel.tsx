@@ -7,9 +7,17 @@ import { ArrowRightIcon, CheckIcon, FlameIcon, InfoIcon, StarIcon } from "../../
 import { percent, plural } from "../../lib/format";
 import { StartFailureNotice, useStartSession } from "../../lib/useStartSession";
 
+/** A lesson session's result, by accuracy without help. The server decides the band. */
+const OUTCOME: Record<string, string> = {
+  excellent: "Excellent",
+  passed: "Passed",
+  needs_practice: "Needs practice",
+  needs_reinforcement: "Needs reinforcement",
+};
+
 function heading(session: SessionView, summary: SummaryView): string {
   if (summary.checkpoint) {
-    return summary.checkpoint.passed ? "Lesson passed" : "Not passed yet";
+    return OUTCOME[summary.checkpoint.outcome] ?? (summary.checkpoint.passed ? "Passed" : "Needs practice");
   }
   return session.kind === "review" ? "Review complete" : "Practice complete";
 }
@@ -20,9 +28,9 @@ export function SummaryPanel({ session, summary }: { session: SessionView; summa
   const headingRef = useRef<HTMLHeadingElement>(null);
   const checkpoint = summary.checkpoint;
   const passed = checkpoint ? (checkpoint.passed ? "true" : "false") : "na";
-  const reasons = checkpoint?.reasons ?? [];
   const recommendations = checkpoint?.recommendations ?? [];
   const achievements = summary.newAchievements ?? [];
+  const gaps = checkpoint?.gaps ?? [];
   const lessonId = session.lessonId;
 
   useEffect(() => {
@@ -68,17 +76,26 @@ export function SummaryPanel({ session, summary }: { session: SessionView; summa
           <div>
             <p className="notice__title">
               {checkpoint.passed
-                ? `Checkpoint passed: ${percent(checkpoint.score)} without help (${percent(checkpoint.requiredScore)} needed).`
-                : `Checkpoint not passed yet: ${percent(checkpoint.score)} without help, ${percent(checkpoint.requiredScore)} needed.`}
+                ? `${percent(checkpoint.score)} right without help. The lesson is complete.`
+                : `${percent(checkpoint.score)} right without help. ${percent(checkpoint.requiredScore)} or more opens the next lesson.`}
             </p>
-            {reasons.length > 0 ? (
-              <ul className="plain-list">
-                {reasons.map((reason, index) => (
-                  <li key={index}>
-                    <RichText text={reason} />
-                  </li>
-                ))}
-              </ul>
+            {summary.accuracyBonus > 0 ? <p>Your accuracy earned {summary.accuracyBonus} bonus XP.</p> : null}
+            {gaps.length > 0 ? (
+              <>
+                <p className="notice__subtitle">Coming back in your review</p>
+                <p>
+                  {checkpoint.passed
+                    ? "These did not get a right answer without help this time. They do not hold you back; review will bring them round again."
+                    : "These did not get a right answer without help this time. Review will bring them round again."}
+                </p>
+                <ul className="plain-list" data-testid="summary-gaps">
+                  {gaps.map((gap, index) => (
+                    <li key={index}>
+                      <RichText text={gap} />
+                    </li>
+                  ))}
+                </ul>
+              </>
             ) : null}
             {recommendations.length > 0 ? (
               <>

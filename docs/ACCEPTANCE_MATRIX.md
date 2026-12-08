@@ -45,10 +45,11 @@ Test locations: Go tests are `internal/<package>/*_test.go`; integration tests
 
 | # | Requirement | Implementation | Check | Status |
 | --- | --- | --- | --- | --- |
-| C1 | Checkpoint: ≥ 80 % independent, required concepts, new verbs, production and recognition, capstone | `internal/learning/checkpoint.go` | `TestCheckpoint`; `TestFailedCheckpointDoesNotUnlockAndAllowsFreshRetry`; e2e `01-journey` (fail, retry, pass) | ✅ |
+| C1 | Checkpoint: ≥ 70 % independent is the only gate; gaps go to review (ADR 0007 replaces the TDD's 80 % and category requirements) | `internal/learning/checkpoint.go` | `TestCheckpoint`; `TestFailedCheckpointDoesNotUnlockAndAllowsFreshRetry`; e2e `01-journey` (fail, retry, pass) | ✅ |
 | C2 | Linear unlock; no skipping ahead | `Service.Curriculum`, `Start` | `TestProgressionIsGatedAndLinear`; e2e `01-journey` | ✅ |
 | C3 | Scheduler v1: stages 0–5, intervals 0/1/3/7/14/30 days, lapses, hinted answers never promote | `internal/mastery/scheduler.go` | `internal/mastery` tests (boundaries, early review, same-session cap) | ✅ |
 | C4 | Adaptive review of due and weak targets with filters; delayed recall demonstrated with a fake clock | `Service.Review`, `Plan` with `Due`/`Filter` | `TestReviewSchedulesDelayedRecall`, `TestReviewPlanTargetsDueItemsAndRespectsFilters`; e2e `01-journey` (+24 h due, +72 h retained) | ✅ |
+| C4a | Mastery per dimension (verb, tense, voice, person and number, kind of piece); evidence per component; a weak component is practised across verbs in the ordinary review; only introduced material (TDD §7.4, ADR 0008) | `exercise.Grade`, `exercise.Evidence`, `planner.forTarget`, `Service.strugglingTargets` | `internal/exercise/mastery_dimensions_test.go`; `TestComponentMasteryUsesTheOneReviewEngine` | ✅ |
 | C5 | XP, streaks, achievements: supportive only, never gate content or punish | `internal/gamify` | `TestXPAmounts`, `TestStreak`, `TestLocalDateAcrossDaylightSaving`, `TestXPStreakAndAchievements`; e2e `01-journey` | ✅ |
 | C6 | Resume after refresh and after signing in again; one active session | partial unique index; session snapshot | `TestSessionsAreOwnedResumableAndSharedAcrossTabs`; e2e `01-journey` (reload mid-feedback, re-login), `03-auth` (second tab) | ✅ |
 | C7 | Idempotent, race-safe answers | idempotency key + row lock in one transaction | `TestAnswerIsIdempotentAndConflictsOnDifferentReplay`, `TestConcurrentSubmissionsGradeOnce`, `TestGradingIsOneTransaction` | ✅ |

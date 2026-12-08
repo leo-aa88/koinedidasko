@@ -1,7 +1,7 @@
 # Koine Greek Verb Trainer — Technical Design Document
 
 **Version:** 1.0 · MVP implementation contract  
-**Date:** 2026-12-06  
+**Date:** 2026-12-06 · **Revised:** 2026-12-08 (§7: one 70% gate, mastery dimensions; ADR 0007, ADR 0008)  
 **Status:** Proposed technical baseline; product scope fixed, technical defaults identified below.  
 **Working name:** Koine Greek Verb Trainer (not a branding or domain decision).
 
@@ -188,7 +188,7 @@ A full source-backed record must also include provenance and applicability. A pa
 
 ## 7. Adaptive review and progression
 
-Keep mastery explainable and inexpensive. FSRS can be considered later; don't build it now. Review units are concrete knowledge targets, not all 6,480 theoretical verb cells. Track lemma meaning, grammatical cell/pattern (e.g. aorist active 1pl), stem/rule, and optionally a specific troublesome lemma+form or contextual discrimination. Stable target IDs are versioned content references. Only actual question-tested concepts receive evidence; merely appearing in a distractor or passage is not evidence.
+Keep mastery explainable and inexpensive. FSRS can be considered later; don't build it now. Review units are concrete knowledge targets, not all 6,480 theoretical verb cells. Track, each independently (§7.4): verb vocabulary and verb-specific stems; tense; voice; person and number; each kind of morphological piece (preverb, augment, reduplication, stem, tense marker, connecting (thematic) vowel, personal ending); the grammatical cell/pattern (e.g. aorist active 1pl); and each sound-change rule. Stable target IDs are versioned content references. Only actual question-tested concepts receive evidence; merely appearing in a distractor or passage is not evidence.
 
 ### 7.1 Scheduler v1
 
@@ -203,11 +203,43 @@ Apply per-field evidence for parsing; a multiple-choice wrong alternative maps t
 
 ### 7.2 Session composition
 
-Server generates a deterministic plan from content version, eligible pool, session type, target set and random seed. For ordinary 12-question lesson target approximately 6 current concepts, 3 prior grammar with current/previous vocab, 2 due/weak earlier targets, 1 integration item. First lesson redistributes unavailable prior/due slots to taught current material. For review default 12 items prioritize due/weak eligible targets (~8), remaining mixed reinforcement; filters by tense or verb optional (intersect with unlocked material). If no due targets, offer a clearly labeled optional practice session. No repeats of the same surface+prompt within a session except configured remediation with feedback; vary lemma and person. If pool insufficient, shorten transparently or fail content validation rather than duplicate meaningless questions. Context capstone is last planned item in a voice subsection (retry may follow in remediation).
+Server generates a deterministic plan from content version, eligible pool, session type, target set and random seed. For ordinary 12-question lesson target approximately 6 current concepts, 3 prior grammar with current/previous vocab, 2 due/weak earlier targets, 1 integration item. First lesson redistributes unavailable prior/due slots to taught current material. For review default 12 items prioritize due/weak eligible targets (~8), remaining mixed reinforcement; filters by tense or verb optional (intersect with unlocked material). A dimension the learner is struggling with (a kind of piece, a person and number, a tense or a voice whose last unaided answer was a miss) is practised first, on at least two different verbs, inside the same review and within its due share; a lesson's warm-up slot does the same. It never becomes a separate session, path or gate. If no due targets, offer a clearly labeled optional practice session. No repeats of the same surface+prompt within a session except configured remediation with feedback; vary lemma and person. If pool insufficient, shorten transparently or fail content validation rather than duplicate meaningless questions. Context capstone is last planned item in a voice subsection (retry may follow in remediation).
 
 ### 7.3 Unlock criteria
 
-Lesson checkpoint: at least 80% of independent first-attempt scored items correct (parse fields use explicit scoring: full item correct iff all required fields correct); at least one unaided independent success per required target concept, and at least one independent construction/production and recognition item when appropriate. Voice subsection also requires independent correct contextual capstone. Section challenge covers all applicable voices and prior/current contrasts, with same thresholds; completion unlocks next section after prerequisites. If failed, show weakness-specific recommendations and permit immediate fresh checkpoint. Immediate checkpoint permits progression; delayed review stage ≥3 is labeled retained, not required to unlock. Never claim mastery from XP. Revisit weak completed concepts without relocking prior progress.
+*Revised 2026-12-08 (ADR 0007). The first version required 80% and an unaided success in every exercise category.*
+
+One gate: a lesson is passed, and the next unlocks, when **70% or more** of independent first-attempt scored items are correct (parse: the item is correct iff every field is). Nothing else blocks: not a category of exercise, not a particular verb or concept, not the contextual capstone, not any mastery dimension of §7.4. What had no unaided correct answer is shown as "coming back in your review" and left to the scheduler. Outcomes by accuracy without help: 90–100% excellent, 70–89% passed, 50–69% needs practice, below 50% needs reinforcement. A session below 70% gets a recommendation and may be retried at once with fresh questions. Higher accuracy earns extra XP and never access. A section challenge uses the same rule. Delayed review stage ≥3 is labeled retained, not required to unlock. Never claim mastery from XP. An unlocked lesson is never locked again, whatever happens to mastery later.
+
+### 7.4 Mastery dimensions and evidence
+
+*Added 2026-12-08 (ADR 0008).* The aim is granular assessment without fragmented learning: the engine diagnoses precisely where a learner struggles; the learner still sees one path, one kind of review and one pass rule.
+
+All dimensions are targets in the one scheduler of §7.1 (same `review_targets` and `target_evidence` tables, same stages and intervals):
+
+| Target id | Dimension |
+| --- | --- |
+| `lex:<verb>` | verb vocabulary: the meaning of a verb, and recognising it by its stem |
+| `stem:<verb>.<stem>` | one verb-specific stem (λαβ- of λαμβάνω) |
+| `tense:<tense>` | recognising or producing a tense |
+| `voice:<voice>` | recognising or producing a voice |
+| `pn:<1sg…3pl>` | person and number, in any tense and voice |
+| `piece:<kind>` | one kind of morphological piece, on any verb: `preverb`, `augment`, `reduplication`, `stem` (finding the stem in a form), `tense` (tense marker), `vowel` (connecting/thematic vowel), `ending` (personal ending) |
+| `cell:<tense>.<voice>.<pn>` | one ending-set cell |
+| `rule:*`, `irr:*` | one sound-change rule or irregular paradigm |
+
+An exercise contributes to every dimension it is real evidence about, and to no other. One mistake is charged to what was wrong, never to every dimension of the form:
+
+- **Parse:** each field is graded separately (verb, tense, voice, person and number).
+- **Building a form from pieces:** each kind of piece is graded on its own pieces. A piece counts as placed when it belongs to the longest run of the response that keeps the right order. The cell is graded on the connecting vowel and ending; a stem or augment/reduplication rule on the pieces that show it.
+- **Choosing among real forms** (meaning, form, ending, transformation): a dimension is tested only if some offered choice differs from the answer in it. A right answer credits those dimensions; a wrong choice is charged only to the dimensions in which that choice differs. Choosing another form of the same verb never counts against the verb.
+- **Typing a form:** a right answer credits verb, tense, voice, person and number, cell and rules. A wrong answer is charged to the cell; to tense, voice or person and number only when what was typed is another real form that differs there; never to the verb.
+- **Naming a highlighted piece:** evidence about that kind of piece only.
+- **Rules and verb-specific stems** are credited by producing the form; a miss that cannot be attributed to them records nothing.
+
+Only introduced material is assessed: items are generated from forms the learner has been taught, so a target for a piece, tense, voice or person exists only once a taught form carries it. A missed question comes back later in the session as a parallel question on the dimension that was wrong, on another form.
+
+The learner-facing surface does not grow: these targets appear by plain names ("The augment", "Person and number: 2nd person plural") in the existing review list, and nowhere as a separate track.
 
 ## 8. Gamification and UX
 

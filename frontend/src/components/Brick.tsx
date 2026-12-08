@@ -12,12 +12,15 @@ const KNOWN_KINDS = new Set(["preverb", "augment", "reduplication", "stem", "ten
 export function Brick({
   text,
   label,
+  role,
   kind,
   emphasis = false,
   children,
 }: {
   text: string;
   label?: string;
+  /** What the piece contributes to this form, e.g. "you (plural)". */
+  role?: string;
   /** Morphological kind from the API; unknown or absent kinds are neutral. */
   kind?: string;
   /** The piece a question is asking about. */
@@ -31,6 +34,7 @@ export function Brick({
         <Greek>{text}</Greek>
       </span>
       {label ? <span className="brick__label">{label}</span> : null}
+      {role ? <span className="brick__role">{role}</span> : null}
       {children}
     </span>
   );

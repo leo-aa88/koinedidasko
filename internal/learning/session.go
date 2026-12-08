@@ -51,16 +51,19 @@ type ItemView struct {
 
 // SummaryView closes a session.
 type SummaryView struct {
-	Scored             int             `json:"scored"`
-	IndependentCorrect int             `json:"independentCorrect"`
-	Score              float64         `json:"score"`
-	XPEarned           int             `json:"xpEarned"`
-	Checkpoint         *CheckpointView `json:"checkpoint,omitempty"`
-	LessonCompleted    bool            `json:"lessonCompleted"`
-	NextLessonID       string          `json:"nextLessonId,omitempty"`
-	StreakCredited     bool            `json:"streakCredited"`
-	Streak             int             `json:"streak"`
-	NewAchievements    []string        `json:"newAchievements"`
+	Scored             int     `json:"scored"`
+	IndependentCorrect int     `json:"independentCorrect"`
+	Score              float64 `json:"score"`
+	XPEarned           int     `json:"xpEarned"`
+	// AccuracyBonus is the XP this session added for 90% or more (0 if none,
+	// or if the lesson's bonus was already paid). It is part of XPEarned.
+	AccuracyBonus   int             `json:"accuracyBonus"`
+	Checkpoint      *CheckpointView `json:"checkpoint,omitempty"`
+	LessonCompleted bool            `json:"lessonCompleted"`
+	NextLessonID    string          `json:"nextLessonId,omitempty"`
+	StreakCredited  bool            `json:"streakCredited"`
+	Streak          int             `json:"streak"`
+	NewAchievements []string        `json:"newAchievements"`
 }
 
 // SessionView is the authoritative state of a session.
@@ -164,6 +167,9 @@ func (s *Service) Start(ctx context.Context, userID uuid.UUID, in StartInput) (*
 			if pin.Due, err = s.dueTargets(tx, userID, false); err != nil {
 				return err
 			}
+			if pin.Focus, err = s.strugglingTargets(tx, userID); err != nil {
+				return err
+			}
 			sess.LessonID = &ref.Lesson.ID
 		case store.SessionReview, store.SessionPractice:
 			if in.Filter.Tense != "" && content.TenseNames[in.Filter.Tense] == "" {
@@ -179,6 +185,10 @@ func (s *Service) Start(ctx context.Context, userID uuid.UUID, in StartInput) (*
 				return fail(CodeInvalid, "Nothing is due for review right now. You can start an optional practice session instead.")
 			}
 			pin.Due = s.filterTargets(pin.Due, in.Filter)
+			if pin.Focus, err = s.strugglingTargets(tx, userID); err != nil {
+				return err
+			}
+			pin.Focus = s.filterTargets(pin.Focus, in.Filter)
 			sess.Filters, _ = json.Marshal(in.Filter)
 		default:
 			return fail(CodeInvalid, "Unknown session kind.")
@@ -208,6 +218,21 @@ func (s *Service) Start(ctx context.Context, userID uuid.UUID, in StartInput) (*
 		return nil, err
 	}
 	return s.Session(ctx, userID, id.String())
+}
+
+// strugglingTargets returns the dimensions the learner is having trouble
+// with: a kind of piece, a person and number, a tense or a voice whose last
+// unaided answer was a miss, or that has lapsed repeatedly and is still at
+// the bottom of the ladder. These span verbs, so the planner can practise
+// each on several verbs; a verb or a single ending cell is not a dimension.
+func (s *Service) strugglingTargets(db *gorm.DB, userID uuid.UUID) ([]string, error) {
+	var ids []string
+	err := db.Model(&store.ReviewTarget{}).
+		Where("user_id = ?", userID).
+		Where("target_id LIKE 'piece:%' OR target_id LIKE 'pn:%' OR target_id LIKE 'tense:%' OR target_id LIKE 'voice:%'").
+		Where("last_result = ? OR (lapse_count >= 2 AND stage <= 1)", mastery.ResultWrong).
+		Order("lapse_count DESC, due_at, target_id").Limit(3).Pluck("target_id", &ids).Error
+	return ids, err
 }
 
 // filterTargets keeps the targets a review filter allows.
@@ -440,7 +465,7 @@ func (s *Service) Answer(ctx context.Context, userID uuid.UUID, sessionID, itemI
 			if independent {
 				fb.XPAwarded = gamify.XPIndependentCorrect
 			}
-			if err := s.awardXP(tx, userID, "item:"+row.ID.String(), fb.XPAwarded, "item", now); err != nil {
+			if _, err := s.awardXP(tx, userID, "item:"+row.ID.String(), fb.XPAwarded, "item", now); err != nil {
 				return err
 			}
 		}
@@ -469,8 +494,12 @@ func (s *Service) Answer(ctx context.Context, userID uuid.UUID, sessionID, itemI
 	return s.Session(ctx, userID, sessionID)
 }
 
-func (s *Service) awardXP(tx *gorm.DB, userID uuid.UUID, key string, amount int, source string, now time.Time) error {
-	return tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&store.XPEvent{UserID: userID, EventKey: key, Amount: amount, Source: source, CreatedAt: now}).Error
+// awardXP records an XP event once per key. It reports whether this call
+// created it: an award already made (the lesson XP of an earlier pass) is
+// left alone and is not something the current session earned.
+func (s *Service) awardXP(tx *gorm.DB, userID uuid.UUID, key string, amount int, source string, now time.Time) (bool, error) {
+	res := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&store.XPEvent{UserID: userID, EventKey: key, Amount: amount, Source: source, CreatedAt: now})
+	return res.Error == nil && res.RowsAffected == 1, res.Error
 }
 
 const maxRemedial = 4
@@ -690,11 +719,23 @@ func (s *Service) finalize(tx *gorm.DB, sess *store.LearningSession) error {
 				if row.Status != LessonCompleted {
 					row.Status, row.CompletedAt = LessonCompleted, &now
 				}
+				// Lesson and accuracy XP are paid once per lesson. They count
+				// towards this session's "XP earned" only when paid now.
 				key := "lesson:" + ref.Lesson.ID
-				if err := s.awardXP(tx, sess.UserID, key, gamify.XPLessonPassed, "lesson", now); err != nil {
+				if fresh, err := s.awardXP(tx, sess.UserID, key, gamify.XPLessonPassed, "lesson", now); err != nil {
 					return err
+				} else if fresh {
+					xpKeys = append(xpKeys, key)
 				}
-				xpKeys = append(xpKeys, key)
+				if cp.Outcome == OutcomeExcellent {
+					bonus := "excellent:" + ref.Lesson.ID
+					if fresh, err := s.awardXP(tx, sess.UserID, bonus, gamify.XPLessonExcellent, "accuracy", now); err != nil {
+						return err
+					} else if fresh {
+						sum.AccuracyBonus = gamify.XPLessonExcellent
+						xpKeys = append(xpKeys, bonus)
+					}
+				}
 				if ref.Index+1 < len(s.B.Lessons()) {
 					sum.NextLessonID = s.B.Lessons()[ref.Index+1].Lesson.ID
 				}

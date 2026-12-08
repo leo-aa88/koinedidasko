@@ -22,7 +22,11 @@ type PlanInput struct {
 	Scope  Scope
 	Seed   int64
 	// Due are due or weak target ids, most urgent first.
-	Due    []string
+	Due []string
+	// Focus are the dimensions the learner is struggling with (a piece, a
+	// person and number, a tense, a voice). A review drills each of them on
+	// more than one verb; it never becomes a session of its own.
+	Focus  []string
 	Filter Filter
 	Size   int
 	// Attempt counts earlier sessions of this lesson, so a retry draws a
@@ -46,9 +50,12 @@ type planner struct {
 	v          *View
 	in         PlanInput
 	rng        *rand.Rand
-	used       map[string]bool // item keys
-	uses       map[string]int  // form id -> times used
-	out        []Planned
+	// avoidLexeme, when set, is a verb the next item must not be about, so
+	// that a weak dimension is practised across different verbs.
+	avoidLexeme string
+	used        map[string]bool // item keys
+	uses        map[string]int  // form id -> times used
+	out         []Planned
 }
 
 func (p *planner) try(req Request, slot string) bool {
@@ -76,6 +83,9 @@ func (p *planner) try(req Request, slot string) bool {
 		if !has {
 			return false
 		}
+	}
+	if p.avoidLexeme != "" && it.LexemeID == p.avoidLexeme {
+		return false
 	}
 	// A filter applies to the form the item actually tests.
 	if f := p.e.B.Form(it.FormID); f != nil && !p.in.Filter.match(f) {
@@ -169,7 +179,7 @@ func (p *planner) forTarget(target, slot string, avoidForm string) bool {
 				forms = append(forms, f)
 			}
 		}
-		reqs = []Request{{Kind: KindGrammar, Variant: "tense"}, {Kind: KindParse}, {Kind: KindDecompose}, {Kind: KindG2E}}
+		reqs = []Request{{Kind: KindGrammar, Variant: "tense"}, {Kind: KindParse}, {Kind: KindTransform}, {Kind: KindG2E}, {Kind: KindConjugate}}
 	case "voice":
 		for _, f := range eligible {
 			if f.Features.Voice == rest {
@@ -177,6 +187,29 @@ func (p *planner) forTarget(target, slot string, avoidForm string) bool {
 			}
 		}
 		reqs = []Request{{Kind: KindGrammar, Variant: "voice"}, {Kind: KindParse}, {Kind: KindG2E}}
+	case "pn": // one person and number, in any tense and voice taught so far
+		for _, f := range eligible {
+			if f.Features.PN() == rest {
+				forms = append(forms, f)
+			}
+		}
+		reqs = []Request{{Kind: KindGrammar, Variant: "pn"}, {Kind: KindEnding}, {Kind: KindParse}, {Kind: KindTransform}, {Kind: KindE2G}, {Kind: KindG2E}}
+	case "piece": // one kind of piece, on any verb and tense taught so far that has it
+		for _, f := range eligible {
+			for _, b := range f.Decomposition.Blocks {
+				if b.Kind == rest && b.Text != "–" && !f.Decomposition.WholeForm {
+					forms = append(forms, f)
+					break
+				}
+			}
+		}
+		reqs = []Request{{Kind: KindDecompose, Variant: rest}, {Kind: KindAssemble}}
+		switch rest {
+		case content.BlockEnding:
+			reqs = append(reqs, Request{Kind: KindEnding})
+		case content.BlockStem:
+			reqs = append(reqs, Request{Kind: KindStem})
+		}
 	default: // a rule, stem or irregular-paradigm concept id
 		for _, f := range eligible {
 			for _, c := range f.ConceptIDs {
@@ -271,13 +304,22 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 	if len(prior) == 0 {
 		nPrior = 0
 	}
-	if len(in.Due) == 0 {
+	if len(in.Due) == 0 && len(in.Focus) == 0 {
 		nDue = 0
 	}
 	nCurrent := room - nPrior - nDue - nInteg
 
-	// Warm-up: due or weak earlier targets, then prior grammar.
-	for _, t := range in.Due {
+	// Warm-up: what the learner is struggling with, then due or weak earlier
+	// targets, then prior grammar. It stays inside the lesson's own session.
+	seenDue := map[string]bool{}
+	var due []string
+	for _, t := range append(append([]string{}, in.Focus...), in.Due...) {
+		if !seenDue[t] {
+			seenDue[t] = true
+			due = append(due, t)
+		}
+	}
+	for _, t := range due {
 		if nDue == 0 {
 			break
 		}
@@ -377,9 +419,31 @@ func (p *planner) review(eligible []*content.Form) ([]Planned, error) {
 	}
 	// About two thirds due or weak targets, the rest mixed reinforcement.
 	want := (n*2 + 2) / 3
+	// First, what the learner is struggling with: each such dimension gets
+	// two questions on different verbs. At most half of the due share, so one
+	// weak point never crowds out everything else that is due.
+	drilled := map[string]bool{}
+	for _, t := range p.in.Focus {
+		if want <= 1 || len(p.out) >= ((n*2+2)/3)/2 {
+			break
+		}
+		if !p.forTarget(t, "focus", "") {
+			continue
+		}
+		drilled[t] = true
+		want--
+		p.avoidLexeme = p.out[len(p.out)-1].Item.LexemeID
+		if p.forTarget(t, "focus", "") {
+			want--
+		}
+		p.avoidLexeme = ""
+	}
 	for _, t := range p.in.Due {
 		if want == 0 {
 			break
+		}
+		if drilled[t] {
+			continue
 		}
 		if p.forTarget(t, "due", "") {
 			want--
@@ -404,6 +468,21 @@ func (e *Engine) Remedial(missed *Item, wrong []string, sc Scope, seed int64, us
 	for _, t := range wrong {
 		if p.forTarget(t, "remedial", missed.FormID) {
 			return p.out[0].Item, true
+		}
+	}
+	// No parallel question exists on exactly what was missed (early in the
+	// course there may be too few verbs): fall back to anything else the
+	// missed question tested, so that a miss still comes back once.
+	tried := map[string]bool{}
+	for _, t := range wrong {
+		tried[t] = true
+	}
+	for _, ev := range missed.Evidence {
+		if !tried[ev.Target] {
+			tried[ev.Target] = true
+			if p.forTarget(ev.Target, "remedial", missed.FormID) {
+				return p.out[0].Item, true
+			}
 		}
 	}
 	return nil, false

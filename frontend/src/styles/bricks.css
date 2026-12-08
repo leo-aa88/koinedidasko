@@ -116,6 +116,17 @@
 }
 
 
+.brick__role {
+  margin-top: 0.15rem;
+  padding: 0 0.2rem;
+  max-width: 11rem;
+  color: var(--c-ink-soft);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.25;
+  text-align: center;
+}
+
 .brick--emphasis .brick__label {
   margin-top: 0.55rem;
   color: var(--c-terracotta-deep);
@@ -408,6 +419,51 @@
   margin-top: 0.5rem;
   text-align: left;
   font-size: 0.95rem;
+}
+
+.lexeme__first {
+  color: var(--c-ink-soft);
+}
+
+/* One plain sentence under the verse when it shows a form other than the
+   dictionary form; the fuller reason is one click away. */
+.lexeme__shown {
+  margin-top: 1rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--c-terracotta);
+}
+
+.lexeme__shown > p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.quiet-details {
+  margin-top: 0.6rem;
+  color: var(--c-ink-soft);
+  font-size: 0.98rem;
+}
+
+.quiet-details > summary {
+  width: fit-content;
+  color: var(--c-aegean);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.quiet-details > p {
+  margin: 0.5rem 0 0;
+}
+
+.lexeme__reference {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--c-line);
+}
+
+.lexeme__reference .parts {
+  margin-top: 0.6rem;
 }
 
 .lexeme__section {

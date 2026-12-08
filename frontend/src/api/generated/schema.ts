@@ -374,11 +374,14 @@ export interface components {
         BlockView: {
             kind: string;
             label: string;
+            role: string;
             text: string;
         };
         CheckpointView: {
+            gaps: string[] | null;
             /** Format: int64 */
             independentCorrect: number;
+            outcome: string;
             passed: boolean;
             reasons: string[] | null;
             recommendations: string[] | null;
@@ -561,6 +564,8 @@ export interface components {
             hasCapstone: boolean;
             id: string;
             kind: string;
+            /** Format: double */
+            passScore: number;
             /** Format: int64 */
             practiceItems: number;
             practiceReady: boolean;
@@ -849,6 +854,8 @@ export interface components {
             voice: string;
         };
         SummaryView: {
+            /** Format: int64 */
+            accuracyBonus: number;
             checkpoint?: components["schemas"]["CheckpointView"];
             /** Format: int64 */
             independentCorrect: number;

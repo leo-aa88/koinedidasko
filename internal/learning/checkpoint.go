@@ -9,9 +9,26 @@ import (
 	"github.com/leo-aa88/koinedidasko/internal/exercise"
 )
 
-// PassScore is the share of independent first-attempt items that must be
-// correct to pass a checkpoint.
-const PassScore = 0.8
+// PassPercent is the one gate on progression: a lesson is passed, and the
+// next one opens, at 70% or more of first-attempt answers correct without
+// help (owner's decision, docs/adr/0007; the design document said 80% plus
+// per-category requirements). ExcellentPercent earns extra XP, nothing more.
+const (
+	PassPercent      = 70
+	PracticePercent  = 50
+	ExcellentPercent = 90
+)
+
+// PassScore is PassPercent as a fraction, for display.
+const PassScore = PassPercent / 100.0
+
+// Outcomes of a lesson session, by accuracy without help.
+const (
+	OutcomeExcellent     = "excellent"           // 90–100%
+	OutcomePassed        = "passed"              // 70–89%
+	OutcomePractice      = "needs_practice"      // 50–69%
+	OutcomeReinforcement = "needs_reinforcement" // below 50%
+)
 
 // ItemOutcome is what the checkpoint needs to know about one answered item.
 type ItemOutcome struct {
@@ -27,22 +44,31 @@ type ItemOutcome struct {
 // Independent: a correct, unhinted answer to a first-attempt (non-remedial) item.
 func (o ItemOutcome) Independent() bool { return o.Correct && !o.Hinted && !o.Remedial }
 
-// CheckpointView is the outcome of a lesson checkpoint.
+// CheckpointView is the outcome of a lesson session.
 type CheckpointView struct {
-	Passed             bool     `json:"passed"`
-	Score              float64  `json:"score"`
-	RequiredScore      float64  `json:"requiredScore"`
-	Scored             int      `json:"scored"`
-	IndependentCorrect int      `json:"independentCorrect"`
-	Reasons            []string `json:"reasons"`
-	Recommendations    []string `json:"recommendations"`
+	Passed bool `json:"passed"`
+	// Outcome is one of the Outcome* bands.
+	Outcome            string  `json:"outcome"`
+	Score              float64 `json:"score"`
+	RequiredScore      float64 `json:"requiredScore"`
+	Scored             int     `json:"scored"`
+	IndependentCorrect int     `json:"independentCorrect"`
+	// Reasons says why the lesson is not passed yet; empty when it is.
+	Reasons []string `json:"reasons"`
+	// Gaps are things the session left without an unaided correct answer.
+	// They never block: review brings them back.
+	Gaps            []string `json:"gaps"`
+	Recommendations []string `json:"recommendations"`
 }
 
-// Evaluate applies the unlock criteria of TDD §7.3 to a finished lesson
-// session. Remedial items never count for or against the score, and a
-// hinted or corrected answer is never independent evidence.
+// Evaluate scores a finished lesson session. The only gate is accuracy:
+// PassPercent or more of first-attempt items answered correctly without a
+// hint. Remedial items never count for or against the score, and a hinted or
+// corrected answer is never independent evidence. What the learner did not
+// yet show unaided (a new verb, a pattern, building a form, the verse) is
+// reported as a gap for review, not as a failure.
 func Evaluate(b *content.Bundle, l *content.Lesson, items []ItemOutcome) CheckpointView {
-	cp := CheckpointView{RequiredScore: PassScore, Reasons: []string{}, Recommendations: []string{}}
+	cp := CheckpointView{RequiredScore: PassScore, Reasons: []string{}, Gaps: []string{}, Recommendations: []string{}}
 	concept, lex := map[string]bool{}, map[string]bool{}
 	prodSeen, prodOK, recogSeen, recogOK, capSeen, capOK := false, false, false, false, false, false
 	for _, it := range items {
@@ -74,9 +100,20 @@ func Evaluate(b *content.Bundle, l *content.Lesson, items []ItemOutcome) Checkpo
 	if cp.Scored > 0 {
 		cp.Score = float64(cp.IndependentCorrect) / float64(cp.Scored)
 	}
-	if cp.Score < PassScore {
-		cp.Reasons = append(cp.Reasons, fmt.Sprintf("You answered %d of %d items correctly without help; %d%% is needed.", cp.IndependentCorrect, cp.Scored, int(PassScore*100)))
+	// Whole numbers, so that exactly 70% (7 of 10) passes whatever the rounding.
+	reached := func(percent int) bool { return cp.Scored > 0 && cp.IndependentCorrect*100 >= cp.Scored*percent }
+	switch {
+	case reached(ExcellentPercent):
+		cp.Outcome = OutcomeExcellent
+	case reached(PassPercent):
+		cp.Outcome = OutcomePassed
+	case reached(PracticePercent):
+		cp.Outcome = OutcomePractice
+	default:
+		cp.Outcome = OutcomeReinforcement
 	}
+	cp.Passed = reached(PassPercent)
+
 	var missing []string
 	for _, c := range l.Practice.RequiredConceptIDs {
 		if !concept[c] {
@@ -86,32 +123,31 @@ func Evaluate(b *content.Bundle, l *content.Lesson, items []ItemOutcome) Checkpo
 		}
 	}
 	sort.Strings(missing)
-	for _, m := range missing {
-		cp.Reasons = append(cp.Reasons, "No unaided correct answer yet for: "+m+".")
-		cp.Recommendations = append(cp.Recommendations, "Reread “"+m+"” and its worked example, then try again.")
-	}
+	cp.Gaps = append(cp.Gaps, missing...)
 	for _, id := range l.IntroLexemeIDs {
 		if !lex[id] {
 			if lx := b.Lexeme(id); lx != nil {
-				cp.Reasons = append(cp.Reasons, "The meaning of "+lx.Lemma+" was not yet shown without help.")
-				cp.Recommendations = append(cp.Recommendations, "Look at the card for "+lx.Lemma+" again.")
+				cp.Gaps = append(cp.Gaps, "The meaning of "+lx.Lemma)
 			}
 		}
 	}
 	if prodSeen && !prodOK {
-		cp.Reasons = append(cp.Reasons, "No form was built or typed correctly without help.")
-		cp.Recommendations = append(cp.Recommendations, "Use the worked examples to see how the pieces join, then build a form yourself.")
+		cp.Gaps = append(cp.Gaps, "Building or typing a form yourself")
 	}
 	if recogSeen && !recogOK {
-		cp.Reasons = append(cp.Reasons, "No form was recognised correctly without help.")
+		cp.Gaps = append(cp.Gaps, "Recognising a form")
 	}
 	if capSeen && !capOK {
-		cp.Reasons = append(cp.Reasons, "The New Testament passage was not parsed correctly without help.")
-		cp.Recommendations = append(cp.Recommendations, "A fresh session gives you a different passage to parse.")
+		cp.Gaps = append(cp.Gaps, "Parsing a verb in a New Testament verse")
 	}
-	cp.Passed = len(cp.Reasons) == 0
-	if !cp.Passed && len(cp.Recommendations) == 0 {
-		cp.Recommendations = append(cp.Recommendations, "Start a fresh session: you will get parallel questions on the same material.")
+
+	switch cp.Outcome {
+	case OutcomePractice:
+		cp.Reasons = append(cp.Reasons, fmt.Sprintf("You answered %d of %d questions correctly without help; %d%% or more opens the next lesson.", cp.IndependentCorrect, cp.Scored, PassPercent))
+		cp.Recommendations = append(cp.Recommendations, "You are close. Try again with fresh questions on the same material.")
+	case OutcomeReinforcement:
+		cp.Reasons = append(cp.Reasons, fmt.Sprintf("You answered %d of %d questions correctly without help; %d%% or more opens the next lesson.", cp.IndependentCorrect, cp.Scored, PassPercent))
+		cp.Recommendations = append(cp.Recommendations, "Reread the lesson and its worked examples, then try again with fresh questions.")
 	}
 	return cp
 }

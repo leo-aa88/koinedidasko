@@ -7,7 +7,9 @@ package learning
 import (
 	"context"
 	"errors"
+	"fmt"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -322,6 +324,9 @@ type BlockView struct {
 	Kind  string `json:"kind"`
 	Text  string `json:"text"`
 	Label string `json:"label"`
+	// Role says in plain English what the piece contributes to this form
+	// ("meaning: release", "you (plural)"). Empty when there is nothing to add.
+	Role string `json:"role"`
 }
 
 // StepLine is one transformation of a worked example.
@@ -400,7 +405,9 @@ type LessonView struct {
 	PracticeReady   bool       `json:"practiceReady"`
 	PracticeItems   int        `json:"practiceItems"`
 	HasCapstone     bool       `json:"hasCapstone"`
-	ActiveSessionID string     `json:"activeSessionId,omitempty"`
+	// PassScore is the share of unaided first-attempt answers needed to pass (0.7).
+	PassScore       float64 `json:"passScore"`
+	ActiveSessionID string  `json:"activeSessionId,omitempty"`
 }
 
 func (s *Service) corpusName(id string) (name, edition string) {
@@ -423,13 +430,54 @@ func (s *Service) Worked(f *content.Form) *WorkedView {
 	if w.Refs == nil {
 		w.Refs = []string{}
 	}
+	hasPreverb := false
 	for _, b := range f.Decomposition.Blocks {
-		w.Blocks = append(w.Blocks, BlockView{Kind: b.Kind, Text: b.Text, Label: b.Label})
+		hasPreverb = hasPreverb || b.Kind == content.BlockPreverb
+	}
+	for _, b := range f.Decomposition.Blocks {
+		w.Blocks = append(w.Blocks, BlockView{Kind: b.Kind, Text: b.Text, Label: b.Label, Role: pieceRole(f, b, s.B.Lexeme(f.LexemeID), hasPreverb)})
 	}
 	for _, st := range f.Decomposition.Steps {
 		w.Steps = append(w.Steps, StepLine{Input: st.Input, Output: st.Output, Explanation: st.Explanation})
 	}
 	return w
+}
+
+// whoOf names the subject a personal ending points to.
+var whoOf = map[string]string{
+	"1singular": "I", "2singular": "you (one person)", "3singular": "he, she or it",
+	"1plural": "we", "2plural": "you (plural)", "3plural": "they",
+}
+
+// pieceRole is one short phrase on what a piece does in this form. It is
+// built only from the form's own analysis and its verb's first gloss; it
+// states nothing the lesson content does not already teach.
+func pieceRole(f *content.Form, b content.Block, lx *content.Lexeme, hasPreverb bool) string {
+	switch b.Kind {
+	case content.BlockPreverb:
+		return "prefix: part of the meaning"
+	case content.BlockAugment:
+		return "marks past time"
+	case content.BlockReduplication:
+		return "marks the perfect stem"
+	case content.BlockStem:
+		if hasPreverb || lx == nil || len(lx.Glosses) == 0 {
+			return "the core of the verb"
+		}
+		return "meaning: " + strings.TrimPrefix(lx.Glosses[0], "to ")
+	case content.BlockTense:
+		if name := content.TenseNames[f.Features.Tense]; name != "" {
+			return "marks the " + name
+		}
+	case content.BlockVowel:
+		return "connects the pieces"
+	case content.BlockEnding:
+		if b.Label == "no personal ending" {
+			return ""
+		}
+		return whoOf[fmt.Sprintf("%d%s", f.Features.Person, f.Features.Number)]
+	}
+	return ""
 }
 
 func passageCard(p *content.Passage, target string) PassageCard {
@@ -490,7 +538,7 @@ func (s *Service) Lesson(ctx context.Context, userID uuid.UUID, lessonID string)
 		seen[id] = true
 	}
 	v := &LessonView{ID: l.ID, Title: l.Title, Summary: l.Summary, Kind: l.Kind, Status: status, SectionID: ref.Section.ID, SectionTitle: ref.Section.Title,
-		SubsectionTitle: ref.Subsection.Title, SharedNote: ref.Subsection.SharedNote, PracticeItems: l.Practice.Items, HasCapstone: len(l.Practice.Capstones) > 0,
+		SubsectionTitle: ref.Subsection.Title, SharedNote: ref.Subsection.SharedNote, PracticeItems: l.Practice.Items, HasCapstone: len(l.Practice.Capstones) > 0, PassScore: PassScore,
 		PracticeReady: true, Steps: []StepView{}}
 	for _, st := range l.Steps {
 		sv := StepView{ID: st.ID, Kind: st.Kind, Title: st.Title, Body: st.Body, Seen: seen[st.ID] || status == LessonCompleted}

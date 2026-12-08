@@ -7,11 +7,12 @@ import type { GuidedView, LessonView, LexemeCard, StepView } from "../api/types"
 import { useLoad } from "../api/useLoad";
 import { Greek, RichText } from "../components/Greek";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, CrossIcon, LockIcon } from "../components/Icons";
-import { LexemeCardView } from "../components/LexemeCardView";
+import { LexemeConstruction, LexemeMeet, LexemeReference, LexemeScripture } from "../components/LexemeCardView";
 import { PiecesKey } from "../components/PiecesKey";
 import { ErrorState, InlineAlert, Loading } from "../components/States";
 import { WorkedExample } from "../components/WorkedExample";
 import { FocusExit } from "../layouts/FocusLayout";
+import { percent } from "../lib/format";
 import { usePageTitle } from "../lib/usePageTitle";
 import { StartFailureNotice, useStartSession } from "../lib/useStartSession";
 
@@ -21,6 +22,57 @@ const STEP_KIND: Record<StepView["kind"], string> = {
   worked: "Worked example",
   guided: "Try it",
 };
+
+/*
+ * A new verb is taught on three screens, one idea each: meet the word, see it
+ * in a verse, see how that form is built. The server keeps it as one step,
+ * marked as read when the last of its screens has been shown.
+ */
+type VerbPart = "meet" | "scripture" | "build";
+
+const PART_KIND: Record<VerbPart, string> = {
+  meet: "Meet the verb",
+  scripture: "In Scripture",
+  build: "How it is built",
+};
+
+type Screen = {
+  step: StepView;
+  stepIndex: number;
+  /** Set on the screens of a new-verb step. */
+  part?: VerbPart;
+  /** The last screen of its step: leaving it marks the step as read. */
+  last: boolean;
+};
+
+function screensOf(steps: StepView[]): Screen[] {
+  return steps.flatMap((step, stepIndex): Screen[] => {
+    if (step.kind !== "lexeme" || !step.lexeme) {
+      return [{ step, stepIndex, last: true }];
+    }
+    const parts: VerbPart[] = step.lexeme.worked ? ["meet", "scripture", "build"] : ["meet", "scripture"];
+    return parts.map((part, at) => ({ step, stepIndex, part, last: at === parts.length - 1 }));
+  });
+}
+
+function ScreenTitle({ screen }: { screen: Screen }) {
+  const card = screen.step.lexeme;
+  if (card && screen.part === "scripture") {
+    return (
+      <>
+        <Greek>{card.lemma}</Greek> in Scripture
+      </>
+    );
+  }
+  if (card?.worked && screen.part === "build") {
+    return (
+      <>
+        How <Greek>{card.worked.surface}</Greek> is built
+      </>
+    );
+  }
+  return <RichText text={screen.step.title} />;
+}
 
 /** An unscored try-it question. The answer is in the payload by design. */
 function GuidedQuestion({ guided, name }: { guided: GuidedView; name: string }) {
@@ -75,8 +127,27 @@ function GuidedQuestion({ guided, name }: { guided: GuidedView; name: string }) 
   );
 }
 
-function StepContent({ step }: { step: StepView }) {
+function StepContent({ screen }: { screen: Screen }) {
+  const { step, part } = screen;
   const body = step.body ?? [];
+  if (part && step.lexeme) {
+    const card = step.lexeme;
+    return (
+      <>
+        {part === "meet"
+          ? body.map((paragraph, index) => (
+              <p key={index} className="step__paragraph">
+                <RichText text={paragraph} />
+              </p>
+            ))
+          : null}
+        {part === "meet" ? <LexemeMeet card={card} /> : null}
+        {part === "scripture" ? <LexemeScripture card={card} /> : null}
+        {part === "build" ? <LexemeConstruction card={card} /> : null}
+        {screen.last ? <LexemeReference card={card} /> : null}
+      </>
+    );
+  }
   return (
     <>
       {body.map((paragraph, index) => (
@@ -84,7 +155,6 @@ function StepContent({ step }: { step: StepView }) {
           <RichText text={paragraph} />
         </p>
       ))}
-      {step.kind === "lexeme" && step.lexeme ? <LexemeCardView card={step.lexeme} headingLevel={3} /> : null}
       {step.kind === "worked" && step.worked ? <WorkedExample key={step.worked.formId} worked={step.worked} /> : null}
       {step.kind === "guided" && step.guided ? <GuidedQuestion guided={step.guided} name={step.id} /> : null}
     </>
@@ -114,7 +184,14 @@ function PracticePanel({ lesson, onReread }: { lesson: LessonView; onReread: () 
             {lesson.hasCapstone ? (
               <li>The last question asks you to parse a verb in a real New Testament verse.</li>
             ) : null}
-            {completed ? null : <li>Passing the practice completes the lesson and opens the next one.</li>}
+            {completed ? null : (
+              <>
+                <li>
+                  {percent(lesson.passScore)} or more right without a hint completes the lesson and opens the next one.
+                </li>
+                <li>Whatever you miss or need a hint for comes back in review. It never holds you back.</li>
+              </>
+            )}
           </ul>
           <StartFailureNotice failure={failure} busy={busy} onEndActive={() => void endActiveAndRetry()} />
           <div className="button-row">
@@ -157,8 +234,9 @@ function PracticePanel({ lesson, onReread }: { lesson: LessonView; onReread: () 
 function LessonBody({ lesson, onLesson }: { lesson: LessonView; onLesson: (lesson: LessonView) => void }) {
   const client = useApiClient();
   const steps = lesson.steps ?? [];
-  const firstUnseen = steps.findIndex((step) => !step.seen);
-  const frontier = firstUnseen === -1 ? steps.length : firstUnseen;
+  const screens = screensOf(steps);
+  const firstUnseen = screens.findIndex((screen) => !screen.step.seen);
+  const frontier = firstUnseen === -1 ? screens.length : firstUnseen;
   const [index, setIndex] = useState(frontier);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -176,14 +254,15 @@ function LessonBody({ lesson, onLesson }: { lesson: LessonView; onLesson: (lesso
     window.scrollTo(0, 0);
   }, [index]);
 
-  const step = index < steps.length ? steps[index] : undefined;
+  const screen = index < screens.length ? screens[index] : undefined;
+  const step = screen?.step;
 
   async function next() {
-    if (!step || busy) {
+    if (!screen || !step || busy) {
       return;
     }
     setError(null);
-    if (!step.seen) {
+    if (screen.last && !step.seen) {
       setBusy(true);
       try {
         const updated = await unwrapData(
@@ -202,11 +281,12 @@ function LessonBody({ lesson, onLesson }: { lesson: LessonView; onLesson: (lesso
     setIndex(index + 1);
   }
 
-  const total = steps.length;
+  const total = screens.length;
+  const stepIndex = screen ? screen.stepIndex : steps.length - 1;
   const cards = steps.flatMap((item) => (item.lexeme ? [item.lexeme] : []));
   // The verse in the side panel belongs to the verb met most recently; on the
   // verb's own card the verse is already in the main column.
-  const recent = [...steps.slice(0, Math.min(index, total - 1) + 1)].reverse().find((item) => item.lexeme)?.lexeme;
+  const recent = [...steps.slice(0, stepIndex + 1)].reverse().find((item) => item.lexeme)?.lexeme;
   const verse = step?.kind === "lexeme" ? undefined : (recent ?? cards[0]);
   // Kinds of piece shown anywhere in this lesson, so its key is never short.
   const introducing = steps.flatMap((item) =>
@@ -245,15 +325,15 @@ function LessonBody({ lesson, onLesson }: { lesson: LessonView; onLesson: (lesso
 
       <div className="focus-grid">
         <div className="focus-grid__main" ref={contentRef}>
-          {step ? (
-            <section className="step" key={step.id} aria-labelledby="step-title">
+          {screen && step ? (
+            <section className="step" key={`${step.id}:${screen.part ?? ""}`} aria-labelledby="step-title">
               <p className="eyebrow kicker">
-                Step {index + 1} of {total} · {STEP_KIND[step.kind]}
+                Step {index + 1} of {total} · {screen.part ? PART_KIND[screen.part] : STEP_KIND[step.kind]}
               </p>
               <h2 id="step-title" tabIndex={-1} className="step__title">
-                <RichText text={step.title} />
+                <ScreenTitle screen={screen} />
               </h2>
-              <StepContent step={step} />
+              <StepContent screen={screen} />
               {error ? <InlineAlert>{error}</InlineAlert> : null}
               <div className="action-bar">
                 <button

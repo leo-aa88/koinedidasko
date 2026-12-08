@@ -37,7 +37,7 @@ export function WorkedExample({
         <ol className="brick-row" aria-label="Pieces of the form, in order">
           {blocks.map((block, index) => (
             <li key={index} className="brick-row__item">
-              <Brick text={block.text} label={block.label} kind={block.kind} />
+              <Brick text={block.text} label={block.label} role={block.role} kind={block.kind} />
             </li>
           ))}
         </ol>

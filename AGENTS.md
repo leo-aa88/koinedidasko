@@ -90,9 +90,19 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   an answer is submitted; option ids are opaque. A new field on a question
   payload must not reveal the answer (`TestQuestionPayloadHidesTheAnswerKey`,
   e2e "carries no answer key").
+- Mastery is tracked per dimension (verb, tense, voice, person and number,
+  kind of piece, cell, rule) in the one review scheduler (TDD §7.4, ADR 0008).
+  A new exercise kind must say what each answer is evidence about
+  (`exercise.Evidence.Field`) and must not charge a dimension the answer does
+  not show. Do not add a second mastery system, a gate or a session kind.
 - Grading, evidence, XP and progress for one answer happen in one database
   transaction and are idempotent. Keep it that way.
+- One gate on progression: 70% or more right without a hint passes a lesson
+  (`learning.PassPercent`, ADR 0007). Do not add per-category pass conditions;
+  what a learner misses goes to review. An unlocked lesson is never locked
+  again.
 - Gamification is supportive only: it never blocks content or punishes.
+  Higher accuracy may earn XP; it never restricts access.
 
 ### Security
 
@@ -158,6 +168,12 @@ learner state.
   layout (`frontend/src/layouts/FocusLayout.tsx`, `styles/focus.css`).
   `SHOTS=1 npx playwright test screenshots` in `e2e/` writes a PNG of every
   screen to `e2e/shots/` for design review.
+- One idea per screen. A new verb is one server step shown as three screens
+  (meet the word and its counts, the verse, how the form is built;
+  `screensOf` in `frontend/src/pages/LessonPage.tsx`). Reference material a
+  beginner does not need yet (verb type, principal parts, why a form other than
+  the dictionary form is shown) sits in a closed `<details>`. Do not put it
+  back on the main path.
 - The colour key of verb pieces shows only the kinds the learner has met
   (`stats.pieceKinds` from `/api/v1/me`). Never show a learner pieces or a
   paradigm row that would give away an answer in scored practice.

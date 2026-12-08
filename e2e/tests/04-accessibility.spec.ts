@@ -30,6 +30,10 @@ test("accessibility smoke: no serious WCAG A/AA violations on any screen", async
   // Greek is always marked as Greek, and nothing relies on colour alone.
   expect(await page.locator('[lang="grc"]').count()).toBeGreaterThan(3);
   expect(await page.locator("html").getAttribute("lang")).toBe("en");
+  await nextStep(page);
+  await scan(page, "lesson: the verb in Scripture");
+  await nextStep(page);
+  await scan(page, "lesson: the verb's pieces");
 
   await readLessonAndStart(page, "s1-act-1");
   await scan(page, "session: question");

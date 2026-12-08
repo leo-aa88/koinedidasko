@@ -1,6 +1,6 @@
 import { test, type Page } from "@playwright/test";
 
-import { answerInUI, keyOf, newEmail, nextStep, sessionIdOf, signIn } from "./helpers";
+import { answerInUI, keyOf, newEmail, nextStep, passLessonViaAPI, sessionIdOf, signIn } from "./helpers";
 
 // Design review tool, not a test: `SHOTS=1 npx playwright test screenshots`
 // writes one PNG per screen to e2e/shots/<project>/.
@@ -8,6 +8,19 @@ test.skip(!process.env.SHOTS, "set SHOTS=1 to capture screenshots");
 
 async function shot(page: Page, name: string, full = true) {
   await page.evaluate(() => document.fonts.ready);
+  // Let entrance animations finish (pieces arrive one after another), for at
+  // most a second and a half; endless ones never hold the picture up.
+  await page.evaluate(() =>
+    Promise.race([
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+          .map((a) => a.finished.catch(() => undefined)),
+      ),
+      new Promise((done) => setTimeout(done, 1500)),
+    ]),
+  );
   await page.screenshot({ path: `shots/${test.info().project.name}/${name}.png`, fullPage: full });
 }
 
@@ -80,5 +93,29 @@ test("capture every screen", async ({ page }) => {
     await page.goto(path);
     await page.getByRole("heading", { level: 1 }).waitFor();
     await shot(page, name, name !== "11-learn-after");
+  }
+});
+
+// The three new-verb screens for other kinds of verb: a contract verb whose
+// dictionary spelling never occurs (λαλέω) and a verb learned as whole words (εἰμί).
+test("capture the verb screens of other kinds of verb", async ({ page }) => {
+  test.setTimeout(300_000);
+  if (process.env.SHOTS === "landing") return;
+  if (test.info().project.name === "desktop") {
+    await page.setViewportSize({ width: 1600, height: 940 });
+  }
+  await signIn(page, newEmail("shots-verbs"));
+  const lessons = ["s1-act-1", "s1-act-2", "s1-act-3", "s1-act-4", "s1-act-5", "s1-act-6", "s1-act-7", "s1-act-8"];
+  const wanted: Record<string, string> = { "s1-act-6": "laleo", "s1-act-8": "eimi" };
+  for (const lesson of lessons) {
+    if (wanted[lesson]) {
+      await page.goto(`/learn/lesson/${lesson}`);
+      await page.getByTestId("step-next").waitFor();
+      for (let i = 0; i < 3; i++) {
+        await shot(page, `20-verb-${wanted[lesson]}-${i + 1}`);
+        if (!(await nextStep(page))) break;
+      }
+    }
+    await passLessonViaAPI(page, lesson);
   }
 });

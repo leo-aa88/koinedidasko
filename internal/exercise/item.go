@@ -100,15 +100,42 @@ type Answer struct {
 	// Other maps the AccentKey of other real spellings to what they are, to
 	// diagnose a typed answer that is a different real form.
 	Other map[string]string `json:"other,omitempty"`
+	// SequenceKinds is the piece kind of each member of Sequence, so that a
+	// built form can be graded piece by piece.
+	SequenceKinds []string `json:"sequenceKinds,omitempty"`
+	// Blame maps a wrong choice (an option id, or the AccentKey of a typed
+	// real form) to the targets that choice shows confusion about: the
+	// dimensions in which it differs from the right answer.
+	Blame map[string][]string `json:"blame,omitempty"`
 }
 
-// Evidence binds a knowledge target to the part of the item that tests it.
-// Field is "" for the whole item, or a parse field ("lemma", "tense",
-// "voice", "pn").
+// Evidence binds a knowledge target to the part of the item that tests it,
+// so that one mistake is charged to the thing that was actually wrong and
+// not to every dimension of the form (TDD §7.4). Field is one of:
+//
+//	""            the whole item: right or wrong with it
+//	lemma, tense, voice, pn   one field of a parse
+//	pieces:<kinds>  a built form: right when every piece of those kinds
+//	              (comma-separated) is in its place
+//	blame         a choice among real forms: credited when the item is right;
+//	              charged only when the wrong choice differs from the right
+//	              answer in this dimension (Answer.Blame)
+//	positive      credited when the item is right; a miss cannot be
+//	              attributed to it, so a miss records nothing
 type Evidence struct {
 	Target string `json:"target"`
 	Field  string `json:"field,omitempty"`
 }
+
+// Evidence selectors.
+const (
+	OnBlame    = "blame"
+	OnPositive = "positive"
+	onPieces   = "pieces:"
+)
+
+// OnPieces grades a target on the pieces of the given kinds in a built form.
+func OnPieces(kinds ...string) string { return onPieces + strings.Join(kinds, ",") }
 
 // Feedback is revealed after grading.
 type Feedback struct {
@@ -236,18 +263,90 @@ func TargetCell(f *content.Form) string { return "cell:" + f.CellKey() }
 // TargetTense is the tense-recognition target.
 func TargetTense(t string) string { return "tense:" + t }
 
+// TargetPN is the person-and-number target ("pn:2pl"), independent of tense
+// and voice.
+func TargetPN(pn string) string { return "pn:" + pn }
+
+// TargetPiece is the target of one kind of morphological piece
+// ("piece:augment"), independent of the verb and tense it appears in.
+func TargetPiece(kind string) string { return "piece:" + kind }
+
+// PieceKinds are the piece kinds that have a mastery target, in word order.
+var PieceKinds = []string{content.BlockPreverb, content.BlockAugment, content.BlockReduplication, content.BlockStem,
+	content.BlockTense, content.BlockVowel, content.BlockEnding}
+
+// blame lists the targets of f that choosing d instead of f shows confusion
+// about: every dimension in which d differs.
+func blame(f, d *content.Form) []string {
+	out := []string{}
+	if d.LexemeID != f.LexemeID {
+		out = append(out, TargetLex(f.LexemeID))
+	}
+	t, v, p := d.Features.Tense != f.Features.Tense, d.Features.Voice != f.Features.Voice, d.Features.PN() != f.Features.PN()
+	if t {
+		out = append(out, TargetTense(f.Features.Tense))
+	}
+	if v {
+		out = append(out, TargetVoice(f.Features.Voice))
+	}
+	if p {
+		out = append(out, TargetPN(f.Features.PN()))
+	}
+	if t || v || p {
+		out = append(out, TargetCell(f))
+	}
+	return out
+}
+
+// discriminated turns the blame of an item's wrong choices into its evidence:
+// a dimension is tested only if getting the item right meant telling the
+// answer apart from a choice that differs in it.
+func discriminated(f *content.Form, blames map[string][]string) []Evidence {
+	has := map[string]bool{}
+	for _, targets := range blames {
+		for _, t := range targets {
+			has[t] = true
+		}
+	}
+	var out []Evidence
+	for _, t := range []string{TargetLex(f.LexemeID), TargetTense(f.Features.Tense), TargetVoice(f.Features.Voice), TargetPN(f.Features.PN()), TargetCell(f)} {
+		if has[t] {
+			out = append(out, Evidence{Target: t, Field: OnBlame})
+		}
+	}
+	return out
+}
+
 // TargetVoice is the voice-recognition target.
 func TargetVoice(v string) string { return "voice:" + v }
 
-// ruleTargets are the rule/stem concepts a form exercises.
+// ruleTargets are the rule/stem concepts a form exercises. Producing the
+// form correctly credits them; a miss is not charged to them, because a
+// wrong form does not say which rule, if any, went wrong.
 func (g *gen) ruleTargets(f *content.Form) []Evidence {
 	var out []Evidence
 	for _, c := range f.ConceptIDs {
 		if !strings.HasPrefix(c, "pat:") {
-			out = append(out, Evidence{Target: c})
+			out = append(out, Evidence{Target: c, Field: OnPositive})
 		}
 	}
 	return out
+}
+
+// rulePieces says which pieces of a built form show a rule or stem concept.
+// Concepts not listed here are about the finished spelling, not one piece.
+func rulePieces(concept string) []string {
+	switch {
+	case strings.HasPrefix(concept, "stem:"):
+		return []string{content.BlockStem}
+	case concept == "rule:augment-syllabic", concept == "rule:augment-temporal":
+		return []string{content.BlockAugment}
+	case concept == "rule:compound-augment":
+		return []string{content.BlockPreverb, content.BlockAugment}
+	case strings.HasPrefix(concept, "rule:reduplication"):
+		return []string{content.BlockReduplication}
+	}
+	return nil
 }
 
 var aspectCue = map[string]string{

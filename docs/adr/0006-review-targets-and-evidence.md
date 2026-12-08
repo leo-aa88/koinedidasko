@@ -1,6 +1,6 @@
 # ADR 0006 — What a review target is
 
-**Status:** accepted · 2026-12-07
+**Status:** accepted · 2026-12-07 · extended by [ADR 0008](0008-mastery-dimensions.md) (person-and-number and piece targets; evidence per component)
 
 Review units are concrete, question-tested targets, not the theoretical grid of
 every verb in every cell:

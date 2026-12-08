@@ -354,10 +354,10 @@ func TestFailedCheckpointDoesNotUnlockAndAllowsFreshRetry(t *testing.T) {
 	c, email := signedIn(t)
 	uid := userID(t, email)
 	c.completeSteps(first())
-	failed := c.run(c.start("lesson", first()), map[int]bool{0: true, 1: true, 2: true})
+	failed := c.run(c.start("lesson", first()), map[int]bool{0: true, 1: true, 2: true, 3: true})
 	cp := failed.Summary.Checkpoint
 	if cp == nil || cp.Passed || len(cp.Reasons) == 0 || len(cp.Recommendations) == 0 || failed.Summary.LessonCompleted {
-		t.Fatalf("three misses should fail the checkpoint with reasons: %+v", failed.Summary)
+		t.Fatalf("four misses should fail the checkpoint with reasons: %+v", failed.Summary)
 	}
 	if st := lessonStatus(t, c); st[first()] == "completed" || st[second()] != "locked" {
 		t.Fatalf("a failed checkpoint changed progression: %v %v", st[first()], st[second()])
@@ -367,8 +367,8 @@ func TestFailedCheckpointDoesNotUnlockAndAllowsFreshRetry(t *testing.T) {
 	}
 	// The remedial retries were guided: no XP, and they never erase the miss.
 	// Each miss gets at most one later retry (none when no parallel item exists).
-	if n := count(t, "SELECT count(*) FROM session_items WHERE session_id = ? AND remedial", failed.ID); n < 1 || n > 3 {
-		t.Fatalf("%d remedial items for 3 misses", n)
+	if n := count(t, "SELECT count(*) FROM session_items WHERE session_id = ? AND remedial", failed.ID); n < 1 || n > 4 {
+		t.Fatalf("%d remedial items for 4 misses", n)
 	}
 	if n := count(t, "SELECT count(*) FROM session_items a JOIN session_items b ON a.remedial_for = b.id WHERE a.session_id = ? AND a.item_key = b.item_key", failed.ID); n != 0 {
 		t.Fatal("a remedial retry repeated the identical question")
@@ -388,10 +388,22 @@ func TestFailedCheckpointDoesNotUnlockAndAllowsFreshRetry(t *testing.T) {
 	if st := lessonStatus(t, c); st[second()] == "locked" {
 		t.Fatal("passing did not unlock the next lesson")
 	}
-	// Passing again never pays the lesson bonus twice.
-	c.run(c.start("lesson", first()), nil)
+	// Passing again never pays the lesson bonus twice, and the summary of the
+	// repeat shows only what that session earned: its answers, not the lesson
+	// and accuracy XP paid the first time.
+	before := decode[learning.ProgressView](t, want(t, c.do("GET", "/api/v1/progress", nil), 200)).XP
+	again := c.run(c.start("lesson", first()), nil)
 	if n := count(t, "SELECT count(*) FROM xp_events WHERE user_id = ? AND source = 'lesson'", uid); n != 1 {
 		t.Fatalf("lesson bonus awarded %d times", n)
+	}
+	after := decode[learning.ProgressView](t, want(t, c.do("GET", "/api/v1/progress", nil), 200)).XP
+	if again.Summary.XPEarned != after-before || again.Summary.XPEarned != again.Summary.Scored*10 {
+		t.Fatalf("the repeat's summary shows %d XP; the total rose by %d (%d answers)", again.Summary.XPEarned, after-before, again.Summary.Scored)
+	}
+	// Reading the finished session again shows the same figure.
+	reread := decode[learning.SessionView](t, want(t, c.do("GET", "/api/v1/sessions/"+again.ID, nil), 200))
+	if reread.Summary == nil || reread.Summary.XPEarned != again.Summary.XPEarned {
+		t.Fatalf("rereading the session changed XP earned: %+v", reread.Summary)
 	}
 }
 
@@ -401,14 +413,15 @@ func TestXPStreakAndAchievements(t *testing.T) {
 	want(t, c.do("PATCH", "/api/v1/me", map[string]any{"timezone": "Pacific/Auckland"}), 200)
 	s := passLesson(t, c, first())
 	scored := s.Summary.Scored
-	if s.Summary.XPEarned != scored*10+20 || !s.Summary.StreakCredited || s.Summary.Streak != 1 {
+	// Every answer right: 10 each, 20 for passing, 10 more for 90% or better.
+	if s.Summary.XPEarned != scored*10+20+10 || s.Summary.Checkpoint.Outcome != learning.OutcomeExcellent || !s.Summary.StreakCredited || s.Summary.Streak != 1 {
 		t.Fatalf("summary: %+v (scored %d)", s.Summary, scored)
 	}
 	if len(s.Summary.NewAchievements) != 1 || s.Summary.NewAchievements[0] != "First lesson passed" {
 		t.Fatalf("achievements: %v", s.Summary.NewAchievements)
 	}
 	p := decode[learning.ProgressView](t, want(t, c.do("GET", "/api/v1/progress", nil), 200))
-	if p.XP != scored*10+20 || p.Streak != 1 || p.VerbsIntroduced != 2 || p.LessonsCompleted != 1 || p.SessionsToday != 1 || len(p.Achievements) != 1 {
+	if p.XP != scored*10+20+10 || p.Streak != 1 || p.VerbsIntroduced != 2 || p.LessonsCompleted != 1 || p.SessionsToday != 1 || len(p.Achievements) != 1 {
 		t.Fatalf("progress: %+v", p)
 	}
 	// A second session the same local day adds no streak day.
@@ -638,5 +651,151 @@ func TestPieceKindsFollowTheCourse(t *testing.T) {
 	// The second lesson adds the plural endings, where the connecting vowel shows.
 	if got := kinds(); got != "stem vowel ending" {
 		t.Fatalf("on the second lesson: %q", got)
+	}
+}
+
+// A worked example says what each piece contributes, from the form's own
+// analysis: the stem carries the verb's meaning, the ending says who.
+func TestWorkedPiecesCarryTheirRole(t *testing.T) {
+	c, _ := signedIn(t)
+	lesson := decode[learning.LessonView](t, want(t, c.do("GET", "/api/v1/lessons/"+first(), nil), 200))
+	for _, step := range lesson.Steps {
+		if step.Lexeme == nil || step.Lexeme.Exception == nil || step.Lexeme.Worked == nil {
+			continue
+		}
+		// λύω: the card shows λύετε, the form that occurs in the New Testament.
+		var got []string
+		for _, b := range step.Lexeme.Worked.Blocks {
+			got = append(got, b.Kind+"="+b.Role)
+		}
+		want := "stem=meaning: release | vowel=connects the pieces | ending=you (plural)"
+		if strings.Join(got, " | ") != want {
+			t.Fatalf("roles of %s: %q, want %q", step.Lexeme.Worked.Surface, strings.Join(got, " | "), want)
+		}
+		return
+	}
+	t.Fatal("the first lesson has no closest-form verb card with a worked example")
+}
+
+// Progression has one gate, 70% or more, and it only ever opens.
+func TestSeventyPercentIsTheOnlyGateAndIsNeverRevoked(t *testing.T) {
+	c, email := signedIn(t)
+	uid := userID(t, email)
+	// The second lesson has ten questions: three misses is exactly 70%.
+	passLesson(t, c, first())
+	c.completeSteps(second())
+	s := c.run(c.start("lesson", second()), map[int]bool{0: true, 1: true, 2: true})
+	cp := s.Summary.Checkpoint
+	if s.Summary.Scored != 10 || s.Summary.IndependentCorrect != 7 {
+		t.Fatalf("expected 7 of 10, got %d of %d", s.Summary.IndependentCorrect, s.Summary.Scored)
+	}
+	if !cp.Passed || cp.Outcome != learning.OutcomePassed || len(cp.Reasons) != 0 || !s.Summary.LessonCompleted {
+		t.Fatalf("exactly 70%% must pass whatever was missed: %+v", cp)
+	}
+	// Passed, not excellent: the lesson XP without the accuracy bonus.
+	if n := count(t, "SELECT count(*) FROM xp_events WHERE user_id = ? AND event_key = ?", uid, "excellent:"+second()); n != 0 {
+		t.Fatal("the accuracy bonus was paid at 70%")
+	}
+	// What was missed is due for review at once, not held against the learner.
+	if n := count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND last_result = 'wrong' AND due_at <= ?", uid, env.app.Clock.Now()); n == 0 {
+		t.Fatal("the missed targets are not due for review")
+	}
+	third := bundle.Lessons()[2].Lesson.ID
+	if st := lessonStatus(t, c); st[second()] != "completed" || st[third] == "locked" {
+		t.Fatalf("70%% did not open the next lesson: %v %v", st[second()], st[third])
+	}
+	// A later poor session on a passed lesson, and time passing, revoke nothing.
+	again := c.run(c.start("lesson", second()), map[int]bool{0: true, 1: true, 2: true, 3: true, 4: true, 5: true})
+	if again.Summary.Checkpoint.Passed || again.Summary.Checkpoint.Outcome != learning.OutcomeReinforcement {
+		t.Fatalf("6 of 10 missed should need reinforcement: %+v", again.Summary.Checkpoint)
+	}
+	env.app.Clock.Advance(60 * 24 * time.Hour)
+	c2 := newClient(t)
+	c2.signIn(email)
+	if st := lessonStatus(t, c2); st[first()] != "completed" || st[second()] != "completed" || st[third] == "locked" {
+		t.Fatalf("progress was revoked: %v %v %v", st[first()], st[second()], st[third])
+	}
+}
+
+// Component mastery lives in the same review engine as everything else: the
+// same targets table, the same sessions, no new gate (TDD §7.4).
+func TestComponentMasteryUsesTheOneReviewEngine(t *testing.T) {
+	c, email := signedIn(t)
+	uid := userID(t, email)
+	passLesson(t, c, first())
+	passLesson(t, c, second())
+	// Ordinary lesson answers created targets for the pieces and the persons
+	// practised, next to the verbs, tense and voice.
+	for _, target := range []string{"piece:ending", "piece:stem", "tense:pres", "voice:act", "lex:pisteuo"} {
+		if n := count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND target_id = ?", uid, target); n != 1 {
+			t.Fatalf("no mastery target for %s after two lessons", target)
+		}
+	}
+	if n := count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND target_id LIKE 'pn:%'", uid); n == 0 {
+		t.Fatal("no person-and-number target after two lessons")
+	}
+	// Only what has been introduced: no augment, reduplication or tense marker yet.
+	if n := count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND target_id IN ('piece:augment', 'piece:reduplication', 'piece:tense', 'piece:preverb')", uid); n != 0 {
+		t.Fatal("a piece that has not been taught is being tracked")
+	}
+	if n := count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND (target_id LIKE 'tense:%' AND target_id <> 'tense:pres')", uid); n != 0 {
+		t.Fatal("a tense that has not been taught is being tracked")
+	}
+	// The learner sees them named in plain words on the ordinary review page.
+	rv := decode[learning.ReviewView](t, want(t, c.do("GET", "/api/v1/review", nil), 200))
+	labels := map[string]string{}
+	for _, tv := range rv.Targets {
+		labels[tv.ID] = tv.Label
+	}
+	if labels["piece:ending"] != "The personal ending" || labels["piece:stem"] != "Finding the stem" {
+		t.Fatalf("labels: %q %q", labels["piece:ending"], labels["piece:stem"])
+	}
+	// The learner starts to struggle with the personal ending.
+	now := env.app.Clock.Now()
+	if err := env.db.Exec("UPDATE review_targets SET last_result = 'wrong', lapse_count = 2, stage = 0, due_at = ? WHERE user_id = ? AND target_id = 'piece:ending'", now, uid).Error; err != nil {
+		t.Fatal(err)
+	}
+	// An ordinary review now practises the ending on more than one verb.
+	s := c.start("review", "")
+	var snaps []string
+	if err := env.db.Raw("SELECT snapshot::text FROM session_items WHERE session_id = ?", s.ID).Scan(&snaps).Error; err != nil {
+		t.Fatal(err)
+	}
+	verbs := map[string]bool{}
+	for _, raw := range snaps {
+		var it struct {
+			LexemeID string `json:"lexemeId"`
+			Evidence []struct {
+				Target string `json:"target"`
+			} `json:"evidence"`
+		}
+		if err := json.Unmarshal([]byte(raw), &it); err != nil {
+			t.Fatal(err)
+		}
+		for _, ev := range it.Evidence {
+			if ev.Target == "piece:ending" {
+				verbs[it.LexemeID] = true
+			}
+		}
+	}
+	if len(verbs) < 2 {
+		t.Fatalf("the weak ending is practised on %d verb(s), want at least 2 (of %d questions)", len(verbs), len(snaps))
+	}
+	// Nothing else changed: both lessons stay passed, the third is open, and
+	// the session is an ordinary review.
+	if s.Kind != "review" {
+		t.Fatalf("session kind %q", s.Kind)
+	}
+	third := bundle.Lessons()[2].Lesson.ID
+	if st := lessonStatus(t, c); st[first()] != "completed" || st[second()] != "completed" || st[third] == "locked" {
+		t.Fatalf("component mastery changed progression: %v", st)
+	}
+	// Answering the review well repairs the ending like any other target.
+	done := c.run(s, nil)
+	if done.Status != "completed" {
+		t.Fatalf("review did not complete: %s", done.Status)
+	}
+	if n := count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND target_id = 'piece:ending' AND last_result = 'correct' AND stage >= 1", uid); n != 1 {
+		t.Fatal("a good review did not repair the ending target")
 	}
 }
