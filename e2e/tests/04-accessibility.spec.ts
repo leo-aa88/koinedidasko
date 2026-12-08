@@ -135,36 +135,44 @@ test("keyboard only: sign in, read a lesson and answer questions without a point
 
 test("the on-screen Greek keyboard types an accented form", async ({ page }) => {
   await signIn(page, newEmail("greekkb"));
-  // Lesson 2 always has room for a typed item; look for one across a few sessions.
-  await readLessonAndStart(page, "s1-act-1");
+  // Which questions a practice session contains is randomised, so a typed
+  // answer is not guaranteed in any one session. Practise the first lesson
+  // again (fresh questions each time) until one comes up.
   let typed = false;
-  for (let i = 0; i < 40 && !typed; i++) {
-    if (await page.getByTestId("summary").isVisible()) break;
+  for (let attempt = 0; attempt < 10 && !typed; attempt++) {
+    await readLessonAndStart(page, "s1-act-1");
     const id = sessionIdOf(page);
-    const key = await keyOf(page, id);
-    if (key.typed) {
-      const input = page.getByTestId("greek-input");
-      await input.fill("");
-      // λ, υ + acute, ε, ι typed with the on-screen keys where they exist.
-      for (const name of ["lambda", "upsilon", "acute accent", "epsilon", "iota"]) {
-        await page.getByRole("button", { name, exact: true }).click();
+    for (let i = 0; i < 40; i++) {
+      if (await page.getByTestId("summary").isVisible()) break;
+      const key = await keyOf(page, id);
+      if (key.typed && !typed) {
+        const input = page.getByTestId("greek-input");
+        await input.fill("");
+        // λ, υ + acute, ε, ι typed with the on-screen keys.
+        for (const name of ["lambda", "upsilon", "acute accent", "epsilon", "iota"]) {
+          await page.getByRole("button", { name, exact: true }).click();
+        }
+        await expect(input).toHaveValue("λύει");
+        await input.fill(key.typed);
+        typed = true;
+      } else if (key.typed) {
+        await page.getByTestId("greek-input").fill(key.typed);
+      } else if (key.correct.optionId) {
+        await page.locator(`[data-testid="option"][data-option-id="${key.correct.optionId}"]`).click();
+      } else if (key.correct.pieceIds) {
+        for (const p of key.correct.pieceIds) await page.locator(`[data-testid="piece"][data-piece-id="${p}"]`).click();
+      } else if (key.correct.fields) {
+        for (const [f, o] of Object.entries(key.correct.fields)) {
+          await page.locator(`[data-testid="field-option"][data-field="${f}"][data-option-id="${o}"]`).check({ force: true });
+        }
       }
-      await expect(input).toHaveValue("λύει");
-      await input.fill(key.typed);
-      typed = true;
-    } else if (key.correct.optionId) {
-      await page.locator(`[data-testid="option"][data-option-id="${key.correct.optionId}"]`).click();
-    } else if (key.correct.pieceIds) {
-      for (const p of key.correct.pieceIds) await page.locator(`[data-testid="piece"][data-piece-id="${p}"]`).click();
-    } else if (key.correct.fields) {
-      for (const [f, o] of Object.entries(key.correct.fields)) {
-        await page.locator(`[data-testid="field-option"][data-field="${f}"][data-option-id="${o}"]`).check({ force: true });
-      }
+      await page.getByTestId("submit").click();
+      await expect(page.getByTestId("feedback")).toBeVisible();
+      await page.getByTestId("continue").click();
+      await expect(page.getByTestId("feedback")).toBeHidden();
     }
-    await page.getByTestId("submit").click();
-    await expect(page.getByTestId("feedback")).toBeVisible();
-    await page.getByTestId("continue").click();
-    await expect(page.getByTestId("feedback")).toBeHidden();
+    // Every session is played to its summary, so the next attempt can start a new one.
+    await expect(page.getByTestId("summary")).toBeVisible();
   }
-  expect(typed, "a typed-production item appeared in the first lesson").toBe(true);
+  expect(typed, "a typed-answer question appeared within ten practice sessions").toBe(true);
 });
