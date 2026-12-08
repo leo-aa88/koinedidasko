@@ -148,9 +148,14 @@ jobs:
         with:
           context: .
           push: false
+          load: true
           tags: koinedidasko:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      # Fly runs the release command by replacing the image command. This must
+      # run the management binary and exit, not start the server.
+      - name: The image runs a replaced command and exits
+        run: timeout 30 docker run --rm koinedidasko:ci /app/manage --help > /dev/null
 
   review-status:
     # A report, not a check: it never fails the run. It says whether the Greek
@@ -247,6 +252,11 @@ jobs:
         if: steps.setup.outputs.ready == 'true'
         # --ha=false: one machine, as designed; without it the first deploy creates two.
         run: flyctl deploy --remote-only --ha=false
+      - name: Recent Fly logs (only when the deploy failed)
+        if: failure() && steps.setup.outputs.ready == 'true'
+        run: |
+          flyctl logs --no-tail 2>&1 | tail -80 \
+            | sed -E 's#(postgres(ql)?://)[^ @"]+@#\1<redacted>@#g' || true
       - name: The deployed app answers
         if: steps.setup.outputs.ready == 'true'
         run: |

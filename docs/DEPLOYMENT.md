@@ -185,6 +185,9 @@ plain-text message per sign-in.
 | health checks fail after the release command | the server exited at start | `fly logs --app koinedidasko`: the first error line says which setting is wrong |
 | "The deployed app answers" fails | the machine is up but not reachable from outside | `fly status`, `fly ips list --app koinedidasko` |
 
+When the deploy step fails, the job prints the app's recent Fly logs in the
+step "Recent Fly logs"; the first error line there usually names the cause.
+
 ### Renew the deploy token
 
 ```bash

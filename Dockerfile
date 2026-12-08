@@ -56,4 +56,7 @@ EXPOSE 8080
 USER nonroot:nonroot
 # Health is checked by the platform against /livez and /readyz (fly.toml); a
 # distroless image has no shell or curl for a Docker HEALTHCHECK.
-ENTRYPOINT ["/app/server"]
+# CMD, not ENTRYPOINT: Fly runs the release command (`/app/manage db migrate`)
+# by replacing the image command. With an ENTRYPOINT the release machine would
+# start the server with those words as arguments and never finish.
+CMD ["/app/server"]
