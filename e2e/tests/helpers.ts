@@ -93,14 +93,22 @@ export async function answerInUI(page: Page, correct: boolean): Promise<boolean>
 }
 
 /** Play the open session to its summary. `wrong` lists item positions to miss. */
-export async function playSession(page: Page, wrong: Set<number> = new Set()): Promise<{ kinds: Set<string>; passed: string | null }> {
+export async function playSession(
+  page: Page,
+  wrong: Set<number> = new Set(),
+): Promise<{ kinds: Set<string>; passed: string | null; questions: number; verses: string[] }> {
   const kinds = new Set<string>();
+  // The reference of the verse shown with each question, "" when none is shown.
+  const verses: string[] = [];
   for (let i = 0; i < 80; i++) {
     if (await page.getByTestId("summary").isVisible()) {
-      return { kinds, passed: await page.getByTestId("summary").getAttribute("data-passed") };
+      return { kinds, passed: await page.getByTestId("summary").getAttribute("data-passed"), questions: verses.length, verses };
     }
     const key = await keyOf(page, sessionIdOf(page));
     kinds.add(key.kind);
+    await expect(page.getByTestId("submit")).toBeVisible();
+    const verse = page.locator(".question .passage .passage__ref");
+    verses.push((await verse.count()) > 0 ? ((await verse.first().textContent()) ?? "").trim() : "");
     const verdict = await answerInUI(page, !wrong.has(i));
     expect(verdict).toBe(!wrong.has(i));
     await page.getByTestId("continue").click();

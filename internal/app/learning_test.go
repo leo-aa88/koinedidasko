@@ -11,6 +11,7 @@ import (
 	"github.com/google/uuid"
 
 	"github.com/leo-aa88/koinedidasko/internal/api"
+	"github.com/leo-aa88/koinedidasko/internal/content"
 	"github.com/leo-aa88/koinedidasko/internal/exercise"
 	"github.com/leo-aa88/koinedidasko/internal/learning"
 )
@@ -590,6 +591,7 @@ func TestGradingIsOneTransaction(t *testing.T) {
 func TestWholeCourse(t *testing.T) {
 	c, _ := signedIn(t)
 	kinds := map[string]bool{}
+	readingLessons := 0
 	for i, ref := range bundle.Lessons() {
 		if i%25 == 24 {
 			// Nobody starts 40 sessions in a quarter of an hour; let the
@@ -599,10 +601,32 @@ func TestWholeCourse(t *testing.T) {
 		c.completeSteps(ref.Lesson.ID)
 		s := c.start("lesson", ref.Lesson.ID)
 		last := ""
+		reading := ref.Lesson.Kind == content.LessonCapstone
+		verses := map[string]bool{}
+		questions := 0
 		for s.Status == "active" {
 			kinds[s.Item.Prompt.Kind] = true
 			last = s.Item.Prompt.Kind
+			questions++
+			// A "Reading … in the New Testament" lesson: every question
+			// shows a real verse, and no verse twice.
+			if reading {
+				ps := s.Item.Prompt.Passage
+				if ps == nil || len(ps.Tokens) == 0 {
+					t.Fatalf("lesson %s: question %d (%s) shows no New Testament verse", ref.Lesson.ID, questions, s.Item.Prompt.Kind)
+				}
+				if verses[ps.Reference] {
+					t.Fatalf("lesson %s: %s is shown twice", ref.Lesson.ID, ps.Reference)
+				}
+				verses[ps.Reference] = true
+			}
 			s = c.cont(c.answer(s, true))
+		}
+		if reading {
+			readingLessons++
+			if questions < ref.Lesson.Practice.Items {
+				t.Fatalf("lesson %s: %d verse questions, %d planned", ref.Lesson.ID, questions, ref.Lesson.Practice.Items)
+			}
 		}
 		if !s.Summary.Checkpoint.Passed {
 			t.Fatalf("lesson %s: %+v", ref.Lesson.ID, s.Summary.Checkpoint)
@@ -610,6 +634,9 @@ func TestWholeCourse(t *testing.T) {
 		if len(ref.Lesson.Practice.Capstones) > 0 && last != exercise.KindNTParse {
 			t.Fatalf("lesson %s did not end with its New Testament capstone (ended with %s)", ref.Lesson.ID, last)
 		}
+	}
+	if readingLessons != 14 {
+		t.Errorf("%d New Testament reading lessons were checked, want 14 (one per voice subsection)", readingLessons)
 	}
 	cur := decode[learning.CurriculumView](t, c.do("GET", "/api/v1/curriculum", nil))
 	for _, s := range cur.Sections {
@@ -797,5 +824,61 @@ func TestComponentMasteryUsesTheOneReviewEngine(t *testing.T) {
 	}
 	if n := count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND target_id = 'piece:ending' AND last_result = 'correct' AND stage >= 1", uid); n != 1 {
 		t.Fatal("a good review did not repair the ending target")
+	}
+}
+
+// A verb's forms table carries the Greek subject pronoun of each row, taken
+// from the pinned New Testament and never typed: one for the first and second
+// persons, one per attested gender for the third.
+func TestFormsTableCarriesSubjectPronounsFromTheCorpus(t *testing.T) {
+	c, _ := signedIn(t)
+	passLesson(t, c, first())
+	passLesson(t, c, second())
+	d := decode[learning.VerbDetail](t, want(t, c.do("GET", "/api/v1/verbs/pisteuo", nil), 200))
+	got := map[string]string{}
+	for _, p := range d.Paradigms {
+		for _, f := range p.Forms {
+			var forms []string
+			for _, pr := range f.Pronouns {
+				form := pr.Form
+				if !pr.Attested {
+					form += "*" // a regular form the New Testament does not have as a subject
+					if pr.Note == "" {
+						t.Errorf("%s is unattested without a note", pr.Form)
+					}
+				}
+				forms = append(forms, form)
+			}
+			got[f.PN] = strings.Join(forms, " ")
+		}
+	}
+	want := map[string]string{"1sg": "ἐγώ", "2sg": "σύ", "3sg": "αὐτός αὐτή αὐτό", "1pl": "ἡμεῖς", "2pl": "ὑμεῖς", "3pl": "αὐτοί αὐταί* αὐτά"}
+	for pn, pronouns := range want {
+		if got[pn] != pronouns {
+			t.Errorf("%s: pronouns %q, want %q", pn, got[pn], pronouns)
+		}
+	}
+	// Nine are counted, referenced subject forms of the corpus extract; the
+	// tenth (αὐταί) is authored, marked unattested, and carries no count.
+	if len(bundle.Pronouns) != 10 {
+		t.Fatalf("%d pronouns in the bundle", len(bundle.Pronouns))
+	}
+	unattested := 0
+	for _, p := range bundle.Pronouns {
+		if p.Lemma != "ἐγώ" && p.Lemma != "σύ" && p.Lemma != "αὐτός" {
+			t.Errorf("pronoun %+v is not a personal pronoun", p)
+		}
+		if p.Attested && (p.Count < 1 || p.Ref == "") {
+			t.Errorf("pronoun %+v is not anchored in the corpus", p)
+		}
+		if !p.Attested {
+			unattested++
+			if p.Count != 0 || p.Ref != "" || p.Note == "" || p.Form != "αὐταί" {
+				t.Errorf("unattested pronoun %+v", p)
+			}
+		}
+	}
+	if unattested != 1 {
+		t.Errorf("%d unattested pronouns, want only the feminine plural", unattested)
 	}
 }

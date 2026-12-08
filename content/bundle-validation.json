@@ -1,6 +1,6 @@
 {
   "contentVersion": "0.1.0-candidate",
-  "hash": "de1bfe6e914c65993b6219d82d7bd362a07f06f396c8d0023539ec7aee208c1c",
+  "hash": "0c94d8031bc77cc1654915672bcbd7c59042359df67b2154fec398401163ef81",
   "valid": true,
   "releaseReady": false,
   "errors": [],
@@ -34,6 +34,11 @@
       "code": "mapping",
       "subject": "import",
       "message": "NT ὁράω: Strong's 1492 is shared with lemma οἶδα (292 tokens, not counted)"
+    },
+    {
+      "code": "pronouns",
+      "subject": "αὐταί",
+      "message": "is a regular form with no subject token in the pinned New Testament; it is shown marked as such"
     }
   ],
   "releaseBlockers": [
@@ -146,6 +151,11 @@
       "code": "open-question",
       "subject": "q-aspect-wording",
       "message": "Tense explanations: Review the learner-level statements about aspect in the six tense explanations (present, imperfect, future, aorist, perfect, pluperfect) and in the practice cues (“past, simply stated”, “completed, with a lasting result” …)."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-subject-pronouns",
+      "message": "Subject pronouns in the forms tables: At the owner's request (2026-12-08) each paradigm table on a verb's page has a column with the Greek nominative pronoun for the row: ἐγώ, σύ, αὐτός / αὐτή / αὐτό, ἡμεῖς, ὑμεῖς, αὐτοί / αὐταί / αὐτά. Nine of the ten forms are not authored: the import takes the most frequent nominative spelling of the pronoun lemmas ἐγώ, σύ and αὐτός for each person, number and gender from the pinned SBLGNT. The feminine plural αὐταί has no token there; the owner asked for it to complete the set, so it is authored in pronouns.json and shown with an asterisk and the remark that it does not occur as a subject in the New Testament. Please review (1) the spelling and accent of αὐταί; (2) presenting nominative αὐτός as the third-person pronoun, given that in the nominative it is usually emphatic or intensive and that οὗτος or ἐκεῖνος often serve instead; (3) the note under the tables that Greek normally leaves the subject pronoun out because the ending already shows the person."
     },
     {
       "code": "open-question",

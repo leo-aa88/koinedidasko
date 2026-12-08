@@ -28,6 +28,10 @@ type Token struct {
 	Mood    string `json:"mood,omitempty"`
 	Person  string `json:"person,omitempty"`
 	Number  string `json:"number,omitempty"`
+	// Gender and Case are read only to find the nominative personal
+	// pronouns (Pronouns); they are not written to the verse extracts.
+	Gender string `json:"-"`
+	Case   string `json:"-"`
 }
 
 // NT is the parsed New Testament.
@@ -38,7 +42,7 @@ type NT struct {
 	ByVerse    map[string][]int
 }
 
-var ntColumns = []string{"xml:id", "ref", "class", "text", "after", "lemma", "strong", "person", "number", "tense", "voice", "mood"}
+var ntColumns = []string{"xml:id", "ref", "class", "text", "after", "lemma", "strong", "person", "number", "tense", "voice", "mood", "gender", "case"}
 
 // ParseNT reads the MACULA Greek SBLGNT TSV.
 func ParseNT(path string) (*NT, error) {
@@ -81,6 +85,7 @@ func ParseNT(path string) (*NT, error) {
 			Surface: greek.NFC(get("text")), After: get("after"), Lemma: greek.NFC(get("lemma")),
 			Strong: get("strong"), Class: get("class"),
 			Tense: get("tense"), Voice: get("voice"), Mood: get("mood"), Person: get("person"), Number: get("number"),
+			Gender: get("gender"), Case: get("case"),
 		}
 		if t.ID == "" || seen[t.ID] {
 			return nil, fmt.Errorf("%s:%d: missing or duplicate token id %q", path, line, t.ID)
@@ -126,4 +131,68 @@ func (t Token) TenseCode() string {
 // VoiceCode is the contextual voice code of the token (act, mid, pas).
 func (t Token) VoiceCode() string {
 	return map[string]string{"active": "act", "middle": "mid", "passive": "pas"}[t.Voice]
+}
+
+// Pronoun is one personal pronoun as it stands as a subject in the New
+// Testament: a nominative form of ἐγώ, σύ or αὐτός. Nothing here is typed by
+// hand: the spelling, the count and the reference come from the corpus.
+type Pronoun struct {
+	PN     string `json:"pn"`               // 1sg … 3pl
+	Gender string `json:"gender,omitempty"` // third person only: masculine, feminine, neuter
+	Form   string `json:"form"`             // citation spelling (contextual grave written as acute)
+	Lemma  string `json:"lemma"`
+	// Count is the number of nominative tokens of this cell with this spelling.
+	Count int `json:"count"`
+	// Ref is its first occurrence, e.g. "MAT 3:11".
+	Ref string `json:"ref"`
+}
+
+// pronounPerson maps the corpus lemma of a personal pronoun to its person.
+var pronounPerson = map[string]string{"ἐγώ": "1", "σύ": "2", "αὐτός": "3"}
+
+// Pronouns derives the subject pronouns attested in the New Testament, one
+// per person, number and (for the third person) gender: the most frequent
+// nominative spelling of each cell. A cell with no nominative token (the
+// feminine plural of αὐτός) is simply absent.
+func (nt *NT) Pronouns() []Pronoun {
+	type cell struct{ pn, gender string }
+	counts := map[cell]map[string]int{}
+	first := map[cell]map[string]string{}
+	lemma := map[cell]string{}
+	for _, t := range nt.Tokens {
+		p := pronounPerson[t.Lemma]
+		n := map[string]string{"singular": "sg", "plural": "pl"}[t.Number]
+		if p == "" || n == "" || t.Class != "pron" || t.Case != "nominative" {
+			continue
+		}
+		c := cell{pn: p + n}
+		if p == "3" {
+			c.gender = t.Gender
+		}
+		form := greek.Citation(t.Surface)
+		if counts[c] == nil {
+			counts[c], first[c] = map[string]int{}, map[string]string{}
+		}
+		if counts[c][form] == 0 {
+			first[c][form] = t.Ref
+		}
+		counts[c][form]++
+		lemma[c] = t.Lemma
+	}
+	var out []Pronoun
+	for _, pn := range []string{"1sg", "2sg", "3sg", "1pl", "2pl", "3pl"} {
+		for _, g := range []string{"", "masculine", "feminine", "neuter"} {
+			c := cell{pn, g}
+			best := ""
+			for form, n := range counts[c] {
+				if best == "" || n > counts[c][best] || (n == counts[c][best] && form < best) {
+					best = form
+				}
+			}
+			if best != "" {
+				out = append(out, Pronoun{PN: pn, Gender: g, Form: best, Lemma: lemma[c], Count: counts[c][best], Ref: first[c][best]})
+			}
+		}
+	}
+	return out
 }

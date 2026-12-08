@@ -43,7 +43,7 @@
         {"id": "s4-act-11", "title": "Letting go and forgiving: ἀφίημι", "summary": "A compound μι-verb with a present of its own and a κ-aorist, ἀφῆκα.",
          "lexemes": ["aphiemi"], "teaches": ["stem:aphiemi.pres", "stem:aphiemi.he"], "worked": ["aphiemi.pres.act.1sg", "aphiemi.aor.act.3sg"],
          "focus": ["pres.act", "aor.act", "fut.act", "pres.mp"], "items": 12},
-        {"id": "s4-act-12", "title": "Reading the aorist active in the New Testament", "summary": "Every kind of aorist active next to the imperfect and the future, ending with a verb to parse in a real verse.",
+        {"id": "s4-act-12", "title": "Reading the aorist active in the New Testament", "summary": "Every kind of aorist active next to the imperfect and the future, read in the New Testament: every question shows a real verse.",
          "focus": ["aor.act", "impf.act", "fut.act", "pres.act"], "items": 14,
          "capstones": [{"passage": "cap-s4-act-1"}, {"passage": "cap-s4-act-2"}, {"passage": "cap-s4-act-3"}, {"passage": "cap-s4-act-4"}, {"passage": "cap-s4-act-5"}, {"passage": "cap-s4-act-6"}, {"passage": "cap-s4-act-7"}]}
       ]
@@ -57,7 +57,7 @@
          "guided": [
            {"prompt": "ἐγένετο is middle in form. How do you translate it?", "options": ["it was become", "it happened / it came to be", "it made itself"], "answer": 1, "why": "γίνομαι is middle in form with active meaning: ἐγένετο, “it happened, it came to be”."}
          ]},
-        {"id": "s4-mid-2", "title": "Reading the aorist middle in the New Testament", "summary": "Aorist active and middle together, ending with a verb to parse in a real verse.",
+        {"id": "s4-mid-2", "title": "Reading the aorist middle in the New Testament", "summary": "Aorist active and middle together, read in the New Testament: every question shows a real verse.",
          "focus": ["aor.mid", "aor.act", "fut.mid"], "items": 12,
          "capstones": [{"passage": "cap-s4-mid-1"}, {"passage": "cap-s4-mid-2"}, {"passage": "cap-s4-mid-3"}, {"passage": "cap-s4-mid-4"}]}
       ]
@@ -72,7 +72,7 @@
          ]},
         {"id": "s4-pas-2", "title": "Passives without θ, and passives that are not passive", "summary": "ἐγράφη and ἀπεστάλη drop the θ; ἀπεκρίθη and ἐγενήθη look passive but mean “he answered”, “he became”.",
          "teaches": ["pat:aor2.pas:sg", "pat:aor2.pas:pl", "stem:apostello.stal"], "worked": ["grapho.aor.pas.3sg", "apostello.aor.pas.1sg", "apokrinomai.aor.pas.3sg"], "focus": ["aor.pas"], "items": 12},
-        {"id": "s4-pas-3", "title": "Reading the aorist passive in the New Testament", "summary": "All three aorist voices, ending with a verb to parse in a real verse.",
+        {"id": "s4-pas-3", "title": "Reading the aorist passive in the New Testament", "summary": "All three aorist voices, read in the New Testament: every question shows a real verse.",
          "focus": ["aor.pas", "aor.act", "aor.mid", "fut.pas"], "items": 14,
          "capstones": [{"passage": "cap-s4-pas-1"}, {"passage": "cap-s4-pas-2"}, {"passage": "cap-s4-pas-3"}, {"passage": "cap-s4-pas-4"}, {"passage": "cap-s4-pas-5"}]}
       ]

@@ -181,7 +181,9 @@ function PracticePanel({ lesson, onReread }: { lesson: LessonView; onReread: () 
               About {lesson.practiceItems} questions, one at a time, with no timer.
             </li>
             <li>Every answer gets an explanation, and hints are always available.</li>
-            {lesson.hasCapstone ? (
+            {lesson.kind === "capstone" ? (
+              <li>Every question shows a real New Testament verse with one verb highlighted.</li>
+            ) : lesson.hasCapstone ? (
               <li>The last question asks you to parse a verb in a real New Testament verse.</li>
             ) : null}
             {completed ? null : (

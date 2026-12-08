@@ -94,6 +94,9 @@ func runImport() error {
 	if err := corpus.WriteVerbTokens(corpusDir+"/nt-verb-tokens.tsv", res.VerbTokens); err != nil {
 		return err
 	}
+	if err := corpus.WriteJSON(corpusDir+"/pronouns.json", res.Pronouns); err != nil {
+		return err
+	}
 	logf("import: %d lexemes, %d verb tokens, %d verses, %d audit flags", len(res.Frequencies), len(res.VerbTokens), len(res.Verses), len(res.Audit.Flags))
 	return nil
 }

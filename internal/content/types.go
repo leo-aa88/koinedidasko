@@ -46,6 +46,23 @@ var PersonNumberNames = map[string]string{
 	"1pl": "1st person plural", "2pl": "2nd person plural", "3pl": "3rd person plural",
 }
 
+// Pronoun is a nominative personal pronoun (ἐγώ, σύ, αὐτός) shown beside
+// the forms of a verb. An attested one is derived by the corpus import, never
+// authored: spelling, count and first reference all come from the text. A
+// regular form that the pinned New Testament does not have as a subject
+// (the feminine plural αὐταί) may be authored in content/authoring/
+// pronouns.json; it is then marked not attested, with a note saying so.
+type Pronoun struct {
+	PN       string `json:"pn"`
+	Gender   string `json:"gender,omitempty"`
+	Form     string `json:"form"`
+	Lemma    string `json:"lemma"`
+	Attested bool   `json:"attested"`
+	Count    int    `json:"count"`
+	Ref      string `json:"ref,omitempty"`
+	Note     string `json:"note,omitempty"`
+}
+
 // Manifest is manifest.json: identity, provenance and integrity of a bundle.
 type Manifest struct {
 	SchemaVersion  int    `json:"schemaVersion"`

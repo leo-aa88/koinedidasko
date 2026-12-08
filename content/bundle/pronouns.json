@@ -1,0 +1,88 @@
+[
+  {
+    "pn": "1sg",
+    "form": "ἐγώ",
+    "lemma": "ἐγώ",
+    "attested": true,
+    "count": 344,
+    "ref": "MAT 3:11"
+  },
+  {
+    "pn": "2sg",
+    "form": "σύ",
+    "lemma": "σύ",
+    "attested": true,
+    "count": 174,
+    "ref": "MAT 2:6"
+  },
+  {
+    "pn": "3sg",
+    "gender": "masculine",
+    "form": "αὐτός",
+    "lemma": "αὐτός",
+    "attested": true,
+    "count": 162,
+    "ref": "MAT 1:21"
+  },
+  {
+    "pn": "3sg",
+    "gender": "feminine",
+    "form": "αὐτή",
+    "lemma": "αὐτός",
+    "attested": true,
+    "count": 9,
+    "ref": "MRK 10:12"
+  },
+  {
+    "pn": "3sg",
+    "gender": "neuter",
+    "form": "αὐτό",
+    "lemma": "αὐτός",
+    "attested": true,
+    "count": 3,
+    "ref": "ROM 8:16"
+  },
+  {
+    "pn": "1pl",
+    "form": "ἡμεῖς",
+    "lemma": "ἐγώ",
+    "attested": true,
+    "count": 127,
+    "ref": "MAT 6:12"
+  },
+  {
+    "pn": "2pl",
+    "form": "ὑμεῖς",
+    "lemma": "σύ",
+    "attested": true,
+    "count": 236,
+    "ref": "MAT 5:13"
+  },
+  {
+    "pn": "3pl",
+    "gender": "masculine",
+    "form": "αὐτοί",
+    "lemma": "αὐτός",
+    "attested": true,
+    "count": 86,
+    "ref": "MAT 5:4"
+  },
+  {
+    "pn": "3pl",
+    "gender": "feminine",
+    "form": "αὐταί",
+    "lemma": "αὐτός",
+    "attested": false,
+    "count": 0,
+    "note": "Regular nominative feminine plural of αὐτός, added at the owner's request (2026-12-08) so that the third-person plural row shows all three genders. No token with this spelling occurs in the pinned SBLGNT; the masculine αὐτοί and the neuter αὐτά do."
+  },
+  {
+    "pn": "3pl",
+    "gender": "neuter",
+    "form": "αὐτά",
+    "lemma": "αὐτός",
+    "attested": true,
+    "count": 1,
+    "ref": "JHN 5:36"
+  }
+]

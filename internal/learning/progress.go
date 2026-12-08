@@ -377,12 +377,32 @@ type VerbList struct {
 
 // FormRow is one learned form in a paradigm table.
 type FormRow struct {
-	PN       string `json:"pn"`
-	Person   string `json:"person"`
-	Surface  string `json:"surface"`
-	English  string `json:"english"`
+	PN     string `json:"pn"`
+	Person string `json:"person"`
+	// Pronouns are the Greek nominative pronouns for this person and number
+	// (third person: masculine, feminine, neuter).
+	Pronouns []PronounView `json:"pronouns"`
+	Surface  string        `json:"surface"`
+	English  string        `json:"english"`
+	Attested bool          `json:"attested"`
+	FormID   string        `json:"formId"`
+}
+
+// PronounView is one subject pronoun of a forms-table row.
+type PronounView struct {
+	Form string `json:"form"`
+	// Attested is false for a regular form that never occurs as a subject in
+	// the pinned New Testament (αὐταί); Note then says so.
 	Attested bool   `json:"attested"`
-	FormID   string `json:"formId"`
+	Note     string `json:"note,omitempty"`
+}
+
+func (s *Service) pronounViews(pn string) []PronounView {
+	out := []PronounView{}
+	for _, p := range s.B.SubjectPronouns(pn) {
+		out = append(out, PronounView{Form: p.Form, Attested: p.Attested, Note: p.Note})
+	}
+	return out
 }
 
 // ParadigmView is one learned paradigm of a verb.
@@ -461,7 +481,7 @@ func (s *Service) Verb(ctx context.Context, userID uuid.UUID, id string) (*VerbD
 			d.Paradigms = append(d.Paradigms, ParadigmView{Key: f.ParadigmKey(), Title: content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[f.Features.Voice],
 				Note: f.Decomposition.Note, Forms: []FormRow{}})
 		}
-		d.Paradigms[idx].Forms = append(d.Paradigms[idx].Forms, FormRow{PN: f.Features.PN(), Person: content.PersonNumberNames[f.Features.PN()], Surface: f.Citation,
+		d.Paradigms[idx].Forms = append(d.Paradigms[idx].Forms, FormRow{PN: f.Features.PN(), Person: content.PersonNumberNames[f.Features.PN()], Pronouns: s.pronounViews(f.Features.PN()), Surface: f.Citation,
 			English: f.English[0], Attested: f.Provenance.Kind == "attested", FormID: f.ID})
 	}
 	for p := range hidden {

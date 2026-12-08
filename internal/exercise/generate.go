@@ -40,6 +40,14 @@ func (v *View) Generate(req Request, rng *rand.Rand) (*Item, bool) {
 		it = g.lexical(e.B.Lexeme(req.LexemeID), req.Variant)
 	case KindNTParse:
 		it = g.ntParse(e.B.Passage(req.PassageID), req.TokenID)
+	case KindGrammar:
+		if req.PassageID != "" { // the same question, asked of a verb in its verse
+			it = g.ntGrammar(e.B.Passage(req.PassageID), req.TokenID, req.Variant)
+			break
+		}
+		if f := e.B.Form(req.FormID); f != nil && sc.Eligible(f) {
+			it = g.grammar(f, req.Variant)
+		}
 	default:
 		f := e.B.Form(req.FormID)
 		if f == nil || !sc.Eligible(f) {
@@ -52,8 +60,6 @@ func (v *View) Generate(req Request, rng *rand.Rand) (*Item, bool) {
 			it = g.e2g(f)
 		case KindEnding:
 			it = g.ending(f)
-		case KindGrammar:
-			it = g.grammar(f, req.Variant)
 		case KindDecompose:
 			it = g.decompose(f, req.Variant)
 		case KindStem:
@@ -848,16 +854,60 @@ func (g *gen) parse(f *content.Form) *Item {
 	return it
 }
 
-func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
+// verseOf returns the taught form a passage token is, and the passage as the
+// learner may see it before answering (no translation).
+func (g *gen) verseOf(p *content.Passage, tokenID string) (*content.Form, *content.PassageToken, *PromptPassage) {
 	if p == nil {
-		return nil
+		return nil, nil, nil
 	}
 	tok := p.Token(tokenID)
 	if tok == nil || tok.FormID == "" || tok.Analysis == nil {
-		return nil
+		return nil, nil, nil
 	}
 	f := g.e.B.Form(tok.FormID)
 	if f == nil || !g.sc.Eligible(f) {
+		return nil, nil, nil
+	}
+	view := &PromptPassage{Reference: p.Reference, IsExcerpt: p.IsExcerpt, Credits: p.Credits}
+	for _, t := range p.Tokens {
+		view.Tokens = append(view.Tokens, PromptToken{Surface: t.Surface, After: content.DisplayAfter(t.After), Target: t.ID == tokenID, Gloss: t.Gloss})
+	}
+	return f, tok, view
+}
+
+var ntGrammarInstruction = map[string]string{
+	"pn":    "Who is the subject of the highlighted verb?",
+	"tense": "Which tense is the highlighted verb?",
+	"voice": "Which voice is the highlighted verb?",
+}
+
+// ntGrammar asks one feature (person and number, tense or voice) of a verb
+// as it stands in a New Testament verse. It is the grammar question with the
+// verse in place of the bare form; the translation is shown after answering.
+func (g *gen) ntGrammar(p *content.Passage, tokenID, variant string) *Item {
+	f, tok, view := g.verseOf(p, tokenID)
+	if f == nil || ntGrammarInstruction[variant] == "" {
+		return nil
+	}
+	// A shared middle/passive form has one label but two readings in a
+	// verse; its voice is asked only inside a full parse, which accepts both.
+	if variant == "voice" && (f.Features.Voice == content.VoiceMP || tok.Analysis.Voice != f.Features.Voice) {
+		return nil
+	}
+	it := g.grammar(f, variant)
+	if it == nil {
+		return nil
+	}
+	it.Key = "nt:" + it.Key + "@" + p.ID + ":" + tokenID
+	it.PassageID, it.TokenID = p.ID, tokenID
+	it.Prompt.Instruction, it.Prompt.Greek, it.Prompt.Passage = ntGrammarInstruction[variant], "", view
+	it.Feedback.Translation, it.Feedback.Note = p.Translation, p.TranslationNote
+	return it
+}
+
+func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
+	f, tok, view := g.verseOf(p, tokenID)
+	if f == nil {
 		return nil
 	}
 	fields, ids := g.parseFields(f.LexemeID)
@@ -866,10 +916,6 @@ func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
 	a := tok.Analysis
 	readings := readingsOf(f)
 	readings = append(readings, [5]string{f.LexemeID, a.Tense, a.Voice, fmt.Sprint(a.Person), a.Number})
-	view := &PromptPassage{Reference: p.Reference, IsExcerpt: p.IsExcerpt, Credits: p.Credits}
-	for _, t := range p.Tokens {
-		view.Tokens = append(view.Tokens, PromptToken{Surface: t.Surface, After: content.DisplayAfter(t.After), Target: t.ID == tokenID, Gloss: t.Gloss})
-	}
 	ctx := fmt.Sprintf(" In this verse the corpus analyses it as %s.", content.VoiceNames[a.Voice])
 	if f.Features.Voice != content.VoiceMP {
 		ctx = ""

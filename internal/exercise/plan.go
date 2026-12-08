@@ -257,6 +257,9 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 	if n == 0 {
 		n = l.Practice.Items
 	}
+	if l.Kind == content.LessonCapstone {
+		return p.reading(l, n)
+	}
 	teaches, intro, focus := map[string]bool{}, map[string]bool{}, map[string]bool{}
 	for _, c := range l.TeachesConceptIDs {
 		teaches[c] = true
@@ -394,6 +397,98 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 	return p.out, nil
 }
 
+// verse is one passage with the taught verb highlighted in it.
+type verse struct{ passageID, tokenID string }
+
+// verses returns every passage of the bundle whose highlighted verb is a
+// form this learner has been taught, optionally only those in the given
+// paradigms, in bundle order.
+func (p *planner) verses(focus map[string]bool) []verse {
+	var out []verse
+	for i := range p.e.B.Passages {
+		ps := &p.e.B.Passages[i]
+		if len(ps.TargetTokenIDs) != 1 {
+			continue
+		}
+		tok := ps.Token(ps.TargetTokenIDs[0])
+		if tok == nil || tok.FormID == "" || tok.Analysis == nil {
+			continue
+		}
+		f := p.e.B.Form(tok.FormID)
+		if f == nil || !p.in.Scope.Eligible(f) || (len(focus) > 0 && !focus[f.ParadigmKey()]) {
+			continue
+		}
+		out = append(out, verse{ps.ID, tok.ID})
+	}
+	return out
+}
+
+// verseKinds are the single-feature questions that can be asked of a verb
+// in its verse; a full parse is the other verse question.
+var verseKinds = []string{"pn", "tense", "voice"}
+
+// tryVerse adds one question on a verse: a full parse, or one feature of the
+// highlighted verb (falling back to the parse when no feature can be asked).
+func (p *planner) tryVerse(v verse, parse bool, slot string) bool {
+	if !parse {
+		start := p.rng.Intn(len(verseKinds))
+		for k := range verseKinds {
+			if p.try(Request{Kind: KindGrammar, Variant: verseKinds[(start+k)%len(verseKinds)], PassageID: v.passageID, TokenID: v.tokenID}, slot) {
+				return true
+			}
+		}
+	}
+	return p.try(Request{Kind: KindNTParse, PassageID: v.passageID, TokenID: v.tokenID}, slot)
+}
+
+// reading plans the lesson that closes a voice subsection, "Reading … in
+// the New Testament": every question shows a real verse with one verb
+// highlighted, and no verse appears twice. The lesson's own passages come
+// first (rotated on a retry), then other verses of the course whose verb is
+// in the lesson's focus. About half the questions ask one feature of the
+// verb, the others a full parse; the session ends with a parse.
+func (p *planner) reading(l *content.Lesson, n int) ([]Planned, error) {
+	focus := map[string]bool{}
+	for _, k := range l.Practice.FocusParadigms {
+		focus[k] = true
+	}
+	seenRef := map[string]bool{}
+	add := func(v verse) {
+		ps := p.e.B.Passage(v.passageID)
+		if ps == nil || seenRef[ps.Reference] || len(p.out) >= n {
+			return
+		}
+		if p.tryVerse(v, len(p.out)%2 == 1, "reading") {
+			seenRef[ps.Reference] = true
+		}
+	}
+	caps := l.Practice.Capstones
+	for i := range caps {
+		c := caps[(p.in.Attempt+i)%len(caps)]
+		add(verse{c.PassageID, c.TokenID})
+	}
+	others := p.verses(focus)
+	p.rng.Shuffle(len(others), func(i, j int) { others[i], others[j] = others[j], others[i] })
+	for _, v := range others {
+		add(v)
+	}
+	p.rng.Shuffle(len(p.out), func(i, j int) { p.out[i], p.out[j] = p.out[j], p.out[i] })
+	if len(p.out) < 4 {
+		return nil, fmt.Errorf("lesson %s: only %d verse questions could be generated", l.ID, len(p.out))
+	}
+	// One-feature questions first, full parses after, so the session ends
+	// with a parse.
+	for i := 1; i < len(p.out); i++ {
+		for j := i; j > 0 && p.out[j-1].Item.Kind == KindNTParse && p.out[j].Item.Kind != KindNTParse; j-- {
+			p.out[j-1], p.out[j] = p.out[j], p.out[j-1]
+		}
+	}
+	if p.out[len(p.out)-1].Item.Kind != KindNTParse {
+		return nil, fmt.Errorf("lesson %s: no verse could be parsed in full", l.ID)
+	}
+	return p.out, nil
+}
+
 func stableByMode(items []Planned) {
 	// insertion sort: recognition first, order otherwise preserved
 	for i := 1; i < len(items); i++ {
@@ -464,6 +559,35 @@ func (e *Engine) Remedial(missed *Item, wrong []string, sc Scope, seed int64, us
 	p := &planner{e: e, v: e.View(sc), in: PlanInput{Scope: sc}, rng: rand.New(rand.NewSource(seed)), used: map[string]bool{}, uses: map[string]int{}}
 	for _, k := range usedKeys {
 		p.used[k] = true
+	}
+	// A missed verse question comes back as another verse, never as a bare
+	// form: a lesson read in the New Testament stays in the New Testament.
+	if missed.PassageID != "" {
+		inSession := func(passageID string) bool {
+			for _, k := range usedKeys {
+				if strings.Contains(k, passageID+":") {
+					return true
+				}
+			}
+			return false
+		}
+		pool := p.verses(nil)
+		p.rng.Shuffle(len(pool), func(i, j int) { pool[i], pool[j] = pool[j], pool[i] })
+		targets := append(append([]string{}, wrong...), "")
+		for _, t := range targets { // first a verse that tests what was missed, then any other verse
+			p.needTarget = t
+			for _, v := range pool {
+				if v.passageID == missed.PassageID || inSession(v.passageID) {
+					continue
+				}
+				if p.tryVerse(v, missed.Kind == KindNTParse, "remedial") {
+					p.needTarget = ""
+					return p.out[0].Item, true
+				}
+			}
+		}
+		p.needTarget = ""
+		return nil, false
 	}
 	for _, t := range wrong {
 		if p.forTarget(t, "remedial", missed.FormID) {

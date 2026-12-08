@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -78,6 +79,7 @@ type builder struct {
 	freq       map[string]corpus.Frequency
 	cand       map[string]corpus.Candidate
 	verses     map[string]corpus.Verse
+	pronouns   []content.Pronoun
 	lexemes    []content.Lexeme
 	lexByID    map[string]*content.Lexeme
 	lexByLemma map[string]string
@@ -144,6 +146,49 @@ func (b *builder) load() error {
 	for _, v := range verses {
 		b.verses[v.Ref] = v
 	}
+	// Subject pronouns, derived by the import from the pinned New Testament.
+	var pronouns []corpus.Pronoun
+	if err := decodeStrict(filepath.Join(b.opt.CorpusDir, "pronouns.json"), &pronouns); err != nil {
+		return fmt.Errorf("%w (run `content import`)", err)
+	}
+	cells, taken := map[string]bool{}, map[string]bool{}
+	for _, p := range pronouns {
+		cells[p.PN], taken[p.PN+"/"+p.Gender] = true, true
+		b.pronouns = append(b.pronouns, content.Pronoun{PN: p.PN, Gender: p.Gender, Form: p.Form, Lemma: p.Lemma, Attested: true, Count: p.Count, Ref: p.Ref})
+	}
+	for _, pn := range content.PersonNumbers {
+		if !cells[pn] {
+			b.errf("pronouns: the corpus extract has no subject pronoun for %s", pn)
+		}
+	}
+	// Regular forms the New Testament does not have as a subject, authored
+	// with a note. An authored form can only fill a cell the corpus leaves
+	// empty: where the text has the pronoun, the text is used.
+	var extra []content.Pronoun
+	if err := decodeStrict(filepath.Join(b.opt.AuthoringDir, "pronouns.json"), &extra); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	for _, p := range extra {
+		switch {
+		case taken[p.PN+"/"+p.Gender]:
+			b.errf("pronouns: %s (%s %s) is authored although the corpus attests that cell; remove it", p.Form, p.PN, p.Gender)
+		case p.Note == "" || p.Form == "" || p.Lemma == "" || p.Attested || p.Count != 0 || p.Ref != "" || !greek.IsGreekWord(p.Form):
+			b.errf("pronouns: authored form %q needs pn, gender, form, lemma and a note saying it is not attested; it carries no count or reference", p.Form)
+		default:
+			taken[p.PN+"/"+p.Gender] = true
+			b.pronouns = append(b.pronouns, content.Pronoun{PN: p.PN, Gender: p.Gender, Form: greek.NFC(p.Form), Lemma: p.Lemma, Note: p.Note})
+		}
+	}
+	rank := func(p content.Pronoun) int {
+		r := 0
+		for i, pn := range content.PersonNumbers {
+			if pn == p.PN {
+				r = i * 10
+			}
+		}
+		return r + map[string]int{"": 0, "masculine": 1, "feminine": 2, "neuter": 3}[p.Gender]
+	}
+	sort.SliceStable(b.pronouns, func(i, j int) bool { return rank(b.pronouns[i]) < rank(b.pronouns[j]) })
 	files, err := filepath.Glob(filepath.Join(b.opt.AuthoringDir, "verbs", "*.json"))
 	if err != nil {
 		return err
@@ -963,6 +1008,7 @@ func (b *builder) write() error {
 	files := map[string]any{
 		"lexemes.json": b.lexemes, "forms.json": b.forms, "concepts.json": b.concepts, "passages.json": b.passages,
 		"templates.json": templates, "editorial-review.json": review, "build-audit.json": b.audit,
+		"pronouns.json": b.pronouns,
 	}
 	for _, s := range b.sections {
 		files[fmt.Sprintf("sections/s%02d.json", s.Order)] = s

@@ -155,7 +155,7 @@ export function ItemPlayer({
         </p>
       ) : null}
       <h2 id="question-title" className="question__title" tabIndex={-1} ref={headingRef}>
-        {KIND_TITLE[prompt.kind] ?? "Practice"}
+        {prompt.passage && prompt.kind !== "nt_parse" ? "Read it in Scripture" : (KIND_TITLE[prompt.kind] ?? "Practice")}
       </h2>
       <p className="question__instruction">
         <RichText text={prompt.instruction} />
@@ -167,7 +167,7 @@ export function ItemPlayer({
           tokens={prompt.passage.tokens}
           isExcerpt={prompt.passage.isExcerpt}
           credits={prompt.passage.credits}
-          targetLabel="word to parse"
+          targetLabel={prompt.kind === "nt_parse" ? "word to parse" : "the verb in question"}
         />
       ) : null}
       {prompt.greek ? <PromptGreek text={prompt.greek} /> : null}

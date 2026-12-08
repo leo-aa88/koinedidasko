@@ -317,6 +317,50 @@ func (v *validator) corpus(opt Options) {
 
 func (v *validator) passages(opt Options) {
 	var verses []corpus.Verse
+	// Subject pronouns are corpus data: the bundle must carry exactly what the
+	// import derived, and one for every person and number.
+	b := v.b
+	var pronouns []corpus.Pronoun
+	if err := readJSON(filepath.Join(opt.CorpusDir, "pronouns.json"), &pronouns); err != nil {
+		v.err("pronouns", "pronouns.json", "%v", err)
+	} else {
+		inCorpus := map[string]corpus.Pronoun{}
+		for _, p := range pronouns {
+			inCorpus[p.PN+"/"+p.Gender] = p
+		}
+		attested := 0
+		for _, p := range b.Pronouns {
+			c, found := inCorpus[p.PN+"/"+p.Gender]
+			if !greek.IsNFC(p.Form) || !greek.IsGreekWord(p.Form) || p.Form != greek.Citation(p.Form) {
+				v.err("pronouns", p.Form, "is not an NFC Greek word in its citation spelling")
+			}
+			switch {
+			case p.Attested:
+				attested++
+				if !found || c.Form != p.Form || c.Count != p.Count || c.Ref != p.Ref || c.Lemma != p.Lemma || p.Count < 1 || p.Ref == "" {
+					v.err("pronouns", p.Form, "is marked attested but does not match the corpus extract")
+				}
+			case found:
+				v.err("pronouns", p.Form, "is authored as unattested although the corpus attests %s for that person, number and gender", c.Form)
+			case p.Note == "" || p.Count != 0 || p.Ref != "":
+				v.err("pronouns", p.Form, "an unattested pronoun needs a note and carries no count or reference")
+			default:
+				v.warn("pronouns", p.Form, "is a regular form with no subject token in the pinned New Testament; it is shown marked as such")
+			}
+		}
+		if attested != len(pronouns) {
+			v.err("pronouns", "pronouns.json", "the bundle carries %d of the %d pronouns of the corpus extract", attested, len(pronouns))
+		}
+		for _, pn := range content.PersonNumbers {
+			ok := false
+			for _, p := range b.SubjectPronouns(pn) {
+				ok = ok || p.Attested
+			}
+			if !ok {
+				v.err("pronouns", pn, "no subject pronoun is attested for this person and number")
+			}
+		}
+	}
 	if err := readJSON(filepath.Join(opt.CorpusDir, "nt-verses.json"), &verses); err != nil {
 		v.err("passages", "nt-verses.json", "%v", err)
 		return
@@ -747,9 +791,24 @@ func (v *validator) items() {
 			var sig []string
 			cover, lexCover := map[string]int{}, map[string]int{}
 			prod, recog := 0, 0
+			// The lesson that closes a voice subsection is read entirely in
+			// the New Testament: every question shows a verse, none twice.
+			reading := l.Kind == content.LessonCapstone
+			versesUsed := map[string]bool{}
 			for i, pl := range plan {
 				it := pl.Item
 				v.checkItem(it, l.ID)
+				if reading {
+					ps := b.Passage(it.PassageID)
+					switch {
+					case it.Prompt.Passage == nil || ps == nil:
+						v.err("plan", l.ID, "item %s of a New Testament reading lesson shows no verse", it.Key)
+					case versesUsed[ps.Reference]:
+						v.err("plan", l.ID, "the verse %s appears twice in one reading session", ps.Reference)
+					default:
+						versesUsed[ps.Reference] = true
+					}
+				}
 				if keys[it.Key] {
 					v.err("plan", l.ID, "repeats item %s within one session", it.Key)
 				}
@@ -768,7 +827,7 @@ func (v *validator) items() {
 				} else {
 					recog++
 				}
-				if it.Kind == exercise.KindNTParse && i != len(plan)-1 {
+				if !reading && it.Kind == exercise.KindNTParse && i != len(plan)-1 {
 					v.err("plan", l.ID, "the contextual capstone is not the last planned item")
 				}
 				if f := b.Form(it.FormID); f != nil && !sc.Eligible(f) {
@@ -793,7 +852,7 @@ func (v *validator) items() {
 					v.err("coverage", l.ID, "new verb %s is never tested for meaning (seed %d)", id, seed)
 				}
 			}
-			if prod == 0 || recog == 0 {
+			if !reading && (prod == 0 || recog == 0) {
 				v.err("coverage", l.ID, "session lacks %s items (seed %d)", map[bool]string{true: "production", false: "recognition"}[prod == 0], seed)
 			}
 			sort.Strings(sig)

@@ -528,6 +528,7 @@ export interface components {
             formId: string;
             person: string;
             pn: string;
+            pronouns: components["schemas"]["PronounView"][] | null;
             surface: string;
         };
         GuidedView: {
@@ -705,6 +706,11 @@ export interface components {
             gloss?: string;
             surface: string;
             target?: boolean;
+        };
+        PronounView: {
+            attested: boolean;
+            form: string;
+            note?: string;
         };
         ResponseStruct: {
             fields?: {

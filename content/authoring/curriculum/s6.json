@@ -21,7 +21,7 @@
          "lexemes": ["aperchomai", "proserchomai"], "worked": ["aperchomai.aor.act.3sg", "proserchomai.aor.act.3pl"], "focus": ["aor.act", "fut.mid", "perf.act", "pres.mp", "impf.mp", "plup.act"], "items": 14},
         {"id": "s6-act-6", "title": "Worshiping: προσκυνέω", "summary": "A compound contract verb that uses nothing you have not seen.",
          "lexemes": ["proskyneo"], "worked": ["proskyneo.impf.act.3sg", "proskyneo.aor.act.3pl"], "focus": ["pres.act", "impf.act", "fut.act", "aor.act"], "items": 10},
-        {"id": "s6-act-7", "title": "Reading the pluperfect active in the New Testament", "summary": "Pluperfect against perfect, aorist and imperfect, ending with a verb to parse in a real verse.",
+        {"id": "s6-act-7", "title": "Reading the pluperfect active in the New Testament", "summary": "Pluperfect against perfect, aorist and imperfect, read in the New Testament: every question shows a real verse.",
          "focus": ["plup.act", "perf.act", "aor.act", "impf.act"], "items": 14,
          "capstones": [{"passage": "cap-s6-act-1"}, {"passage": "cap-s6-act-2"}, {"passage": "cap-s6-act-3"}, {"passage": "cap-s6-act-4"}, {"passage": "cap-s6-act-5"}, {"passage": "cap-s6-act-6"}, {"passage": "cap-s6-act-7"}]}
       ]
@@ -36,7 +36,7 @@
          "lexemes": ["poreuomai", "proseuchomai"], "worked": ["poreuomai.aor.pas.3sg", "proseuchomai.impf.mp.3sg", "proseuchomai.aor.mid.3sg"], "focus": ["pres.mp", "impf.mp", "fut.mid", "aor.pas", "aor.mid"], "items": 14},
         {"id": "s6-mp-3", "title": "Being able: δύναμαι", "summary": "Endings straight onto the stem, like a μι-verb, and an aorist that is passive in form: ἠδυνήθην.",
          "lexemes": ["dynamai"], "teaches": ["pat:impf.mi.mp:sg", "pat:impf.mi.mp:pl", "stem:dynamai.aor"], "worked": ["dynamai.pres.mp.3sg", "dynamai.impf.mp.3sg", "dynamai.aor.pas.3pl"], "focus": ["pres.mp", "impf.mp", "fut.mid", "aor.pas"], "items": 14},
-        {"id": "s6-mp-4", "title": "Reading the perfect system in the New Testament", "summary": "Perfect and pluperfect, active and middle/passive, ending with a verb to parse in a real verse.",
+        {"id": "s6-mp-4", "title": "Reading the perfect system in the New Testament", "summary": "Perfect and pluperfect, active and middle/passive, read in the New Testament: every question shows a real verse.",
          "focus": ["plup.mp", "perf.mp", "plup.act", "perf.act"], "items": 14,
          "capstones": [{"passage": "cap-s6-mp-1"}, {"passage": "cap-s6-mp-2"}, {"passage": "cap-s6-mp-3"}, {"passage": "cap-s6-mp-4"}]}
       ]

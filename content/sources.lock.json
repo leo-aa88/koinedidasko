@@ -13,7 +13,7 @@
       "licenseEvidence": "MACULA Greek LICENSE.md at the pinned revision (CC BY 4.0, © 2022-2024 Biblica, Inc.); it names the SBLGNT text from LogosBible/SBLGNT commit 736fdc7 (2023-07-10). The LogosBible/SBLGNT README states the SBLGNT is CC BY 4.0, © 2010 Society of Biblical Literature and Logos Bible Software. Checked 2026-12-07.",
       "attribution": "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0). Greek text: SBL Greek New Testament, © 2010 Society of Biblical Literature and Logos Bible Software (CC BY 4.0).",
       "inclusionPolicy": "All 27 books and every token of the TSV are read, including the pericope adulterae (John 7:53–8:11), because it is part of the pinned edition. A lemma count is the number of tokens whose `lemma` column equals the mapped lemma, in every mood and inflection.",
-      "fieldsUsed": "xml:id, ref, class, text, after, lemma, strong, person, number, tense, voice, mood. The gloss, english, mandarin, domain, ln, frame, role, referent and subjref columns are never read or redistributed.",
+      "fieldsUsed": "xml:id, ref, class, text, after, lemma, strong, person, number, tense, voice, mood; gender and case only to find the nominative personal pronouns. The gloss, english, mandarin, domain, ln, frame, role, referent and subjref columns are never read or redistributed.",
       "modifications": "Text and lemma are normalized to Unicode NFC (105 tokens in John 8 are not NFC upstream). No other change.",
       "files": [
         {

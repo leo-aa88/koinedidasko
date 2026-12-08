@@ -1262,6 +1262,19 @@ a.lesson-node:hover {
   font-size: 0.925rem;
 }
 
+.paradigm__pronoun {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.paradigm__english {
+  white-space: nowrap;
+}
+
+.paradigm__pronoun-note {
+  margin-top: 0.75rem;
+}
+
 .paradigm__note {
   margin-top: 0.4rem;
   color: var(--c-ink-soft);

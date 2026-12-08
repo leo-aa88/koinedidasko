@@ -150,6 +150,7 @@ type Result struct {
 	Candidates  []Candidate
 	Verses      []Verse
 	VerbTokens  []Token
+	Pronouns    []Pronoun
 	Audit       Audit
 }
 
@@ -181,6 +182,7 @@ func Import(lock *Lock, cacheDir string, lexemes []LexemeQuery, verseRefs []stri
 		return nil, err
 	}
 	logf("NT: %d tokens", len(nt.Tokens))
+	res.Pronouns = nt.Pronouns()
 	na := NTAudit{SourceID: SourceNT, Revision: ntSrc.Revision, Tokens: len(nt.Tokens), Verses: len(nt.ByVerse),
 		ByTense: map[string]int{}, NonNFCTokens: nt.NonNFC, NonNFCVerses: nt.NonNFCRefs}
 	books := map[string]bool{}

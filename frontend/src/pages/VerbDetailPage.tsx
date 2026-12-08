@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Link, useParams } from "react-router";
 
 import { describeError, errorStatus, unwrapData } from "../api/call";
@@ -47,6 +47,7 @@ function Paradigm({ paradigm }: { paradigm: ParadigmView }) {
           <thead>
             <tr>
               <th scope="col">Person</th>
+              <th scope="col">Pronoun</th>
               <th scope="col">Greek</th>
               <th scope="col">English</th>
               <th scope="col">In the NT?</th>
@@ -56,6 +57,20 @@ function Paradigm({ paradigm }: { paradigm: ParadigmView }) {
             {forms.map((form) => (
               <tr key={form.formId}>
                 <th scope="row">{form.person}</th>
+                <td className="paradigm__pronoun">
+                  {(form.pronouns ?? []).map((pronoun, index) => (
+                    <Fragment key={pronoun.form}>
+                      {index > 0 ? <span aria-hidden="true"> / </span> : null}
+                      <Greek>{pronoun.form}</Greek>
+                      {pronoun.attested ? null : (
+                        <>
+                          <sup aria-hidden="true">*</sup>
+                          <span className="sr-only"> (regular form, not in the New Testament)</span>
+                        </>
+                      )}
+                    </Fragment>
+                  ))}
+                </td>
                 <td>
                   <button
                     type="button"
@@ -70,7 +85,7 @@ function Paradigm({ paradigm }: { paradigm: ParadigmView }) {
                     <span className="sr-only"> — show how it is built</span>
                   </button>
                 </td>
-                <td>{form.english}</td>
+                <td className="paradigm__english">{form.english}</td>
                 <td>{form.attested ? "attested" : "regular form"}</td>
               </tr>
             ))}
@@ -154,6 +169,14 @@ function VerbDetail({ verbId }: { verbId: string }) {
 
   const { card, hidden } = verb.data;
   const paradigms = verb.data.paradigms ?? [];
+  // Pronouns shown here that the New Testament never has as a subject.
+  const unattested = [
+    ...new Set(
+      paradigms.flatMap((paradigm) =>
+        (paradigm.forms ?? []).flatMap((form) => (form.pronouns ?? []).filter((p) => !p.attested).map((p) => p.form)),
+      ),
+    ),
+  ];
   return (
     <div className="verb-detail">
       {back}
@@ -169,6 +192,24 @@ function VerbDetail({ verbId }: { verbId: string }) {
             {paradigms.map((paradigm) => (
               <Paradigm key={paradigm.key} paradigm={paradigm} />
             ))}
+            <p className="muted paradigm__pronoun-note" data-testid="pronoun-note">
+              The pronouns are the subject (nominative) forms. Greek usually leaves them out, because the verb’s ending
+              already says who; they are added for emphasis or contrast.
+              {unattested.length > 0 ? (
+                <>
+                  {" "}
+                  <span aria-hidden="true">* </span>
+                  {unattested.map((form, index) => (
+                    <Fragment key={form}>
+                      {index > 0 ? ", " : null}
+                      <Greek>{form}</Greek>
+                    </Fragment>
+                  ))}{" "}
+                  {unattested.length === 1 ? "is a regular form that does" : "are regular forms that do"} not occur as a
+                  subject in the New Testament.
+                </>
+              ) : null}
+            </p>
           </>
         )}
         {hidden > 0 ? (

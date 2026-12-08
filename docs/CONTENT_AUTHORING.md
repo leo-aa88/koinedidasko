@@ -14,6 +14,7 @@ content/
     verbs/s1.json … s6.json  glosses, notes, paradigms (explicit spellings + pieces)
     concepts.json            explanations of tenses, voices, patterns, rules
     passages.json            NT passages: verse, excerpt bounds, target, translation
+    pronouns.json            subject pronouns the NT lacks (αὐταί), each with a note; attested ones come from the corpus
     curriculum/s1.json … s6  sections → voice subsections → lessons
     templates.json           the 12 exercise kinds
     editorial-review.json    reviewer approvals and open linguistic questions
@@ -27,7 +28,7 @@ content/
 | Command | Network | What it does |
 | --- | --- | --- |
 | `make content-fetch` | yes | downloads the pinned files into `.corpus-cache/` and verifies checksums |
-| `make content-import` | no | recounts all 60 lemmas, extracts every token of those verbs and the verses named in `passages.json`, writes `content/corpus/` and an import audit |
+| `make content-import` | no | recounts all 60 lemmas, extracts every token of those verbs, the verses named in `passages.json` and the subject pronouns (`pronouns.json`: the nominative forms of ἐγώ, σύ and αὐτός), writes `content/corpus/` and an import audit |
 | `make content-build` | no | compiles the bundle; fails with **all** problems found |
 | `make content-validate` | no | strict validation, writes `content/bundle-validation.json` |
 | `make content-release-gate` | no | the production gate (also requires editorial approval) |

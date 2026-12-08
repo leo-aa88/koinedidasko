@@ -23,6 +23,8 @@ type Bundle struct {
 	Sections  []Section
 	Templates []Template
 	Review    Review
+	// Pronouns are the subject pronouns attested in the New Testament.
+	Pronouns []Pronoun
 
 	lexemes  map[string]*Lexeme
 	forms    map[string]*Form
@@ -66,6 +68,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	targets := map[string]any{
 		"lexemes.json": &b.Lexemes, "forms.json": &b.Forms, "concepts.json": &b.Concepts,
 		"passages.json": &b.Passages, "templates.json": &b.Templates, "editorial-review.json": &b.Review,
+		"pronouns.json": &b.Pronouns,
 	}
 	var names []string
 	for name := range b.Manifest.Files {
@@ -156,6 +159,18 @@ func (f *Form) ParadigmKey() string { return f.Features.Tense + "." + f.Features
 
 // Lexeme returns the lexeme with the given id, or nil.
 func (b *Bundle) Lexeme(id string) *Lexeme { return b.lexemes[id] }
+
+// SubjectPronouns returns the nominative pronouns for a person and number
+// ("3sg": αὐτός, αὐτή, αὐτό), masculine, feminine, neuter.
+func (b *Bundle) SubjectPronouns(pn string) []Pronoun {
+	out := []Pronoun{}
+	for _, p := range b.Pronouns {
+		if p.PN == pn {
+			out = append(out, p)
+		}
+	}
+	return out
+}
 
 // Form returns the form with the given id, or nil.
 func (b *Bundle) Form(id string) *Form { return b.forms[id] }

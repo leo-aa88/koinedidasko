@@ -184,7 +184,7 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 | --- | --- |
 | Software | complete for the MVP scope; all automated suites pass locally |
 | Content | complete as a **candidate**: 60 verbs, 88 lessons, all capstones; 0 validation errors |
-| Linguistic review | **not done.** 793 review units are unapproved and 17 linguistic questions are open; `make content-release-gate` fails and lists them |
+| Linguistic review | **not done.** 793 review units are unapproved and 18 linguistic questions are open; `make content-release-gate` fails and lists them |
 | Deployment | Fly app and database are provisioned in São Paulo and `main` deploys automatically, in preview mode. The first deploy waits for the owner's Resend key and DNS records ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)); no real email has been sent yet |
 
 ## Known limitations

@@ -174,6 +174,10 @@ learner state.
   beginner does not need yet (verb type, principal parts, why a form other than
   the dictionary form is shown) sits in a closed `<details>`. Do not put it
   back on the main path.
+- The lesson that closes a voice subsection ("Reading … in the New
+  Testament", kind `capstone`) shows a real verse with every question, no verse
+  twice (`planner.reading`, ADR 0009). It draws on passages already in the
+  bundle; do not fill it with bare-form drills.
 - The colour key of verb pieces shows only the kinds the learner has met
   (`stats.pieceKinds` from `/api/v1/me`). Never show a learner pieces or a
   paradigm row that would give away an answer in scored practice.

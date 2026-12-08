@@ -212,6 +212,18 @@ test("sign in → card → LEGO example → practice → fail → retry → unlo
     await expect(page.getByTestId("verb-link").first()).toBeVisible();
     await page.goto("/verbs/eimi"); // not learned yet: not exposed
     await expect(page.getByRole("main")).not.toContainText("εἰμί");
+    // A learned verb: the forms table gives the Greek subject pronoun of each
+    // row, between the person and the verb form.
+    await page.goto("/verbs/pisteuo");
+    const table = page.locator(".paradigm__table").first();
+    await expect(table.locator("thead th")).toHaveText(["Person", "Pronoun", "Greek", "English", "In the NT?"]);
+    const firstRow = table.locator("tbody tr").first();
+    await expect(firstRow.locator("th")).toHaveText("1st person singular");
+    await expect(firstRow.locator("td").nth(0).locator('[lang="grc"]')).toHaveText("ἐγώ");
+    await expect(firstRow.locator("td").nth(1)).toContainText("πιστεύω");
+    await expect(table.locator("tbody tr").nth(2).locator("td").nth(0).locator('[lang="grc"]')).toHaveText(["αὐτός", "αὐτή", "αὐτό"]);
+    // The plural row, once learned, completes the set; the form the New Testament lacks is marked.
+    await expect(page.getByTestId("pronoun-note")).toContainText("leaves them out");
     await page.goto("/sources");
     await expect(page.getByRole("main")).toContainText("MACULA Greek");
     await expect(page.getByRole("main")).toContainText("8423afe47b9e8f24b7772e808af45c7159a6fe7e");

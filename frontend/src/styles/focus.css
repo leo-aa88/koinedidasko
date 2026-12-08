@@ -83,9 +83,12 @@
 }
 
 @media (max-width: 479.98px) {
-  .focus-header .brand__name,
-  .focus-header .brand__rule {
+  .focus-header .brand__logo {
     display: none;
+  }
+
+  .focus-header .brand__mark {
+    display: block;
   }
 }
 

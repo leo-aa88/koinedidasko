@@ -60,8 +60,8 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
 make content-release-gate
 ```
 
-Today this prints 24 release blockers (the status line, five review-unit groups,
-seventeen questions, and the six unanchored λύω forms) and exits 1.
+Today this prints 25 release blockers (the status line, five review-unit groups,
+eighteen questions, and the six unanchored λύω forms) and exits 1.
 
 ## 2. Software (done locally; re-verify on the release commit)
 

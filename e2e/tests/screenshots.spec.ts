@@ -118,4 +118,8 @@ test("capture the verb screens of other kinds of verb", async ({ page }) => {
     }
     await passLessonViaAPI(page, lesson);
   }
+  // The forms table of a learned verb, with the subject pronouns.
+  await page.goto("/verbs/eimi");
+  await page.getByTestId("form-breakdown").first().waitFor();
+  await shot(page, "21-verb-eimi-forms");
 });

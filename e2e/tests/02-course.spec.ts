@@ -16,6 +16,7 @@ test("all six sections, sixty verbs, every capstone and challenge", async ({ pag
 
   let viaAPI = 0;
   let inBrowser = 0;
+  let readingLessons = 0;
   for (const section of cur.sections) {
     let firstOfSection = true;
     for (const sub of section.subsections) {
@@ -36,6 +37,13 @@ test("all six sections, sixty verbs, every capstone and challenge", async ({ pag
         if (lesson.kind !== "lesson") {
           expect([...res.kinds], `${lesson.id} ends with a New Testament passage`).toContain("nt_parse");
         }
+        if (lesson.kind === "capstone") {
+          // "Reading … in the New Testament": every question shows a real verse, no verse twice.
+          expect(res.questions, lesson.id).toBeGreaterThanOrEqual(10);
+          expect(res.verses.filter((v) => v === ""), `${lesson.id}: questions without a verse`).toHaveLength(0);
+          expect(new Set(res.verses).size, `${lesson.id}: a verse was repeated`).toBe(res.verses.length);
+          readingLessons++;
+        }
         inBrowser++;
       }
     }
@@ -43,6 +51,7 @@ test("all six sections, sixty verbs, every capstone and challenge", async ({ pag
     expect(now.sections.find((s) => s.id === section.id)?.status, section.id).toBe("completed");
   }
 
+  expect(readingLessons, "New Testament reading lessons played in the browser").toBe(14);
   const done = await curriculum(page);
   expect(done.verbsIntroduced).toBe(60);
   expect(done.sections.every((s) => s.status === "completed")).toBe(true);

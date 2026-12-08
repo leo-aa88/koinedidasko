@@ -35,7 +35,7 @@
          ]},
         {"id": "s1-act-8", "title": "To be: εἰμί", "summary": "The most common verb of all goes its own way. Learn its six present forms as whole words.",
          "lexemes": ["eimi"], "teaches": ["irr:eimi.pres"], "worked": ["eimi.pres.act.1sg", "eimi.pres.act.3sg"], "focus": ["pres.act"], "items": 10},
-        {"id": "s1-act-9", "title": "Reading the present active in the New Testament", "summary": "Mixed practice across all ten verbs, ending with a verb to parse in a real verse.",
+        {"id": "s1-act-9", "title": "Reading the present active in the New Testament", "summary": "Mixed practice across all ten verbs, read in the New Testament: every question shows a real verse.",
          "focus": ["pres.act"], "items": 12,
          "capstones": [{"passage": "cap-s1-act-1"}, {"passage": "cap-s1-act-2"}, {"passage": "cap-s1-act-3"}, {"passage": "cap-s1-act-4"}, {"passage": "cap-s1-act-5"}]}
       ]
@@ -51,7 +51,7 @@
          ]},
         {"id": "s1-mp-2", "title": "-μεθα, -σθε, -νται", "summary": "The plural middle/passive endings, and telling active from middle/passive at a glance.",
          "teaches": ["pat:pres.mp:pl"], "worked": ["lyo.pres.mp.1pl", "agapao.pres.mp.1sg"], "focus": ["pres.mp"], "items": 10},
-        {"id": "s1-mp-3", "title": "Reading the present middle/passive in the New Testament", "summary": "Active and middle/passive side by side, ending with a verb to parse in a real verse.",
+        {"id": "s1-mp-3", "title": "Reading the present middle/passive in the New Testament", "summary": "Active and middle/passive side by side, read in the New Testament: every question shows a real verse.",
          "focus": ["pres.mp", "pres.act"], "items": 10,
          "capstones": [{"passage": "cap-s1-mp-1"}, {"passage": "cap-s1-mp-2"}, {"passage": "cap-s1-mp-3"}]}
       ]

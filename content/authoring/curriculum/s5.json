@@ -33,7 +33,7 @@
          "worked": ["dokeo.aor.act.3sg", "anoigo.aor.act.3sg", "anoigo.fut.pas.3sg"], "focus": ["pres.act", "aor.act", "fut.act", "fut.pas", "impf.act"], "items": 14},
         {"id": "s5-act-9", "title": "Fathering and handing over", "summary": "γεννάω, and παραδίδωμι: δίδωμι with a prefix.",
          "lexemes": ["gennao", "paradidomi"], "worked": ["gennao.aor.act.3sg", "paradidomi.aor.act.3sg"], "focus": ["pres.act", "aor.act", "perf.act", "fut.act"], "items": 12},
-        {"id": "s5-act-10", "title": "Reading the perfect active in the New Testament", "summary": "Perfect against aorist and present, ending with a verb to parse in a real verse.",
+        {"id": "s5-act-10", "title": "Reading the perfect active in the New Testament", "summary": "Perfect against aorist and present, read in the New Testament: every question shows a real verse.",
          "focus": ["perf.act", "aor.act", "pres.act"], "items": 14,
          "capstones": [{"passage": "cap-s5-act-1"}, {"passage": "cap-s5-act-2"}, {"passage": "cap-s5-act-3"}, {"passage": "cap-s5-act-4"}, {"passage": "cap-s5-act-5"}, {"passage": "cap-s5-act-6"}, {"passage": "cap-s5-act-7"}]}
       ]
@@ -51,7 +51,7 @@
          "teaches": ["rule:stop-assimilation", "stem:egeiro.perf", "stem:aphiemi.perf"], "worked": ["grapho.perf.mp.3sg", "doxazo.perf.mp.3sg", "egeiro.perf.mp.3sg"], "focus": ["perf.mp"], "items": 12},
         {"id": "s5-mp-3", "title": "Receiving: δέχομαι and the first aorist middle", "summary": "A middle-only verb, and the last aorist pattern: -σάμην, -σω, -σατο.",
          "lexemes": ["dechomai"], "teaches": ["pat:aor1.mid:sg", "pat:aor1.mid:pl"], "worked": ["dechomai.aor.mid.3sg", "dechomai.perf.mp.3sg"], "focus": ["aor.mid", "pres.mp", "perf.mp"], "items": 12},
-        {"id": "s5-mp-4", "title": "Reading the perfect middle/passive in the New Testament", "summary": "Perfect active and middle/passive together, ending with a verb to parse in a real verse.",
+        {"id": "s5-mp-4", "title": "Reading the perfect middle/passive in the New Testament", "summary": "Perfect active and middle/passive together, read in the New Testament: every question shows a real verse.",
          "focus": ["perf.mp", "perf.act", "aor.pas"], "items": 14,
          "capstones": [{"passage": "cap-s5-mp-1"}, {"passage": "cap-s5-mp-2"}, {"passage": "cap-s5-mp-3"}, {"passage": "cap-s5-mp-4"}, {"passage": "cap-s5-mp-5"}]}
       ]

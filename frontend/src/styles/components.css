@@ -837,6 +837,10 @@ fieldset {
 }
 
 .table-scroll {
+  /* The containing block of anything positioned inside the table (the
+     screen-reader-only labels), so that it scrolls with the table instead
+     of widening the page. */
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--c-line);
   border-radius: var(--radius);
