@@ -26,8 +26,13 @@ migrate:
 	$(MANAGE) db migrate
 
 ## API on :8080 and Vite on :5173 together. Sign-in links appear in the app.
+## gombit dev (v0.10.0) runs the frontend with pnpm whenever pnpm is on PATH,
+## even with a package-lock.json; pnpm then reinstalls node_modules its own way.
+## This project uses npm, so a pnpm shim that forwards to npm comes first on PATH.
 dev:
-	gombit dev
+	@mkdir -p tmp/npm-shim
+	@printf '#!/bin/sh\nexec npm "$$@"\n' > tmp/npm-shim/pnpm && chmod +x tmp/npm-shim/pnpm
+	PATH="$(CURDIR)/tmp/npm-shim:$$PATH" gombit dev
 
 server:
 	go run ./cmd/server
