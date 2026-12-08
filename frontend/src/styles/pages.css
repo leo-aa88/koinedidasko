@@ -1227,6 +1227,12 @@ a.lesson-node:hover {
   margin: 0 0 1.25rem;
 }
 
+/* A verb's page holds a five-column table: give it more room than a page of
+   prose, so the table fits without scrolling on any screen wider than a phone. */
+.main:has(> .verb-detail) {
+  max-width: 58rem;
+}
+
 .paradigm__table {
   width: 100%;
   min-width: 27rem;
@@ -1264,10 +1270,6 @@ a.lesson-node:hover {
 
 .paradigm__pronoun {
   font-size: 1.15rem;
-  white-space: nowrap;
-}
-
-.paradigm__english {
   white-space: nowrap;
 }
 

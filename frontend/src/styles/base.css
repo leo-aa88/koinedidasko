@@ -220,6 +220,7 @@ h4 .greek {
 
 .brand {
   display: inline-flex;
+  flex: none; /* the logo keeps its size; the navigation beside it gives way */
   align-items: center;
   min-height: 2.75rem;
   text-decoration: none;
@@ -441,6 +442,29 @@ h4 .greek {
 
   .main-nav__badge {
     position: static;
+  }
+}
+
+/* The signed-in header holds the logo, five navigation links and the totals.
+   Until the screen is wide enough for all of it, the logo is the mark alone;
+   on the narrowest of these screens the links drop their icons as well. */
+@media (min-width: 760px) and (max-width: 1099.98px) {
+  .app-header .brand__logo {
+    display: none;
+  }
+
+  .app-header .brand__mark {
+    display: block;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 899.98px) {
+  .main-nav__link {
+    padding: 0 0.5rem;
+  }
+
+  .main-nav__link svg {
+    display: none;
   }
 }
 

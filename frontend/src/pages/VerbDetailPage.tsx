@@ -85,8 +85,16 @@ function Paradigm({ paradigm }: { paradigm: ParadigmView }) {
                     <span className="sr-only"> — show how it is built</span>
                   </button>
                 </td>
-                <td className="paradigm__english">{form.english}</td>
-                <td>{form.attested ? "attested" : "regular form"}</td>
+                <td>{form.english}</td>
+                <td>
+                  {form.attested ? (
+                    "yes"
+                  ) : (
+                    <>
+                      no<span className="sr-only"> (a regular form of the pattern)</span>
+                    </>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
