@@ -6,12 +6,22 @@ import { newEmail, passLessonViaAPI, signIn } from "./helpers";
 // always shown at its real proportions, and from tablet width up a verb's
 // forms table fits without a scroll bar of its own.
 test("tablet and laptop widths: nothing scrolls sideways, the logo keeps its shape, the forms table fits", async ({ page }) => {
+  // The public header first, as a visitor sees it.
+  for (const width of [320, 390, 479, 480, 599, 600, 700, 859, 860, 1000, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/", "/privacy"]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      const m = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+      expect(m.scroll, `${path} at ${width}px as a visitor: the page is ${m.scroll}px wide`).toBeLessThanOrEqual(m.client + 1);
+    }
+  }
   await signIn(page, newEmail("layout"));
   await passLessonViaAPI(page, "s1-act-1");
   await passLessonViaAPI(page, "s1-act-2");
-  for (const width of [600, 700, 760, 780, 800, 860, 899, 900, 1000, 1099, 1100, 1280, 1600]) {
+  for (const width of [320, 390, 600, 700, 760, 780, 800, 860, 899, 900, 1000, 1099, 1100, 1179, 1180, 1280, 1600]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/learn", "/verbs/pisteuo", "/review"]) {
+    for (const path of ["/learn", "/verbs/pisteuo", "/review", "/", "/terms"]) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       const m = await page.evaluate(() => {

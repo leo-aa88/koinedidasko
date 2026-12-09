@@ -75,6 +75,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who is signed in, if anyone */
+        get: operations["auth-session"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/curriculum": {
         parameters: {
             query?: never;
@@ -455,6 +472,9 @@ export interface components {
         DataReviewView: {
             data: components["schemas"]["ReviewView"];
         };
+        DataSessionState: {
+            data: components["schemas"]["SessionState"];
+        };
         DataSessionView: {
             data: components["schemas"]["SessionView"];
         };
@@ -774,6 +794,9 @@ export interface components {
             /** Format: int64 */
             verbsTotal: number;
         };
+        SessionState: {
+            me: components["schemas"]["MeView"];
+        };
         SessionView: {
             id: string;
             item?: components["schemas"]["ItemView"];
@@ -1063,6 +1086,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DataOK"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    "auth-session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                "__Host-kd_session"?: components["schemas"]["Cookie"];
+                kd_session?: components["schemas"]["Cookie"];
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataSessionState"];
                 };
             };
             /** @description Error */

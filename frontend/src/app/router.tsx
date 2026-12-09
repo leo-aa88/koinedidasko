@@ -8,6 +8,7 @@ import { PublicLayout } from "../layouts/PublicLayout";
 import { CheckEmailPage } from "../pages/CheckEmailPage";
 import { ConfirmPage } from "../pages/ConfirmPage";
 import { LandingPage } from "../pages/LandingPage";
+import { PrivacyPage, TermsPage } from "../pages/LegalPages";
 import { LearnPage } from "../pages/LearnPage";
 import { LessonPage } from "../pages/LessonPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
@@ -44,6 +45,8 @@ export function AppRouter() {
         </Route>
         <Route element={<AdaptiveLayout />}>
           <Route path="sources" element={<SourcesPage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
+          <Route path="terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

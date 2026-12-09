@@ -11,6 +11,11 @@ async function scan(page: Page, where: string) {
 }
 
 test("accessibility smoke: no serious WCAG A/AA violations on any screen", async ({ page }) => {
+  for (const [path, name] of [["/privacy", "privacy notice"], ["/terms", "terms"]]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await scan(page, name);
+  }
   await page.goto("/");
   await scan(page, "landing");
   const email = newEmail("axe");
@@ -53,7 +58,7 @@ test("accessibility smoke: no serious WCAG A/AA violations on any screen", async
   }
   await playSession(page);
   await scan(page, "session: summary");
-  for (const [path, name] of [["/review", "review"], ["/progress", "progress"], ["/verbs", "verbs"], ["/verbs/pisteuo", "verb detail"], ["/settings", "settings"], ["/sources", "sources"]]) {
+  for (const [path, name] of [["/review", "review"], ["/progress", "progress"], ["/verbs", "verbs"], ["/verbs/pisteuo", "verb detail"], ["/settings", "settings"], ["/sources", "sources"], ["/", "home, signed in"]]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await page.getByRole("heading", { level: 1 }).count(), `${name}: exactly one h1`).toBe(1);

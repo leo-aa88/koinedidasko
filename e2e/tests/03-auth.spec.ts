@@ -155,3 +155,64 @@ test("a second tab cannot double-answer or skip ahead", async ({ page }) => {
   expect((await keyOf(tab, id)).itemId).toBe(next.itemId);
   await tab.close();
 });
+
+// A visitor who is not signed in is not an error: the first page load makes no
+// failed request and writes nothing to the browser console.
+test("a signed-out first visit makes no failed request and logs nothing", async ({ page }) => {
+  const failed: string[] = [];
+  const logged: string[] = [];
+  page.on("response", (res) => {
+    if (res.status() >= 400) failed.push(`${res.status()} ${new URL(res.url()).pathname}`);
+  });
+  page.on("console", (msg) => {
+    if (msg.type() === "error" || msg.type() === "warning") logged.push(msg.text());
+  });
+  page.on("pageerror", (err) => logged.push(String(err)));
+  for (const path of ["/", "/sources", "/privacy", "/terms"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+  // A learner-only page sends the visitor home, again without a failed request.
+  await page.goto("/learn");
+  await expect(page.getByTestId("email-input")).toBeVisible();
+  expect(failed, "failed requests").toEqual([]);
+  expect(logged, "console errors and warnings").toEqual([]);
+});
+
+// Home is for everyone. A signed-in learner reaches it from the navigation
+// and from the logo, and finds the way back to the path there instead of the
+// sign-in form. The header links to the source code.
+test("home: reachable when signed in, from the navigation and the logo; links to the source code", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("repo-link")).toHaveAttribute("href", "https://github.com/leo-aa88/koinedidasko");
+  await expect(page.getByTestId("repo-link")).toBeVisible();
+
+  await signIn(page, newEmail("home"));
+  await page.getByTestId("nav-home").click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Learn to read");
+  await expect(page.getByTestId("email-input")).toHaveCount(0);
+  await expect(page.getByTestId("repo-link")).toBeVisible();
+  await page.getByTestId("hero-continue").click();
+  await expect(page).toHaveURL(/\/learn$/);
+
+  // The logo leads home from the learner's pages and from inside a lesson.
+  await page.getByRole("link", { name: "Koine Didasko, home" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await page.getByTestId("continue-learning").click();
+  await expect(page).toHaveURL(/\/learn$/);
+  await page.goto("/learn/lesson/s1-act-1");
+  await expect(page.getByTestId("step-next")).toBeVisible();
+  await page.getByRole("link", { name: "Koine Didasko, home" }).click();
+  await expect(page).toHaveURL(/\/$/);
+
+  // The footer of every page carries the notices and the source.
+  const footer = page.locator("footer");
+  await expect(footer.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+  await expect(footer.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms");
+  await footer.getByRole("link", { name: "Privacy" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacy notice");
+  await expect(page.getByRole("main")).toContainText("contact@koinedidasko.com");
+  await page.goto("/terms");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terms of use");
+});

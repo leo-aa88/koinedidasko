@@ -70,7 +70,7 @@ the rest. Requirement-level traceability is in
 | Kind | Blocker | Who can clear it |
 | --- | --- | --- |
 | Linguistic review | 793 review units unapproved; 18 open questions | a qualified Koine Greek reviewer, appointed by the owner |
-| Owner decision | privacy notice and terms; code and content licences | owner |
+| Owner step | make `contact@koinedidasko.com` receive mail; have the privacy notice and terms read by a lawyer if the site grows | owner |
 | External access | Resend account and API key; Cloudflare DNS records | owner |
 | Verification still owed | no real email sent; no restore drill; no screen-reader pass; no learner trial | after the first deploy |
 

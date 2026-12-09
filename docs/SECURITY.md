@@ -1,13 +1,14 @@
 # Security considerations
 
-This is a baseline with tests, not a proof of security. Report issues privately
-to the repository owner.
+This is a baseline with tests, not a proof of security. To report a
+vulnerability privately, see the [security policy](../.github/SECURITY.md).
 
 ## Sign-in
 
 | Control | Implementation | Test |
 | --- | --- | --- |
 | No passwords, no JWT in storage | `internal/authn`; the framework's password routes are not mounted (ADR 0002) | `TestSecurityHeadersAndNoStore` (401s), OpenAPI has no login route |
+| A visitor's signed-out state is not an error and reveals nothing | `GET /auth/session` answers 200 with `me: null` without a valid session; `/me` still answers 401 | `TestSessionStateNeverFails`; e2e "a signed-out first visit makes no failed request" |
 | 256-bit random link token, stored as SHA-256 only | `newToken`, `HashToken` | `TestSignInCreatesUserOnlyOnConfirmation`, `TestTokensAreLongRandomAndStoredHashed` |
 | 15-minute expiry, single use, atomic consumption | one `UPDATE … RETURNING` | `TestLinkIsSingleUse`, `TestLinkExpiresAfterFifteenMinutes` |
 | Newest link invalidates older ones | `RequestLink` | `TestNewestLinkInvalidatesOlderOnes` |

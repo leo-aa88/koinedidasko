@@ -8,6 +8,7 @@ import (
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/gombit-dev/gombit/contract"
+	"go.uber.org/zap"
 
 	"github.com/leo-aa88/koinedidasko/internal/authn"
 	"github.com/leo-aa88/koinedidasko/internal/content"
@@ -42,6 +43,12 @@ type MeView struct {
 	CanDeleteNow   bool   `json:"canDeleteNow"`
 	ContentVersion string `json:"contentVersion"`
 	ReleaseStatus  string `json:"releaseStatus"`
+}
+
+// SessionState answers GET /auth/session.
+type SessionState struct {
+	// Me is the signed-in learner, or null when nobody is signed in.
+	Me *MeView `json:"me"`
 }
 
 func userView(u store.User) UserView {
@@ -169,15 +176,46 @@ func (a *API) Register(api huma.API) {
 	})
 
 	// --- account ---
-	me := func(ctx context.Context, u store.User) (*data[MeView], error) {
+	meView := func(ctx context.Context, u store.User, sess store.AuthSession) (*MeView, error) {
 		st, err := a.Learn.Stats(ctx, u)
 		if err != nil {
 			return nil, a.fromDomain(ctx, err)
 		}
-		pr := who(ctx)
-		return ok(MeView{User: userView(u), Stats: st, CanDeleteNow: a.Clock.Now().Sub(pr.session.CreatedAt) <= a.Auth.Config().RecentAuth,
-			ContentVersion: a.Bundle.Manifest.ContentVersion, ReleaseStatus: a.Bundle.Manifest.ReleaseStatus}), nil
+		return &MeView{User: userView(u), Stats: st, CanDeleteNow: a.Clock.Now().Sub(sess.CreatedAt) <= a.Auth.Config().RecentAuth,
+			ContentVersion: a.Bundle.Manifest.ContentVersion, ReleaseStatus: a.Bundle.Manifest.ReleaseStatus}, nil
 	}
+	me := func(ctx context.Context, u store.User) (*data[MeView], error) {
+		v, err := meView(ctx, u, who(ctx).session)
+		if err != nil {
+			return nil, err
+		}
+		return ok(*v), nil
+	}
+	// "Is anyone signed in?" is a question, not a protected resource: it
+	// answers 200 either way, so that a visitor's first page load makes no
+	// failed request. Everything else about the learner stays behind /me.
+	huma.Register(api, public("auth-session", http.MethodGet, "/auth/session", "Who is signed in, if anyone", 0), func(ctx context.Context, in *cookieIn) (*data[SessionState], error) {
+		token := in.Dev.Value
+		if a.Cfg.SecureCookies {
+			token = in.Session.Value
+		}
+		if token == "" {
+			return ok(SessionState{}), nil
+		}
+		user, sess, err := a.Auth.Authenticate(ctx, token)
+		if errors.Is(err, authn.ErrNoSession) {
+			return ok(SessionState{}), nil
+		}
+		if err != nil {
+			a.Log.Error("auth: session lookup failed", zap.Error(err))
+			return nil, contract.WithContext(ctx, contract.Internal("request failed"))
+		}
+		v, err := meView(ctx, user, sess)
+		if err != nil {
+			return nil, err
+		}
+		return ok(SessionState{Me: v}), nil
+	})
 	huma.Register(api, private("get-me", http.MethodGet, "/me", "The signed-in learner", "Account"), func(ctx context.Context, _ *struct{}) (*data[MeView], error) {
 		return me(ctx, who(ctx).user)
 	})

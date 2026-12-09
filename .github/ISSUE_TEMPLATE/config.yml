@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/leo-aa88/koinedidasko/security/policy
+    about: Please do not open a public issue for a vulnerability. The security policy says how to report it privately.
+  - name: Privacy request about your account on koinedidasko.com
+    url: https://koinedidasko.com/privacy
+    about: Requests about your own data go by email, not through public issues. The privacy notice gives the address.

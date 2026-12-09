@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose a change to how the course teaches or how the application works
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Koine Didasko is a **teaching engine, not a conjugation engine**: when pedagogy and convenience conflict, pedagogy wins, and after that the simpler implementation.
+
+        Some things are deliberately out of scope: other moods than the indicative, a universal conjugator, runtime AI, extra services (queues, caches), separate learning paths and additional pass conditions. A request for one of these needs to argue with the decision record that set it (`docs/adr/`), not only restate the idea.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The learner's problem
+      description: What is hard, confusing or missing for someone learning? Describe the situation, not the solution.
+      placeholder: "After the aorist lessons I still confuse ἔλυον and ἔλυσα, and nothing shows them side by side."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: As concretely as you can. A sketch of the screen or an example question helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Lessons and explanations
+        - Practice questions and feedback
+        - Review and progress
+        - Greek content (verbs, forms, verses)
+        - Accounts, sign-in, privacy
+        - Accessibility
+        - Development, tests, deployment
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues
+          required: true

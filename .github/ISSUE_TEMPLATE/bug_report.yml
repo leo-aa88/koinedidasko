@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in the application does not work as it should
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report this.
+
+        - A mistake in the **Greek** (a form, an accent, a translation, a parsing) is not a software bug: please use the *Greek content correction* form instead.
+        - A **security** problem must not be reported here. See the [security policy](https://github.com/leo-aa88/koinedidasko/security/policy).
+        - Please do not include your email address, a sign-in link or anything else personal.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you saw, and what you expected instead.
+      placeholder: "On the review page I pressed Start review and the page showed “The next question could not be loaded.” I expected the first question."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The shortest sequence that shows the problem. Say which lesson or page it was on.
+      placeholder: |
+        1. Sign in and open lesson “We, you all, they”.
+        2. Start practice and answer the first question.
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you see it?
+      options:
+        - koinedidasko.com
+        - A local build of this repository
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or content version
+      description: For a local build, the commit (`git rev-parse --short HEAD`). For the website, the content version shown on the “Sources, licences and methods” page.
+      placeholder: "0e7509a, or 0.1.0-candidate"
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: "Firefox 133 on Windows 11; or Safari on an iPhone 15"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshot, console output or server log
+      description: Optional. Remove email addresses and tokens first. Server logs never contain them, but a screenshot might.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues
+          required: true
+        - label: This is not a security vulnerability and not a correction to the Greek
+          required: true

@@ -79,9 +79,14 @@ eighteen questions, and the six unanchored λύω forms) and exits 1.
       Postgres Developer plan (owner, 2026-12-07).
 - [x] Publish the unreviewed content as a labelled preview (owner, 2026-12-07).
 - [ ] Resend account; DMARC reporting address.
-- [ ] A privacy notice (what is stored: email address, learning history; backup
-      retention; how to delete an account) and terms, linked from the footer.
-- [ ] A licence for the application code and for the authored content.
+- [x] A privacy notice (what is stored: email address, learning history; backup
+      retention; how to delete an account) and terms, linked from the footer
+      (`/privacy`, `/terms`; 2026-12-09). Written to match what the code does;
+      **not reviewed by a lawyer**.
+- [x] A licence for the application code and the authored content: AGPL-3.0,
+      chosen by the owner (`LICENSE`, 2026-12-08).
+- [ ] The contact address in those pages, `contact@koinedidasko.com`, receives
+      mail (see `DEPLOYMENT.md`, "Before the repository goes public").
 - [ ] Whether Cloudflare stays DNS-only (the runbook's default) or proxies.
 
 ## 4. Provisioning and preview deploy

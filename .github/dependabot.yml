@@ -1,0 +1,77 @@
+# Weekly dependency updates, grouped so that a week brings a handful of pull
+# requests instead of one per package. Pull requests run every check and never
+# deploy; merging one to `main` does.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "deps(go)"
+    groups:
+      go-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # The framework is upgraded deliberately, with `gombit upgrade --dry-run`
+      # first and its CLI, generated client and migrations in step
+      # (docs/DEPLOYMENT.md). Huma and Gin come with it.
+      - dependency-name: "github.com/gombit-dev/gombit"
+      - dependency-name: "github.com/danielgtaylor/huma/v2"
+      - dependency-name: "github.com/gin-gonic/gin"
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "deps(frontend)"
+    groups:
+      frontend-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Pinned to what `gombit client generate` writes; they move with Gombit.
+      - dependency-name: "openapi-fetch"
+      - dependency-name: "openapi-typescript"
+
+  - package-ecosystem: npm
+    directory: /e2e
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "deps(e2e)"
+    groups:
+      e2e-minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "deps(ci)"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "deps(docker)"

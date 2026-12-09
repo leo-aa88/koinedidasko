@@ -1,0 +1,53 @@
+name: Greek content correction
+description: A mistake in a Greek form, accent, breakdown, explanation, verse or translation
+title: "[content] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The Greek in this course has **not yet been reviewed by a specialist**, so corrections from people who read Koine Greek are especially welcome.
+
+        Every form and verse is checked mechanically against the SBL Greek New Testament, but explanations, English glosses, translations and the accents of regular forms that do not occur in the New Testament were written for this project and can be wrong.
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: The verb, lesson, verse or page. A lesson title or a verse reference is enough.
+      placeholder: "λύω, future middle; or lesson “Stepping into the past”; or Luke 19:33"
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What the course says
+      description: Copy the Greek and the English exactly as shown.
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What it should say, and why
+      description: "Please give a source we can check: a grammar or lexicon with page or section (BDAG, BDF, Mounce, Wallace, Smyth, …), or New Testament references."
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - A Greek form, accent or breathing
+        - How a form is split into pieces
+        - An English gloss or translation
+        - An explanation of grammar
+        - A verse or its reference
+        - A count or attestation claim
+        - Something else
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the list of open questions for the reviewer (`content/authoring/editorial-review.json`) and this is not already there, or I am adding evidence to one of them

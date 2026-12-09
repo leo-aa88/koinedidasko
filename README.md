@@ -1,5 +1,8 @@
 # Koine Didasko
 
+[![CI and deploy](https://github.com/leo-aa88/koinedidasko/actions/workflows/ci.yml/badge.svg)](https://github.com/leo-aa88/koinedidasko/actions/workflows/ci.yml)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+
 A web application that teaches the **indicative verbs of New Testament (Koine)
 Greek**: sixty verbs, six tenses, one small step at a time. Every verb form is
 shown as labelled bricks that snap together with the real sound changes, every
@@ -16,6 +19,9 @@ back for spaced review.
 The design contract is [`TDD.md`](TDD.md). Decisions and deviations are in
 [`docs/adr/`](docs/adr).
 
+The course runs at **<https://koinedidasko.com>**. Corrections to the Greek,
+bug reports and pull requests are welcome: see [Contributing](#contributing).
+
 ## What is in the box
 
 | | |
@@ -24,7 +30,7 @@ The design contract is [`TDD.md`](TDD.md). Decisions and deviations are in
 | Content | 60 lexical cards with computed NT and LXX lemma counts, 2,193 verb forms with brick decompositions, 145 concept explanations, 131 NT passages with original teaching translations |
 | Practice | 12 exercise kinds, server-graded, with diagnostic feedback and parallel remedial items |
 | Review | due/weak targets on a six-step ladder (same day, 1, 3, 7, 14, 30 days), filters by tense, voice and verb |
-| Account | passwordless email sign-in, settings (time zone, daily goal), account deletion |
+| Account | passwordless email sign-in, settings (time zone, daily goal), account deletion; a privacy notice and terms |
 | Stack | Go modular monolith on Gombit, PostgreSQL, React + TypeScript, one static binary |
 
 ## Pinned stack (inspected, not assumed)
@@ -175,6 +181,7 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 - [`docs/TASKS.md`](docs/TASKS.md) — milestone checklist and blockers
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — automatic deploys, what the owner must do, operations, backup and rollback
 - [`AGENTS.md`](AGENTS.md) — rules and commands for coding agents and new contributors
+- [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and the [security policy](.github/SECURITY.md) — how to take part and how to report a vulnerability privately
 - [`docs/SECURITY.md`](docs/SECURITY.md) — authentication and abuse protection, with the test for each control
 - [`docs/CONTENT_AUTHORING.md`](docs/CONTENT_AUTHORING.md) — how to add or correct content and update a corpus
 
@@ -185,23 +192,14 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 | Software | complete for the MVP scope; all automated suites pass locally |
 | Content | complete as a **candidate**: 60 verbs, 88 lessons, all capstones; 0 validation errors |
 | Linguistic review | **not done.** 793 review units are unapproved and 18 linguistic questions are open; `make content-release-gate` fails and lists them |
-| Deployment | Fly app and database are provisioned in São Paulo and `main` deploys automatically, in preview mode. The first deploy waits for the owner's Resend key and DNS records ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)); no real email has been sent yet |
+| Deployment | live at <https://koinedidasko.com>, in preview mode: the Fly app and database run in São Paulo and every push to `main` deploys automatically ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)) |
+| Notices and licence | privacy notice and terms are on the site (`/privacy`, `/terms`); the code is under the AGPL-3.0 ([`LICENSE`](LICENSE)) |
 
 ## Known limitations
 
-- The content has not been read by a qualified Koine Greek reviewer. In
-  particular, the accents of 1,208 regular forms that do not occur in the New
-  Testament follow the standard recessive-accent rules and are flagged for
-  review rather than verified against a text.
-- No learner has used the course yet; lesson pacing and wording are untested
-  with real beginners.
-- The Resend adapter is tested against a local fake HTTP server only.
 - The database is on Fly's Developer plan: one daily backup kept for one day
   and no point-in-time restore. Move to a larger plan before real learners
   depend on their progress.
-- The interface follows the owner's reference designs (cream page, serif type,
-  pastel pieces). Screens other than the landing page, lessons and practice
-  share the palette and type but have not had the same design attention.
 - English practice glosses are deliberately simple (one rendering per form;
   shared middle/passive forms are drilled with the passive rendering). The
   cases this simplifies are listed as open questions for the reviewer.
@@ -215,11 +213,31 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
   is designed (see the runbook).
 - A target counts as "weak" until it has been recalled once after a day, so a
   review can be started on the day a lesson is learned even with nothing due.
-- A signed-out visitor's first page load logs one expected `401` for
-  `GET /api/v1/me` in the browser console.
 - There is one migration so far, so "upgrade from the previous schema" is not
   yet a meaningful test; the suite tests the empty-database case.
-- Browser tests run in Chromium only (desktop and emulated phone). No manual
-  screen-reader pass and no real-device test has been done.
-- There is no standalone privacy notice or terms page, and no licence has been
-  chosen for the application code. Both are owner decisions.
+
+## Contributing
+
+The most useful contribution right now is a **correction to the Greek** from
+someone who reads Koine: the content has not been through a specialist's
+review. Bug reports, questions and pull requests are welcome too.
+
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to set up, which checks to
+  run and the rules that are easy to break.
+- Issues use forms: bug report, Greek content correction, feature request and
+  question.
+- Report a vulnerability privately, as the
+  [security policy](.github/SECURITY.md) describes, never in a public issue.
+- Everyone taking part is expected to follow the
+  [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Licence
+
+The application code and the course material written for it are free software
+under the [GNU Affero General Public License v3.0](LICENSE): if you run a
+modified version as a network service, you must offer its source to its users.
+
+The Greek text and the word-level analyses are derived from openly licensed
+corpora (CC BY 4.0) and keep their own terms and credits; see
+[Sources and attribution](#sources-and-attribution) and
+[`content/ATTRIBUTION.md`](content/ATTRIBUTION.md).

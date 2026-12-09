@@ -113,7 +113,14 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
 - State-changing routes need the CSRF token and an allowed `Origin`.
 - Production configuration fails closed (`internal/appconfig`). Do not add a
   default that makes an unsafe setting start quietly.
-- Every control and its test: [`docs/SECURITY.md`](docs/SECURITY.md).
+- The privacy notice and terms (`frontend/src/pages/LegalPages.tsx`, `/privacy`,
+  `/terms`) describe what the code stores, sends and keeps. A change to any of
+  that changes the notice in the same pull request.
+- "Who is signed in?" is `GET /auth/session`, which answers 200 with
+  `me: null` for a visitor. Do not make a signed-out page load call a route
+  that answers 401 (e2e "a signed-out first visit makes no failed request").
+- Every control and its test: [`docs/SECURITY.md`](docs/SECURITY.md). How to
+  report a vulnerability: [`.github/SECURITY.md`](.github/SECURITY.md).
 
 ### API and database
 
@@ -139,7 +146,8 @@ learner state.
   `deploy`), after all checks pass. Treat a push or merge to `main` as a
   production release: do it only when the owner asks.
 - Work on a branch and open a pull request; pull requests run every check and
-  never deploy.
+  never deploy. [`CONTRIBUTING.md`](CONTRIBUTING.md) is the contributor's
+  version of this file; keep the two in step.
 - Do not run `fly deploy`, change Fly secrets, or create Fly resources unless
   the owner asks. Never print a secret, token or database URL.
 - The site currently runs in **preview mode** (`KOINE_STAGING=1` on Fly)

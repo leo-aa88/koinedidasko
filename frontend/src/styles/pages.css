@@ -1359,3 +1359,16 @@ a.lesson-node:hover {
 .source__facts dd {
   margin: 0;
 }
+
+/* Privacy notice and terms: plain reading pages. */
+.legal h2 {
+  margin-top: 1.75rem;
+}
+
+.legal ul {
+  padding-left: 1.2rem;
+}
+
+.legal li {
+  margin-bottom: 0.4rem;
+}

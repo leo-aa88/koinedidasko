@@ -15,7 +15,7 @@ export type AuthState =
 
 type AuthContextValue = {
   state: AuthState;
-  /** Ask the server who is signed in (GET /me). Resolves to the answer. */
+  /** Ask the server who is signed in (GET /auth/session). Resolves to the answer. */
   refresh: () => Promise<MeView | null>;
   /** Store a fresher MeView returned by PATCH /me. */
   setMe: (me: MeView) => void;
@@ -29,7 +29,9 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 /**
  * The session lives in an HttpOnly cookie, so this provider never holds a
- * credential: it only remembers the server's last answer to GET /me.
+ * credential: it only remembers the server's last answer to "who is signed
+ * in?". That question is GET /auth/session, which answers 200 with `me: null`
+ * for a visitor, so a signed-out page load makes no failed request.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const client = useApiClient();
@@ -37,7 +39,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async (): Promise<MeView | null> => {
     try {
-      const me = await unwrapData(client.GET("/api/v1/me"));
+      const { me } = await unwrapData(client.GET("/api/v1/auth/session"));
+      if (!me) {
+        setState((prev) => dropToAnonymous(prev));
+        return null;
+      }
       setState({ status: "authenticated", me });
       return me;
     } catch (error) {

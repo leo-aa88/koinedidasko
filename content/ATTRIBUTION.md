@@ -18,7 +18,8 @@ in the content bundle manifest and shown in the app at `/sources`.
   `SBLGNT/tsv/macula-greek-SBLGNT.tsv`,
   SHA-256 `7f71504fdee8659bdd9f85342e4103d645864c2851b8205915bb298f0c004cc5`.
 - **Fields used:** `xml:id`, `ref`, `class`, `text`, `after`, `lemma`, `strong`,
-  `person`, `number`, `tense`, `voice`, `mood`. The gloss, English/Mandarin,
+  `person`, `number`, `tense`, `voice`, `mood`; `gender` and `case` only to
+  find the nominative personal pronouns. The gloss, English/Mandarin,
   semantic-domain, Louw-Nida, frame and referent columns are **not** read and
   not redistributed.
 - **Changes made:** text and lemma normalized to Unicode NFC (105 tokens in

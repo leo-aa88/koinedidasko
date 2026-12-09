@@ -1,6 +1,7 @@
 package app_test
 
 import (
+	"encoding/json"
 	"net/http"
 	"strings"
 	"testing"
@@ -279,5 +280,48 @@ func TestSecurityHeadersAndNoStore(t *testing.T) {
 	}
 	for _, path := range []string{"/api/v1/curriculum", "/api/v1/progress", "/api/v1/review", "/api/v1/verbs", "/api/v1/lessons/s1-act-1", "/api/v1/sessions/" + "00000000-0000-0000-0000-000000000000"} {
 		want(t, c.do("GET", path, nil), 401)
+	}
+}
+
+// "Is anyone signed in?" is answered with 200 either way, so that a visitor's
+// first page load makes no failed request. It reveals nothing without a valid
+// session, and what it returns for one is exactly GET /me.
+func TestSessionStateNeverFails(t *testing.T) {
+	type state struct {
+		Me *api.MeView `json:"me"`
+	}
+	anon := newClient(t)
+	if s := decode[state](t, want(t, anon.do("GET", "/api/v1/auth/session", nil), 200)); s.Me != nil {
+		t.Fatalf("a visitor is reported as signed in: %+v", s.Me)
+	}
+	if r := anon.do("GET", "/api/v1/auth/session", nil); r.Header.Get("Cache-Control") != "no-store" {
+		t.Fatalf("session state may be cached: %q", r.Header.Get("Cache-Control"))
+	}
+	// The protected resource still refuses a visitor.
+	want(t, anon.do("GET", "/api/v1/me", nil), 401)
+
+	c, email := signedIn(t)
+	s := decode[state](t, want(t, c.do("GET", "/api/v1/auth/session", nil), 200))
+	me := decode[api.MeView](t, want(t, c.do("GET", "/api/v1/me", nil), 200))
+	if s.Me == nil || s.Me.User.ID != me.User.ID || s.Me.User.Email != email || s.Me.CanDeleteNow != me.CanDeleteNow || s.Me.ContentVersion != me.ContentVersion {
+		t.Fatalf("session state %+v does not match /me %+v", s.Me, me)
+	}
+	// After signing out, and with a made-up cookie, it is a plain "nobody".
+	want(t, c.do("POST", "/api/v1/auth/logout", nil), 200)
+	if s := decode[state](t, want(t, c.do("GET", "/api/v1/auth/session", nil), 200)); s.Me != nil {
+		t.Fatal("still reported as signed in after signing out")
+	}
+	req, _ := http.NewRequest("GET", env.srv.URL+"/api/v1/auth/session", nil)
+	req.AddCookie(&http.Cookie{Name: "kd_session", Value: strings.Repeat("a", 64)})
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	var forged struct {
+		Data state `json:"data"`
+	}
+	if err := json.NewDecoder(res.Body).Decode(&forged); err != nil || res.StatusCode != 200 || forged.Data.Me != nil {
+		t.Fatalf("a made-up session cookie: status %d, me %+v, err %v", res.StatusCode, forged.Data.Me, err)
 	}
 }

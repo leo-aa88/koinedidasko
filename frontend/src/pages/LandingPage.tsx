@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 import { describeError, fieldMessages, unwrapData } from "../api/call";
 import { useApiClient } from "../api/client";
@@ -37,7 +37,10 @@ export function LandingPage() {
   const [error, setError] = useState<string | null>(null);
   const { hash } = useLocation();
   const emailRef = useRef<HTMLInputElement>(null);
-  const ready = state.status === "anonymous";
+  // The home page is for everyone: a visitor finds the sign-in form on it, a
+  // signed-in learner the way back to their path.
+  const signedIn = state.status === "authenticated";
+  const ready = state.status === "anonymous" || signedIn;
 
   // "Start learning", "Sign in" and the section links are in-page anchors.
   // Arriving from another page, the section does not exist yet when the
@@ -54,9 +57,6 @@ export function LandingPage() {
 
   if (state.status === "loading") {
     return <Loading />;
-  }
-  if (state.status === "authenticated") {
-    return <Navigate to="/learn" replace />;
   }
 
   async function submit(event: FormEvent) {
@@ -90,9 +90,15 @@ export function LandingPage() {
             Learn to read New&nbsp;Testament Greek.
           </h1>
           <p className="hero__lead">Master Greek verbs, one piece at a time.</p>
-          <a className="btn btn--accent btn--hero" href="#start">
-            Start learning <ArrowRightIcon />
-          </a>
+          {signedIn ? (
+            <Link className="btn btn--accent btn--hero" to="/learn" data-testid="hero-continue">
+              Continue learning <ArrowRightIcon />
+            </Link>
+          ) : (
+            <a className="btn btn--accent btn--hero" href="#start">
+              Start learning <ArrowRightIcon />
+            </a>
+          )}
         </div>
 
         <figure className="anatomy">
@@ -188,8 +194,17 @@ export function LandingPage() {
       <section className="start" id="start" aria-labelledby="start-title">
         <div className="start__card">
           <h2 id="start-title" className="section-title">
-            Start learning
+            {signedIn ? "Welcome back" : "Start learning"}
           </h2>
+          {signedIn ? (
+            <>
+              <p className="section-lead">You are signed in. Your path is where you left it.</p>
+              <Link className="btn btn--accent btn--large" to="/learn">
+                Continue learning <ArrowRightIcon />
+              </Link>
+            </>
+          ) : (
+            <>
           <p className="section-lead">
             No password needed. Enter your email address and we will send you a one-time sign-in link.
           </p>
@@ -224,8 +239,11 @@ export function LandingPage() {
           ) : null}
           <p className="start__fine">
             The same form signs you in and creates your account: an account is created the first time you confirm a
-            link. Your email address is used only to sign you in and to keep your progress.
+            link. Your email address is used only to sign you in and to keep your progress. See the{" "}
+            <Link to="/privacy">privacy notice</Link> and the <Link to="/terms">terms</Link>.
           </p>
+            </>
+          )}
         </div>
       </section>
     </div>

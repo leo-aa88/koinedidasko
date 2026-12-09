@@ -126,6 +126,64 @@ or the token); then check the domain's status in Resend. The page says "check
 your email" either way, by design, so that nobody can probe which addresses have
 accounts.
 
+## Before the repository goes public
+
+Everything a public repository needs is in place (licence, contributing guide,
+code of conduct, security policy, issue and pull-request forms, Dependabot).
+The git history was scanned on 2026-12-09: no keys, tokens or database URLs in
+any commit. Four things only you can do:
+
+### 1. Make `contact@koinedidasko.com` receive mail
+
+The privacy notice, the terms, the code of conduct and the security policy all
+give this address. Until it forwards somewhere, reports and privacy requests
+are lost.
+
+1. Cloudflare dashboard → **koinedidasko.com** → **Email** → **Email Routing**
+   → **Get started** (free).
+2. Custom address: `contact` → Action: *Send to an email* → your own mailbox.
+   Confirm the link Cloudflare emails to that mailbox.
+3. Let Cloudflare add its `MX` records and its SPF `TXT` record on the root
+   domain. Resend's records are on its own subdomain and are not affected. If
+   Cloudflare reports an existing root `TXT` record starting `v=spf1`, merge
+   the two into one record instead of keeping both.
+4. Send a test message to `contact@koinedidasko.com` from another account.
+
+### 2. Decide about the email address in the commit history
+
+Eleven commits carry your personal email address as their author. It becomes
+public with the repository. If you would rather it did not, say so **before**
+publishing: the history can be rewritten to GitHub's private
+`…@users.noreply.github.com` address (this replaces every commit, so it must
+happen before anyone forks or clones). Otherwise nothing needs doing.
+
+### 3. Publish
+
+```bash
+gh repo edit leo-aa88/koinedidasko --visibility public --accept-visibility-change-consequences
+```
+
+### 4. Switch on GitHub's protections (they need a public repository)
+
+```bash
+gh api -X PUT repos/leo-aa88/koinedidasko/private-vulnerability-reporting
+```
+
+```bash
+gh api -X PATCH repos/leo-aa88/koinedidasko -f 'security_and_analysis[secret_scanning][status]=enabled' -f 'security_and_analysis[secret_scanning_push_protection][status]=enabled'
+```
+
+Then, in **Settings → Rules → Rulesets**, protect `main`: require a pull
+request and the *CI and deploy* checks before merging. Merging to `main`
+deploys to production, so nothing should reach it unchecked. In **Settings →
+Actions → General**, keep "Require approval for first-time contributors" on,
+so that a stranger's pull request does not run workflows until you look at it.
+Pull requests from forks never receive the deploy token.
+
+This file names the Fly app, the database cluster id and the site's IP
+addresses. None of them is a secret (the addresses are in public DNS), and no
+credential is stored in the repository.
+
 ## Day to day
 
 | I want to… | Do this |

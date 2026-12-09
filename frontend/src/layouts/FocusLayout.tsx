@@ -1,10 +1,11 @@
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Link, Outlet } from "react-router";
+import { Outlet } from "react-router";
 
 import { useMe } from "../auth/AuthContext";
 import { Brand } from "../components/Brand";
 import { FlameIcon, StarIcon } from "../components/Icons";
+import { SiteFooter } from "./SiteFooter";
 import { useRouteFocus } from "./useRouteFocus";
 
 const ExitSlot = createContext<HTMLElement | null>(null);
@@ -25,7 +26,7 @@ export function FocusLayout() {
       </a>
       <header className="focus-header">
         <div className="focus-header__inner">
-          <Brand to="/learn" label="Koine Didasko, your learning path" />
+          <Brand to="/" label="Koine Didasko, home" />
           <div className="focus-header__side">
             <ul className="focus-stats" aria-label="Your totals">
               <li>
@@ -48,9 +49,7 @@ export function FocusLayout() {
           <Outlet />
         </main>
       </ExitSlot.Provider>
-      <footer className="footer footer--focus">
-        <Link to="/sources">Sources, licences and methods</Link>
-      </footer>
+      <SiteFooter className="footer--focus" />
     </div>
   );
 }

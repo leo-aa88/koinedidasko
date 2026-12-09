@@ -1,12 +1,14 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { NavLink, Outlet, useLocation } from "react-router";
 
 import { useAuth, useMe } from "../auth/AuthContext";
 import { Brand } from "../components/Brand";
-import { BookIcon, FlameIcon, PathIcon, ProgressIcon, ReviewIcon, SettingsIcon, StarIcon } from "../components/Icons";
+import { BookIcon, FlameIcon, HomeIcon, PathIcon, ProgressIcon, ReviewIcon, SettingsIcon, StarIcon } from "../components/Icons";
+import { SiteFooter } from "./SiteFooter";
 import { useRouteFocus } from "./useRouteFocus";
 
 const NAV: { to: string; label: string; testId: string; icon: ReactNode }[] = [
+  { to: "/", label: "Home", testId: "nav-home", icon: <HomeIcon size={22} /> },
   { to: "/learn", label: "Learn", testId: "nav-learn", icon: <PathIcon size={22} /> },
   { to: "/review", label: "Review", testId: "nav-review", icon: <ReviewIcon size={22} /> },
   { to: "/progress", label: "Progress", testId: "nav-progress", icon: <ProgressIcon size={22} /> },
@@ -41,12 +43,12 @@ export function AppLayout({ children }: { children?: ReactNode }) {
       </a>
       <header className="app-header">
         <div className="app-header__inner">
-          <Brand to="/learn" label="Koine Didasko, your learning path" />
+          <Brand to="/" label="Koine Didasko, home" />
           <nav className="main-nav" aria-label="Main">
             <ul className="main-nav__list">
               {NAV.map((item) => (
-                <li key={item.to}>
-                  <NavLink to={item.to} className="main-nav__link" data-testid={item.testId}>
+                <li key={item.to} className={item.to === "/" ? "main-nav__item--home" : undefined}>
+                  <NavLink to={item.to} end={item.to === "/"} className="main-nav__link" data-testid={item.testId}>
                     {item.icon}
                     <span className="main-nav__label">{item.label}</span>
                     {item.to === "/review" && due > 0 ? (
@@ -80,9 +82,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
       <main id="main" className="main" tabIndex={-1} ref={mainRef}>
         {children ?? <Outlet />}
       </main>
-      <footer className="footer">
-        <Link to="/sources">Sources, licences and methods</Link>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

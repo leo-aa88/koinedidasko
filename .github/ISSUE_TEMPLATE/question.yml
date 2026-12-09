@@ -1,0 +1,29 @@
+name: Question
+description: Ask how something works, in the course or in the code
+title: "[question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions about running the project, about a design decision or about why the course teaches something the way it does are welcome.
+
+        The README, `docs/` (especially the decision records in `docs/adr/`) and `TDD.md` answer many of them. For a suspected mistake in the Greek, please use the *Greek content correction* form.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you have already looked at or tried
+      description: Optional, but it saves a round trip.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and the documentation
+          required: true
