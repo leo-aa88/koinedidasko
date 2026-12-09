@@ -41,8 +41,8 @@ jobs:
     env:
       TEST_DATABASE_URL: postgres://koine:koine-ci@127.0.0.1:5432/koinedidasko_test?sslmode=disable
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: gofmt
@@ -56,8 +56,8 @@ jobs:
     name: Content (deterministic build, strict validation)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Rebuild the bundle from authoring sources
@@ -66,7 +66,7 @@ jobs:
         run: git diff --exit-code -- content/bundle
       - name: Validate as a candidate
         run: go run ./cmd/content validate --report bundle-validation.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: content-validation-report
           path: bundle-validation.json
@@ -78,8 +78,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -108,11 +108,11 @@ jobs:
     env:
       E2E_DATABASE_URL: postgres://koine:koine-ci@127.0.0.1:5432/koinedidasko_e2e?sslmode=disable
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Install Atlas (pinned by checksum)
@@ -130,7 +130,7 @@ jobs:
       - name: Browser suite (starts the server; includes the OpenAPI/client drift check)
         working-directory: e2e
         run: npx playwright test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: playwright-report
@@ -142,9 +142,9 @@ jobs:
     runs-on: ubuntu-24.04
     needs: [go, frontend]
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v6
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
         with:
           context: .
           push: false
@@ -166,8 +166,8 @@ jobs:
     name: Content review status (report only)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Editorial review gate
@@ -206,7 +206,7 @@ jobs:
     env:
       FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Is deployment set up?
         id: setup
         run: |
@@ -216,7 +216,7 @@ jobs:
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: superfly/flyctl-actions/setup-flyctl@1.5
+      - uses: superfly/flyctl-actions/setup-flyctl@1.6
         if: steps.setup.outputs.ready == 'true'
       - name: Fly secrets and content mode (preview or released)
         if: steps.setup.outputs.ready == 'true'
