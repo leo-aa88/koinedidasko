@@ -712,7 +712,15 @@ func TestSeventyPercentIsTheOnlyGateAndIsNeverRevoked(t *testing.T) {
 	// The second lesson has ten questions: three misses is exactly 70%.
 	passLesson(t, c, first())
 	c.completeSteps(second())
-	s := c.run(c.start("lesson", second()), map[int]bool{0: true, 1: true, 2: true})
+	// (About one session in ten has an eleventh question: when no question
+	// that builds a form was drawn, the planner adds one. Exactly 70% needs
+	// ten, so such a session is set aside and another started.)
+	started := c.start("lesson", second())
+	for i := 0; i < 20 && started.Total != 10; i++ {
+		want(t, c.do("POST", "/api/v1/sessions/"+started.ID+"/abandon", nil), 200)
+		started = c.start("lesson", second())
+	}
+	s := c.run(started, map[int]bool{0: true, 1: true, 2: true})
 	cp := s.Summary.Checkpoint
 	if s.Summary.Scored != 10 || s.Summary.IndependentCorrect != 7 {
 		t.Fatalf("expected 7 of 10, got %d of %d", s.Summary.IndependentCorrect, s.Summary.Scored)
