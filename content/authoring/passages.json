@@ -170,7 +170,11 @@
     ],
     "target": "ROM 10:10!3",
     "translation": "For with the heart it is believed, leading to righteousness, and with the mouth it is confessed, leading to salvation;",
-    "note": "Greek uses an impersonal passive, “it is believed”; smoother English says “one believes”."
+    "note": "Greek uses an impersonal passive, “it is believed”; smoother English says “one believes”.",
+    "reading": {
+      "voice": "pas",
+      "reason": "No one is named who believes: the verb is impersonal, “it is believed”. The believing is spoken of as something done, with the heart as its means. That is a passive."
+    }
   },
   {
     "id": "cap-s1-mp-2",
@@ -182,7 +186,11 @@
     "from": "2CO 12:15!10",
     "to": "2CO 12:15!16",
     "target": "2CO 12:15!16",
-    "translation": "If I love you more abundantly, am I loved the less?"
+    "translation": "If I love you more abundantly, am I loved the less?",
+    "reading": {
+      "voice": "pas",
+      "reason": "Paul sets what he does, loving the Corinthians (ἀγαπῶν), against what is done to him in return: he is the one who is loved, or not. The subject receives the action."
+    }
   },
   {
     "id": "cap-s1-mp-3",
@@ -195,7 +203,11 @@
     "to": "1CO 5:1!5",
     "target": "1CO 5:1!2",
     "translation": "Sexual immorality is actually reported among you,",
-    "note": "Literally “is heard”: ἀκούεται is the passive of ἀκούω."
+    "note": "Literally “is heard”: ἀκούεται is the passive of ἀκούω.",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is πορνεία, “sexual immorality”. It does not hear anything; it is heard of. The subject receives the action."
+    }
   },
   {
     "id": "intro-echo",
@@ -376,7 +388,11 @@
     "from": "ACT 12:5!1",
     "to": "ACT 12:5!8",
     "target": "ACT 12:5!5",
-    "translation": "So Peter was being kept in the prison;"
+    "translation": "So Peter was being kept in the prison;",
+    "reading": {
+      "voice": "pas",
+      "reason": "Peter is not keeping anything. Others keep him, in the prison. The subject receives the action."
+    }
   },
   {
     "id": "cap-s2-mp-2",
@@ -387,7 +403,11 @@
     ],
     "target": "HEB 8:7!11",
     "translation": "For if that first one had been faultless, a place would not have been sought for a second.",
-    "note": "With ἄν the imperfect states what would be the case; literally “would not be being sought”."
+    "note": "With ἄν the imperfect states what would be the case; literally “would not be being sought”.",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is τόπος, “a place”. A place does not seek; it is sought. The subject receives the action."
+    }
   },
   {
     "id": "cap-s2-mp-3",
@@ -399,7 +419,11 @@
     "from": "ACT 27:41!16",
     "to": "ACT 27:41!22",
     "target": "ACT 27:41!19",
-    "translation": "but the stern was being broken up by the force (of the waves)."
+    "translation": "but the stern was being broken up by the force (of the waves).",
+    "reading": {
+      "voice": "pas",
+      "reason": "The stern is acted upon, and the verse names what does it: ὑπὸ τῆς βίας, “by the force”. A phrase with ὑπό that names the doer goes with a passive."
+    }
   },
   {
     "id": "cap-s2-mp-4",
@@ -410,7 +434,45 @@
     ],
     "target": "ACT 27:18!8",
     "translation": "And as we were being violently storm-tossed, on the next day they began throwing cargo overboard,",
-    "note": "Literally “they were making a throwing-out”: the middle ἐποιοῦντο with a noun expresses one action."
+    "note": "Literally “they were making a throwing-out”: the middle ἐποιοῦντο with a noun expresses one action.",
+    "reading": {
+      "voice": "mid",
+      "reason": "The sailors are the ones acting, and the verb has an object, ἐκβολήν, “a throwing-out”. With a noun that names an action the middle of ποιέω says that one thing: they threw the cargo out."
+    }
+  },
+  {
+    "id": "cap-s2-mp-5",
+    "use": "capstone",
+    "reference": "Romans 1:9 (excerpt)",
+    "verses": [
+      "ROM 1:9"
+    ],
+    "from": "ROM 1:9!19",
+    "to": "ROM 1:9!23",
+    "target": "ROM 1:9!23",
+    "translation": "how unceasingly I make mention of you",
+    "note": "Literally “I make a mention of you”: the middle ποιοῦμαι with the noun μνείαν says one thing, “I mention you”.",
+    "reading": {
+      "voice": "mid",
+      "reason": "Paul is the one acting, and the verb has an object, μνείαν, “mention”. With a noun that names an action the middle of ποιέω says that one thing: he mentions them."
+    }
+  },
+  {
+    "id": "cap-s2-mp-6",
+    "use": "capstone",
+    "reference": "Luke 5:33 (excerpt)",
+    "verses": [
+      "LUK 5:33"
+    ],
+    "from": "LUK 5:33!6",
+    "to": "LUK 5:33!13",
+    "target": "LUK 5:33!13",
+    "translation": "“The disciples of John fast often and offer prayers,",
+    "note": "Literally “they make prayers”: the middle ποιοῦνται with the noun δεήσεις says one thing, “they pray”.",
+    "reading": {
+      "voice": "mid",
+      "reason": "The disciples are the ones acting, and the verb has an object, δεήσεις, “prayers”. With a noun that names an action the middle of ποιέω says that one thing: they pray."
+    }
   },
   {
     "id": "cap-s2-mp-eimi-1",
@@ -1164,7 +1226,11 @@
     ],
     "target": "1PE 1:16!2",
     "translation": "because it is written, “You shall be holy, because I am holy.”",
-    "note": "Literally “it has been written”, and so it stands written."
+    "note": "Literally “it has been written”, and so it stands written.",
+    "reading": {
+      "voice": "pas",
+      "reason": "What is written did not write itself: someone wrote it, and so it stands written. The subject receives the action."
+    }
   },
   {
     "id": "cap-s5-mp-2",
@@ -1174,7 +1240,11 @@
       "GAL 5:14"
     ],
     "target": "GAL 5:14!8",
-    "translation": "For the whole law has been fulfilled in one word, in this: “You shall love your neighbor as yourself.”"
+    "translation": "For the whole law has been fulfilled in one word, in this: “You shall love your neighbor as yourself.”",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is ὁ πᾶς νόμος, “the whole law”. The law does not fulfil anything here; it is fulfilled. The subject receives the action."
+    }
   },
   {
     "id": "cap-s5-mp-3",
@@ -1184,7 +1254,11 @@
       "JHN 16:11"
     ],
     "target": "JHN 16:11!10",
-    "translation": "“and concerning judgment, because the ruler of this world has been judged.”"
+    "translation": "“and concerning judgment, because the ruler of this world has been judged.”",
+    "reading": {
+      "voice": "pas",
+      "reason": "The ruler of this world is not the judge here: judgment has been passed on him. The subject receives the action."
+    }
   },
   {
     "id": "cap-s5-mp-4",
@@ -1204,7 +1278,11 @@
       "MAT 19:11"
     ],
     "target": "MAT 19:11!13",
-    "translation": "But he said to them, “Not everyone can accept this saying, but only those to whom it has been given.”"
+    "translation": "But he said to them, “Not everyone can accept this saying, but only those to whom it has been given.”",
+    "reading": {
+      "voice": "pas",
+      "reason": "οἷς δέδοται, “to whom it has been given”: another gives, and they receive it. The subject, what is given, receives the action."
+    }
   },
   {
     "id": "intro-anabaino",
@@ -1411,7 +1489,11 @@
       "1CO 1:31"
     ],
     "target": "1CO 1:31!3",
-    "translation": "so that, just as it is written, “Let the one who boasts boast in the Lord.”"
+    "translation": "so that, just as it is written, “Let the one who boasts boast in the Lord.”",
+    "reading": {
+      "voice": "pas",
+      "reason": "What is written did not write itself: someone wrote it, and so it stands written. The subject receives the action."
+    }
   },
   {
     "id": "cap-s6-mp-3",
@@ -1421,7 +1503,11 @@
       "GAL 4:23"
     ],
     "target": "GAL 4:23!9",
-    "translation": "But the one from the slave woman has been born according to the flesh, while the one from the free woman through a promise."
+    "translation": "But the one from the slave woman has been born according to the flesh, while the one from the free woman through a promise.",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is the son, the one who was born. In the active γεννάω is what a parent does; here the child receives the action."
+    }
   },
   {
     "id": "cap-s6-mp-4",
@@ -1434,6 +1520,10 @@
     "to": "REV 19:13!14",
     "target": "REV 19:13!7",
     "translation": "and his name is called The Word of God.",
-    "note": "Literally “has been called”: a perfect, for a name that stands."
+    "note": "Literally “has been called”: a perfect, for a name that stands.",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is τὸ ὄνομα αὐτοῦ, “his name”. A name does not call anyone; it is what he is called. The subject receives the action."
+    }
   }
 ]

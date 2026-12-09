@@ -752,6 +752,12 @@ func TestComponentMasteryUsesTheOneReviewEngine(t *testing.T) {
 	uid := userID(t, email)
 	passLesson(t, c, first())
 	passLesson(t, c, second())
+	// Which questions a session asks is random, and now and then two sessions
+	// pass without one about the ending or the stem (about one run in
+	// fifteen). Practise the second lesson again until both have come up.
+	for i := 0; i < 8 && count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND target_id IN ('piece:ending', 'piece:stem')", uid) < 2; i++ {
+		c.run(c.start("lesson", second()), nil)
+	}
 	// Ordinary lesson answers created targets for the pieces and the persons
 	// practised, next to the verbs, tense and voice.
 	for _, target := range []string{"piece:ending", "piece:stem", "tense:pres", "voice:act", "lex:pisteuo"} {
@@ -982,5 +988,105 @@ func TestEimiImperfectIsOneTableOnTheVerbPage(t *testing.T) {
 	passThrough("s2-mp-eimi")
 	if n, rows := imperfect(); n != 1 || strings.Join(rows, " | ") != "1sg ἤμην middle in form | 2sg ἦς | 3sg ἦν | 1pl ἦμεν | 1pl ἤμεθα middle in form | 2pl ἦτε | 3pl ἦσαν" {
 		t.Fatalf("after the εἰμί lesson: %d table(s), %v", n, rows)
+	}
+}
+
+// Reading a shared middle/passive form in its verse is a competence of its
+// own (ADR 0011). A learner who misreads a verse is marked on that, in the
+// one review engine, and nothing they know about the form is touched: not
+// the voice, not the cell, not the verb.
+func TestAContextualMisreadingIsTrackedApartFromMorphology(t *testing.T) {
+	c, email := signedIn(t)
+	uid := userID(t, email)
+	const lessonID = "s2-mp-3" // Reading the imperfect middle/passive in the New Testament
+	for _, ref := range bundle.Lessons() {
+		if ref.Lesson.ID == lessonID {
+			break
+		}
+		passLesson(t, c, ref.Lesson.ID)
+	}
+	type state struct {
+		Stage      int
+		LastResult string
+		LapseCount int
+	}
+	stateOf := func(target string) (st state) {
+		if err := env.db.Raw("SELECT stage, last_result, lapse_count FROM review_targets WHERE user_id = ? AND target_id = ?", uid, target).Scan(&st).Error; err != nil {
+			t.Fatal(err)
+		}
+		return st
+	}
+	if n := count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND last_result = 'wrong'", uid); n != 0 {
+		t.Fatalf("%d target(s) are marked wrong after an all-correct run", n)
+	}
+	c.completeSteps(lessonID)
+	misread := false
+	for attempt := 0; attempt < 5 && !misread; attempt++ {
+		s := c.start("lesson", lessonID)
+		for s.Status == "active" {
+			about := s.Item.Prompt.Kind == exercise.KindGrammar && strings.Contains(s.Item.Prompt.Instruction, "is its meaning middle or passive")
+			if !about || misread {
+				s = c.cont(c.answer(s, true))
+				continue
+			}
+			if s.Item.Prompt.Passage == nil || len(s.Item.Prompt.Options) != 2 {
+				t.Fatalf("the question about meaning: %+v", s.Item.Prompt)
+			}
+			before := stateOf("voice:mp")
+			s = c.answer(s, false)
+			misread = true
+			if fb := s.Item.Feedback; fb == nil || fb.Correct || fb.Diagnostic == "" || fb.Translation == "" {
+				t.Fatalf("feedback after a misreading: %+v", fb)
+			}
+			// Exactly one thing is now marked wrong: reading in context.
+			var wrong []string
+			if err := env.db.Raw("SELECT target_id FROM review_targets WHERE user_id = ? AND last_result = 'wrong'", uid).Scan(&wrong).Error; err != nil {
+				t.Fatal(err)
+			}
+			if len(wrong) != 1 || wrong[0] != exercise.TargetContextVoice {
+				t.Fatalf("marked wrong after a contextual misreading: %v", wrong)
+			}
+			if after := stateOf("voice:mp"); after != before || before.Stage == 0 {
+				t.Fatalf("the middle/passive voice target moved: %+v → %+v", before, after)
+			}
+			s = c.cont(s)
+		}
+		// One misreading among a dozen verses does not fail the lesson.
+		if misread && !s.Summary.Checkpoint.Passed {
+			t.Fatalf("the lesson was failed: %+v", s.Summary.Checkpoint)
+		}
+	}
+	if !misread {
+		t.Fatal("no question about contextual meaning in five sessions of the reading lesson")
+	}
+	// It is named in plain words on the review page and practised by an
+	// ordinary review, on a verse.
+	if err := env.db.Exec("UPDATE review_targets SET last_result = 'wrong', stage = 0, due_at = ? WHERE user_id = ? AND target_id = ?", env.app.Clock.Now(), uid, exercise.TargetContextVoice).Error; err != nil {
+		t.Fatal(err)
+	}
+	rv := decode[learning.ReviewView](t, want(t, c.do("GET", "/api/v1/review", nil), 200))
+	label := ""
+	for _, tv := range rv.Targets {
+		if tv.ID == exercise.TargetContextVoice {
+			label = tv.Label
+		}
+	}
+	if label != "Middle or passive? Reading a shared form in its verse" {
+		t.Fatalf("label of the contextual target: %q", label)
+	}
+	s := c.start("review", "")
+	var snaps []string
+	if err := env.db.Raw("SELECT snapshot::text FROM session_items WHERE session_id = ?", s.ID).Scan(&snaps).Error; err != nil {
+		t.Fatal(err)
+	}
+	practised := false
+	for _, raw := range snaps {
+		practised = practised || (strings.Contains(raw, `"target": "ctx:voice"`) || strings.Contains(raw, `"target":"ctx:voice"`))
+	}
+	if !practised {
+		t.Fatalf("a review with the contextual target due does not practise it (%d questions)", len(snaps))
+	}
+	if done := c.run(s, nil); done.Status != "completed" {
+		t.Fatalf("review did not complete: %s", done.Status)
 	}
 }

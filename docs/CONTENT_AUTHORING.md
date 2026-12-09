@@ -13,7 +13,7 @@ content/
     lexicon.json             60 verbs: id, lemma, section, corpus lemma mapping
     verbs/s1.json … s6.json  glosses, notes, paradigms (explicit spellings + pieces)
     concepts.json            explanations of tenses, voices, patterns, rules
-    passages.json            NT passages: verse, excerpt bounds, target, translation
+    passages.json            NT passages: verse, excerpt bounds, target, translation, optional contextual reading
     pronouns.json            subject pronouns the NT lacks (αὐταί), each with a note; attested ones come from the corpus
     curriculum/s1.json … s6  sections → voice subsections → lessons
     templates.json           the 12 exercise kinds
@@ -85,6 +85,32 @@ The build then:
 
 Read the error list; it names the verse of every mismatch.
 
+## A contextual reading of a verse
+
+A passage whose highlighted verb is a shared middle/passive form may carry the
+course's reading of it in that verse:
+
+```json
+"reading": {"voice": "mid", "reason": "Paul is the one acting, and the verb has an object, μνείαν, “mention”. …"}
+```
+
+- `voice` is `mid`, `pas`, or `either` (both can be defended). `reason` is
+  required and is shown to the learner after answering, so write it for a
+  learner: who acts, who is affected, what in the verse shows it.
+- It is an editorial judgement. **The corpus tag is not a reading**, is never
+  copied into one, and need not agree with one; the build records the tag
+  beside the reading and the validator reports a difference without refusing
+  it.
+- Only with a `mid` or `pas` reading is the learner asked what the form means
+  in that verse. A verse without a reading, or with `either`, is parsed as a
+  form and nothing more. If the reading can be argued, do not choose: leave it
+  out and add an open question to `editorial-review.json`.
+- A reading is refused on a form that is not shared, and on a verb that is
+  middle in form with an active meaning (ἔρχομαι).
+- Do not gloss or classify a form from its corpus tag either. `sense: middle`
+  on a shared paradigm (ποιέω) is a statement about that verb, made with a
+  note and an open question.
+
 ## Adding a lesson
 
 ```json
@@ -105,7 +131,7 @@ differ between seeds; no item has a second correct option.
 ## Editorial review
 
 `editorial-review.json` is the only place approvals live. The build enumerates
-every review unit (60 verb cards, 369 paradigms, 134 passages, 146 concepts,
+every review unit (60 verb cards, 369 paradigms, 136 passages, 146 concepts,
 89 lessons) as `unreviewed`. A reviewer's entry looks like:
 
 ```json

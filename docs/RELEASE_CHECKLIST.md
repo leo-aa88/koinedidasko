@@ -16,18 +16,18 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
 - [ ] A named, qualified Koine Greek reader is appointed as reviewer.
 - [ ] Every review unit is approved in `content/authoring/editorial-review.json`
       (an entry is added only by, or on the written instruction of, the reviewer
-      named in it). Units today: **798 pending, 0 approved**.
+      named in it). Units today: **800 pending, 0 approved**.
 
   | Kind | Units | What the reviewer checks |
   | --- | --- | --- |
   | Verb card (`lexeme:*`) | 60 | headword, glosses, first-person gloss, notes, the count wording |
   | Paradigm (`paradigm:*`) | 369 | every spelling and accent, every brick boundary and label, every named sound change, the English rendering |
-  | Passage (`passage:*`) | 134 | excerpt bounds, the highlighted token and its parse, the teaching translation, any closest-form justification |
+  | Passage (`passage:*`) | 136 | excerpt bounds, the highlighted token and its parse, the teaching translation, any closest-form justification, and the contextual reading and its reason where there is one (16 today) |
   | Concept (`concept:*`) | 146 | the explanation text and its examples |
   | Lesson (`lesson:*`) | 89 | order, pacing, that each step is needed and sufficient for the practice that follows |
 
 - [ ] Every open linguistic question is resolved (answer recorded, content
-      changed if needed, entry removed from `openQuestions`). Open today: **18**.
+      changed if needed, entry removed from `openQuestions`). Open today: **21**.
 
   | Id | Question |
   | --- | --- |
@@ -60,8 +60,8 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
 make content-release-gate
 ```
 
-Today this prints 25 release blockers (the status line, five review-unit groups,
-eighteen questions, and the six unanchored λύω forms) and exits 1.
+Today this prints 28 release blockers (the status line, five review-unit groups,
+twenty-one questions, and the six unanchored λύω forms) and exits 1.
 
 ## 2. Software (done locally; re-verify on the release commit)
 

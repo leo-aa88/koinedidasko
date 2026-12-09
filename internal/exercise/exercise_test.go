@@ -192,7 +192,9 @@ func TestParseScoresEachFieldSeparately(t *testing.T) {
 	for _, o := range res.Outcomes {
 		got[o.Target] = o.Correct
 	}
-	want := map[string]bool{"lex:akouo": true, "tense:impf": false, "voice:act": true, "cell:impf.act.1pl": true}
+	// The cell is the tense, voice, person and number together, so a wrong
+	// tense is a miss on the cell too; the verb, voice and person stand.
+	want := map[string]bool{"lex:akouo": true, "tense:impf": false, "voice:act": true, "pn:1pl": true, "cell:impf.act.1pl": false}
 	for k, v := range want {
 		if c, ok := got[k]; !ok || c != v {
 			t.Errorf("evidence %s = %v (present %v), want %v: one wrong field must not erase the others", k, c, ok, v)

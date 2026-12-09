@@ -29904,10 +29904,10 @@
       "person": 1,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "I am being done",
-      "I am done"
+      "I am making for myself",
+      "I make for myself"
     ],
     "applicability": "regular",
     "provenance": {
@@ -29953,7 +29953,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ποιοῦμαι"
+      "surface": "ποιοῦμαι",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:pres.mp:sg",
@@ -29973,10 +29974,10 @@
       "person": 2,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "you (sg.) are being done",
-      "you (sg.) are done"
+      "you (sg.) are making for yourself",
+      "you (sg.) make for yourself"
     ],
     "applicability": "regular",
     "provenance": {
@@ -30021,7 +30022,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ποιῇ"
+      "surface": "ποιῇ",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:pres.mp:sg",
@@ -30041,10 +30043,10 @@
       "person": 3,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "he/she/it is being done",
-      "he/she/it is done"
+      "he/she/it is making for himself/herself/itself",
+      "he/she/it makes for himself/herself/itself"
     ],
     "applicability": "regular",
     "provenance": {
@@ -30089,7 +30091,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ποιεῖται"
+      "surface": "ποιεῖται",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:pres.mp:sg",
@@ -30109,10 +30112,10 @@
       "person": 1,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "we are being done",
-      "we are done"
+      "we are making for ourselves",
+      "we make for ourselves"
     ],
     "applicability": "regular",
     "provenance": {
@@ -30157,7 +30160,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ποιούμεθα"
+      "surface": "ποιούμεθα",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:pres.mp:pl",
@@ -30177,10 +30181,10 @@
       "person": 2,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "you (pl.) are being done",
-      "you (pl.) are done"
+      "you (pl.) are making for yourselves",
+      "you (pl.) make for yourselves"
     ],
     "applicability": "regular",
     "provenance": {
@@ -30225,7 +30229,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ποιεῖσθε"
+      "surface": "ποιεῖσθε",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:pres.mp:pl",
@@ -30245,10 +30250,10 @@
       "person": 3,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "they are being done",
-      "they are done"
+      "they are making for themselves",
+      "they make for themselves"
     ],
     "applicability": "regular",
     "provenance": {
@@ -30293,7 +30298,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ποιοῦνται"
+      "surface": "ποιοῦνται",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:pres.mp:pl",
@@ -30761,9 +30767,10 @@
       "person": 1,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "I was being done"
+      "I was making for myself",
+      "I used to make for myself"
     ],
     "applicability": "regular",
     "provenance": {
@@ -30811,7 +30818,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ἐποιούμην"
+      "surface": "ἐποιούμην",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:impf.mp:sg",
@@ -30832,9 +30840,10 @@
       "person": 2,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "you (sg.) were being done"
+      "you (sg.) were making for yourself",
+      "you (sg.) used to make for yourself"
     ],
     "applicability": "regular",
     "provenance": {
@@ -30882,7 +30891,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ἐποιοῦ"
+      "surface": "ἐποιοῦ",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:impf.mp:sg",
@@ -30903,9 +30913,10 @@
       "person": 3,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "he/she/it was being done"
+      "he/she/it was making for himself/herself/itself",
+      "he/she/it used to make for himself/herself/itself"
     ],
     "applicability": "regular",
     "provenance": {
@@ -30953,7 +30964,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ἐποιεῖτο"
+      "surface": "ἐποιεῖτο",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:impf.mp:sg",
@@ -30974,9 +30986,10 @@
       "person": 1,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "we were being done"
+      "we were making for ourselves",
+      "we used to make for ourselves"
     ],
     "applicability": "regular",
     "provenance": {
@@ -31024,7 +31037,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ἐποιούμεθα"
+      "surface": "ἐποιούμεθα",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:impf.mp:pl",
@@ -31045,9 +31059,10 @@
       "person": 2,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "you (pl.) were being done"
+      "you (pl.) were making for yourselves",
+      "you (pl.) used to make for yourselves"
     ],
     "applicability": "regular",
     "provenance": {
@@ -31095,7 +31110,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ἐποιεῖσθε"
+      "surface": "ἐποιεῖσθε",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:impf.mp:pl",
@@ -31116,9 +31132,10 @@
       "person": 3,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "middle",
     "english": [
-      "they were being done"
+      "they were making for themselves",
+      "they used to make for themselves"
     ],
     "applicability": "regular",
     "provenance": {
@@ -31168,7 +31185,8 @@
           "explanation": "The accent is placed on the uncontracted form; when one of the two contracting vowels carried it, the accent stays on the contracted syllable."
         }
       ],
-      "surface": "ἐποιοῦντο"
+      "surface": "ἐποιοῦντο",
+      "note": "In the New Testament the middle of ποιέω stands with a noun that names an action, and the two say one thing: μνείαν ποιοῦμαι, “I make mention”, that is, “I mention”. The same spelling can also be passive, “it is being done”; the verse decides."
     },
     "conceptIds": [
       "pat:impf.mp:pl",
@@ -147716,11 +147734,11 @@
       "person": 1,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "I am able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "attested",
       "source": "macula-greek-sblgnt",
@@ -147776,11 +147794,11 @@
       "person": 2,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "you (sg.) are able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "attested",
       "source": "macula-greek-sblgnt",
@@ -147833,11 +147851,11 @@
       "person": 3,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "he/she/it is able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "attested",
       "source": "macula-greek-sblgnt",
@@ -147890,11 +147908,11 @@
       "person": 1,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "we are able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "attested",
       "source": "macula-greek-sblgnt",
@@ -147947,11 +147965,11 @@
       "person": 2,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "you (pl.) are able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "attested",
       "source": "macula-greek-sblgnt",
@@ -148004,11 +148022,11 @@
       "person": 3,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "they are able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "attested",
       "source": "macula-greek-sblgnt",
@@ -148061,11 +148079,11 @@
       "person": 1,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "I was able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "paradigm",
       "source": "macula-greek-sblgnt",
@@ -148123,11 +148141,11 @@
       "person": 2,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "you (sg.) were able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "paradigm",
       "source": "macula-greek-sblgnt",
@@ -148188,11 +148206,11 @@
       "person": 3,
       "number": "singular"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "he/she/it was able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "attested",
       "source": "macula-greek-sblgnt",
@@ -148252,11 +148270,11 @@
       "person": 1,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "we were able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "paradigm",
       "source": "macula-greek-sblgnt",
@@ -148314,11 +148332,11 @@
       "person": 2,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "you (pl.) were able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "attested",
       "source": "macula-greek-sblgnt",
@@ -148379,11 +148397,11 @@
       "person": 3,
       "number": "plural"
     },
-    "sense": "passive",
+    "sense": "active",
     "english": [
       "they were able"
     ],
-    "applicability": "regular",
+    "applicability": "deponent",
     "provenance": {
       "kind": "attested",
       "source": "macula-greek-sblgnt",

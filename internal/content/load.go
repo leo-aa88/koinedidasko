@@ -149,6 +149,18 @@ func (f *Form) Spellings() []string {
 	return append([]string{f.Surface}, f.Aliases...)
 }
 
+// Spelled reports whether s is one of the form's spellings, accents and
+// breathings included.
+func (f *Form) Spelled(s string) bool {
+	k := greek.AccentKey(s)
+	for _, sp := range f.Spellings() {
+		if greek.AccentKey(sp) == k {
+			return true
+		}
+	}
+	return false
+}
+
 // CellKey is the grammatical cell "tense.voice.pn" of the form.
 func (f *Form) CellKey() string {
 	return f.Features.Tense + "." + f.Features.Voice + "." + f.Features.PN()
@@ -205,9 +217,31 @@ func (b *Bundle) Lessons() []*LessonRef { return b.order }
 // FormsOf returns the forms of a lexeme in paradigm order.
 func (b *Bundle) FormsOf(lexemeID string) []*Form { return b.byLexeme[lexemeID] }
 
-// Homographs returns every form (of any verb) that has a spelling with the
-// same letters as s. A surface string may have several legitimate analyses.
-func (b *Bundle) Homographs(s string) []*Form { return b.bySpell[greek.LetterKey(s)] }
+// Homographs returns every form (of any verb) with a spelling that is s,
+// accents included. A surface string may have several legitimate analyses.
+// Forms that share only their letters (μένει and μενεῖ) are different words;
+// AccentTwins returns those.
+func (b *Bundle) Homographs(s string) []*Form {
+	var out []*Form
+	for _, f := range b.bySpell[greek.LetterKey(s)] {
+		if f.Spelled(s) {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+// AccentTwins returns the forms that have the letters of s under a different
+// accent: other words that only the accent tells apart from s.
+func (b *Bundle) AccentTwins(s string) []*Form {
+	var out []*Form
+	for _, f := range b.bySpell[greek.LetterKey(s)] {
+		if !f.Spelled(s) {
+			out = append(out, f)
+		}
+	}
+	return out
+}
 
 // Token returns the token with the given id in the passage, or nil.
 func (p *Passage) Token(id string) *PassageToken {

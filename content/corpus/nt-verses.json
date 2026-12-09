@@ -14180,6 +14180,265 @@
     "sha256": "65b04b24d813cb239f366fd58499ee55a7999dc30d3942bd6ed98ea50ec61630"
   },
   {
+    "ref": "LUK 5:33",
+    "tokens": [
+      {
+        "id": "n42005033001",
+        "ref": "LUK 5:33",
+        "pos": 1,
+        "surface": "Οἱ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033002",
+        "ref": "LUK 5:33",
+        "pos": 2,
+        "surface": "δὲ",
+        "after": " ",
+        "lemma": "δέ",
+        "class": "conj"
+      },
+      {
+        "id": "n42005033003",
+        "ref": "LUK 5:33",
+        "pos": 3,
+        "surface": "εἶπαν",
+        "after": " ",
+        "lemma": "λέγω",
+        "class": "verb",
+        "tense": "aorist",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "third",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033004",
+        "ref": "LUK 5:33",
+        "pos": 4,
+        "surface": "πρὸς",
+        "after": " ",
+        "lemma": "πρός",
+        "class": "prep"
+      },
+      {
+        "id": "n42005033005",
+        "ref": "LUK 5:33",
+        "pos": 5,
+        "surface": "αὐτόν",
+        "after": "·",
+        "lemma": "αὐτός",
+        "class": "pron",
+        "number": "singular"
+      },
+      {
+        "id": "n42005033006",
+        "ref": "LUK 5:33",
+        "pos": 6,
+        "surface": "Οἱ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033007",
+        "ref": "LUK 5:33",
+        "pos": 7,
+        "surface": "μαθηταὶ",
+        "after": " ",
+        "lemma": "μαθητής",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033008",
+        "ref": "LUK 5:33",
+        "pos": 8,
+        "surface": "Ἰωάννου",
+        "after": " ",
+        "lemma": "Ἰωάννης",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n42005033009",
+        "ref": "LUK 5:33",
+        "pos": 9,
+        "surface": "νηστεύουσιν",
+        "after": " ",
+        "lemma": "νηστεύω",
+        "class": "verb",
+        "tense": "present",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "third",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033010",
+        "ref": "LUK 5:33",
+        "pos": 10,
+        "surface": "πυκνὰ",
+        "after": " ",
+        "lemma": "πυκνά",
+        "class": "adj",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033011",
+        "ref": "LUK 5:33",
+        "pos": 11,
+        "surface": "καὶ",
+        "after": " ",
+        "lemma": "καί",
+        "class": "conj"
+      },
+      {
+        "id": "n42005033012",
+        "ref": "LUK 5:33",
+        "pos": 12,
+        "surface": "δεήσεις",
+        "after": " ",
+        "lemma": "δέησις",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033013",
+        "ref": "LUK 5:33",
+        "pos": 13,
+        "surface": "ποιοῦνται",
+        "after": ",",
+        "lemma": "ποιέω",
+        "class": "verb",
+        "tense": "present",
+        "voice": "middle",
+        "mood": "indicative",
+        "person": "third",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033014",
+        "ref": "LUK 5:33",
+        "pos": 14,
+        "surface": "ὁμοίως",
+        "after": " ",
+        "lemma": "ὁμοίως",
+        "class": "adv"
+      },
+      {
+        "id": "n42005033015",
+        "ref": "LUK 5:33",
+        "pos": 15,
+        "surface": "καὶ",
+        "after": " ",
+        "lemma": "καί",
+        "class": "adv"
+      },
+      {
+        "id": "n42005033016",
+        "ref": "LUK 5:33",
+        "pos": 16,
+        "surface": "οἱ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033017",
+        "ref": "LUK 5:33",
+        "pos": 17,
+        "surface": "τῶν",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033018",
+        "ref": "LUK 5:33",
+        "pos": 18,
+        "surface": "Φαρισαίων",
+        "after": ",",
+        "lemma": "Φαρισαῖος",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033019",
+        "ref": "LUK 5:33",
+        "pos": 19,
+        "surface": "οἱ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033020",
+        "ref": "LUK 5:33",
+        "pos": 20,
+        "surface": "δὲ",
+        "after": " ",
+        "lemma": "δέ",
+        "class": "conj"
+      },
+      {
+        "id": "n42005033021",
+        "ref": "LUK 5:33",
+        "pos": 21,
+        "surface": "σοὶ",
+        "after": " ",
+        "lemma": "σός",
+        "class": "adj",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033022",
+        "ref": "LUK 5:33",
+        "pos": 22,
+        "surface": "ἐσθίουσιν",
+        "after": " ",
+        "lemma": "ἐσθίω",
+        "class": "verb",
+        "tense": "present",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "third",
+        "number": "plural"
+      },
+      {
+        "id": "n42005033023",
+        "ref": "LUK 5:33",
+        "pos": 23,
+        "surface": "καὶ",
+        "after": " ",
+        "lemma": "καί",
+        "class": "conj"
+      },
+      {
+        "id": "n42005033024",
+        "ref": "LUK 5:33",
+        "pos": 24,
+        "surface": "πίνουσιν",
+        "after": ".",
+        "lemma": "πίνω",
+        "class": "verb",
+        "tense": "present",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "third",
+        "number": "plural"
+      }
+    ],
+    "sha256": "ad37a16367f2cae8482073f58d7c3db7c56209aa4744a55d4abbabb656b8e881"
+  },
+  {
     "ref": "MAT 10:38",
     "tokens": [
       {
@@ -18473,6 +18732,249 @@
       }
     ],
     "sha256": "6bc74e1d94cd6b57818e8e9b0acbefe841648432b642677af3400567150adfad"
+  },
+  {
+    "ref": "ROM 1:9",
+    "tokens": [
+      {
+        "id": "n45001009001",
+        "ref": "ROM 1:9",
+        "pos": 1,
+        "surface": "μάρτυς",
+        "after": " ",
+        "lemma": "μάρτυς",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009002",
+        "ref": "ROM 1:9",
+        "pos": 2,
+        "surface": "γάρ",
+        "after": " ",
+        "lemma": "γάρ",
+        "class": "conj"
+      },
+      {
+        "id": "n45001009003",
+        "ref": "ROM 1:9",
+        "pos": 3,
+        "surface": "μού",
+        "after": " ",
+        "lemma": "ἐγώ",
+        "class": "pron",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009004",
+        "ref": "ROM 1:9",
+        "pos": 4,
+        "surface": "ἐστιν",
+        "after": " ",
+        "lemma": "εἰμί",
+        "class": "verb",
+        "tense": "present",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "third",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009005",
+        "ref": "ROM 1:9",
+        "pos": 5,
+        "surface": "ὁ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009006",
+        "ref": "ROM 1:9",
+        "pos": 6,
+        "surface": "θεός",
+        "after": ",",
+        "lemma": "θεός",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009007",
+        "ref": "ROM 1:9",
+        "pos": 7,
+        "surface": "ᾧ",
+        "after": " ",
+        "lemma": "ὅς",
+        "class": "pron",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009008",
+        "ref": "ROM 1:9",
+        "pos": 8,
+        "surface": "λατρεύω",
+        "after": " ",
+        "lemma": "λατρεύω",
+        "class": "verb",
+        "tense": "present",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "first",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009009",
+        "ref": "ROM 1:9",
+        "pos": 9,
+        "surface": "ἐν",
+        "after": " ",
+        "lemma": "ἐν",
+        "class": "prep"
+      },
+      {
+        "id": "n45001009010",
+        "ref": "ROM 1:9",
+        "pos": 10,
+        "surface": "τῷ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009011",
+        "ref": "ROM 1:9",
+        "pos": 11,
+        "surface": "πνεύματί",
+        "after": " ",
+        "lemma": "πνεῦμα",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009012",
+        "ref": "ROM 1:9",
+        "pos": 12,
+        "surface": "μου",
+        "after": " ",
+        "lemma": "ἐγώ",
+        "class": "pron",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009013",
+        "ref": "ROM 1:9",
+        "pos": 13,
+        "surface": "ἐν",
+        "after": " ",
+        "lemma": "ἐν",
+        "class": "prep"
+      },
+      {
+        "id": "n45001009014",
+        "ref": "ROM 1:9",
+        "pos": 14,
+        "surface": "τῷ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009015",
+        "ref": "ROM 1:9",
+        "pos": 15,
+        "surface": "εὐαγγελίῳ",
+        "after": " ",
+        "lemma": "εὐαγγέλιον",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009016",
+        "ref": "ROM 1:9",
+        "pos": 16,
+        "surface": "τοῦ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009017",
+        "ref": "ROM 1:9",
+        "pos": 17,
+        "surface": "υἱοῦ",
+        "after": " ",
+        "lemma": "υἱός",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009018",
+        "ref": "ROM 1:9",
+        "pos": 18,
+        "surface": "αὐτοῦ",
+        "after": ",",
+        "lemma": "αὐτός",
+        "class": "pron",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009019",
+        "ref": "ROM 1:9",
+        "pos": 19,
+        "surface": "ὡς",
+        "after": " ",
+        "lemma": "ὡς",
+        "class": "adv"
+      },
+      {
+        "id": "n45001009020",
+        "ref": "ROM 1:9",
+        "pos": 20,
+        "surface": "ἀδιαλείπτως",
+        "after": " ",
+        "lemma": "ἀδιαλείπτως",
+        "class": "adv"
+      },
+      {
+        "id": "n45001009021",
+        "ref": "ROM 1:9",
+        "pos": 21,
+        "surface": "μνείαν",
+        "after": " ",
+        "lemma": "μνεία",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n45001009022",
+        "ref": "ROM 1:9",
+        "pos": 22,
+        "surface": "ὑμῶν",
+        "after": " ",
+        "lemma": "σύ",
+        "class": "pron",
+        "number": "plural"
+      },
+      {
+        "id": "n45001009023",
+        "ref": "ROM 1:9",
+        "pos": 23,
+        "surface": "ποιοῦμαι",
+        "after": " ",
+        "lemma": "ποιέω",
+        "class": "verb",
+        "tense": "present",
+        "voice": "middle",
+        "mood": "indicative",
+        "person": "first",
+        "number": "singular"
+      }
+    ],
+    "sha256": "f7b4eab6ca0abe451e6327044d618a5f6ff70bc766c3f6141f0805270a80fc14"
   },
   {
     "ref": "ROM 3:6",

@@ -47,6 +47,17 @@ type Audit struct {
 	// AnnotationOverrides lists every form the course classifies otherwise
 	// than the corpus tags it, with the reason.
 	AnnotationOverrides []AnnotationOverrideAudit `json:"annotationOverrides"`
+	// ContextReadings lists every editorial reading of a shared
+	// middle/passive form in a verse, beside the corpus's tag for the token.
+	ContextReadings []ContextReadingAudit `json:"contextReadings"`
+}
+
+// ContextReadingAudit is one editorial reading, for the reviewer.
+type ContextReadingAudit struct {
+	PassageID string `json:"passageId"`
+	Reference string `json:"reference"`
+	Surface   string `json:"surface"`
+	content.ContextReading
 }
 
 // LexemeAudit records the corpus coverage of one lexeme.
@@ -870,6 +881,9 @@ func (b *builder) buildPassages() {
 			}
 			p.Tokens = append(p.Tokens, pt)
 		}
+		if ps.Reading != nil {
+			b.contextReading(&p, ps.Reading)
+		}
 		if _, dup := b.passByID[p.ID]; dup {
 			b.errf("duplicate passage %s", p.ID)
 			continue
@@ -878,6 +892,36 @@ func (b *builder) buildPassages() {
 	}
 	for i := range b.passages {
 		b.passByID[b.passages[i].ID] = &b.passages[i]
+	}
+}
+
+// contextReading attaches an editorial reading to a passage. It is accepted
+// only for a target that is a shared middle/passive form of a verb that has
+// both readings, and only with a reason: an interpretation question is graded
+// against it, so it must be someone's stated judgement and never a default.
+func (b *builder) contextReading(p *content.Passage, rs *ReadingSpec) {
+	tok := p.Token(p.TargetTokenIDs[0])
+	var f *content.Form
+	for i := range b.forms {
+		if b.forms[i].ID == tok.FormID {
+			f = &b.forms[i]
+		}
+	}
+	reason := strings.TrimSpace(rs.Reason)
+	switch {
+	case f == nil || tok.Analysis == nil:
+		b.errf("passage %s: a reading needs a target that is a studied form", p.ID)
+	case f.Features.Voice != content.VoiceMP:
+		b.errf("passage %s: %s is %s in form; a reading is only for a shared middle/passive form", p.ID, tok.Surface, content.VoiceNames[f.Features.Voice])
+	case f.Applicability == "deponent":
+		b.errf("passage %s: %s has no passive reading to weigh (middle in form, active in meaning)", p.ID, tok.Surface)
+	case rs.Voice != content.ReadingMiddle && rs.Voice != content.ReadingPassive && rs.Voice != content.ReadingEither:
+		b.errf("passage %s: reading voice %q; want \"mid\", \"pas\" or \"either\"", p.ID, rs.Voice)
+	case len(reason) < 20:
+		b.errf("passage %s: a reading needs its reason, in a sentence a learner can follow", p.ID)
+	default:
+		p.Reading = &content.ContextReading{Voice: rs.Voice, Reason: reason, CorpusVoice: tok.Analysis.Voice}
+		b.audit.ContextReadings = append(b.audit.ContextReadings, ContextReadingAudit{PassageID: p.ID, Reference: p.Reference, Surface: tok.Surface, ContextReading: *p.Reading})
 	}
 }
 
@@ -1133,6 +1177,9 @@ func (b *builder) write() error {
 	}
 	review.Units = b.reviewUnits(review.Units)
 	sort.Strings(b.audit.ExactHeadwordIntros)
+	if b.audit.ContextReadings == nil {
+		b.audit.ContextReadings = []ContextReadingAudit{}
+	}
 	if b.audit.AnnotationOverrides == nil {
 		b.audit.AnnotationOverrides = []AnnotationOverrideAudit{}
 	}

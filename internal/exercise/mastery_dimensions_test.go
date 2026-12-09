@@ -301,3 +301,112 @@ func TestReviewDrillsAWeakComponentAcrossVerbs(t *testing.T) {
 		t.Fatalf("remedial for a missed augment: %+v", rem)
 	}
 }
+
+// A grammatical cell is a tense, a voice, a person and a number. A parse is
+// evidence of mastering the cell only when all four are right; person and
+// number alone are not enough (ADR 0011). The verb is not part of the cell.
+func TestTheCellNeedsTenseVoicePersonAndNumber(t *testing.T) {
+	sc := scopeAt(t, "s2-mp-2") // present and imperfect, active and middle/passive
+	it := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "lyo.impf.act.1pl"})
+	const cell = "cell:impf.act.1pl"
+	answer := func(wrong ...string) exercise.Result {
+		resp := map[string]string{}
+		for k, v := range it.Answer.Analyses[0] {
+			resp[k] = v
+		}
+		for _, name := range wrong {
+			for _, f := range it.Prompt.Fields {
+				if f.Name != name {
+					continue
+				}
+				for _, o := range f.Options {
+					if o.ID != it.Answer.Analyses[0][name] {
+						resp[name] = o.ID
+						break
+					}
+				}
+			}
+		}
+		return exercise.Grade(it, exercise.Response{Fields: resp})
+	}
+	got := func(res exercise.Result, target string) (correct, recorded bool) {
+		for _, o := range res.Outcomes {
+			if o.Target == target {
+				return o.Correct, true
+			}
+		}
+		return false, false
+	}
+	if c, ok := got(answer(), cell); !ok || !c {
+		t.Fatal("a fully right parse must credit the cell")
+	}
+	// Each of the four on its own: the cell is missed, and so is that
+	// dimension, and nothing else.
+	for field, target := range map[string]string{"tense": "tense:impf", "voice": "voice:act", "person": "pn:1pl", "number": "pn:1pl"} {
+		res := answer(field)
+		if c, ok := got(res, cell); !ok || c {
+			t.Errorf("%s wrong: cell recorded=%v correct=%v, want a miss", field, ok, c)
+		}
+		if _, wrong := outcomes(res); wrong != cell+" "+target {
+			t.Errorf("%s wrong: charged %q, want only the cell and %s", field, wrong, target)
+		}
+	}
+	// Person and number right, tense and voice wrong: still no credit.
+	if c, _ := got(answer("tense", "voice"), cell); c {
+		t.Error("person and number alone credited the cell")
+	}
+	// The verb is not part of the cell.
+	res := answer("lemma")
+	if c, ok := got(res, cell); !ok || !c {
+		t.Error("a wrong verb alone must leave the cell credited")
+	}
+	if _, wrong := outcomes(res); wrong != "lex:lyo" {
+		t.Errorf("wrong verb: charged %q", wrong)
+	}
+
+	// A shared middle/passive form: the shared label and either reading are
+	// the right voice, so each of them credits the cell.
+	mp := gen(t, scopeAt(t, "s6-challenge"), exercise.Request{Kind: exercise.KindParse, FormID: "lyo.pres.mp.3sg"})
+	if len(mp.Answer.Analyses) != 3 {
+		t.Fatalf("λύεται has %d accepted analyses, want 3", len(mp.Answer.Analyses))
+	}
+	for _, a := range mp.Answer.Analyses {
+		res := exercise.Grade(mp, exercise.Response{Fields: a})
+		if _, wrong := outcomes(res); !res.Correct || wrong != "" {
+			t.Errorf("λύεται: an accepted voice is charged: %q", wrong)
+		}
+	}
+
+	// "Who is the subject?" shows person and number only: no cell evidence,
+	// neither for a bare form nor in a verse.
+	pn := gen(t, sc, exercise.Request{Kind: exercise.KindGrammar, FormID: "lyo.impf.act.1pl", Variant: "pn"})
+	for _, ev := range pn.Evidence {
+		if strings.HasPrefix(ev.Target, "cell:") {
+			t.Errorf("the subject question gives cell evidence: %+v", pn.Evidence)
+		}
+	}
+	if len(pn.Evidence) != 1 || pn.Evidence[0].Target != "pn:1pl" {
+		t.Errorf("the subject question's evidence: %+v", pn.Evidence)
+	}
+	// A due cell is still reviewed, by a question that shows the cell.
+	plan, err := eng.Plan(exercise.PlanInput{Scope: sc, Seed: 11, Due: []string{cell}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	tested := false
+	for _, p := range plan {
+		for _, ev := range p.Item.Evidence {
+			tested = tested || ev.Target == cell
+		}
+		if p.Item.Kind == exercise.KindGrammar && strings.HasPrefix(p.Item.Key, "grammar:pn:") {
+			for _, ev := range p.Item.Evidence {
+				if ev.Target == cell {
+					t.Error("a subject question was planned as cell review")
+				}
+			}
+		}
+	}
+	if !tested {
+		t.Error("a due cell is not reviewed")
+	}
+}

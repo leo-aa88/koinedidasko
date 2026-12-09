@@ -1,6 +1,6 @@
 {
   "contentVersion": "0.1.0-candidate",
-  "hash": "a09ea26675804a586414b2e97ee9d941cb2740d99ba825babab82a521d70d338",
+  "hash": "1e0f6b5f64b2fae0b5c2a578d8768fbd55157db2c8984b58e07c55d7a07e2363",
   "valid": true,
   "releaseReady": false,
   "errors": [],
@@ -80,7 +80,7 @@
     {
       "code": "editorial-review",
       "subject": "passage",
-      "message": "134 passage unit(s) not approved by a qualified reviewer: passage:intro-pisteuo, passage:intro-lyo, passage:intro-akouo, passage:intro-grapho, passage:intro-blepo, passage:intro-pempo, passage:intro-meno, passage:intro-laleo, passage:intro-agapao, passage:intro-eimi, passage:cap-s1-act-1, passage:cap-s1-act-2, passage:cap-s1-act-3, passage:cap-s1-act-4, passage:cap-s1-act-5, passage:cap-s1-mp-1, passage:cap-s1-mp-2, passage:cap-s1-mp-3, passage:intro-echo, passage:intro-thelo, passage:intro-poieo, passage:intro-zeteo, passage:intro-akoloutheo, passage:intro-tereo, passage:intro-doxazo, passage:intro-kaleo, passage:intro-peripateo, passage:intro-didasko, passage:cap-s2-act-1, passage:cap-s2-act-2, passage:cap-s2-act-3, passage:cap-s2-act-4, passage:cap-s2-act-5, passage:cap-s2-act-6, passage:cap-s2-mp-1, passage:cap-s2-mp-2, passage:cap-s2-mp-3, passage:cap-s2-mp-4, passage:cap-s2-mp-eimi-1, passage:cap-s2-mp-eimi-2, passage:cap-s2-mp-eimi-3, passage:intro-lego, passage:intro-erchomai, passage:intro-ginomai, passage:intro-lambano, passage:intro-horao, passage:intro-didomi, passage:intro-sozo, passage:intro-krino, passage:intro-egeiro, passage:intro-apostello, passage:cap-s3-act-1, passage:cap-s3-act-2, passage:cap-s3-act-3, passage:cap-s3-act-4, passage:cap-s3-act-5, passage:cap-s3-mid-1, passage:cap-s3-mid-2, passage:cap-s3-mid-3, passage:cap-s3-mid-4, passage:cap-s3-mid-5, passage:cap-s3-pas-1, passage:cap-s3-pas-2, passage:cap-s3-pas-3, passage:cap-s3-pas-4, passage:intro-ginosko, passage:intro-heurisko, passage:intro-ballo, passage:intro-esthio, passage:intro-pino, passage:intro-apothnesko, passage:intro-phero, passage:intro-ago, passage:intro-apokrinomai, passage:intro-aphiemi, passage:cap-s4-act-1, passage:cap-s4-act-2, passage:cap-s4-act-3, passage:cap-s4-act-4, passage:cap-s4-act-5, passage:cap-s4-act-6, passage:cap-s4-act-7, passage:cap-s4-mid-1, passage:cap-s4-mid-2, passage:cap-s4-mid-3, passage:cap-s4-mid-4, passage:cap-s4-pas-1, passage:cap-s4-pas-2, passage:cap-s4-pas-3, passage:cap-s4-pas-4, passage:cap-s4-pas-5, passage:intro-oida, passage:intro-histemi, passage:intro-tithemi, passage:intro-pleroo, passage:intro-gennao, passage:intro-martyreo, passage:intro-dechomai, passage:intro-dokeo, passage:intro-paradidomi, passage:intro-anoigo, passage:cap-s5-act-1, passage:cap-s5-act-2, passage:cap-s5-act-3, passage:cap-s5-act-4, passage:cap-s5-act-5, passage:cap-s5-act-6, passage:cap-s5-act-7, passage:cap-s5-mp-1, passage:cap-s5-mp-2, passage:cap-s5-mp-3, passage:cap-s5-mp-4, passage:cap-s5-mp-5, passage:intro-anabaino, passage:intro-katabaino, passage:intro-eiserchomai, passage:intro-exerchomai, passage:intro-aperchomai, passage:intro-proserchomai, passage:intro-poreuomai, passage:intro-dynamai, passage:intro-proseuchomai, passage:intro-proskyneo, passage:cap-s6-act-1, passage:cap-s6-act-2, passage:cap-s6-act-3, passage:cap-s6-act-4, passage:cap-s6-act-5, passage:cap-s6-act-6, passage:cap-s6-act-7, passage:cap-s6-mp-1, passage:cap-s6-mp-2, passage:cap-s6-mp-3, passage:cap-s6-mp-4"
+      "message": "136 passage unit(s) not approved by a qualified reviewer: passage:intro-pisteuo, passage:intro-lyo, passage:intro-akouo, passage:intro-grapho, passage:intro-blepo, passage:intro-pempo, passage:intro-meno, passage:intro-laleo, passage:intro-agapao, passage:intro-eimi, passage:cap-s1-act-1, passage:cap-s1-act-2, passage:cap-s1-act-3, passage:cap-s1-act-4, passage:cap-s1-act-5, passage:cap-s1-mp-1, passage:cap-s1-mp-2, passage:cap-s1-mp-3, passage:intro-echo, passage:intro-thelo, passage:intro-poieo, passage:intro-zeteo, passage:intro-akoloutheo, passage:intro-tereo, passage:intro-doxazo, passage:intro-kaleo, passage:intro-peripateo, passage:intro-didasko, passage:cap-s2-act-1, passage:cap-s2-act-2, passage:cap-s2-act-3, passage:cap-s2-act-4, passage:cap-s2-act-5, passage:cap-s2-act-6, passage:cap-s2-mp-1, passage:cap-s2-mp-2, passage:cap-s2-mp-3, passage:cap-s2-mp-4, passage:cap-s2-mp-5, passage:cap-s2-mp-6, passage:cap-s2-mp-eimi-1, passage:cap-s2-mp-eimi-2, passage:cap-s2-mp-eimi-3, passage:intro-lego, passage:intro-erchomai, passage:intro-ginomai, passage:intro-lambano, passage:intro-horao, passage:intro-didomi, passage:intro-sozo, passage:intro-krino, passage:intro-egeiro, passage:intro-apostello, passage:cap-s3-act-1, passage:cap-s3-act-2, passage:cap-s3-act-3, passage:cap-s3-act-4, passage:cap-s3-act-5, passage:cap-s3-mid-1, passage:cap-s3-mid-2, passage:cap-s3-mid-3, passage:cap-s3-mid-4, passage:cap-s3-mid-5, passage:cap-s3-pas-1, passage:cap-s3-pas-2, passage:cap-s3-pas-3, passage:cap-s3-pas-4, passage:intro-ginosko, passage:intro-heurisko, passage:intro-ballo, passage:intro-esthio, passage:intro-pino, passage:intro-apothnesko, passage:intro-phero, passage:intro-ago, passage:intro-apokrinomai, passage:intro-aphiemi, passage:cap-s4-act-1, passage:cap-s4-act-2, passage:cap-s4-act-3, passage:cap-s4-act-4, passage:cap-s4-act-5, passage:cap-s4-act-6, passage:cap-s4-act-7, passage:cap-s4-mid-1, passage:cap-s4-mid-2, passage:cap-s4-mid-3, passage:cap-s4-mid-4, passage:cap-s4-pas-1, passage:cap-s4-pas-2, passage:cap-s4-pas-3, passage:cap-s4-pas-4, passage:cap-s4-pas-5, passage:intro-oida, passage:intro-histemi, passage:intro-tithemi, passage:intro-pleroo, passage:intro-gennao, passage:intro-martyreo, passage:intro-dechomai, passage:intro-dokeo, passage:intro-paradidomi, passage:intro-anoigo, passage:cap-s5-act-1, passage:cap-s5-act-2, passage:cap-s5-act-3, passage:cap-s5-act-4, passage:cap-s5-act-5, passage:cap-s5-act-6, passage:cap-s5-act-7, passage:cap-s5-mp-1, passage:cap-s5-mp-2, passage:cap-s5-mp-3, passage:cap-s5-mp-4, passage:cap-s5-mp-5, passage:intro-anabaino, passage:intro-katabaino, passage:intro-eiserchomai, passage:intro-exerchomai, passage:intro-aperchomai, passage:intro-proserchomai, passage:intro-poreuomai, passage:intro-dynamai, passage:intro-proseuchomai, passage:intro-proskyneo, passage:cap-s6-act-1, passage:cap-s6-act-2, passage:cap-s6-act-3, passage:cap-s6-act-4, passage:cap-s6-act-5, passage:cap-s6-act-6, passage:cap-s6-act-7, passage:cap-s6-mp-1, passage:cap-s6-mp-2, passage:cap-s6-mp-3, passage:cap-s6-mp-4"
     },
     {
       "code": "open-question",
@@ -173,6 +173,21 @@
       "message": "λύω: At the owner's request (2026-12-07) λύω is glossed and drilled as “release” (“I am releasing”, “I was released”), with “untie” and the traditional “loose” as further glosses, because “loose” is not contemporary English. Confirm that “release” is an acceptable primary gloss across the tenses and voices drilled."
     },
     {
+      "code": "open-question",
+      "subject": "q-poieo-middle",
+      "message": "ποιέω: At the owner's request (2026-12-09) the present and imperfect middle/passive of ποιέω are glossed as a middle (“I am making for myself”, “they were making for themselves”) instead of the passive “I am being done”, because every indicative token of these forms in the New Testament is used as a middle (Luke 5:33; Acts 20:24; 27:18; Romans 1:9; Ephesians 4:16). Confirm (1) the wording of the glosses, in particular “for myself” for a middle that is mostly used with a noun of action (μνείαν ποιοῦμαι); (2) the note on the paradigm; (3) the new translations of Romans 1:9 (“how unceasingly I make mention of you”) and Luke 5:33 (“The disciples of John fast often and offer prayers,”). This is a statement about this verb. It is not a rule that a form the corpus tags middle cannot be passive elsewhere."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-dynamai-sense",
+      "message": "δύναμαι: The present and imperfect of δύναμαι were recorded with the default “passive” rendering of a shared form, so feedback said that the spelling “also serves as the middle; context decides”. They are now marked like its future and aorist: middle/passive in form with an active meaning (“I am able”). Confirm."
+    },
+    {
+      "code": "open-question",
+      "subject": "q-context-readings",
+      "message": "Middle or passive in a verse: A verse whose highlighted verb is a shared middle/passive form may now carry an editorial reading (middle, passive, or open to both) with its reason; only then is the learner asked which of the two is meant there, and the reason is shown afterwards. The reading is the course's interpretation, written by the editor; the corpus tag is not used as one. Sixteen verses have a reading, each with its reason in content/authoring/passages.json and listed in content/bundle/build-audit.json (contextReadings). Passive: Romans 10:10 πιστεύεται; 2 Corinthians 12:15 ἀγαπῶμαι; 1 Corinthians 5:1 ἀκούεται; Acts 12:5 ἐτηρεῖτο; Hebrews 8:7 ἐζητεῖτο; Acts 27:41 ἐλύετο; 1 Peter 1:16 and 1 Corinthians 1:31 γέγραπται; Galatians 5:14 πεπλήρωται; John 16:11 κέκριται; Matthew 19:11 δέδοται; Galatians 4:23 γεγέννηται; Revelation 19:13 κέκληται. Middle: Acts 27:18 ἐποιοῦντο; Romans 1:9 ποιοῦμαι; Luke 5:33 ποιοῦνται. Confirm each reading and each reason. Two verses of the course were deliberately given no reading and are not asked about, because the reading can be argued: 1 Corinthians 15:13 ἐγήγερται (“has been raised” or “has risen”) and Luke 16:20 ἐβέβλητο (“had been laid” or “lay”). Decide a reading for each, or record it as open to both. Luke 4:21 πεπλήρωται, the verse that introduces πληρόω, has no reading either. No verse is recorded as open to both yet; candidates outside the course that would be are John 13:4 ἐγείρεται and Matthew 11:5 ἐγείρονται."
+    },
+    {
       "code": "unverified-forms",
       "subject": "forms",
       "message": "6 taught form(s) belong to paradigms with no attested cell and need explicit reviewer sign-off"
@@ -190,17 +205,18 @@
     "forms.unreachable": 0,
     "intros.exactHeadword": 30,
     "intros.exception": 30,
-    "items.checked": 478688,
+    "items.checked": 479229,
     "lessons": 89,
     "lexemes": 60,
-    "passages": 134,
+    "passages": 136,
     "plans.checked": 712,
+    "readings": 16,
     "review.pending.concept": 146,
     "review.pending.lesson": 89,
     "review.pending.lexeme": 60,
     "review.pending.paradigm": 369,
-    "review.pending.passage": 134,
-    "review.units": 798,
+    "review.pending.passage": 136,
+    "review.units": 800,
     "sections": 6
   }
 }

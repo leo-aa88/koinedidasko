@@ -73,6 +73,10 @@ func (s *Service) describeTarget(id string) (label, tense, lexeme string) {
 		return "Recognising the " + content.TenseNames[rest], rest, ""
 	case "voice":
 		return "Recognising the " + content.VoiceNames[rest] + " voice", "", ""
+	case "ctx":
+		if id == exercise.TargetContextVoice {
+			return "Middle or passive? Reading a shared form in its verse", "", ""
+		}
 	case "pn":
 		if name := content.PersonNumberNames[rest]; name != "" {
 			return "Person and number: " + name, "", ""

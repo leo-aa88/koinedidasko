@@ -331,8 +331,32 @@ type Passage struct {
 	TargetTokenIDs  []string `json:"targetTokenIds"`
 	Translation     string   `json:"translation"`
 	TranslationNote string   `json:"translationNote,omitempty"`
-	Use             string   `json:"use"`
-	Credits         string   `json:"credits"`
+	// Reading is the course's editorial reading of how the target, a shared
+	// middle/passive form, is used in this verse. It is authored, with its
+	// reason, and never derived from the corpus tag; without it no question
+	// about the contextual voice is asked of this verse (ADR 0011).
+	Reading *ContextReading `json:"reading,omitempty"`
+	Use     string          `json:"use"`
+	Credits string          `json:"credits"`
+}
+
+// Contextual readings of a shared middle/passive form.
+const (
+	ReadingMiddle  = VoiceMiddle
+	ReadingPassive = VoicePassive
+	// ReadingEither records that both readings are defensible in the verse.
+	// Nothing is graded on such a verse; the note is shown after a parse.
+	ReadingEither = "either"
+)
+
+// ContextReading is an editorial judgement about one verse: which voice the
+// shared form has there, and why. The corpus's own tag for the token stays in
+// the token's Analysis; the two are independent, and CorpusVoice repeats the
+// tag here only so that a difference is visible to a reviewer.
+type ContextReading struct {
+	Voice       string `json:"voice"`
+	Reason      string `json:"reason"`
+	CorpusVoice string `json:"corpusVoice"`
 }
 
 // Section is one of the six tense sections.

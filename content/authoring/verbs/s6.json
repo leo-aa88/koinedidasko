@@ -154,8 +154,8 @@
     "senseNote": "It is completed by an infinitive: οὐ δύναμαι ἐλθεῖν, “I am not able to come”. Its past forms begin with either ἐ- or ἠ-.",
     "intro": {"passage": "intro-dynamai", "worked": "dynamai.pres.mp.1sg"},
     "paradigms": [
-      {"key": "pres.mp", "pattern": "pres.mi.mp", "stem": "δυνα", "forms": "δύναμαι δύνασαι/δύνῃ δύναται δυνάμεθα δύνασθε δύνανται"},
-      {"key": "impf.mp", "pattern": "impf.mi.mp", "aug": "ἐ", "stem": "δυνα", "forms": "ἐδυνάμην ἐδύνασο ἐδύνατο/ἠδύνατο ἐδυνάμεθα ἐδύνασθε ἐδύναντο/ἠδύναντο",
+      {"key": "pres.mp", "pattern": "pres.mi.mp", "stem": "δυνα", "sense": "active", "forms": "δύναμαι δύνασαι/δύνῃ δύναται δυνάμεθα δύνασθε δύνανται"},
+      {"key": "impf.mp", "pattern": "impf.mi.mp", "aug": "ἐ", "stem": "δυνα", "sense": "active", "forms": "ἐδυνάμην ἐδύνασο ἐδύνατο/ἠδύνατο ἐδυνάμεθα ἐδύνασθε ἐδύναντο/ἠδύναντο",
        "note": "The augment of δύναμαι is sometimes ἠ- instead of ἐ-: ἐδύνατο and ἠδύνατο both mean “he was able”."},
       {"key": "fut.mid", "pattern": "fut.mid", "stem": "δυνη", "stemFrom": "δυνα", "stemRule": "contract-lengthening", "forms": "δυνήσομαι δυνήσῃ δυνήσεται δυνησόμεθα δυνήσεσθε δυνήσονται"},
       {"key": "aor.pas", "pattern": "aor.pas", "aug": "ἐ", "stem": "δυνη", "head": "ἠδυνη", "stemFrom": "δυνα", "stemRule": "contract-lengthening", "sense": "active", "stemConcept": "stem:dynamai.aor",

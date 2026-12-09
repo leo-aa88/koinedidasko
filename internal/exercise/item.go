@@ -11,7 +11,6 @@ import (
 	"strings"
 
 	"github.com/leo-aa88/koinedidasko/internal/content"
-	"github.com/leo-aa88/koinedidasko/internal/greek"
 )
 
 // Kinds, as in the exercise contract.
@@ -115,6 +114,8 @@ type Answer struct {
 //
 //	""            the whole item: right or wrong with it
 //	lemma, tense, voice, pn   one field of a parse
+//	cell          a parse: right only when tense, voice, person and number
+//	              are all right
 //	pieces:<kinds>  a built form: right when every piece of those kinds
 //	              (comma-separated) is in its place
 //	blame         a choice among real forms: credited when the item is right;
@@ -130,6 +131,7 @@ type Evidence struct {
 // Evidence selectors.
 const (
 	OnBlame    = "blame"
+	OnCell     = "cell"
 	OnPositive = "positive"
 	onPieces   = "pieces:"
 )
@@ -270,6 +272,12 @@ func TargetPN(pn string) string { return "pn:" + pn }
 // TargetPiece is the target of one kind of morphological piece
 // ("piece:augment"), independent of the verb and tense it appears in.
 func TargetPiece(kind string) string { return "piece:" + kind }
+
+// TargetContextVoice is the target for reading a shared middle/passive form
+// in context: deciding from a verse whether it is middle or passive in
+// meaning. It is separate from TargetVoice, which is about recognising the
+// form, so that a mistake of interpretation never counts against morphology.
+const TargetContextVoice = "ctx:voice"
 
 // PieceKinds are the piece kinds that have a mastery target, in word order.
 var PieceKinds = []string{content.BlockPreverb, content.BlockAugment, content.BlockReduplication, content.BlockStem,
@@ -424,12 +432,13 @@ func distance(a, b *content.Form) int {
 	return d
 }
 
+// sameSpelling reports whether two forms share a spelling, accents included.
+// Forms with the same letters and different accents (μένει, “he remains”;
+// μενεῖ, “he will remain”) are different words and may stand side by side.
 func sameSpelling(a, b *content.Form) bool {
 	for _, x := range a.Spellings() {
-		for _, y := range b.Spellings() {
-			if greek.LetterKey(x) == greek.LetterKey(y) {
-				return true
-			}
+		if b.Spelled(x) {
+			return true
 		}
 	}
 	return false
@@ -481,8 +490,13 @@ func explain(f *content.Form) string {
 	if f.Applicability == "deponent" {
 		s += " The form is " + content.VoiceNames[f.Features.Voice] + ", but this verb uses it with an active meaning."
 	}
-	if f.Features.Voice == content.VoiceMP && f.Sense == "passive" {
-		s += " The same spelling also serves as the middle; context decides."
+	if f.Features.Voice == content.VoiceMP {
+		switch f.Sense {
+		case "passive":
+			s += " The same spelling also serves as the middle; context decides."
+		case "middle":
+			s += " The gloss gives the middle reading; the same spelling also serves as the passive, and context decides."
+		}
 	}
 	return s
 }

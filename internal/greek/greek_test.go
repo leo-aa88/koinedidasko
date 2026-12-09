@@ -23,7 +23,9 @@ func TestKeys(t *testing.T) {
 		{"wrong accent accepted as accent-only", "λυώ", "λύω", AccentOnly},
 		{"missing breathing accepted as accent-only", "ακούω", "ἀκούω", AccentOnly},
 		{"wrong breathing accepted as accent-only", "ἁκούω", "ἀκούω", AccentOnly},
-		{"present vs future differing only by accent", "μένει", "μενεῖ", AccentOnly},
+		// As spellings these two share their letters; that they are different
+		// forms is decided where forms are known (exercise.Grade, StressKey).
+		{"present vs future share their letters", "μένει", "μενεῖ", AccentOnly},
 		{"iota subscript is never ignored", "λύη", "λύῃ", NoMatch},
 		{"iota subscript is never ignored (σῴζω)", "σώζω", "σῴζω", NoMatch},
 		{"a different letter", "λύει", "λύεις", NoMatch},
@@ -76,5 +78,31 @@ func TestHelpers(t *testing.T) {
 	}
 	if AccentCount("ἐστιν") != 0 || AccentCount("ἤκουσάς") != 2 || AccentCount("λαλῶ") != 1 {
 		t.Error("AccentCount misjudged")
+	}
+}
+
+func TestStressKeyKeepsOnlyTheAccentedSyllable(t *testing.T) {
+	same := [][2]string{
+		{"μενεῖ", "μενεί"},     // circumflex or acute
+		{"ἐπλήρου", "επλήρου"}, // with or without the breathing
+		{"ἐπλήρου", "ἑπλήρου"}, // whichever breathing
+		{"εἰμὶ", "εἰμί"},       // contextual grave
+		{"Μένει", "μένει"},
+	}
+	for _, p := range same {
+		if StressKey(p[0]) != StressKey(p[1]) {
+			t.Errorf("StressKey(%q) != StressKey(%q)", p[0], p[1])
+		}
+	}
+	differ := [][2]string{
+		{"μένει", "μενεῖ"}, // another syllable: another form
+		{"ἐπλήρου", "ἐπληροῦ"},
+		{"μένει", "μενει"}, // no accent is not an accent
+		{"λύῃ", "λύη"},     // the subscript is a letter
+	}
+	for _, p := range differ {
+		if StressKey(p[0]) == StressKey(p[1]) {
+			t.Errorf("StressKey(%q) == StressKey(%q)", p[0], p[1])
+		}
 	}
 }

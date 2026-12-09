@@ -18,7 +18,8 @@ type Request struct {
 	LexemeID  string
 	PassageID string
 	TokenID   string
-	// Variant selects a sub-type: lexical "g2e"/"e2g"; grammar "pn"/"tense"/"voice".
+	// Variant selects a sub-type: lexical "g2e"/"e2g"; grammar "pn"/"tense"/"voice",
+	// and for a verse also "use" (the contextual reading of a shared form).
 	Variant string
 }
 
@@ -242,8 +243,8 @@ next:
 			break
 		}
 		// A spelling that can also carry the prompted meaning (in any of its
-		// readings) would be an equally right answer; a form with the same
-		// letters as one already shown would differ by accent alone.
+		// readings) would be an equally right answer; so would a second
+		// option spelled like one already shown.
 		if g.means(d, f.English[0]) {
 			continue
 		}
@@ -398,7 +399,9 @@ func (g *gen) grammar(f *content.Form, variant string) *Item {
 		it.Prompt.Instruction = "Who is the subject of this form?"
 		values, own = append([]string{}, content.PersonNumbers...), f.Features.PN()
 		name = func(v string) string { return content.PersonNumberNames[v] }
-		it.Evidence = []Evidence{{Target: TargetPN(f.Features.PN())}, {Target: TargetCell(f)}}
+		// Person and number only: the question shows nothing about the
+		// tense or the voice, so it is no evidence about the cell.
+		it.Evidence = []Evidence{{Target: TargetPN(f.Features.PN())}}
 	case "tense":
 		it.Prompt.Instruction = "Which tense is this form?"
 		values, own = g.tenses, f.Features.Tense
@@ -744,11 +747,19 @@ func (g *gen) conjugate(f *content.Form) *Item {
 	if f.Decomposition.WholeForm {
 		it.Hint = "This is an irregular form learned as a whole word."
 	}
+	// Every other real spelling of the verb, to say what a wrong answer is.
+	// A spelling this form accepts is never listed, whatever else it may be:
+	// an accepted spelling always wins. A form that differs from this one by
+	// its accent alone (μενεῖ beside μένει) is listed like any other, so that
+	// typing it is not passed off as a slip of the accent (see Grade).
 	for _, o := range g.e.B.FormsOf(f.LexemeID) {
-		if o.ID == f.ID || sameSpelling(o, f) {
+		if o.ID == f.ID {
 			continue
 		}
 		for _, sp := range o.Spellings() {
+			if f.Spelled(sp) {
+				continue
+			}
 			it.Answer.Other[greek.AccentKey(sp)] = fmt.Sprintf("%s is %s: “%s”.", sp, Describe(o), o.English[0])
 			it.Answer.Blame[greek.AccentKey(sp)] = blame(f, o)
 		}
@@ -854,7 +865,10 @@ func parseEvidence(f *content.Form) []Evidence {
 		{Target: TargetTense(f.Features.Tense), Field: "tense"},
 		{Target: TargetVoice(f.Features.Voice), Field: "voice"},
 		{Target: TargetPN(f.Features.PN()), Field: "pn"},
-		{Target: TargetCell(f), Field: "pn"},
+		// The cell is tense, voice, person and number together: knowing the
+		// person of ἐλύομεν while calling it a present is not knowing the
+		// imperfect active "we" (ADR 0011). The verb is not part of it.
+		{Target: TargetCell(f), Field: OnCell},
 	}
 }
 
@@ -864,15 +878,9 @@ func (g *gen) parse(f *content.Form) *Item {
 	}
 	fields, ids := g.parseFields(f.LexemeID)
 	var readings [][5]string
+	// Only spellings with the same accents are the same word.
 	for _, h := range g.e.B.Homographs(f.Surface) {
-		// Only spellings with the same accents are the same word.
-		same := false
-		for _, sp := range h.Spellings() {
-			same = same || greek.AccentKey(sp) == greek.AccentKey(f.Surface)
-		}
-		if same {
-			readings = append(readings, readingsOf(h)...)
-		}
+		readings = append(readings, readingsOf(h)...)
 	}
 	it := &Item{Kind: KindParse, Key: "parse:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
 		Prompt:   Prompt{Instruction: "Parse this form.", Greek: f.Surface, Fields: fields, Mood: content.MoodIndicative},
@@ -917,12 +925,15 @@ var ntGrammarInstruction = map[string]string{
 // as it stands in a New Testament verse. It is the grammar question with the
 // verse in place of the bare form; the translation is shown after answering.
 func (g *gen) ntGrammar(p *content.Passage, tokenID, variant string) *Item {
+	if variant == VariantUse {
+		return g.ntUse(p, tokenID)
+	}
 	f, tok, view := g.verseOf(p, tokenID)
 	if f == nil || ntGrammarInstruction[variant] == "" {
 		return nil
 	}
-	// A shared middle/passive form has one label but two readings in a
-	// verse; its voice is asked only inside a full parse, which accepts both.
+	// A shared middle/passive form has one label; its form is asked inside a
+	// full parse, and how it is used in the verse by ntUse.
 	if variant == "voice" && (f.Features.Voice == content.VoiceMP || tok.Analysis.Voice != f.Features.Voice) {
 		return nil
 	}
@@ -937,24 +948,75 @@ func (g *gen) ntGrammar(p *content.Passage, tokenID, variant string) *Item {
 	return it
 }
 
+// VariantUse is the verse question about meaning: is this shared
+// middle/passive form middle or passive here?
+const VariantUse = "use"
+
+var readingNames = map[string]string{content.ReadingMiddle: "middle", content.ReadingPassive: "passive"}
+
+// ntUse asks how a shared middle/passive form is used in its verse. This is
+// interpretation, a competence of its own: the form was recognised (or not)
+// elsewhere, and an answer here says nothing about the morphology, so it is
+// evidence about TargetContextVoice alone (ADR 0011).
+//
+// It is asked only where the course has an explicit editorial reading of the
+// verse, with its reason. The corpus tag alone never makes a question, and a
+// verse recorded as open to both readings is not graded at all.
+func (g *gen) ntUse(p *content.Passage, tokenID string) *Item {
+	f, _, view := g.verseOf(p, tokenID)
+	if f == nil || p.Reading == nil || readingNames[p.Reading.Voice] == "" || len(p.TargetTokenIDs) != 1 || p.TargetTokenIDs[0] != tokenID {
+		return nil
+	}
+	if f.Features.Voice != content.VoiceMP || !g.voiceTaught(f) || !g.sc.Concepts[TargetVoice(content.VoiceMP)] {
+		return nil
+	}
+	mid := Option{ID: g.id(), Text: "Middle: the subject acts, for itself or with a special involvement in the action"}
+	pas := Option{ID: g.id(), Text: "Passive: the subject receives the action"}
+	right, wrong := mid, pas
+	if p.Reading.Voice == content.ReadingPassive {
+		right, wrong = pas, mid
+	}
+	name := readingNames[p.Reading.Voice]
+	return &Item{Kind: KindGrammar, Key: "nt:use:" + p.ID + ":" + tokenID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID,
+		PassageID: p.ID, TokenID: tokenID, ConceptIDs: f.ConceptIDs,
+		Prompt: Prompt{Instruction: "The highlighted verb is middle/passive in form. In this verse, is its meaning middle or passive?",
+			Passage: view, Options: []Option{mid, pas}},
+		Answer:   Answer{Options: []string{right.ID}, Diagnostics: map[string]string{wrong.ID: "Here it is " + name + ". " + p.Reading.Reason}},
+		Evidence: []Evidence{{Target: TargetContextVoice}},
+		Feedback: Feedback{Correct: name + " in this verse",
+			Explanation: p.Reading.Reason + " The spelling is the same for both; the verse decides.", FormID: f.ID,
+			Translation: p.Translation, Note: p.TranslationNote},
+		Hint: "Who does the action, and who is affected by it? Look for an object of the verb, or for someone else who acts."}
+}
+
 func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
 	f, tok, view := g.verseOf(p, tokenID)
 	if f == nil || !g.voiceTaught(f) {
 		return nil
 	}
 	fields, ids := g.parseFields(f.LexemeID)
-	// The contextual analysis of this exact token, plus the morphological
-	// label of the form and, for shared forms, both readings.
+	// A parse names the form. For a shared middle/passive form the label
+	// and both readings are right, whatever the verse: what the form means
+	// here is another question (ntUse) and is not graded in the parse. The
+	// corpus's analysis of this exact token is accepted too.
 	a := tok.Analysis
 	readings := readingsOf(f)
 	readings = append(readings, [5]string{f.LexemeID, a.Tense, a.Voice, fmt.Sprint(a.Person), a.Number})
-	ctx := fmt.Sprintf(" In this verse the corpus analyses it as %s.", content.VoiceNames[a.Voice])
-	if f.Features.Voice != content.VoiceMP {
-		ctx = ""
+	ctx := ""
+	if f.Features.Voice == content.VoiceMP && f.Applicability != "deponent" {
+		ctx = " A parse names the form, and as a form this is middle/passive."
+		if r := p.Reading; r != nil && len(p.TargetTokenIDs) == 1 && tokenID == p.TargetTokenIDs[0] {
+			switch r.Voice {
+			case content.ReadingEither:
+				ctx += " In this verse both readings can be defended. " + r.Reason
+			default:
+				ctx += " In this verse its meaning is " + readingNames[r.Voice] + ". " + r.Reason
+			}
+		}
 	}
 	it := &Item{Kind: KindNTParse, Key: "nt_parse:" + p.ID + ":" + tokenID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID,
 		PassageID: p.ID, TokenID: tokenID, ConceptIDs: f.ConceptIDs,
-		Prompt:   Prompt{Instruction: "Parse the highlighted word as it is used in this passage.", Fields: fields, Mood: content.MoodIndicative, Passage: view},
+		Prompt:   Prompt{Instruction: "Parse the form of the highlighted word.", Fields: fields, Mood: content.MoodIndicative, Passage: view},
 		Answer:   Answer{Analyses: analyses(ids, readings)},
 		Evidence: parseEvidence(f),
 		Feedback: Feedback{Correct: g.lexeme(f).Lemma + " — " + Describe(f) + " indicative", Explanation: explain(f) + ctx, FormID: f.ID,

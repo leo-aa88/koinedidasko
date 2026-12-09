@@ -1476,6 +1476,11 @@
     ],
     "translation": "For with the heart it is believed, leading to righteousness, and with the mouth it is confessed, leading to salvation;",
     "translationNote": "Greek uses an impersonal passive, “it is believed”; smoother English says “one believes”.",
+    "reading": {
+      "voice": "pas",
+      "reason": "No one is named who believes: the verb is impersonal, “it is believed”. The believing is spoken of as something done, with the heart as its means. That is a passive.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -1554,6 +1559,11 @@
       "n47012015016"
     ],
     "translation": "If I love you more abundantly, am I loved the less?",
+    "reading": {
+      "voice": "pas",
+      "reason": "Paul sets what he does, loving the Corinthians (ἀγαπῶν), against what is done to him in return: he is the one who is loved, or not. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -1614,6 +1624,11 @@
     ],
     "translation": "Sexual immorality is actually reported among you,",
     "translationNote": "Literally “is heard”: ἀκούεται is the passive of ἀκούω.",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is πορνεία, “sexual immorality”. It does not hear anything; it is heard of. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -3180,6 +3195,11 @@
       "n44012005005"
     ],
     "translation": "So Peter was being kept in the prison;",
+    "reading": {
+      "voice": "pas",
+      "reason": "Peter is not keeping anything. Others keep him, in the prison. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -3290,6 +3310,11 @@
     ],
     "translation": "For if that first one had been faultless, a place would not have been sought for a second.",
     "translationNote": "With ἄν the imperfect states what would be the case; literally “would not be being sought”.",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is τόπος, “a place”. A place does not seek; it is sought. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -3361,6 +3386,11 @@
       "n44027041019"
     ],
     "translation": "but the stern was being broken up by the force (of the waves).",
+    "reading": {
+      "voice": "pas",
+      "reason": "The stern is acted upon, and the verse names what does it: ὑπὸ τῆς βίας, “by the force”. A phrase with ὑπό that names the doer goes with a passive.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -3446,6 +3476,167 @@
     ],
     "translation": "And as we were being violently storm-tossed, on the next day they began throwing cargo overboard,",
     "translationNote": "Literally “they were making a throwing-out”: the middle ἐποιοῦντο with a noun expresses one action.",
+    "reading": {
+      "voice": "mid",
+      "reason": "The sailors are the ones acting, and the verb has an object, ἐκβολήν, “a throwing-out”. With a noun that names an action the middle of ποιέω says that one thing: they threw the cargo out.",
+      "corpusVoice": "mid"
+    },
+    "use": "capstone",
+    "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
+  },
+  {
+    "id": "cap-s2-mp-5",
+    "corpusId": "macula-greek-sblgnt",
+    "reference": "Romans 1:9 (excerpt)",
+    "verses": [
+      "ROM 1:9"
+    ],
+    "verseSha256": {
+      "ROM 1:9": "f7b4eab6ca0abe451e6327044d618a5f6ff70bc766c3f6141f0805270a80fc14"
+    },
+    "tokens": [
+      {
+        "id": "n45001009019",
+        "surface": "ὡς",
+        "after": " ",
+        "verse": "ROM 1:9"
+      },
+      {
+        "id": "n45001009020",
+        "surface": "ἀδιαλείπτως",
+        "after": " ",
+        "verse": "ROM 1:9"
+      },
+      {
+        "id": "n45001009021",
+        "surface": "μνείαν",
+        "after": " ",
+        "verse": "ROM 1:9"
+      },
+      {
+        "id": "n45001009022",
+        "surface": "ὑμῶν",
+        "after": " ",
+        "verse": "ROM 1:9"
+      },
+      {
+        "id": "n45001009023",
+        "surface": "ποιοῦμαι",
+        "after": " ",
+        "verse": "ROM 1:9",
+        "analysis": {
+          "lemma": "ποιέω",
+          "tense": "pres",
+          "voice": "mid",
+          "mood": "indicative",
+          "person": 1,
+          "number": "singular"
+        },
+        "formId": "poieo.pres.mp.1sg"
+      }
+    ],
+    "isExcerpt": true,
+    "targetTokenIds": [
+      "n45001009023"
+    ],
+    "translation": "how unceasingly I make mention of you",
+    "translationNote": "Literally “I make a mention of you”: the middle ποιοῦμαι with the noun μνείαν says one thing, “I mention you”.",
+    "reading": {
+      "voice": "mid",
+      "reason": "Paul is the one acting, and the verb has an object, μνείαν, “mention”. With a noun that names an action the middle of ποιέω says that one thing: he mentions them.",
+      "corpusVoice": "mid"
+    },
+    "use": "capstone",
+    "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
+  },
+  {
+    "id": "cap-s2-mp-6",
+    "corpusId": "macula-greek-sblgnt",
+    "reference": "Luke 5:33 (excerpt)",
+    "verses": [
+      "LUK 5:33"
+    ],
+    "verseSha256": {
+      "LUK 5:33": "ad37a16367f2cae8482073f58d7c3db7c56209aa4744a55d4abbabb656b8e881"
+    },
+    "tokens": [
+      {
+        "id": "n42005033006",
+        "surface": "Οἱ",
+        "after": " ",
+        "verse": "LUK 5:33"
+      },
+      {
+        "id": "n42005033007",
+        "surface": "μαθηταὶ",
+        "after": " ",
+        "verse": "LUK 5:33"
+      },
+      {
+        "id": "n42005033008",
+        "surface": "Ἰωάννου",
+        "after": " ",
+        "verse": "LUK 5:33"
+      },
+      {
+        "id": "n42005033009",
+        "surface": "νηστεύουσιν",
+        "after": " ",
+        "verse": "LUK 5:33",
+        "analysis": {
+          "lemma": "νηστεύω",
+          "tense": "pres",
+          "voice": "act",
+          "mood": "indicative",
+          "person": 3,
+          "number": "plural"
+        }
+      },
+      {
+        "id": "n42005033010",
+        "surface": "πυκνὰ",
+        "after": " ",
+        "verse": "LUK 5:33"
+      },
+      {
+        "id": "n42005033011",
+        "surface": "καὶ",
+        "after": " ",
+        "verse": "LUK 5:33"
+      },
+      {
+        "id": "n42005033012",
+        "surface": "δεήσεις",
+        "after": " ",
+        "verse": "LUK 5:33"
+      },
+      {
+        "id": "n42005033013",
+        "surface": "ποιοῦνται",
+        "after": ",",
+        "verse": "LUK 5:33",
+        "analysis": {
+          "lemma": "ποιέω",
+          "tense": "pres",
+          "voice": "mid",
+          "mood": "indicative",
+          "person": 3,
+          "number": "plural"
+        },
+        "formId": "poieo.pres.mp.3pl"
+      }
+    ],
+    "isExcerpt": true,
+    "targetTokenIds": [
+      "n42005033013"
+    ],
+    "translation": "“The disciples of John fast often and offer prayers,",
+    "translationNote": "Literally “they make prayers”: the middle ποιοῦνται with the noun δεήσεις says one thing, “they pray”.",
+    "reading": {
+      "voice": "mid",
+      "reason": "The disciples are the ones acting, and the verb has an object, δεήσεις, “prayers”. With a noun that names an action the middle of ποιέω says that one thing: they pray.",
+      "corpusVoice": "mid"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -10330,6 +10521,11 @@
     ],
     "translation": "because it is written, “You shall be holy, because I am holy.”",
     "translationNote": "Literally “it has been written”, and so it stands written.",
+    "reading": {
+      "voice": "pas",
+      "reason": "What is written did not write itself: someone wrote it, and so it stands written. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -10463,6 +10659,11 @@
       "n48005014008"
     ],
     "translation": "For the whole law has been fulfilled in one word, in this: “You shall love your neighbor as yourself.”",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is ὁ πᾶς νόμος, “the whole law”. The law does not fulfil anything here; it is fulfilled. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -10552,6 +10753,11 @@
       "n43016011010"
     ],
     "translation": "“and concerning judgment, because the ruler of this world has been judged.”",
+    "reading": {
+      "voice": "pas",
+      "reason": "The ruler of this world is not the judge here: judgment has been passed on him. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -10766,6 +10972,11 @@
       "n40019011013"
     ],
     "translation": "But he said to them, “Not everyone can accept this saying, but only those to whom it has been given.”",
+    "reading": {
+      "voice": "pas",
+      "reason": "οἷς δέδοται, “to whom it has been given”: another gives, and they receive it. The subject, what is given, receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -12730,6 +12941,11 @@
       "n46001031003"
     ],
     "translation": "so that, just as it is written, “Let the one who boasts boast in the Lord.”",
+    "reading": {
+      "voice": "pas",
+      "reason": "What is written did not write itself: someone wrote it, and so it stands written. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -12855,6 +13071,11 @@
       "n48004023009"
     ],
     "translation": "But the one from the slave woman has been born according to the flesh, while the one from the free woman through a promise.",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is the son, the one who was born. In the active γεννάω is what a parent does; here the child receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
@@ -12939,6 +13160,11 @@
     ],
     "translation": "and his name is called The Word of God.",
     "translationNote": "Literally “has been called”: a perfect, for a name that stands.",
+    "reading": {
+      "voice": "pas",
+      "reason": "The subject is τὸ ὄνομα αὐτοῦ, “his name”. A name does not call anyone; it is what he is called. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
     "use": "capstone",
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   }

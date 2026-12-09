@@ -78,6 +78,27 @@ func LetterKey(s string) string {
 	return norm.NFC.String(b.String())
 }
 
+// StressKey keeps the letters and which vowel carries the accent, and drops
+// everything else: the kind of accent (acute or circumflex), breathings and
+// diaeresis. Two spellings with the same LetterKey and different StressKeys
+// are accented on different syllables, which in a few verbs is the whole
+// difference between two forms: μένει, “he remains”, and μενεῖ, “he will
+// remain”. Someone typing with a keyboard that has only one accent mark still
+// says which of the two they mean.
+func StressKey(s string) string {
+	var b strings.Builder
+	for _, r := range norm.NFD.String(AccentKey(s)) {
+		switch r {
+		case combSmooth, combRough, combDiaeresis:
+			continue
+		case combCircumflex:
+			r = combAcute
+		}
+		b.WriteRune(r)
+	}
+	return norm.NFC.String(b.String())
+}
+
 // Match is the outcome of comparing a typed answer with an accepted spelling.
 type Match int
 

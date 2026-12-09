@@ -153,6 +153,17 @@ type PassageSpec struct {
 	Translation string            `json:"translation"`
 	Note        string            `json:"note,omitempty"`
 	Glosses     map[string]string `json:"glosses,omitempty"`
+	// Reading is the editorial reading of the target's voice in this verse,
+	// for a shared middle/passive form: "mid", "pas" or "either", with the
+	// reason. It is a judgement about meaning, written by an editor; the
+	// corpus tag is not one and is never copied here by the build.
+	Reading *ReadingSpec `json:"reading,omitempty"`
+}
+
+// ReadingSpec is a contextual reading with its justification.
+type ReadingSpec struct {
+	Voice  string `json:"voice"`
+	Reason string `json:"reason"`
 }
 
 // SectionSpec is content/authoring/curriculum/sN.json.

@@ -968,5 +968,135 @@
       "count": 1,
       "reason": "The corpus tags the token in John 8:9 as active and the token in Acts 8:7 as middle. The ending -οντο is a middle/passive ending, so the form is taught as middle/passive throughout. The corpus annotation is left as it is."
     }
+  ],
+  "contextReadings": [
+    {
+      "passageId": "cap-s1-mp-1",
+      "reference": "Romans 10:10",
+      "surface": "πιστεύεται",
+      "voice": "pas",
+      "reason": "No one is named who believes: the verb is impersonal, “it is believed”. The believing is spoken of as something done, with the heart as its means. That is a passive.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s1-mp-2",
+      "reference": "2 Corinthians 12:15 (excerpt)",
+      "surface": "ἀγαπῶμαι",
+      "voice": "pas",
+      "reason": "Paul sets what he does, loving the Corinthians (ἀγαπῶν), against what is done to him in return: he is the one who is loved, or not. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s1-mp-3",
+      "reference": "1 Corinthians 5:1 (excerpt)",
+      "surface": "ἀκούεται",
+      "voice": "pas",
+      "reason": "The subject is πορνεία, “sexual immorality”. It does not hear anything; it is heard of. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s2-mp-1",
+      "reference": "Acts 12:5 (excerpt)",
+      "surface": "ἐτηρεῖτο",
+      "voice": "pas",
+      "reason": "Peter is not keeping anything. Others keep him, in the prison. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s2-mp-2",
+      "reference": "Hebrews 8:7",
+      "surface": "ἐζητεῖτο",
+      "voice": "pas",
+      "reason": "The subject is τόπος, “a place”. A place does not seek; it is sought. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s2-mp-3",
+      "reference": "Acts 27:41 (excerpt)",
+      "surface": "ἐλύετο",
+      "voice": "pas",
+      "reason": "The stern is acted upon, and the verse names what does it: ὑπὸ τῆς βίας, “by the force”. A phrase with ὑπό that names the doer goes with a passive.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s2-mp-4",
+      "reference": "Acts 27:18",
+      "surface": "ἐποιοῦντο",
+      "voice": "mid",
+      "reason": "The sailors are the ones acting, and the verb has an object, ἐκβολήν, “a throwing-out”. With a noun that names an action the middle of ποιέω says that one thing: they threw the cargo out.",
+      "corpusVoice": "mid"
+    },
+    {
+      "passageId": "cap-s2-mp-5",
+      "reference": "Romans 1:9 (excerpt)",
+      "surface": "ποιοῦμαι",
+      "voice": "mid",
+      "reason": "Paul is the one acting, and the verb has an object, μνείαν, “mention”. With a noun that names an action the middle of ποιέω says that one thing: he mentions them.",
+      "corpusVoice": "mid"
+    },
+    {
+      "passageId": "cap-s2-mp-6",
+      "reference": "Luke 5:33 (excerpt)",
+      "surface": "ποιοῦνται",
+      "voice": "mid",
+      "reason": "The disciples are the ones acting, and the verb has an object, δεήσεις, “prayers”. With a noun that names an action the middle of ποιέω says that one thing: they pray.",
+      "corpusVoice": "mid"
+    },
+    {
+      "passageId": "cap-s5-mp-1",
+      "reference": "1 Peter 1:16",
+      "surface": "γέγραπται",
+      "voice": "pas",
+      "reason": "What is written did not write itself: someone wrote it, and so it stands written. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s5-mp-2",
+      "reference": "Galatians 5:14",
+      "surface": "πεπλήρωται",
+      "voice": "pas",
+      "reason": "The subject is ὁ πᾶς νόμος, “the whole law”. The law does not fulfil anything here; it is fulfilled. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s5-mp-3",
+      "reference": "John 16:11",
+      "surface": "κέκριται",
+      "voice": "pas",
+      "reason": "The ruler of this world is not the judge here: judgment has been passed on him. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s5-mp-5",
+      "reference": "Matthew 19:11",
+      "surface": "δέδοται",
+      "voice": "pas",
+      "reason": "οἷς δέδοται, “to whom it has been given”: another gives, and they receive it. The subject, what is given, receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s6-mp-2",
+      "reference": "1 Corinthians 1:31",
+      "surface": "γέγραπται",
+      "voice": "pas",
+      "reason": "What is written did not write itself: someone wrote it, and so it stands written. The subject receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s6-mp-3",
+      "reference": "Galatians 4:23",
+      "surface": "γεγέννηται",
+      "voice": "pas",
+      "reason": "The subject is the son, the one who was born. In the active γεννάω is what a parent does; here the child receives the action.",
+      "corpusVoice": "pas"
+    },
+    {
+      "passageId": "cap-s6-mp-4",
+      "reference": "Revelation 19:13 (excerpt)",
+      "surface": "κέκληται",
+      "voice": "pas",
+      "reason": "The subject is τὸ ὄνομα αὐτοῦ, “his name”. A name does not call anyone; it is what he is called. The subject receives the action.",
+      "corpusVoice": "pas"
+    }
   ]
 }

@@ -904,7 +904,7 @@
               "kind": "worked",
               "title": "Worked example: ἐποιοῦντο",
               "body": [
-                "ἐποιοῦντο — “they were being done”"
+                "ἐποιοῦντο — “they were making for themselves”"
               ],
               "formId": "poieo.impf.mp.3pl"
             },
@@ -922,7 +922,7 @@
                   "ντο"
                 ],
                 "answer": 3,
-                "why": "ντο is the personal ending; with it the form means “they were being done”."
+                "why": "ντο is the personal ending; with it the form means “they were making for themselves”."
               }
             }
           ],
@@ -1054,6 +1054,14 @@
               {
                 "passageId": "cap-s2-mp-4",
                 "tokenId": "n44027018008"
+              },
+              {
+                "passageId": "cap-s2-mp-5",
+                "tokenId": "n45001009023"
+              },
+              {
+                "passageId": "cap-s2-mp-6",
+                "tokenId": "n42005033013"
               }
             ]
           }

@@ -103,6 +103,7 @@ func Validate(it *Item, r Response) error {
 // Grade grades a validated response against the server-side snapshot.
 func Grade(it *Item, r Response) Result {
 	var res Result
+	typedKey := "" // the real form a typed answer was taken for, if any
 	switch {
 	case len(it.Answer.Sequence) > 0:
 		res.Correct = len(r.PieceIDs) == len(it.Answer.Sequence)
@@ -118,14 +119,23 @@ func Grade(it *Item, r Response) Result {
 			res.Diagnostic = "The pieces are right but not in the right order or number."
 		}
 	case it.Prompt.TypedInput:
+		typedKey = greek.AccentKey(r.Text)
 		switch m, _ := greek.Best(r.Text, it.Answer.Texts); m {
 		case greek.Exact:
 			res.Correct = true
 		case greek.AccentOnly:
+			// Accents and breathings are forgiven, unless what was typed is
+			// another form of the verb that only the place of the accent tells
+			// apart (μενεῖ for μένει): then it is that other form.
+			if twin := accentTwin(it, r.Text); twin != "" {
+				typedKey = twin
+				res.Diagnostic = it.Answer.Other[twin] + " Here the accent is the only difference, so it decides which form this is."
+				break
+			}
 			res.Correct, res.AccentOnly = true, true
 			res.Diagnostic = "The letters are right. Check the accent and breathing against the correct spelling."
 		default:
-			res.Diagnostic = it.Answer.Other[greek.AccentKey(r.Text)]
+			res.Diagnostic = it.Answer.Other[typedKey]
 		}
 	case len(it.Prompt.Fields) > 0:
 		best, bestN := map[string]bool{}, -1
@@ -157,7 +167,7 @@ func Grade(it *Item, r Response) Result {
 	if !res.Correct {
 		key := r.OptionID
 		if it.Prompt.TypedInput {
-			key = greek.AccentKey(r.Text)
+			key = typedKey
 		}
 		for _, t := range it.Answer.Blame[key] {
 			blamed[t] = true
@@ -171,6 +181,8 @@ func Grade(it *Item, r Response) Result {
 			ok = res.Fields[ev.Field]
 		case ev.Field == "pn":
 			ok = res.Fields["person"] && res.Fields["number"]
+		case ev.Field == OnCell:
+			ok = res.Fields["tense"] && res.Fields["voice"] && res.Fields["person"] && res.Fields["number"]
 		case ev.Field == OnPositive:
 			record = res.Correct
 		case ev.Field == OnBlame:
@@ -193,6 +205,31 @@ func Grade(it *Item, r Response) Result {
 		}
 	}
 	return res
+}
+
+// accentTwin reports whether a typed answer with the right letters is in fact
+// another real form of the verb, one that differs from the answer only by
+// where its accent falls. It returns that form's key in Answer.Other, or "".
+//
+// Only the accented syllable is compared (greek.StressKey): a missing
+// breathing or an acute for a circumflex is still a slip. An accepted
+// spelling always takes precedence: text accented where an accepted spelling
+// is accented is never taken for another form, and text with no accent at all
+// is the benefit of the doubt.
+func accentTwin(it *Item, text string) string {
+	stress := greek.StressKey(text)
+	for _, a := range it.Answer.Texts {
+		if greek.StressKey(a) == stress {
+			return ""
+		}
+	}
+	twin := ""
+	for k := range it.Answer.Other {
+		if greek.StressKey(k) == stress && (twin == "" || k < twin) {
+			twin = k
+		}
+	}
+	return twin
 }
 
 // placedKinds reports, for a built form, which kinds of piece the learner

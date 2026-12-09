@@ -176,7 +176,7 @@ func (p *planner) forTarget(target, slot string, avoidForm string) bool {
 				forms = append(forms, f)
 			}
 		}
-		reqs = []Request{{Kind: KindE2G}, {Kind: KindEnding}, {Kind: KindConjugate}, {Kind: KindGrammar, Variant: "pn"}, {Kind: KindTransform}, {Kind: KindG2E}}
+		reqs = []Request{{Kind: KindE2G}, {Kind: KindEnding}, {Kind: KindConjugate}, {Kind: KindParse}, {Kind: KindTransform}, {Kind: KindG2E}}
 	case "tense":
 		for _, f := range eligible {
 			if f.Features.Tense == rest {
@@ -191,6 +191,24 @@ func (p *planner) forTarget(target, slot string, avoidForm string) bool {
 			}
 		}
 		reqs = []Request{{Kind: KindGrammar, Variant: "voice"}, {Kind: KindParse}, {Kind: KindG2E}}
+	case "ctx": // reading a shared form in context: a verse that has an editorial reading
+		if target != TargetContextVoice {
+			return false
+		}
+		vs := p.verses(nil)
+		p.rng.Shuffle(len(vs), func(i, j int) { vs[i], vs[j] = vs[j], vs[i] })
+		for pass := 0; pass < 2; pass++ { // first pass avoids the form just missed
+			for _, v := range vs {
+				ps := p.e.B.Passage(v.passageID)
+				if f := p.e.B.Form(ps.Token(v.tokenID).FormID); (pass == 0 && f.ID == avoidForm) || !p.in.Filter.match(f) {
+					continue
+				}
+				if p.try(Request{Kind: KindGrammar, Variant: VariantUse, PassageID: v.passageID, TokenID: v.tokenID}, slot) {
+					return true
+				}
+			}
+		}
+		return false
 	case "pn": // one person and number, in any tense and voice taught so far
 		for _, f := range eligible {
 			if f.Features.PN() == rest {
@@ -468,7 +486,7 @@ func (p *planner) verses(focus map[string]bool) []verse {
 
 // verseKinds are the single-feature questions that can be asked of a verb
 // in its verse; a full parse is the other verse question.
-var verseKinds = []string{"pn", "tense", "voice"}
+var verseKinds = []string{"pn", "tense", "voice", VariantUse}
 
 // tryVerse adds one question on a verse: a full parse, or one feature of the
 // highlighted verb (falling back to the parse when no feature can be asked).

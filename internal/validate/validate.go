@@ -556,6 +556,31 @@ func (v *validator) passages(opt Options) {
 			v.err("passages", p.ID, "target is not a verb")
 			continue
 		}
+		// An editorial reading of the verse: an explicit, reasoned judgement
+		// about a shared form that has both readings. It is checked for what
+		// it is; whether it agrees with the corpus tag is reported, never
+		// required, because the tag is an analysis and the reading is the
+		// course's own interpretation.
+		if r := p.Reading; r != nil {
+			f := v.b.Form(t.FormID)
+			v.rep.Stats["readings"]++
+			switch {
+			case f == nil || f.Features.Voice != content.VoiceMP || f.Applicability == "deponent":
+				v.err("reading", p.ID, "a contextual reading is only for a shared middle/passive form with both readings; %s is not", t.Surface)
+			case r.Voice != content.ReadingMiddle && r.Voice != content.ReadingPassive && r.Voice != content.ReadingEither:
+				v.err("reading", p.ID, "unknown reading %q", r.Voice)
+			case len(strings.TrimSpace(r.Reason)) < 20:
+				v.err("reading", p.ID, "a contextual reading without its reason; the corpus tag alone is not one")
+			case r.CorpusVoice != t.Analysis.Voice:
+				v.err("reading", p.ID, "records the corpus tag as %s; the corpus has %s", content.VoiceNames[r.CorpusVoice], content.VoiceNames[t.Analysis.Voice])
+			case r.Voice == content.ReadingEither:
+				v.rep.Stats["readings.open"]++
+				v.warn("reading", p.ID, "%s (%s) is recorded as open to both readings; nothing is graded on it. %s", t.Surface, p.Reference, r.Reason)
+			case r.Voice != t.Analysis.Voice:
+				v.rep.Stats["readings.differ"]++
+				v.warn("reading", p.ID, "the course reads %s (%s) as %s; the corpus tags the token %s. %s", t.Surface, p.Reference, content.VoiceNames[r.Voice], content.VoiceNames[t.Analysis.Voice], r.Reason)
+			}
+		}
 		if p.Use == "capstone" {
 			f := v.b.Form(t.FormID)
 			switch {
@@ -714,7 +739,8 @@ var minOptions = map[string]int{exercise.KindLexical: 4, exercise.KindG2E: 4, ex
 
 func normOpt(o exercise.Option) string {
 	if o.Lang == "grc" {
-		return "grc:" + greek.LetterKey(strings.Trim(o.Text, "-"))
+		// With accents: μένει and μενεῖ are different words.
+		return "grc:" + greek.AccentKey(strings.Trim(o.Text, "-"))
 	}
 	return "en:" + strings.ToLower(strings.TrimSpace(o.Text))
 }
@@ -803,6 +829,22 @@ func (v *validator) checkItem(it *exercise.Item, where string) {
 	case exercise.KindConjugate:
 		if len(it.Answer.Texts) == 0 || !it.Prompt.TypedInput {
 			bad("typed item without accepted spellings")
+		}
+		// Accents are forgiven only while they do not make another form: every
+		// accepted spelling is right as written, and no other real form of
+		// the verb is accepted in its place (μενεῖ for μένει).
+		for _, t := range it.Answer.Texts {
+			if _, clash := it.Answer.Other[greek.AccentKey(t)]; clash {
+				bad("accepted spelling %s is also listed as another form", t)
+			}
+			if res := exercise.Grade(it, exercise.Response{Text: t}); !res.Correct || res.AccentOnly {
+				bad("accepted spelling %s is not graded as exactly right", t)
+			}
+		}
+		for k := range it.Answer.Other {
+			if res := exercise.Grade(it, exercise.Response{Text: k}); res.Correct {
+				bad("typing %s, another form of the verb, is accepted", k)
+			}
 		}
 	case exercise.KindParse, exercise.KindNTParse:
 		if len(it.Answer.Analyses) == 0 || it.Prompt.Mood != content.MoodIndicative || len(it.Prompt.Fields) != 5 {
@@ -899,6 +941,22 @@ func (v *validator) items() {
 			}
 			kindsSeen[it.Kind] = true
 			v.checkItem(it, l.ID)
+			// A verse with an editorial reading must yield its question about
+			// meaning, and one that leaves the morphology alone.
+			if ps := b.Passage(c.PassageID); ps != nil && ps.Reading != nil && ps.Reading.Voice != content.ReadingEither {
+				use, ok := view.Generate(exercise.Request{Kind: exercise.KindGrammar, Variant: exercise.VariantUse, PassageID: c.PassageID, TokenID: c.TokenID}, rand.New(rand.NewSource(1)))
+				if !ok {
+					v.err("reading", l.ID, "%s has a reading but no question about it can be asked here", c.PassageID)
+					continue
+				}
+				v.rep.Stats["items.checked"]++
+				v.checkItem(use, l.ID)
+				for _, ev := range use.Evidence {
+					if ev.Target != exercise.TargetContextVoice {
+						v.err("reading", l.ID, "the question about the meaning of %s gives evidence about %s", c.PassageID, ev.Target)
+					}
+				}
+			}
 		}
 		// Session plans: several seeds and retry attempts.
 		variety := map[string]bool{}

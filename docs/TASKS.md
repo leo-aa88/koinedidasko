@@ -44,7 +44,7 @@ the rest. Requirement-level traceability is in
 ## P3 — All six sections
 
 - [x] Sections 2–6 authored: 60 verbs, 369 paradigms, 2,194 forms.
-- [x] 134 passages (60 introductions, 74 capstones) with original translations.
+- [x] 136 passages (60 introductions, 76 capstones) with original translations.
 - [x] 89 lessons; every voice subsection ends in a capstone; every section in a
       challenge.
 - [x] Two-way corpus cross-check clean; validator: 0 errors.
@@ -69,7 +69,7 @@ the rest. Requirement-level traceability is in
 
 | Kind | Blocker | Who can clear it |
 | --- | --- | --- |
-| Linguistic review | 798 review units unapproved; 18 open questions | a qualified Koine Greek reviewer, appointed by the owner |
+| Linguistic review | 800 review units unapproved; 21 open questions | a qualified Koine Greek reviewer, appointed by the owner |
 | Owner step | make `contact@koinedidasko.com` receive mail; have the privacy notice and terms read by a lawyer if the site grows | owner |
 | External access | Resend account and API key; Cloudflare DNS records | owner |
 | Verification still owed | no real email sent; no restore drill; no screen-reader pass; no learner trial | after the first deploy |

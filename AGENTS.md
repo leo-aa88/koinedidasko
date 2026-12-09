@@ -98,10 +98,23 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   payload must not reveal the answer (`TestQuestionPayloadHidesTheAnswerKey`,
   e2e "carries no answer key").
 - Mastery is tracked per dimension (verb, tense, voice, person and number,
-  kind of piece, cell, rule) in the one review scheduler (TDD §7.4, ADR 0008).
+  kind of piece, cell, rule, reading in context) in the one review scheduler
+  (TDD §7.4, ADR 0008, ADR 0011).
   A new exercise kind must say what each answer is evidence about
   (`exercise.Evidence.Field`) and must not charge a dimension the answer does
   not show. Do not add a second mastery system, a gate or a session kind.
+- Parsing and reading in context are two competences (ADR 0011). A parse
+  names the form and accepts the shared label and both readings of a
+  middle/passive form in any verse. What the form means in a verse is asked
+  only where `passages.json` has an explicit editorial `reading` with its
+  reason, and is evidence about `ctx:voice` alone. Never derive a reading, a
+  gloss or a question from a corpus tag, and never record a disputed verse as
+  `either` yourself: leave it without a reading and add an open question.
+- The cell (`cell:<tense>.<voice>.<pn>`) is credited by a parse only when
+  tense, voice, person and number are all right.
+- Accents are forgiven in a typed answer unless they spell another real form
+  of the verb (μενεῖ for μένει); an accepted spelling always takes precedence.
+  Two forms are the same word only if spelled alike accents included.
 - Grading, evidence, XP and progress for one answer happen in one database
   transaction and are idempotent. Keep it that way.
 - One gate on progression: 70% or more right without a hint passes a lesson
