@@ -109,3 +109,31 @@ func TestEnglishTemplates(t *testing.T) {
 		t.Error("a true middle needs explicit glosses, not a template")
 	}
 }
+
+// A slot is one form unless some of its spellings are given a voice of their
+// own; then each voice is a form, in the order the voices first appear.
+func TestSlotGroupsSplitASlotByVoice(t *testing.T) {
+	voices := map[string]string{"ἤμην": "mid", "ἤμεθα": "mid"}
+	cases := []struct {
+		raw  string
+		want string
+	}{
+		{"ἦν", "act:ἦν"},
+		{"ἦς/ἦσθα", "act:ἦς,ἦσθα"},           // a by-form of the same voice stays an alternative spelling
+		{"ἤμην", "mid:ἤμην"},                 // the only form of its cell, in a voice of its own
+		{"ἦμεν/ἤμεθα", "act:ἦμεν mid:ἤμεθα"}, // two forms of one cell
+	}
+	for _, c := range cases {
+		var got []string
+		for _, g := range slotGroups(c.raw, "act", voices) {
+			got = append(got, g.voice+":"+strings.Join(g.spellings, ","))
+		}
+		if strings.Join(got, " ") != c.want {
+			t.Errorf("slotGroups(%q) = %v, want %s", c.raw, got, c.want)
+		}
+	}
+	// Without formVoices nothing changes: one form, every variant a spelling.
+	if g := slotGroups("ἐστί(ν)", "act", nil); len(g) != 1 || len(g[0].spellings) != 2 || g[0].voice != "act" {
+		t.Errorf("an ordinary slot was split: %+v", g)
+	}
+}

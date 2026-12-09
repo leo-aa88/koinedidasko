@@ -159,7 +159,8 @@
       "Besides the active, Greek has two more voices. In the passive the subject receives the action: “I am being released”. In the middle the subject acts with a special involvement in the action, for itself or on itself. English has no single way to say that, and the middle is by no means always reflexive.",
       "In the present tense the middle and the passive are spelled exactly alike. λύεται can be passive (“it is being released”) or middle. The form does not decide; the context does.",
       "So we label these forms middle/passive and never ask you to choose between the two for a word on its own. In practice glosses we use the passive rendering, which is the more common reading for these verbs.",
-      "Some verbs have only middle/passive forms but an ordinary active meaning, such as ἔρχομαι, “I come”. You will meet them from Section 3 on."
+      "Some verbs have only middle/passive forms but an ordinary active meaning, such as ἔρχομαι, “I come”. You will meet them from Section 3 on.",
+      "One very common verb stands outside all of this: εἰμί, “I am”, has no middle or passive forms in the present. Its six present forms are the ones you already know."
     ],
     "reviewEligible": false
   },
@@ -360,12 +361,35 @@
     ],
     "explanation": [
       "The past of εἰμί is again learned whole: ἤμην, ἦς, ἦν, ἦμεν, ἦτε, ἦσαν.",
-      "ἦν, “he, she or it was”, is one of the most common words in the Gospels. Two forms have alternatives you will also meet: ἦσθα beside ἦς, and ἤμεθα beside ἦμεν.",
+      "ἦν, “he, she or it was”, is one of the most common words in the Gospels. ἦς has an older by-form, ἦσθα, which means the same.",
+      "ἤμην looks unlike the others because it carries a middle ending. You will see why in the next subsection, together with a second way of saying “we were”. For now, learn ἤμην simply as “I was”.",
       "εἰμί has no aorist. Its imperfect simply states a past state, so do not read “was being” into ἦν."
     ],
     "exampleFormIds": [
       "eimi.impf.act.3sg",
       "eimi.impf.act.3pl"
+    ],
+    "reviewEligible": true
+  },
+  {
+    "id": "irr:eimi.impf.mid",
+    "type": "stem",
+    "title": "εἰμί: ἤμην and ἤμεθα",
+    "prereqs": [
+      "irr:eimi.impf",
+      "pat:impf.mp:sg",
+      "pat:impf.mp:pl"
+    ],
+    "explanation": [
+      "You learned the past of εἰμί as whole words. Now that you know the middle/passive endings, look again at ἤμην, “I was”: it ends in -μην, the ending of ἐλυόμην.",
+      "ἤμεθα, “we were”, is its plural partner: it ends in -μεθα, like ἐλυόμεθα. It stands beside ἦμεν, which says the same thing with an active ending. The New Testament uses both.",
+      "So the imperfect of εἰμί is a mixed set. ἤμην and ἤμεθα are middle in form; ἦς, ἦν, ἦμεν, ἦτε and ἦσαν are active in form. When you parse ἤμην or ἤμεθα, the voice is middle, not middle/passive: εἰμί has no passive.",
+      "The endings change nothing about the meaning. εἰμί does not act on itself or for itself: ἤμην is simply “I was” and ἤμεθα simply “we were”."
+    ],
+    "exampleFormIds": [
+      "eimi.impf.mid.1sg",
+      "eimi.impf.mid.1pl",
+      "eimi.impf.act.1pl"
     ],
     "reviewEligible": true
   },

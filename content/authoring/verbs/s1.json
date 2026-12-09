@@ -193,7 +193,11 @@
       {"key": "pres.act", "pattern": "whole.pres.act", "stemConcept": "irr:eimi.pres", "enclitic": true,
        "forms": "εἰμί εἶ ἐστί(ν) ἐσμέν ἐστέ εἰσί(ν)",
        "note": "εἰμί does not follow the ω-verb pattern. Learn its six present forms as whole words."},
-      {"key": "impf.act", "pattern": "whole.impf.act", "stemConcept": "irr:eimi.impf", "corpusVoices": ["act", "mid"],
+      {"key": "impf.act", "pattern": "whole.impf.act", "stemConcept": "irr:eimi.impf",
+       "formVoices": {"ἤμην": "mid", "ἤμεθα": "mid"}, "voiceConcept": "irr:eimi.impf.mid",
+       "annotationOverrides": [
+         {"spelling": "ἦσθα", "corpusVoice": "mid", "reason": "ἦσθα is an older second person singular of the imperfect of εἰμί, an active by-form of ἦς; its ending -σθα is not a middle ending. The corpus tags its two tokens (Matthew 26:69, Mark 14:67) as middle. The corpus annotation is left as it is; the course teaches the form as active (owner's editorial decision, 2026-12-09)."}
+       ],
        "forms": "ἤμην ἦς/ἦσθα ἦν ἦμεν/ἤμεθα ἦτε ἦσαν",
        "note": "The past of εἰμί. It has no aorist: the imperfect ἦν simply means “was”."},
       {"key": "fut.mid", "pattern": "whole.fut.mid", "stemConcept": "irr:eimi.fut",

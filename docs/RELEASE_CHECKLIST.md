@@ -16,18 +16,18 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
 - [ ] A named, qualified Koine Greek reader is appointed as reviewer.
 - [ ] Every review unit is approved in `content/authoring/editorial-review.json`
       (an entry is added only by, or on the written instruction of, the reviewer
-      named in it). Units today: **793 pending, 0 approved**.
+      named in it). Units today: **798 pending, 0 approved**.
 
   | Kind | Units | What the reviewer checks |
   | --- | --- | --- |
   | Verb card (`lexeme:*`) | 60 | headword, glosses, first-person gloss, notes, the count wording |
   | Paradigm (`paradigm:*`) | 369 | every spelling and accent, every brick boundary and label, every named sound change, the English rendering |
-  | Passage (`passage:*`) | 131 | excerpt bounds, the highlighted token and its parse, the teaching translation, any closest-form justification |
-  | Concept (`concept:*`) | 145 | the explanation text and its examples |
-  | Lesson (`lesson:*`) | 88 | order, pacing, that each step is needed and sufficient for the practice that follows |
+  | Passage (`passage:*`) | 134 | excerpt bounds, the highlighted token and its parse, the teaching translation, any closest-form justification |
+  | Concept (`concept:*`) | 146 | the explanation text and its examples |
+  | Lesson (`lesson:*`) | 89 | order, pacing, that each step is needed and sufficient for the practice that follows |
 
 - [ ] Every open linguistic question is resolved (answer recorded, content
-      changed if needed, entry removed from `openQuestions`). Open today: **17**.
+      changed if needed, entry removed from `openQuestions`). Open today: **18**.
 
   | Id | Question |
   | --- | --- |
@@ -86,7 +86,7 @@ eighteen questions, and the six unanchored λύω forms) and exits 1.
 - [x] A licence for the application code and the authored content: AGPL-3.0,
       chosen by the owner (`LICENSE`, 2026-12-08).
 - [ ] The contact address in those pages, `contact@koinedidasko.com`, receives
-      mail (see `DEPLOYMENT.md`, "Before the repository goes public").
+      mail (see `DEPLOYMENT.md`, "The public repository").
 - [ ] Whether Cloudflare stays DNS-only (the runbook's default) or proxies.
 
 ## 4. Provisioning and preview deploy

@@ -55,6 +55,21 @@ because verse text is always taken from the corpus, never typed.
 - `stemConcept`: required for irregular (`whole.*`) paradigms and for
   unpredictable stems; its explanation is the paradigm's `note`. A lesson must
   list it under `teaches` before the forms can be practised.
+- `formVoices` and `voiceConcept`: for a paradigm of mixed voice. `formVoices`
+  maps a spelling, as written in `forms`, to a voice other than the paradigm's
+  (εἰμί's imperfect: `{"ἤμην": "mid", "ἤμεθα": "mid"}`). The form stays in this
+  paradigm; do not author a second paradigm for it. `voiceConcept` names the
+  concept, taught by a lesson, after which the voice of those forms is asked.
+  The only form of a cell (ἤμην) is practised as a word from the paradigm's
+  own lesson; a second form of a cell (ἤμεθα beside ἦμεν) is introduced by the
+  voice lesson.
+- `annotationOverrides`: `[{"spelling", "corpusVoice", "reason"}]`, for a
+  spelling the corpus tags with a voice the course deliberately does not follow
+  (ἦσθα, tagged middle, is taught as an active by-form of ἦς). The corpus is
+  never edited. The form counts as attested, the override is written into the
+  bundle and the build audit, and the validator reports it. An override that is
+  not needed, has no reason, or matches no corpus token is an error. There is
+  no paradigm-wide way to accept another voice (ADR 0010).
 - `sense`: `active` for middle/passive forms with active meaning; `en` gives six
   explicit English glosses when the templates do not fit.
 
@@ -64,6 +79,8 @@ The build then:
 2. requires at least one attested cell (or a written `unanchored` reason);
 3. requires every NT-attested spelling of the paradigm to equal an authored
    spelling or variant, or to be listed under `ignore` with a reason;
+   a form answers to the corpus cells of its own voice (middle/passive answers
+   to both), and any other tag needs an `annotationOverrides` entry;
 4. marks each form `attested` (token, references, count) or `paradigm`.
 
 Read the error list; it names the verse of every mismatch.
@@ -88,8 +105,8 @@ differ between seeds; no item has a second correct option.
 ## Editorial review
 
 `editorial-review.json` is the only place approvals live. The build enumerates
-every review unit (60 verb cards, 369 paradigms, 131 passages, 145 concepts,
-88 lessons) as `unreviewed`. A reviewer's entry looks like:
+every review unit (60 verb cards, 369 paradigms, 134 passages, 146 concepts,
+89 lessons) as `unreviewed`. A reviewer's entry looks like:
 
 ```json
 {"id": "paradigm:lyo.aor.act", "status": "approved", "reviewer": "Full Name, credentials", "date": "2027-01-15", "notes": ""}

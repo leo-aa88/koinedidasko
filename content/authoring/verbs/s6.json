@@ -79,7 +79,10 @@
     },
     "paradigms": [
       {"key": "pres.mp", "pattern": "pres.mp", "pre": "ἐξ", "stem": "ἐρχ", "sense": "active", "forms": "ἐξέρχομαι ἐξέρχῃ ἐξέρχεται ἐξερχόμεθα ἐξέρχεσθε ἐξέρχονται"},
-      {"key": "impf.mp", "pattern": "impf.mp", "pre": "ἐξ", "aug": "ἐ", "stem": "ἐρχ", "head": "ἠρχ", "sense": "active", "corpusVoices": ["mid", "pas", "act"],
+      {"key": "impf.mp", "pattern": "impf.mp", "pre": "ἐξ", "aug": "ἐ", "stem": "ἐρχ", "head": "ἠρχ", "sense": "active",
+       "annotationOverrides": [
+         {"spelling": "ἐξήρχοντο", "corpusVoice": "act", "reason": "The corpus tags the token in John 8:9 as active and the token in Acts 8:7 as middle. The ending -οντο is a middle/passive ending, so the form is taught as middle/passive throughout. The corpus annotation is left as it is."}
+       ],
        "forms": "ἐξηρχόμην ἐξήρχου ἐξήρχετο ἐξηρχόμεθα ἐξήρχεσθε ἐξήρχοντο"},
       {"key": "fut.mid", "pattern": "fut.mid", "pre": "ἐξ", "stem": "ἐλευθ", "stemConcept": "stem:erchomai.fut", "forms": "ἐξελεύσομαι ἐξελεύσῃ ἐξελεύσεται ἐξελευσόμεθα ἐξελεύσεσθε ἐξελεύσονται"},
       {"key": "aor.act", "pattern": "aor2.act", "pre": "ἐξ", "aug": "ἐ", "stem": "ἐλθ", "head": "ἠλθ", "stemConcept": "stem:erchomai.aor", "forms": "ἐξῆλθον ἐξῆλθες ἐξῆλθε(ν) ἐξήλθομεν ἐξήλθατε@a/ἐξήλθετε ἐξῆλθον/ἐξῆλθαν"},

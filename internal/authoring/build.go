@@ -30,12 +30,23 @@ type LexiconEntry struct {
 }
 
 // Audit is bundle/build-audit.json: what was built and from what evidence.
+// AnnotationOverrideAudit is one disagreement between the course's
+// classification of a form and the corpus's tag.
+type AnnotationOverrideAudit struct {
+	FormID      string `json:"formId"`
+	CourseVoice string `json:"courseVoice"`
+	content.AnnotationOverride
+}
+
 type Audit struct {
 	Lexemes map[string]*LexemeAudit `json:"lexemes"`
 	Totals  map[string]int          `json:"totals"`
 	// ExactHeadwordIntros and ExceptionIntros partition the sixty cards.
 	ExactHeadwordIntros []string `json:"exactHeadwordIntros"`
 	ExceptionIntros     []string `json:"exceptionIntros"`
+	// AnnotationOverrides lists every form the course classifies otherwise
+	// than the corpus tags it, with the reason.
+	AnnotationOverrides []AnnotationOverrideAudit `json:"annotationOverrides"`
 }
 
 // LexemeAudit records the corpus coverage of one lexeme.
@@ -215,6 +226,36 @@ type slot struct {
 	citation  string
 	spellings []string // every accepted real spelling, displayed one first
 	alpha     bool     // "@a": second-aorist stem with α endings
+	voice     string   // the voice of this form (slotGroups)
+	variants  []string // the authored variants, as written
+}
+
+// slotGroups splits a slot into its forms. All variants of a slot are one
+// form unless formVoices gives some of them a voice of their own; then each
+// voice is its own form, in the order the voices first appear.
+func slotGroups(raw, paradigmVoice string, formVoices map[string]string) []slot {
+	variants := strings.Split(raw, "/")
+	alpha := strings.HasSuffix(variants[0], "@a")
+	variants[0] = strings.TrimSuffix(variants[0], "@a")
+	var order []string
+	by := map[string][]string{}
+	for _, v := range variants {
+		voice := paradigmVoice
+		if fv, ok := formVoices[v]; ok {
+			voice = fv
+		}
+		if _, seen := by[voice]; !seen {
+			order = append(order, voice)
+		}
+		by[voice] = append(by[voice], v)
+	}
+	var out []slot
+	for gi, voice := range order {
+		sl := parseSlot(strings.Join(by[voice], "/"))
+		sl.voice, sl.variants, sl.alpha = voice, by[voice], alpha && gi == 0
+		out = append(out, sl)
+	}
+	return out
 }
 
 func parseSlot(s string) slot {
@@ -310,13 +351,14 @@ func (b *builder) buildForms() {
 				b.errf("%s %s: \"en\" needs 6 glosses", le.ID, ps.Key)
 				continue
 			}
-			cvs := ps.CorpusVoices
-			if len(cvs) == 0 {
-				cvs = defaultCorpusVoices(voice)
-			}
+			// A form answers to the corpus cells of its own voice (act→act,
+			// mid→mid, pas→pas, mp→mid+pas). A spelling the corpus tags
+			// otherwise needs an explicit annotation override.
+			cvs := defaultCorpusVoices(voice)
 			la.Paradigms = append(la.Paradigms, pkey(ps))
 			anchors := []string{}
 			var made []*content.Form
+			usedVoices, usedOverrides := map[string]bool{}, map[int]bool{}
 			for i, raw := range slots {
 				pn := content.PersonNumbers[i]
 				var cellKeys []string
@@ -341,92 +383,187 @@ func (b *builder) buildForms() {
 					la.Gaps[pkey(ps)+"."+pn] = status
 					continue
 				}
-				sl := parseSlot(raw)
-				for _, sp := range sl.spellings {
-					if !greek.IsNFC(sp) || !greek.IsGreekWord(sp) {
-						b.errf("%s %s %s: %q is not an NFC Greek word", le.ID, ps.Key, pn, sp)
+				// A slot is normally one form. Where a spelling carries a voice
+				// of its own (formVoices: εἰμί's ἤμην and ἤμεθα are middle in an
+				// otherwise active imperfect), each voice is a form of its own
+				// inside this same paradigm, never a second paradigm.
+				for gi, sl := range slotGroups(raw, voice, ps.FormVoices) {
+					gv := sl.voice
+					own := gv != voice
+					for _, v := range sl.variants {
+						usedVoices[v] = true
 					}
-					if n := greek.AccentCount(sp); n != 1 && !ps.Enclitic {
-						b.errf("%s %s %s: %q has %d accents, want 1", le.ID, ps.Key, pn, sp, n)
+					if own && content.VoiceNames[gv] == "" {
+						b.errf("%s %s %s: formVoices gives %q the unknown voice %q", le.ID, ps.Key, pn, sl.citation, gv)
+						continue
 					}
-				}
-				f := content.Form{ID: le.ID + "." + pkey(ps) + "." + pn, LexemeID: le.ID, ParadigmID: le.ID + "." + pkey(ps),
-					Surface: sl.spellings[0], Citation: sl.citation, Aliases: sl.spellings[1:], Sense: sense,
-					Features:   content.Features{Tense: tense, Mood: content.MoodIndicative, Voice: voice, Number: map[bool]string{true: "singular", false: "plural"}[i < 3]},
-					Provenance: content.Provenance{Kind: "paradigm", Source: corpus.SourceNT, Pattern: p.Title}}
-				f.Features.Person = i%3 + 1
-				switch {
-				case p.Whole:
-					f.Applicability = "irregular"
-				case voice != content.VoiceActive && sense == "active":
-					f.Applicability = "deponent"
-				default:
-					f.Applicability = "regular"
-				}
-				// English.
-				if len(ps.En) == 6 {
-					f.English = splitGlosses(ps.En[i])
-				} else if en, err := english(spec.English, tense, sense, i); err != nil {
-					b.errf("%s %s %s: %v", le.ID, ps.Key, pn, err)
-				} else {
-					f.English = en
-				}
-				// Decomposition, proven against the authored spelling.
-				d, rules, err := assemble(p, ps, i, sl.citation, f.Surface, sl.alpha)
-				if err != nil {
-					b.errf("%s %s %s (%s): %v", le.ID, ps.Key, pn, sl.citation, err)
-					continue
-				}
-				f.Decomposition = d
-				seen := map[string]bool{}
-				addC := func(c string) {
-					if c != "" && !seen[c] {
-						seen[c] = true
-						f.ConceptIDs = append(f.ConceptIDs, c)
+					for _, sp := range sl.spellings {
+						if !greek.IsNFC(sp) || !greek.IsGreekWord(sp) {
+							b.errf("%s %s %s: %q is not an NFC Greek word", le.ID, ps.Key, pn, sp)
+						}
+						if n := greek.AccentCount(sp); n != 1 && !ps.Enclitic {
+							b.errf("%s %s %s: %q has %d accents, want 1", le.ID, ps.Key, pn, sp, n)
+						}
 					}
-				}
-				if !p.Whole {
-					addC("pat:" + p.ID + ":" + pn[1:])
-				} else if ps.StemConcept == "" {
-					b.errf("%s %s: an irregular (whole) paradigm needs a stemConcept that a lesson teaches", le.ID, ps.Key)
-				}
-				for _, r := range rules {
-					addC(ruleConcept[r])
-				}
-				addC(ps.StemConcept)
-				for _, c := range ps.Concepts {
-					addC(c)
-				}
-				// Corpus evidence for this cell.
-				keys := map[string]bool{}
-				for _, sp := range sl.spellings {
-					keys[matchKey(sp, ps.Enclitic)] = true
-				}
-				for _, ck := range cellKeys {
-					for _, a := range cand.Indicative[ck] {
-						if keys[matchKey(a.Surface, ps.Enclitic)] {
-							f.Provenance.Kind = "attested"
-							f.Provenance.Count += a.Count
-							if f.Provenance.TokenID == "" {
-								f.Provenance.TokenID = a.TokenID
-							}
-							for _, r := range a.Refs {
-								if len(f.Provenance.Refs) < 3 {
-									f.Provenance.Refs = append(f.Provenance.Refs, r)
+					id, gsense := le.ID+"."+pkey(ps)+"."+pn, sense
+					if own {
+						id = le.ID + "." + strings.Replace(pkey(ps), ps.Key, tense+"."+gv, 1) + "." + pn
+						if ps.Sense == "" {
+							gsense = map[string]string{content.VoiceActive: "active", content.VoiceMiddle: "active", content.VoicePassive: "passive", content.VoiceMP: "passive"}[gv]
+						}
+					}
+					f := content.Form{ID: id, LexemeID: le.ID, ParadigmID: le.ID + "." + pkey(ps),
+						Surface: sl.spellings[0], Citation: sl.citation, Aliases: sl.spellings[1:], Sense: gsense,
+						Features:   content.Features{Tense: tense, Mood: content.MoodIndicative, Voice: gv, Number: map[bool]string{true: "singular", false: "plural"}[i < 3]},
+						Provenance: content.Provenance{Kind: "paradigm", Source: corpus.SourceNT, Pattern: p.Title, Enclitic: ps.Enclitic}}
+					f.Features.Person = i%3 + 1
+					switch {
+					case p.Whole:
+						f.Applicability = "irregular"
+					case gv != content.VoiceActive && gsense == "active":
+						f.Applicability = "deponent"
+					default:
+						f.Applicability = "regular"
+					}
+					// English.
+					if len(ps.En) == 6 {
+						f.English = splitGlosses(ps.En[i])
+					} else if en, err := english(spec.English, tense, gsense, i); err != nil {
+						b.errf("%s %s %s: %v", le.ID, ps.Key, pn, err)
+					} else {
+						f.English = en
+					}
+					// Decomposition, proven against the authored spelling.
+					d, rules, err := assemble(p, ps, i, sl.citation, f.Surface, sl.alpha)
+					if err != nil {
+						b.errf("%s %s %s (%s): %v", le.ID, ps.Key, pn, sl.citation, err)
+						continue
+					}
+					f.Decomposition = d
+					seen := map[string]bool{}
+					addC := func(c string) {
+						if c != "" && !seen[c] {
+							seen[c] = true
+							f.ConceptIDs = append(f.ConceptIDs, c)
+						}
+					}
+					if !p.Whole {
+						addC("pat:" + p.ID + ":" + pn[1:])
+					} else if ps.StemConcept == "" {
+						b.errf("%s %s: an irregular (whole) paradigm needs a stemConcept that a lesson teaches", le.ID, ps.Key)
+					}
+					for _, r := range rules {
+						addC(ruleConcept[r])
+					}
+					addC(ps.StemConcept)
+					for _, c := range ps.Concepts {
+						addC(c)
+					}
+					if own {
+						if ps.VoiceConcept == "" {
+							b.errf("%s %s: formVoices needs a voiceConcept that a lesson teaches", le.ID, ps.Key)
+						}
+						if gi == 0 {
+							// The only form of its cell: the paradigm's own lesson
+							// teaches it as a word; its voice waits for the concept.
+							f.VoiceConceptID = ps.VoiceConcept
+						} else {
+							// A second form of the cell is introduced with its voice.
+							addC(ps.VoiceConcept)
+						}
+					}
+					// Corpus evidence for this form: attestation in the cells
+					// its own voice answers to.
+					gcells := cellKeys
+					if own {
+						gcells = nil
+						for _, cv := range defaultCorpusVoices(gv) {
+							gcells = append(gcells, tense+"."+cv+"."+pn)
+							claimedTV[tense+"."+cv] = true
+						}
+					}
+					keys := map[string]bool{}
+					for _, sp := range sl.spellings {
+						keys[matchKey(sp, ps.Enclitic)] = true
+					}
+					attest := func(ck string, keys map[string]bool) int {
+						n := 0
+						for _, a := range cand.Indicative[ck] {
+							if keys[matchKey(a.Surface, ps.Enclitic)] {
+								n += a.Count
+								f.Provenance.Kind = "attested"
+								f.Provenance.Count += a.Count
+								if f.Provenance.TokenID == "" {
+									f.Provenance.TokenID = a.TokenID
+								}
+								for _, r := range a.Refs {
+									if len(f.Provenance.Refs) < 3 {
+										f.Provenance.Refs = append(f.Provenance.Refs, r)
+									}
 								}
 							}
 						}
+						claims[ck] = append(claims[ck], &claim{keys: keys, enclitic: ps.Enclitic, formID: f.ID})
+						return n
 					}
-					claims[ck] = append(claims[ck], &claim{keys: keys, enclitic: ps.Enclitic, formID: f.ID})
+					for _, ck := range gcells {
+						attest(ck, keys)
+					}
+					// Annotation overrides: the corpus attests the spelling but
+					// tags it with a voice the course does not give it. The
+					// attestation counts; the disagreement is recorded, with its
+					// reason, and never silently absorbed.
+					for oi, o := range ps.AnnotationOverrides {
+						mine := false
+						for _, v := range sl.variants {
+							mine = mine || v == o.Spelling
+						}
+						if !mine {
+							continue
+						}
+						usedOverrides[oi] = true
+						compatible := false
+						for _, cv := range defaultCorpusVoices(gv) {
+							compatible = compatible || cv == o.CorpusVoice
+						}
+						switch {
+						case o.Reason == "" || content.VoiceNames[o.CorpusVoice] == "":
+							b.errf("%s %s %s: the annotation override for %s needs a corpus voice and a reason", le.ID, ps.Key, pn, o.Spelling)
+							continue
+						case compatible:
+							b.errf("%s %s %s: the annotation override for %s is not needed: the course already teaches it as %s", le.ID, ps.Key, pn, o.Spelling, content.VoiceNames[gv])
+							continue
+						}
+						ck := tense + "." + o.CorpusVoice + "." + pn
+						claimedTV[tense+"."+o.CorpusVoice] = true
+						n := attest(ck, map[string]bool{matchKey(o.Spelling, ps.Enclitic): true})
+						if n == 0 {
+							b.errf("%s %s %s: the annotation override for %s is stale: the corpus has no %s token with that spelling", le.ID, ps.Key, pn, o.Spelling, content.VoiceNames[o.CorpusVoice])
+							continue
+						}
+						ov := content.AnnotationOverride{Spelling: o.Spelling, CorpusVoice: o.CorpusVoice, Count: n, Reason: o.Reason}
+						f.Provenance.Overrides = append(f.Provenance.Overrides, ov)
+						b.audit.AnnotationOverrides = append(b.audit.AnnotationOverrides, AnnotationOverrideAudit{FormID: f.ID, CourseVoice: gv, AnnotationOverride: ov})
+					}
+					if f.Provenance.Kind == "attested" {
+						anchors = append(anchors, f.Surface)
+						la.Attested++
+					} else {
+						la.Paradigm++
+					}
+					b.forms = append(b.forms, f)
+					made = append(made, &b.forms[len(b.forms)-1])
 				}
-				if f.Provenance.Kind == "attested" {
-					anchors = append(anchors, f.Surface)
-					la.Attested++
-				} else {
-					la.Paradigm++
+			}
+			for v := range ps.FormVoices {
+				if !usedVoices[v] {
+					b.errf("%s %s: formVoices names %q, which is not a spelling of this paradigm", le.ID, ps.Key, v)
 				}
-				b.forms = append(b.forms, f)
-				made = append(made, &b.forms[len(b.forms)-1])
+			}
+			for oi, o := range ps.AnnotationOverrides {
+				if !usedOverrides[oi] {
+					b.errf("%s %s: the annotation override names %q, which is not a spelling of this paradigm", le.ID, ps.Key, o.Spelling)
+				}
 			}
 			if len(anchors) == 0 && ps.Unanchored == "" {
 				b.errf("%s %s: no cell of this paradigm is attested in the NT; drop it or justify it with \"unanchored\"", le.ID, ps.Key)
@@ -761,20 +898,24 @@ func (b *builder) formForToken(t corpus.Token) string {
 			if lexID+"."+pkey(ps) != f.ParadigmID {
 				continue
 			}
-			cvs := ps.CorpusVoices
-			if len(cvs) == 0 {
-				cvs = defaultCorpusVoices(f.Features.Voice)
-			}
+			cvs := defaultCorpusVoices(f.Features.Voice)
 			voiceOK := false
 			for _, cv := range cvs {
 				voiceOK = voiceOK || cv == t.VoiceCode()
 			}
-			if !voiceOK {
-				continue
-			}
 			for _, sp := range append([]string{f.Surface}, f.Aliases...) {
-				if matchKey(sp, ps.Enclitic) == matchKey(t.Surface, ps.Enclitic) {
+				if matchKey(sp, ps.Enclitic) != matchKey(t.Surface, ps.Enclitic) {
+					continue
+				}
+				if voiceOK {
 					return f.ID
+				}
+				// The corpus tags this spelling with a voice the course
+				// deliberately does not follow (an annotation override).
+				for _, o := range f.Provenance.Overrides {
+					if o.CorpusVoice == t.VoiceCode() && matchKey(o.Spelling, ps.Enclitic) == matchKey(t.Surface, ps.Enclitic) {
+						return f.ID
+					}
 				}
 			}
 		}
@@ -880,7 +1021,10 @@ func (b *builder) buildSections() {
 				switch {
 				case sub.Voice == "challenge":
 					l.Kind = content.LessonChallenge
-				case len(ls.Capstones) > 0:
+				case len(ls.Capstones) > 0 && len(ls.Teaches) == 0 && len(ls.Lexemes) == 0:
+					// A lesson that teaches nothing new and has verses is the
+					// subsection's reading lesson. A teaching lesson may also
+					// carry verses: its practice then ends on one of them.
 					l.Kind = content.LessonCapstone
 				}
 				for _, id := range ls.Lexemes {
@@ -989,6 +1133,9 @@ func (b *builder) write() error {
 	}
 	review.Units = b.reviewUnits(review.Units)
 	sort.Strings(b.audit.ExactHeadwordIntros)
+	if b.audit.AnnotationOverrides == nil {
+		b.audit.AnnotationOverrides = []AnnotationOverrideAudit{}
+	}
 	sort.Strings(b.audit.ExceptionIntros)
 	for _, f := range b.forms {
 		b.audit.Totals["forms"]++

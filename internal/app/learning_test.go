@@ -3,6 +3,7 @@ package app_test
 import (
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"strings"
 	"sync"
 	"testing"
@@ -880,5 +881,106 @@ func TestFormsTableCarriesSubjectPronounsFromTheCorpus(t *testing.T) {
 	}
 	if unattested != 1 {
 		t.Errorf("%d unattested pronouns, want only the feminine plural", unattested)
+	}
+}
+
+// A content update may add a lesson in front of one a learner has already
+// opened. The opened lesson stays open; the new one becomes available beside
+// it; and nothing else about the order is relaxed: a lesson never opened
+// still waits for its predecessor, and a locked lesson cannot be opened to
+// get around that.
+func TestAStartedLessonStaysOpenWhenALessonIsAddedBeforeIt(t *testing.T) {
+	c, email := signedIn(t)
+	uid := userID(t, email)
+	lessons := bundle.Lessons()
+	one, two, three := lessons[0].Lesson.ID, lessons[1].Lesson.ID, lessons[2].Lesson.ID
+	passLesson(t, c, one)
+	// The learner opens the second lesson and reads its first step.
+	l := decode[learning.LessonView](t, want(t, c.do("GET", "/api/v1/lessons/"+two, nil), 200))
+	want(t, c.do("POST", "/api/v1/lessons/"+two+"/steps/"+url.PathEscape(l.Steps[0].ID)+"/complete", nil), 200)
+	if st := lessonStatus(t, c); st[two] != "in_progress" || st[three] != "locked" {
+		t.Fatalf("before the update: %v %v", st[two], st[three])
+	}
+	// A lesson is added in front of it. For the learner that is the state
+	// "the lesson before mine is not passed": produce exactly that.
+	if err := env.db.Exec("UPDATE lesson_progresses SET status = 'in_progress', completed_at = NULL WHERE user_id = ? AND lesson_id = ?", uid, one).Error; err != nil {
+		t.Fatal(err)
+	}
+	st := lessonStatus(t, c)
+	if st[one] != "in_progress" {
+		t.Fatalf("the lesson in front is %q, want open", st[one])
+	}
+	if st[two] != "in_progress" {
+		t.Fatalf("the lesson the learner had opened is now %q", st[two])
+	}
+	want(t, c.do("GET", "/api/v1/lessons/"+two, nil), 200)
+	// Nothing else is relaxed. The third lesson was never opened: it is still
+	// locked, cannot be read, and cannot be opened by posting to it.
+	if st[three] != "locked" {
+		t.Fatalf("a lesson never opened is %q behind an unpassed one", st[three])
+	}
+	want(t, c.do("GET", "/api/v1/lessons/"+three, nil), 403)
+	l3 := bundle.Lesson(three).Lesson
+	want(t, c.do("POST", "/api/v1/lessons/"+three+"/steps/"+url.PathEscape(l3.Steps[0].ID)+"/complete", nil), 403)
+	want(t, c.do("POST", "/api/v1/sessions", map[string]string{"kind": "lesson", "lessonId": three}), 403)
+	if n := count(t, "SELECT count(*) FROM lesson_progresses WHERE user_id = ? AND lesson_id = ?", uid, three); n != 0 {
+		t.Fatal("a locked lesson acquired a progress row")
+	}
+	// A learner who never opened the second lesson gets no such favour.
+	other, _ := signedIn(t)
+	if st := lessonStatus(t, other); st[two] != "locked" {
+		t.Fatalf("for a new learner the second lesson is %q", st[two])
+	}
+	// The opened lesson can be finished and passed; only then does the third open.
+	c.completeSteps(two)
+	s := c.run(c.start("lesson", two), nil)
+	if !s.Summary.Checkpoint.Passed {
+		t.Fatalf("the opened lesson could not be passed: %+v", s.Summary.Checkpoint)
+	}
+	if st := lessonStatus(t, c); st[two] != "completed" || st[three] == "locked" || st[one] != "in_progress" {
+		t.Fatalf("after passing it: %v %v %v", st[one], st[two], st[three])
+	}
+}
+
+// εἰμί's imperfect on the verb page: one table, not two. After the imperfect
+// active lesson it lists the six persons as words. After the lesson in the
+// imperfect middle/passive subsection ἤμεθα joins it and the two middle forms
+// are marked as such; nothing is labelled passive.
+func TestEimiImperfectIsOneTableOnTheVerbPage(t *testing.T) {
+	c, _ := signedIn(t)
+	passThrough := func(last string) {
+		for _, ref := range bundle.Lessons() {
+			if st := lessonStatus(t, c); st[ref.Lesson.ID] != "completed" {
+				passLesson(t, c, ref.Lesson.ID)
+			}
+			if ref.Lesson.ID == last {
+				return
+			}
+		}
+		t.Fatalf("no lesson %s", last)
+	}
+	imperfect := func() (tables int, rows []string) {
+		d := decode[learning.VerbDetail](t, want(t, c.do("GET", "/api/v1/verbs/eimi", nil), 200))
+		for _, p := range d.Paradigms {
+			if !strings.HasPrefix(p.Key, "impf.") {
+				continue
+			}
+			tables++
+			if p.Key != "impf.act" || p.Title != "imperfect active" {
+				t.Errorf("imperfect table %q titled %q", p.Key, p.Title)
+			}
+			for _, f := range p.Forms {
+				rows = append(rows, strings.TrimSpace(f.PN+" "+f.Surface+" "+f.VoiceNote))
+			}
+		}
+		return tables, rows
+	}
+	passThrough("s2-act-9")
+	if n, rows := imperfect(); n != 1 || strings.Join(rows, " | ") != "1sg ἤμην | 2sg ἦς | 3sg ἦν | 1pl ἦμεν | 2pl ἦτε | 3pl ἦσαν" {
+		t.Fatalf("after the imperfect active lesson: %d table(s), %v", n, rows)
+	}
+	passThrough("s2-mp-eimi")
+	if n, rows := imperfect(); n != 1 || strings.Join(rows, " | ") != "1sg ἤμην middle in form | 2sg ἦς | 3sg ἦν | 1pl ἦμεν | 1pl ἤμεθα middle in form | 2pl ἦτε | 3pl ἦσαν" {
+		t.Fatalf("after the εἰμί lesson: %d table(s), %v", n, rows)
 	}
 }

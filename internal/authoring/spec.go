@@ -92,9 +92,22 @@ type ParadigmSpec struct {
 	// tested (a suppletive or otherwise unpredictable stem).
 	StemConcept string   `json:"stemConcept,omitempty"`
 	Concepts    []string `json:"concepts,omitempty"`
-	// CorpusVoices overrides which contextual corpus voices this paradigm
-	// answers to (default act→act, mid→mid, pas→pas, mp→mid+pas).
-	CorpusVoices []string `json:"corpusVoices,omitempty"`
+	// FormVoices gives individual spellings a voice other than the
+	// paradigm's, keyed by the variant as written in Forms. εἰμί's imperfect
+	// is one paradigm whose ἤμην and ἤμεθα are middle and the rest active.
+	// Such a form stays in this paradigm and is checked against the corpus
+	// under its own voice.
+	FormVoices map[string]string `json:"formVoices,omitempty"`
+	// VoiceConcept is the concept that teaches those voices. The only form of
+	// a cell (ἤμην) is known as a word from the paradigm's own lesson and its
+	// voice is asked only once this concept is taught; a second form of a
+	// cell (ἤμεθα beside ἦμεν) is introduced with it.
+	VoiceConcept string `json:"voiceConcept,omitempty"`
+	// AnnotationOverrides records, spelling by spelling, where the course
+	// deliberately gives a voice other than the corpus's tag. The corpus
+	// annotation is kept as it is; the form counts as attested; the
+	// disagreement and its reason go into the bundle and the build audit.
+	AnnotationOverrides []AnnotationOverrideSpec `json:"annotationOverrides,omitempty"`
 	// Enclitic marks paradigms whose corpus accents vary by enclisis (εἰμί).
 	Enclitic bool `json:"enclitic,omitempty"`
 	// Gaps gives the reason for a "-" slot whose cell IS attested in the NT.
@@ -104,6 +117,14 @@ type ParadigmSpec struct {
 	// Ignore lists attested spellings deliberately not taught, with reasons
 	// ("3pl:εἶπαν": "..."); they are reported in the build audit.
 	Ignore map[string]string `json:"ignore,omitempty"`
+}
+
+// AnnotationOverrideSpec is one authored disagreement with the corpus's
+// morphological tag (not with its text).
+type AnnotationOverrideSpec struct {
+	Spelling    string `json:"spelling"`
+	CorpusVoice string `json:"corpusVoice"`
+	Reason      string `json:"reason"`
 }
 
 // ConceptSpec is one entry of content/authoring/concepts.json.

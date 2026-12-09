@@ -3450,6 +3450,227 @@
     "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
   },
   {
+    "id": "cap-s2-mp-eimi-1",
+    "corpusId": "macula-greek-sblgnt",
+    "reference": "1 Corinthians 13:11 (excerpt)",
+    "verses": [
+      "1CO 13:11"
+    ],
+    "verseSha256": {
+      "1CO 13:11": "4445fb00453249d2896f6a8e59f209b974ef617b179761302efae03582ebb81e"
+    },
+    "tokens": [
+      {
+        "id": "n46013011001",
+        "surface": "ὅτε",
+        "after": " ",
+        "verse": "1CO 13:11"
+      },
+      {
+        "id": "n46013011002",
+        "surface": "ἤμην",
+        "after": " ",
+        "verse": "1CO 13:11",
+        "analysis": {
+          "lemma": "εἰμί",
+          "tense": "impf",
+          "voice": "mid",
+          "mood": "indicative",
+          "person": 1,
+          "number": "singular"
+        },
+        "formId": "eimi.impf.mid.1sg"
+      },
+      {
+        "id": "n46013011003",
+        "surface": "νήπιος",
+        "after": ",",
+        "verse": "1CO 13:11"
+      },
+      {
+        "id": "n46013011004",
+        "surface": "ἐλάλουν",
+        "after": " ",
+        "verse": "1CO 13:11",
+        "analysis": {
+          "lemma": "λαλέω",
+          "tense": "impf",
+          "voice": "act",
+          "mood": "indicative",
+          "person": 1,
+          "number": "singular"
+        }
+      },
+      {
+        "id": "n46013011005",
+        "surface": "ὡς",
+        "after": " ",
+        "verse": "1CO 13:11"
+      },
+      {
+        "id": "n46013011006",
+        "surface": "νήπιος",
+        "after": ",",
+        "verse": "1CO 13:11"
+      }
+    ],
+    "isExcerpt": true,
+    "targetTokenIds": [
+      "n46013011002"
+    ],
+    "translation": "When I was a young child, I used to talk like a young child,",
+    "use": "capstone",
+    "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
+  },
+  {
+    "id": "cap-s2-mp-eimi-2",
+    "corpusId": "macula-greek-sblgnt",
+    "reference": "Ephesians 2:3 (excerpt)",
+    "verses": [
+      "EPH 2:3"
+    ],
+    "verseSha256": {
+      "EPH 2:3": "3c0eeb15175c39e73fd9e2eaa325432dac7bf645242b1083e3e0b5e1edc54f4a"
+    },
+    "tokens": [
+      {
+        "id": "n49002003022",
+        "surface": "καὶ",
+        "after": " ",
+        "verse": "EPH 2:3"
+      },
+      {
+        "id": "n49002003023",
+        "surface": "ἤμεθα",
+        "after": " ",
+        "verse": "EPH 2:3",
+        "analysis": {
+          "lemma": "εἰμί",
+          "tense": "impf",
+          "voice": "mid",
+          "mood": "indicative",
+          "person": 1,
+          "number": "plural"
+        },
+        "formId": "eimi.impf.mid.1pl"
+      },
+      {
+        "id": "n49002003024",
+        "surface": "τέκνα",
+        "after": " ",
+        "verse": "EPH 2:3"
+      },
+      {
+        "id": "n49002003025",
+        "surface": "φύσει",
+        "after": " ",
+        "verse": "EPH 2:3"
+      },
+      {
+        "id": "n49002003026",
+        "surface": "ὀργῆς",
+        "after": " ",
+        "verse": "EPH 2:3"
+      },
+      {
+        "id": "n49002003027",
+        "surface": "ὡς",
+        "after": " ",
+        "verse": "EPH 2:3"
+      },
+      {
+        "id": "n49002003028",
+        "surface": "καὶ",
+        "after": " ",
+        "verse": "EPH 2:3"
+      },
+      {
+        "id": "n49002003029",
+        "surface": "οἱ",
+        "after": " ",
+        "verse": "EPH 2:3"
+      },
+      {
+        "id": "n49002003030",
+        "surface": "λοιποί",
+        "after": "·",
+        "verse": "EPH 2:3"
+      }
+    ],
+    "isExcerpt": true,
+    "targetTokenIds": [
+      "n49002003023"
+    ],
+    "translation": "and we were by nature children of wrath, as the rest were too;",
+    "use": "capstone",
+    "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
+  },
+  {
+    "id": "cap-s2-mp-eimi-3",
+    "corpusId": "macula-greek-sblgnt",
+    "reference": "Romans 7:5 (excerpt)",
+    "verses": [
+      "ROM 7:5"
+    ],
+    "verseSha256": {
+      "ROM 7:5": "37223eeee161e81362de0a93467744550f2cd0aae0e926b08dcdd872d58f9ae3"
+    },
+    "tokens": [
+      {
+        "id": "n45007005001",
+        "surface": "ὅτε",
+        "after": " ",
+        "verse": "ROM 7:5"
+      },
+      {
+        "id": "n45007005002",
+        "surface": "γὰρ",
+        "after": " ",
+        "verse": "ROM 7:5"
+      },
+      {
+        "id": "n45007005003",
+        "surface": "ἦμεν",
+        "after": " ",
+        "verse": "ROM 7:5",
+        "analysis": {
+          "lemma": "εἰμί",
+          "tense": "impf",
+          "voice": "act",
+          "mood": "indicative",
+          "person": 1,
+          "number": "plural"
+        },
+        "formId": "eimi.impf.act.1pl"
+      },
+      {
+        "id": "n45007005004",
+        "surface": "ἐν",
+        "after": " ",
+        "verse": "ROM 7:5"
+      },
+      {
+        "id": "n45007005005",
+        "surface": "τῇ",
+        "after": " ",
+        "verse": "ROM 7:5"
+      },
+      {
+        "id": "n45007005006",
+        "surface": "σαρκί",
+        "after": ",",
+        "verse": "ROM 7:5"
+      }
+    ],
+    "isExcerpt": true,
+    "targetTokenIds": [
+      "n45007005003"
+    ],
+    "translation": "For when we were in the flesh,",
+    "use": "capstone",
+    "credits": "Greek text: SBLGNT via MACULA Greek (CC BY 4.0). English: original teaching translation."
+  },
+  {
     "id": "intro-lego",
     "corpusId": "macula-greek-sblgnt",
     "reference": "Mark 13:37",

@@ -413,6 +413,42 @@
     "note": "Literally “they were making a throwing-out”: the middle ἐποιοῦντο with a noun expresses one action."
   },
   {
+    "id": "cap-s2-mp-eimi-1",
+    "use": "capstone",
+    "reference": "1 Corinthians 13:11 (excerpt)",
+    "verses": [
+      "1CO 13:11"
+    ],
+    "from": "1CO 13:11!1",
+    "to": "1CO 13:11!6",
+    "target": "1CO 13:11!2",
+    "translation": "When I was a young child, I used to talk like a young child,"
+  },
+  {
+    "id": "cap-s2-mp-eimi-2",
+    "use": "capstone",
+    "reference": "Ephesians 2:3 (excerpt)",
+    "verses": [
+      "EPH 2:3"
+    ],
+    "from": "EPH 2:3!22",
+    "to": "EPH 2:3!30",
+    "target": "EPH 2:3!23",
+    "translation": "and we were by nature children of wrath, as the rest were too;"
+  },
+  {
+    "id": "cap-s2-mp-eimi-3",
+    "use": "capstone",
+    "reference": "Romans 7:5 (excerpt)",
+    "verses": [
+      "ROM 7:5"
+    ],
+    "from": "ROM 7:5!1",
+    "to": "ROM 7:5!6",
+    "target": "ROM 7:5!3",
+    "translation": "For when we were in the flesh,"
+  },
+  {
     "id": "intro-lego",
     "use": "intro",
     "reference": "Mark 13:37",

@@ -550,6 +550,7 @@ export interface components {
             pn: string;
             pronouns: components["schemas"]["PronounView"][] | null;
             surface: string;
+            voiceNote?: string;
         };
         GuidedView: {
             /** Format: int64 */

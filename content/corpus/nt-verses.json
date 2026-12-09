@@ -1,5 +1,220 @@
 [
   {
+    "ref": "1CO 13:11",
+    "tokens": [
+      {
+        "id": "n46013011001",
+        "ref": "1CO 13:11",
+        "pos": 1,
+        "surface": "ὅτε",
+        "after": " ",
+        "lemma": "ὅτε",
+        "class": "conj"
+      },
+      {
+        "id": "n46013011002",
+        "ref": "1CO 13:11",
+        "pos": 2,
+        "surface": "ἤμην",
+        "after": " ",
+        "lemma": "εἰμί",
+        "class": "verb",
+        "tense": "imperfect",
+        "voice": "middle",
+        "mood": "indicative",
+        "person": "first",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011003",
+        "ref": "1CO 13:11",
+        "pos": 3,
+        "surface": "νήπιος",
+        "after": ",",
+        "lemma": "νήπιος",
+        "class": "adj",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011004",
+        "ref": "1CO 13:11",
+        "pos": 4,
+        "surface": "ἐλάλουν",
+        "after": " ",
+        "lemma": "λαλέω",
+        "class": "verb",
+        "tense": "imperfect",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "first",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011005",
+        "ref": "1CO 13:11",
+        "pos": 5,
+        "surface": "ὡς",
+        "after": " ",
+        "lemma": "ὡς",
+        "class": "conj"
+      },
+      {
+        "id": "n46013011006",
+        "ref": "1CO 13:11",
+        "pos": 6,
+        "surface": "νήπιος",
+        "after": ",",
+        "lemma": "νήπιος",
+        "class": "adj",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011007",
+        "ref": "1CO 13:11",
+        "pos": 7,
+        "surface": "ἐφρόνουν",
+        "after": " ",
+        "lemma": "φρονέω",
+        "class": "verb",
+        "tense": "imperfect",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "first",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011008",
+        "ref": "1CO 13:11",
+        "pos": 8,
+        "surface": "ὡς",
+        "after": " ",
+        "lemma": "ὡς",
+        "class": "conj"
+      },
+      {
+        "id": "n46013011009",
+        "ref": "1CO 13:11",
+        "pos": 9,
+        "surface": "νήπιος",
+        "after": ",",
+        "lemma": "νήπιος",
+        "class": "adj",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011010",
+        "ref": "1CO 13:11",
+        "pos": 10,
+        "surface": "ἐλογιζόμην",
+        "after": " ",
+        "lemma": "λογίζομαι",
+        "class": "verb",
+        "tense": "imperfect",
+        "voice": "middle",
+        "mood": "indicative",
+        "person": "first",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011011",
+        "ref": "1CO 13:11",
+        "pos": 11,
+        "surface": "ὡς",
+        "after": " ",
+        "lemma": "ὡς",
+        "class": "conj"
+      },
+      {
+        "id": "n46013011012",
+        "ref": "1CO 13:11",
+        "pos": 12,
+        "surface": "νήπιος",
+        "after": "·",
+        "lemma": "νήπιος",
+        "class": "adj",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011013",
+        "ref": "1CO 13:11",
+        "pos": 13,
+        "surface": "ὅτε",
+        "after": " ",
+        "lemma": "ὅτε",
+        "class": "conj"
+      },
+      {
+        "id": "n46013011014",
+        "ref": "1CO 13:11",
+        "pos": 14,
+        "surface": "γέγονα",
+        "after": " ",
+        "lemma": "γίνομαι",
+        "class": "verb",
+        "tense": "perfect",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "first",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011015",
+        "ref": "1CO 13:11",
+        "pos": 15,
+        "surface": "ἀνήρ",
+        "after": ",",
+        "lemma": "ἀνήρ",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011016",
+        "ref": "1CO 13:11",
+        "pos": 16,
+        "surface": "κατήργηκα",
+        "after": " ",
+        "lemma": "καταργέω",
+        "class": "verb",
+        "tense": "perfect",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "first",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011017",
+        "ref": "1CO 13:11",
+        "pos": 17,
+        "surface": "τὰ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n46013011018",
+        "ref": "1CO 13:11",
+        "pos": 18,
+        "surface": "τοῦ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n46013011019",
+        "ref": "1CO 13:11",
+        "pos": 19,
+        "surface": "νηπίου",
+        "after": ".",
+        "lemma": "νήπιος",
+        "class": "adj",
+        "number": "singular"
+      }
+    ],
+    "sha256": "4445fb00453249d2896f6a8e59f209b974ef617b179761302efae03582ebb81e"
+  },
+  {
     "ref": "1CO 14:18",
     "tokens": [
       {
@@ -3651,6 +3866,315 @@
       }
     ],
     "sha256": "c037d729c9b1633591d72c4a6d4a9b6e7943390a1e3d6dc308e1665f8770ddc2"
+  },
+  {
+    "ref": "EPH 2:3",
+    "tokens": [
+      {
+        "id": "n49002003001",
+        "ref": "EPH 2:3",
+        "pos": 1,
+        "surface": "ἐν",
+        "after": " ",
+        "lemma": "ἐν",
+        "class": "prep"
+      },
+      {
+        "id": "n49002003002",
+        "ref": "EPH 2:3",
+        "pos": 2,
+        "surface": "οἷς",
+        "after": " ",
+        "lemma": "ὅς",
+        "class": "pron",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003003",
+        "ref": "EPH 2:3",
+        "pos": 3,
+        "surface": "καὶ",
+        "after": " ",
+        "lemma": "καί",
+        "class": "adv"
+      },
+      {
+        "id": "n49002003004",
+        "ref": "EPH 2:3",
+        "pos": 4,
+        "surface": "ἡμεῖς",
+        "after": " ",
+        "lemma": "ἐγώ",
+        "class": "pron",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003005",
+        "ref": "EPH 2:3",
+        "pos": 5,
+        "surface": "πάντες",
+        "after": " ",
+        "lemma": "πᾶς",
+        "class": "adj",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003006",
+        "ref": "EPH 2:3",
+        "pos": 6,
+        "surface": "ἀνεστράφημέν",
+        "after": " ",
+        "lemma": "ἀναστρέφω",
+        "class": "verb",
+        "tense": "aorist",
+        "voice": "passive",
+        "mood": "indicative",
+        "person": "first",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003007",
+        "ref": "EPH 2:3",
+        "pos": 7,
+        "surface": "ποτε",
+        "after": " ",
+        "lemma": "ποτέ",
+        "class": "adv"
+      },
+      {
+        "id": "n49002003008",
+        "ref": "EPH 2:3",
+        "pos": 8,
+        "surface": "ἐν",
+        "after": " ",
+        "lemma": "ἐν",
+        "class": "prep"
+      },
+      {
+        "id": "n49002003009",
+        "ref": "EPH 2:3",
+        "pos": 9,
+        "surface": "ταῖς",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003010",
+        "ref": "EPH 2:3",
+        "pos": 10,
+        "surface": "ἐπιθυμίαις",
+        "after": " ",
+        "lemma": "ἐπιθυμία",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003011",
+        "ref": "EPH 2:3",
+        "pos": 11,
+        "surface": "τῆς",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n49002003012",
+        "ref": "EPH 2:3",
+        "pos": 12,
+        "surface": "σαρκὸς",
+        "after": " ",
+        "lemma": "σάρξ",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n49002003013",
+        "ref": "EPH 2:3",
+        "pos": 13,
+        "surface": "ἡμῶν",
+        "after": ",",
+        "lemma": "ἐγώ",
+        "class": "pron",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003014",
+        "ref": "EPH 2:3",
+        "pos": 14,
+        "surface": "ποιοῦντες",
+        "after": " ",
+        "lemma": "ποιέω",
+        "class": "verb",
+        "tense": "present",
+        "voice": "active",
+        "mood": "participle",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003015",
+        "ref": "EPH 2:3",
+        "pos": 15,
+        "surface": "τὰ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003016",
+        "ref": "EPH 2:3",
+        "pos": 16,
+        "surface": "θελήματα",
+        "after": " ",
+        "lemma": "θέλημα",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003017",
+        "ref": "EPH 2:3",
+        "pos": 17,
+        "surface": "τῆς",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n49002003018",
+        "ref": "EPH 2:3",
+        "pos": 18,
+        "surface": "σαρκὸς",
+        "after": " ",
+        "lemma": "σάρξ",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n49002003019",
+        "ref": "EPH 2:3",
+        "pos": 19,
+        "surface": "καὶ",
+        "after": " ",
+        "lemma": "καί",
+        "class": "conj"
+      },
+      {
+        "id": "n49002003020",
+        "ref": "EPH 2:3",
+        "pos": 20,
+        "surface": "τῶν",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003021",
+        "ref": "EPH 2:3",
+        "pos": 21,
+        "surface": "διανοιῶν",
+        "after": ",",
+        "lemma": "διάνοια",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003022",
+        "ref": "EPH 2:3",
+        "pos": 22,
+        "surface": "καὶ",
+        "after": " ",
+        "lemma": "καί",
+        "class": "conj"
+      },
+      {
+        "id": "n49002003023",
+        "ref": "EPH 2:3",
+        "pos": 23,
+        "surface": "ἤμεθα",
+        "after": " ",
+        "lemma": "εἰμί",
+        "class": "verb",
+        "tense": "imperfect",
+        "voice": "middle",
+        "mood": "indicative",
+        "person": "first",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003024",
+        "ref": "EPH 2:3",
+        "pos": 24,
+        "surface": "τέκνα",
+        "after": " ",
+        "lemma": "τέκνον",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003025",
+        "ref": "EPH 2:3",
+        "pos": 25,
+        "surface": "φύσει",
+        "after": " ",
+        "lemma": "φύσις",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n49002003026",
+        "ref": "EPH 2:3",
+        "pos": 26,
+        "surface": "ὀργῆς",
+        "after": " ",
+        "lemma": "ὀργή",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n49002003027",
+        "ref": "EPH 2:3",
+        "pos": 27,
+        "surface": "ὡς",
+        "after": " ",
+        "lemma": "ὡς",
+        "class": "conj"
+      },
+      {
+        "id": "n49002003028",
+        "ref": "EPH 2:3",
+        "pos": 28,
+        "surface": "καὶ",
+        "after": " ",
+        "lemma": "καί",
+        "class": "adv"
+      },
+      {
+        "id": "n49002003029",
+        "ref": "EPH 2:3",
+        "pos": 29,
+        "surface": "οἱ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n49002003030",
+        "ref": "EPH 2:3",
+        "pos": 30,
+        "surface": "λοιποί",
+        "after": "·",
+        "lemma": "λοιπός",
+        "class": "adj",
+        "number": "plural"
+      }
+    ],
+    "sha256": "3c0eeb15175c39e73fd9e2eaa325432dac7bf645242b1083e3e0b5e1edc54f4a"
   },
   {
     "ref": "EPH 4:7",
@@ -18263,5 +18787,255 @@
       }
     ],
     "sha256": "7c6c33ed511ac3f7191d73b7845f0e08b4daaa8600d994a587cc593105899323"
+  },
+  {
+    "ref": "ROM 7:5",
+    "tokens": [
+      {
+        "id": "n45007005001",
+        "ref": "ROM 7:5",
+        "pos": 1,
+        "surface": "ὅτε",
+        "after": " ",
+        "lemma": "ὅτε",
+        "class": "conj"
+      },
+      {
+        "id": "n45007005002",
+        "ref": "ROM 7:5",
+        "pos": 2,
+        "surface": "γὰρ",
+        "after": " ",
+        "lemma": "γάρ",
+        "class": "conj"
+      },
+      {
+        "id": "n45007005003",
+        "ref": "ROM 7:5",
+        "pos": 3,
+        "surface": "ἦμεν",
+        "after": " ",
+        "lemma": "εἰμί",
+        "class": "verb",
+        "tense": "imperfect",
+        "voice": "active",
+        "mood": "indicative",
+        "person": "first",
+        "number": "plural"
+      },
+      {
+        "id": "n45007005004",
+        "ref": "ROM 7:5",
+        "pos": 4,
+        "surface": "ἐν",
+        "after": " ",
+        "lemma": "ἐν",
+        "class": "prep"
+      },
+      {
+        "id": "n45007005005",
+        "ref": "ROM 7:5",
+        "pos": 5,
+        "surface": "τῇ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n45007005006",
+        "ref": "ROM 7:5",
+        "pos": 6,
+        "surface": "σαρκί",
+        "after": ",",
+        "lemma": "σάρξ",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n45007005007",
+        "ref": "ROM 7:5",
+        "pos": 7,
+        "surface": "τὰ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n45007005008",
+        "ref": "ROM 7:5",
+        "pos": 8,
+        "surface": "παθήματα",
+        "after": " ",
+        "lemma": "πάθημα",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n45007005009",
+        "ref": "ROM 7:5",
+        "pos": 9,
+        "surface": "τῶν",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n45007005010",
+        "ref": "ROM 7:5",
+        "pos": 10,
+        "surface": "ἁμαρτιῶν",
+        "after": " ",
+        "lemma": "ἁμαρτία",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n45007005011",
+        "ref": "ROM 7:5",
+        "pos": 11,
+        "surface": "τὰ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n45007005012",
+        "ref": "ROM 7:5",
+        "pos": 12,
+        "surface": "διὰ",
+        "after": " ",
+        "lemma": "διά",
+        "class": "prep"
+      },
+      {
+        "id": "n45007005013",
+        "ref": "ROM 7:5",
+        "pos": 13,
+        "surface": "τοῦ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n45007005014",
+        "ref": "ROM 7:5",
+        "pos": 14,
+        "surface": "νόμου",
+        "after": " ",
+        "lemma": "νόμος",
+        "class": "noun",
+        "number": "singular"
+      },
+      {
+        "id": "n45007005015",
+        "ref": "ROM 7:5",
+        "pos": 15,
+        "surface": "ἐνηργεῖτο",
+        "after": " ",
+        "lemma": "ἐνεργέω",
+        "class": "verb",
+        "tense": "imperfect",
+        "voice": "middle",
+        "mood": "indicative",
+        "person": "third",
+        "number": "singular"
+      },
+      {
+        "id": "n45007005016",
+        "ref": "ROM 7:5",
+        "pos": 16,
+        "surface": "ἐν",
+        "after": " ",
+        "lemma": "ἐν",
+        "class": "prep"
+      },
+      {
+        "id": "n45007005017",
+        "ref": "ROM 7:5",
+        "pos": 17,
+        "surface": "τοῖς",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "plural"
+      },
+      {
+        "id": "n45007005018",
+        "ref": "ROM 7:5",
+        "pos": 18,
+        "surface": "μέλεσιν",
+        "after": " ",
+        "lemma": "μέλος",
+        "class": "noun",
+        "number": "plural"
+      },
+      {
+        "id": "n45007005019",
+        "ref": "ROM 7:5",
+        "pos": 19,
+        "surface": "ἡμῶν",
+        "after": " ",
+        "lemma": "ἐγώ",
+        "class": "pron",
+        "number": "plural"
+      },
+      {
+        "id": "n45007005020",
+        "ref": "ROM 7:5",
+        "pos": 20,
+        "surface": "εἰς",
+        "after": " ",
+        "lemma": "εἰς",
+        "class": "prep"
+      },
+      {
+        "id": "n45007005021",
+        "ref": "ROM 7:5",
+        "pos": 21,
+        "surface": "τὸ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n45007005022",
+        "ref": "ROM 7:5",
+        "pos": 22,
+        "surface": "καρποφορῆσαι",
+        "after": " ",
+        "lemma": "καρποφορέω",
+        "class": "verb",
+        "tense": "aorist",
+        "voice": "active",
+        "mood": "infinitive"
+      },
+      {
+        "id": "n45007005023",
+        "ref": "ROM 7:5",
+        "pos": 23,
+        "surface": "τῷ",
+        "after": " ",
+        "lemma": "ὁ",
+        "class": "det",
+        "number": "singular"
+      },
+      {
+        "id": "n45007005024",
+        "ref": "ROM 7:5",
+        "pos": 24,
+        "surface": "θανάτῳ",
+        "after": "·",
+        "lemma": "θάνατος",
+        "class": "noun",
+        "number": "singular"
+      }
+    ],
+    "sha256": "37223eeee161e81362de0a93467744550f2cd0aae0e926b08dcdd872d58f9ae3"
   }
 ]

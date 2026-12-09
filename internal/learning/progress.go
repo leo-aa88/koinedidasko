@@ -383,9 +383,12 @@ type FormRow struct {
 	// (third person: masculine, feminine, neuter).
 	Pronouns []PronounView `json:"pronouns"`
 	Surface  string        `json:"surface"`
-	English  string        `json:"english"`
-	Attested bool          `json:"attested"`
-	FormID   string        `json:"formId"`
+	// VoiceNote marks a form whose voice differs from its table's
+	// ("middle in form"), once the learner has been taught it.
+	VoiceNote string `json:"voiceNote,omitempty"`
+	English   string `json:"english"`
+	Attested  bool   `json:"attested"`
+	FormID    string `json:"formId"`
 }
 
 // PronounView is one subject pronoun of a forms-table row.
@@ -478,11 +481,19 @@ func (s *Service) Verb(ctx context.Context, userID uuid.UUID, id string) (*VerbD
 		if !ok {
 			idx = len(d.Paradigms)
 			seen[f.ParadigmID] = idx
-			d.Paradigms = append(d.Paradigms, ParadigmView{Key: f.ParadigmKey(), Title: content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[f.Features.Voice],
+			// A paradigm is one table under its own tense and voice, even when a
+			// form or two inside it has a voice of its own (εἰμί's imperfect).
+			_, pv, _ := strings.Cut(f.ParadigmKey(), ".")
+			d.Paradigms = append(d.Paradigms, ParadigmView{Key: f.ParadigmKey(), Title: content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[pv],
 				Note: f.Decomposition.Note, Forms: []FormRow{}})
 		}
-		d.Paradigms[idx].Forms = append(d.Paradigms[idx].Forms, FormRow{PN: f.Features.PN(), Person: content.PersonNumberNames[f.Features.PN()], Pronouns: s.pronounViews(f.Features.PN()), Surface: f.Citation,
-			English: f.English[0], Attested: f.Provenance.Kind == "attested", FormID: f.ID})
+		row := FormRow{PN: f.Features.PN(), Person: content.PersonNumberNames[f.Features.PN()], Pronouns: s.pronounViews(f.Features.PN()), Surface: f.Citation,
+			English: f.English[0], Attested: f.Provenance.Kind == "attested", FormID: f.ID}
+		// Such a form is marked once its voice has been taught.
+		if f.OwnVoice() && (f.VoiceConceptID == "" || sc.Concepts[f.VoiceConceptID]) {
+			row.VoiceNote = content.VoiceNames[f.Features.Voice] + " in form"
+		}
+		d.Paradigms[idx].Forms = append(d.Paradigms[idx].Forms, row)
 	}
 	for p := range hidden {
 		if _, ok := seen[p]; !ok {

@@ -2337,6 +2337,21 @@
       "status": "unreviewed"
     },
     {
+      "id": "passage:cap-s2-mp-eimi-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-mp-eimi-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:cap-s2-mp-eimi-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
       "id": "passage:intro-lego",
       "kind": "passage",
       "status": "unreviewed"
@@ -2903,6 +2918,11 @@
     },
     {
       "id": "concept:irr:eimi.impf",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:irr:eimi.impf.mid",
       "kind": "concept",
       "status": "unreviewed"
     },
@@ -3648,6 +3668,11 @@
     },
     {
       "id": "lesson:s2-mp-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s2-mp-eimi",
       "kind": "lesson",
       "status": "unreviewed"
     },

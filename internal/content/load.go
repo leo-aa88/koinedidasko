@@ -154,8 +154,23 @@ func (f *Form) CellKey() string {
 	return f.Features.Tense + "." + f.Features.Voice + "." + f.Features.PN()
 }
 
-// ParadigmKey is "tense.voice".
-func (f *Form) ParadigmKey() string { return f.Features.Tense + "." + f.Features.Voice }
+// ParadigmKey is the "tense.voice" of the paradigm the form belongs to. For
+// almost every form that is its own tense and voice. In a paradigm of mixed
+// voice (εἰμί's imperfect: ἤμην is middle among active forms) it is the
+// paradigm's, so that the paradigm stays one unit for lessons and tables.
+func (f *Form) ParadigmKey() string {
+	key := strings.TrimPrefix(f.ParadigmID, f.LexemeID+".")
+	if key == f.ParadigmID || key == "" {
+		return f.Features.Tense + "." + f.Features.Voice
+	}
+	key, _, _ = strings.Cut(key, "~")
+	return key
+}
+
+// OwnVoice reports whether the form's voice differs from its paradigm's.
+func (f *Form) OwnVoice() bool {
+	return f.ParadigmKey() != f.Features.Tense+"."+f.Features.Voice
+}
 
 // Lexeme returns the lexeme with the given id, or nil.
 func (b *Bundle) Lexeme(id string) *Lexeme { return b.lexemes[id] }

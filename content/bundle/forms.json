@@ -24969,6 +24969,7 @@
         "MAT 14:27"
       ],
       "count": 138,
+      "enclitic": true,
       "pattern": "Irregular present active"
     },
     "decomposition": {
@@ -25022,6 +25023,7 @@
         "MAT 4:6"
       ],
       "count": 92,
+      "enclitic": true,
       "pattern": "Irregular present active"
     },
     "decomposition": {
@@ -25078,6 +25080,7 @@
         "MAT 2:2"
       ],
       "count": 896,
+      "enclitic": true,
       "pattern": "Irregular present active"
     },
     "decomposition": {
@@ -25131,6 +25134,7 @@
         "JHN 8:33"
       ],
       "count": 52,
+      "enclitic": true,
       "pattern": "Irregular present active"
     },
     "decomposition": {
@@ -25184,6 +25188,7 @@
         "MAT 5:14"
       ],
       "count": 93,
+      "enclitic": true,
       "pattern": "Irregular present active"
     },
     "decomposition": {
@@ -25240,6 +25245,7 @@
         "MAT 12:5"
       ],
       "count": 157,
+      "enclitic": true,
       "pattern": "Irregular present active"
     },
     "decomposition": {
@@ -25266,7 +25272,7 @@
     ]
   },
   {
-    "id": "eimi.impf.act.1sg",
+    "id": "eimi.impf.mid.1sg",
     "lexemeId": "eimi",
     "paradigmId": "eimi.impf.act",
     "surface": "ἤμην",
@@ -25274,7 +25280,7 @@
     "features": {
       "tense": "impf",
       "mood": "indicative",
-      "voice": "act",
+      "voice": "mid",
       "person": 1,
       "number": "singular"
     },
@@ -25316,7 +25322,8 @@
     },
     "conceptIds": [
       "irr:eimi.impf"
-    ]
+    ],
+    "voiceConceptId": "irr:eimi.impf.mid"
   },
   {
     "id": "eimi.impf.act.2sg",
@@ -25349,7 +25356,15 @@
         "JHN 11:21"
       ],
       "count": 8,
-      "pattern": "Irregular imperfect active"
+      "pattern": "Irregular imperfect active",
+      "overrides": [
+        {
+          "spelling": "ἦσθα",
+          "corpusVoice": "mid",
+          "count": 2,
+          "reason": "ἦσθα is an older second person singular of the imperfect of εἰμί, an active by-form of ἦς; its ending -σθα is not a middle ending. The corpus tags its two tokens (Matthew 26:69, Mark 14:67) as middle. The corpus annotation is left as it is; the course teaches the form as active (owner's editorial decision, 2026-12-09)."
+        }
+      ]
     },
     "decomposition": {
       "blocks": [
@@ -25433,9 +25448,6 @@
     "paradigmId": "eimi.impf.act",
     "surface": "ἦμεν",
     "citation": "ἦμεν",
-    "aliases": [
-      "ἤμεθα"
-    ],
     "features": {
       "tense": "impf",
       "mood": "indicative",
@@ -25457,7 +25469,7 @@
         "ACT 16:12",
         "ACT 20:8"
       ],
-      "count": 13,
+      "count": 8,
       "pattern": "Irregular imperfect active"
     },
     "decomposition": {
@@ -25481,6 +25493,60 @@
     },
     "conceptIds": [
       "irr:eimi.impf"
+    ]
+  },
+  {
+    "id": "eimi.impf.mid.1pl",
+    "lexemeId": "eimi",
+    "paradigmId": "eimi.impf.act",
+    "surface": "ἤμεθα",
+    "citation": "ἤμεθα",
+    "features": {
+      "tense": "impf",
+      "mood": "indicative",
+      "voice": "mid",
+      "person": 1,
+      "number": "plural"
+    },
+    "sense": "active",
+    "english": [
+      "we were"
+    ],
+    "applicability": "irregular",
+    "provenance": {
+      "kind": "attested",
+      "source": "macula-greek-sblgnt",
+      "tokenId": "n40023030004",
+      "refs": [
+        "MAT 23:30",
+        "MAT 23:30",
+        "ACT 27:37"
+      ],
+      "count": 5,
+      "pattern": "Irregular imperfect active"
+    },
+    "decomposition": {
+      "blocks": [
+        {
+          "kind": "whole",
+          "text": "ἤμεθα",
+          "label": "whole form"
+        }
+      ],
+      "steps": [
+        {
+          "input": "ἤμεθα",
+          "output": "ἤμεθα",
+          "explanation": "The past of εἰμί. It has no aorist: the imperfect ἦν simply means “was”."
+        }
+      ],
+      "surface": "ἤμεθα",
+      "wholeForm": true,
+      "note": "The past of εἰμί. It has no aorist: the imperfect ἦν simply means “was”."
+    },
+    "conceptIds": [
+      "irr:eimi.impf",
+      "irr:eimi.impf.mid"
     ]
   },
   {
@@ -140774,7 +140840,15 @@
         "JHN 8:9"
       ],
       "count": 2,
-      "pattern": "Imperfect middle/passive"
+      "pattern": "Imperfect middle/passive",
+      "overrides": [
+        {
+          "spelling": "ἐξήρχοντο",
+          "corpusVoice": "act",
+          "count": 1,
+          "reason": "The corpus tags the token in John 8:9 as active and the token in Acts 8:7 as middle. The ending -οντο is a middle/passive ending, so the form is taught as middle/passive throughout. The corpus annotation is left as it is."
+        }
+      ]
     },
     "decomposition": {
       "blocks": [

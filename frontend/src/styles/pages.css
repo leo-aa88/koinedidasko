@@ -1273,6 +1273,11 @@ a.lesson-node:hover {
   white-space: nowrap;
 }
 
+.paradigm__voice {
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+
 .paradigm__pronoun-note {
   margin-top: 0.75rem;
 }

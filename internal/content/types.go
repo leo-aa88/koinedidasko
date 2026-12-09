@@ -197,6 +197,10 @@ type Form struct {
 	Provenance    Provenance    `json:"provenance"`
 	Decomposition Decomposition `json:"decomposition"`
 	ConceptIDs    []string      `json:"conceptIds"`
+	// VoiceConceptID, when set, is the concept that teaches this form's
+	// voice. The form may be practised as a word before it is taught; its
+	// voice is asked, and counted as evidence, only afterwards.
+	VoiceConceptID string `json:"voiceConceptId,omitempty"`
 }
 
 // Provenance distinguishes attested forms from validated unattested ones.
@@ -209,9 +213,25 @@ type Provenance struct {
 	TokenID string   `json:"tokenId,omitempty"`
 	Refs    []string `json:"refs,omitempty"`
 	Count   int      `json:"count,omitempty"`
+	// Enclitic marks a form whose accent in the text varies by enclisis
+	// (εἰμί's present); it is compared with the corpus by letters alone.
+	Enclitic bool `json:"enclitic,omitempty"`
 	// Pattern and Anchors justify a "paradigm" form.
 	Pattern string   `json:"pattern"`
 	Anchors []string `json:"anchors,omitempty"`
+	// Overrides are spellings of this form that the corpus attests under a
+	// voice tag the course does not follow. Attestation is a fact about the
+	// text; the tag is an analysis, and here the course's differs.
+	Overrides []AnnotationOverride `json:"overrides,omitempty"`
+}
+
+// AnnotationOverride is one such spelling: the corpus's tag, how many tokens
+// carry it, and why the course classifies the form otherwise.
+type AnnotationOverride struct {
+	Spelling    string `json:"spelling"`
+	CorpusVoice string `json:"corpusVoice"`
+	Count       int    `json:"count"`
+	Reason      string `json:"reason"`
 }
 
 // Block is one labelled LEGO piece of a form's underlying assembly.

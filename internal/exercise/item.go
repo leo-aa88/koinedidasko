@@ -295,7 +295,19 @@ func blame(f, d *content.Form) []string {
 	if t || v || p {
 		out = append(out, TargetCell(f))
 	}
+	// Two different forms with one and the same description (ἵστημι has two
+	// aorists, “I made stand” and “I stood”): what was confused is what the
+	// word means.
+	if len(out) == 0 && d.ID != f.ID {
+		out = append(out, TargetLex(f.LexemeID))
+	}
 	return out
+}
+
+// sameAnalysis reports whether two forms of a verb share tense, voice, person
+// and number.
+func sameAnalysis(f, d *content.Form) bool {
+	return f.LexemeID == d.LexemeID && f.Features.Tense == d.Features.Tense && f.Features.Voice == d.Features.Voice && f.Features.PN() == d.Features.PN()
 }
 
 // discriminated turns the blame of an item's wrong choices into its evidence:
@@ -319,6 +331,40 @@ func discriminated(f *content.Form, blames map[string][]string) []Evidence {
 
 // TargetVoice is the voice-recognition target.
 func TargetVoice(v string) string { return "voice:" + v }
+
+// voiceTaught reports whether the learner has been taught the form's voice.
+// A form of a mixed paradigm (εἰμί's ἤμην, middle among active forms) is
+// practised as a word from its paradigm's own lesson; its voice is asked,
+// named in a prompt and counted as evidence only after the lesson that
+// teaches it.
+func (g *gen) voiceTaught(f *content.Form) bool {
+	return f.VoiceConceptID == "" || g.sc.Concepts[f.VoiceConceptID]
+}
+
+// describe names a form's grammar for a prompt, leaving out a voice the
+// learner has not been taught yet.
+func (g *gen) describe(f *content.Form) string {
+	if g.voiceTaught(f) {
+		return Describe(f)
+	}
+	return content.TenseNames[f.Features.Tense] + ", " + content.PersonNumberNames[f.Features.PN()]
+}
+
+// voiceEvidence drops the voice target from an item's evidence, and the
+// charge for it from a wrong choice, while the form's voice is untaught.
+func (g *gen) voiceEvidence(f *content.Form, it *Item) {
+	if g.voiceTaught(f) {
+		return
+	}
+	target := TargetVoice(f.Features.Voice)
+	kept := it.Evidence[:0]
+	for _, ev := range it.Evidence {
+		if ev.Target != target {
+			kept = append(kept, ev)
+		}
+	}
+	it.Evidence = kept
+}
 
 // ruleTargets are the rule/stem concepts a form exercises. Producing the
 // form correctly credits them; a miss is not charged to them, because a

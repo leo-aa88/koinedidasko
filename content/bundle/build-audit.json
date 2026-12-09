@@ -307,7 +307,7 @@
         "impf.act",
         "fut.mid"
       ],
-      "attestedForms": 18,
+      "attestedForms": 19,
       "paradigmForms": 0
     },
     "eiserchomai": {
@@ -877,12 +877,12 @@
     }
   },
   "totals": {
-    "forms": 2193,
-    "forms.attested": 985,
+    "forms": 2194,
+    "forms.attested": 986,
     "forms.paradigm": 1208,
     "forms.tense.aor": 536,
     "forms.tense.fut": 456,
-    "forms.tense.impf": 330,
+    "forms.tense.impf": 331,
     "forms.tense.perf": 313,
     "forms.tense.plup": 96,
     "forms.tense.pres": 462
@@ -950,5 +950,23 @@
     "sozo",
     "tereo",
     "zeteo"
+  ],
+  "annotationOverrides": [
+    {
+      "formId": "eimi.impf.act.2sg",
+      "courseVoice": "act",
+      "spelling": "ἦσθα",
+      "corpusVoice": "mid",
+      "count": 2,
+      "reason": "ἦσθα is an older second person singular of the imperfect of εἰμί, an active by-form of ἦς; its ending -σθα is not a middle ending. The corpus tags its two tokens (Matthew 26:69, Mark 14:67) as middle. The corpus annotation is left as it is; the course teaches the form as active (owner's editorial decision, 2026-12-09)."
+    },
+    {
+      "formId": "exerchomai.impf.mp.3pl",
+      "courseVoice": "mp",
+      "spelling": "ἐξήρχοντο",
+      "corpusVoice": "act",
+      "count": 1,
+      "reason": "The corpus tags the token in John 8:9 as active and the token in Acts 8:7 as middle. The ending -οντο is a middle/passive ending, so the form is taught as middle/passive throughout. The corpus annotation is left as it is."
+    }
   ]
 }

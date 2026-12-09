@@ -1,7 +1,7 @@
 # Koine Greek Verb Trainer — Technical Design Document
 
 **Version:** 1.0 · MVP implementation contract  
-**Date:** 2026-12-06 · **Revised:** 2026-12-08 (§7: one 70% gate, mastery dimensions, verse-only reading lessons; ADR 0007–0009)  
+**Date:** 2026-12-06 · **Revised:** 2026-12-08 (§6: mixed paradigms, attestation apart from annotation; §7: one 70% gate, mastery dimensions, verse-only reading lessons; ADR 0007–0010)  
 **Status:** Proposed technical baseline; product scope fixed, technical defaults identified below.  
 **Working name:** Koine Greek Verb Trainer (not a branding or domain decision).
 
@@ -165,7 +165,7 @@ Keep static JSON files in version control, not hand-edited production tables. Us
 Entities:
 - CorpusManifest: id, edition, pinnedRevision, checksum, license, attribution, inclusionPolicy, mappingVersion.
 - Lexeme: id, Greek lemma, variants, semantic glosses (IDs), firstPersonGloss, morphologyClass, frequencyNT/LXX {sourceId,count}, principalParts [{kind,surface,stem,status,source}], introPassageId, targetTokenId, exceptionReason?, orientationConceptIds, introducedSection. Principal parts may be absent; no invented placeholders.
-- Form: id, lexemeId, surface, aliases, features {tense, mood, voice, person, number}, applicability, provenance {kind, source, reference}, decompositionId?, conceptIds. Shared morphology can be represented by separate analyses with same surface and a common decomposition; distinguish contextual voice from morphological label. Multiple forms per cell allowed. Only finite indicative forms eligible for practice. Unattested teaching forms require a reference and reviewer.
+- Form: id, lexemeId, surface, aliases, features {tense, mood, voice, person, number}, applicability, provenance {kind, source, reference}, decompositionId?, conceptIds. Shared morphology can be represented by separate analyses with same surface and a common decomposition; distinguish contextual voice from morphological label. Multiple forms per cell allowed. A paradigm is one unit even when its forms differ in voice (*revised 2026-12-09, ADR 0010*: the imperfect of εἰμί is one paradigm in which ἤμην and ἤμεθα are middle and the rest active; such a form carries its own voice, may be practised as a word before its voice is taught, and is parsed by voice only afterwards). Attestation and annotation are kept apart: a form is attested if its spelling occurs in the text for that verb, tense, person and number; where the corpus's voice tag differs from the course's classification the difference is declared per spelling with a reason, the corpus is left unchanged, and nothing is absorbed silently. A defective verb gets no paradigm the text does not have (εἰμί: present, imperfect and future only). Only finite indicative forms eligible for practice. Unattested teaching forms require a reference and reviewer.
 - Decomposition: id, ordered underlying blocks [{id, kind, text, conceptId}], ordered steps [{input, output, explanation, ruleId?}], surface, explanation, alternate segmentation note?; supports whole-form/irregular and fused pieces, not blindly concatenated.
 - Concept: id, type (lexical, tense, voice, person/number, stem, rule, discrimination, context), title, prereqs, teaching explanation, example IDs, reviewEligible.
 - Passage: id, corpusId, reference, exact ordered tokens [{id,surface,separatorAfter,formId?/analysis?}], display excerpt bounds, target token IDs, reviewed English translation, credits. Token-based highlight, not substring replace.

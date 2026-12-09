@@ -711,7 +711,8 @@
               "title": "εἰμί: “I was”",
               "body": [
                 "The past of εἰμί is again learned whole: ἤμην, ἦς, ἦν, ἦμεν, ἦτε, ἦσαν.",
-                "ἦν, “he, she or it was”, is one of the most common words in the Gospels. Two forms have alternatives you will also meet: ἦσθα beside ἦς, and ἤμεθα beside ἦμεν.",
+                "ἦν, “he, she or it was”, is one of the most common words in the Gospels. ἦς has an older by-form, ἦσθα, which means the same.",
+                "ἤμην looks unlike the others because it carries a middle ending. You will see why in the next subsection, together with a second way of saying “we were”. For now, learn ἤμην simply as “I was”.",
                 "εἰμί has no aorist. Its imperfect simply states a past state, so do not read “was being” into ἦν."
               ],
               "conceptId": "irr:eimi.impf"
@@ -937,8 +938,95 @@
           }
         },
         {
-          "id": "s2-mp-3",
+          "id": "s2-mp-eimi",
           "position": 13,
+          "kind": "lesson",
+          "title": "εἰμί again: ἤμην and ἤμεθα",
+          "summary": "“I was” and “we were” wear middle endings, and mean just what they always did.",
+          "teachesConceptIds": [
+            "irr:eimi.impf.mid"
+          ],
+          "steps": [
+            {
+              "id": "s2-mp-eimi:concept:irr:eimi.impf.mid",
+              "kind": "explain",
+              "title": "εἰμί: ἤμην and ἤμεθα",
+              "body": [
+                "You learned the past of εἰμί as whole words. Now that you know the middle/passive endings, look again at ἤμην, “I was”: it ends in -μην, the ending of ἐλυόμην.",
+                "ἤμεθα, “we were”, is its plural partner: it ends in -μεθα, like ἐλυόμεθα. It stands beside ἦμεν, which says the same thing with an active ending. The New Testament uses both.",
+                "So the imperfect of εἰμί is a mixed set. ἤμην and ἤμεθα are middle in form; ἦς, ἦν, ἦμεν, ἦτε and ἦσαν are active in form. When you parse ἤμην or ἤμεθα, the voice is middle, not middle/passive: εἰμί has no passive.",
+                "The endings change nothing about the meaning. εἰμί does not act on itself or for itself: ἤμην is simply “I was” and ἤμεθα simply “we were”."
+              ],
+              "conceptId": "irr:eimi.impf.mid"
+            },
+            {
+              "id": "s2-mp-eimi:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἤμην",
+              "body": [
+                "ἤμην — “I was”"
+              ],
+              "formId": "eimi.impf.mid.1sg"
+            },
+            {
+              "id": "s2-mp-eimi:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἤμεθα",
+              "body": [
+                "ἤμεθα — “we were”"
+              ],
+              "formId": "eimi.impf.mid.1pl"
+            },
+            {
+              "id": "s2-mp-eimi:worked:2",
+              "kind": "worked",
+              "title": "Worked example: ἦμεν",
+              "body": [
+                "ἦμεν — “we were”"
+              ],
+              "formId": "eimi.impf.act.1pl"
+            },
+            {
+              "id": "s2-mp-eimi:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "ἤμεθα and ἦμεν: what is the difference?",
+                "options": [
+                  "ἤμεθα is passive: “we were being”",
+                  "Only the ending: both mean “we were”",
+                  "ἤμεθα is present, ἦμεν is past"
+                ],
+                "answer": 1,
+                "why": "ἤμεθα has the middle ending -μεθα and ἦμεν an active ending, but εἰμί has no middle or passive meaning. Both are “we were”."
+              }
+            }
+          ],
+          "practice": {
+            "items": 8,
+            "focusParadigms": [
+              "impf.act",
+              "impf.mp"
+            ],
+            "capstones": [
+              {
+                "passageId": "cap-s2-mp-eimi-1",
+                "tokenId": "n46013011002"
+              },
+              {
+                "passageId": "cap-s2-mp-eimi-2",
+                "tokenId": "n49002003023"
+              },
+              {
+                "passageId": "cap-s2-mp-eimi-3",
+                "tokenId": "n45007005003"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s2-mp-3",
+          "position": 14,
           "kind": "capstone",
           "title": "Reading the imperfect middle/passive in the New Testament",
           "summary": "All four present-stem patterns together, read in the New Testament: every question shows a real verse.",
@@ -979,7 +1067,7 @@
       "lessons": [
         {
           "id": "s2-challenge",
-          "position": 14,
+          "position": 15,
           "kind": "challenge",
           "title": "Imperfect indicative challenge",
           "summary": "Present and imperfect, active and middle/passive, all twenty verbs. Pass it to open the future.",

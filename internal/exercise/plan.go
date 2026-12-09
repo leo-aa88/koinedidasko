@@ -63,7 +63,9 @@ func (p *planner) try(req Request, slot string) bool {
 	if !ok || p.used[it.Key] {
 		return false
 	}
-	if it.FormID != "" && p.uses[it.FormID] >= 2 {
+	// A form is drilled at most twice on its own. Meeting it again in a verse
+	// is a different task and is not counted against that.
+	if it.FormID != "" && it.PassageID == "" && p.uses[it.FormID] >= 2 {
 		return false
 	}
 	if p.need != "" {
@@ -92,7 +94,9 @@ func (p *planner) try(req Request, slot string) bool {
 		return false
 	}
 	p.used[it.Key] = true
-	p.uses[it.FormID]++
+	if it.PassageID == "" {
+		p.uses[it.FormID]++
+	}
 	p.out = append(p.out, Planned{Item: it, Slot: slot})
 	return true
 }
@@ -272,10 +276,18 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 	}
 	inFocus := func(f *content.Form) bool { return len(focus) == 0 || focus[f.ParadigmKey()] }
 	var current, prior, focusAll []*content.Form
+	// ownVoice are this lesson's forms whose voice differs from their
+	// paradigm's (εἰμί: ἤμην, ἤμεθα).
+	var ownVoice []*content.Form
 	for _, f := range eligible {
 		isNew := intro[f.LexemeID] && inFocus(f)
 		for _, c := range f.ConceptIDs {
 			isNew = isNew || teaches[c]
+		}
+		// A form whose voice this lesson teaches is this lesson's material.
+		isNew = isNew || (f.VoiceConceptID != "" && teaches[f.VoiceConceptID])
+		if isNew && f.OwnVoice() {
+			ownVoice = append(ownVoice, f)
 		}
 		if inFocus(f) {
 			focusAll = append(focusAll, f)
@@ -285,6 +297,26 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 		} else {
 			prior = append(prior, f)
 		}
+	}
+	// A lesson on the forms of a mixed paradigm that have a voice of their own
+	// (εἰμί: ἤμην and ἤμεθα) is about the contrast inside that paradigm, so
+	// the paradigm's other forms are its material too, not old material.
+	mixed := map[string]bool{}
+	for _, f := range current {
+		if f.OwnVoice() {
+			mixed[f.ParadigmID] = true
+		}
+	}
+	if len(mixed) > 0 {
+		var rest []*content.Form
+		for _, f := range prior {
+			if mixed[f.ParadigmID] {
+				current = append(current, f)
+			} else {
+				rest = append(rest, f)
+			}
+		}
+		prior = rest
 	}
 	if len(current) == 0 { // consolidation, capstone and challenge lessons
 		current = focusAll
@@ -341,10 +373,21 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 			nCurrent--
 		}
 	}
+	// What such a lesson teaches is the voice of those forms: each is asked
+	// for its voice and parsed in full. (Before their voice is taught the
+	// generator declines both, and nothing is added.)
+	for _, f := range ownVoice {
+		if p.try(Request{Kind: KindGrammar, Variant: "voice", FormID: f.ID}, "current") {
+			nCurrent--
+		}
+		if p.try(Request{Kind: KindParse, FormID: f.ID}, "current") {
+			nCurrent--
+		}
+	}
 	for _, c := range l.Practice.RequiredConceptIDs {
 		var with []*content.Form
 		for _, f := range current {
-			for _, fc := range f.ConceptIDs {
+			for _, fc := range append(append([]string{}, f.ConceptIDs...), f.VoiceConceptID) {
 				if fc == c {
 					with = append(with, f)
 				}

@@ -79,6 +79,7 @@ func Run(b *content.Bundle, opt Options) *Report {
 	v.structure()
 	v.forms()
 	v.corpus(opt)
+	v.annotation(opt)
 	v.passages(opt)
 	v.curriculum()
 	if !opt.Quick {
@@ -309,6 +310,127 @@ func (v *validator) corpus(opt Options) {
 	for _, fl := range audit.Flags {
 		if strings.HasPrefix(fl, "NT ") {
 			v.warn("mapping", "import", "%s", fl)
+		}
+	}
+}
+
+// ---- attestation and annotation -----------------------------------------------
+
+// compatibleVoice reports whether a corpus voice tag agrees with the voice
+// the course gives a form. The shared label middle/passive answers to both.
+func compatibleVoice(course, corpusVoice string) bool {
+	if course == content.VoiceMP {
+		return corpusVoice == content.VoiceMiddle || corpusVoice == content.VoicePassive
+	}
+	return course == corpusVoice
+}
+
+// annotation keeps two questions apart for every form. Attestation: does this
+// spelling of this verb, tense, person and number occur in the New Testament?
+// That is a fact about the text. Annotation: does the corpus's voice tag
+// agree with the voice the course teaches? That is an analysis, and a few
+// tags are open to correction. A form is attested whatever its tag; a tag the
+// course does not follow must be declared, spelling by spelling, with a
+// reason (Provenance.Overrides), and is reported here, never absorbed.
+func (v *validator) annotation(opt Options) {
+	var cands []corpus.Candidate
+	if err := readJSON(filepath.Join(opt.CorpusDir, "lexical-candidates.json"), &cands); err != nil {
+		v.err("annotation", "lexical-candidates.json", "%v", err)
+		return
+	}
+	cells := map[string]map[string][]corpus.Attestation{}
+	for _, c := range cands {
+		cells[c.LexemeID] = c.Indicative
+	}
+	b := v.b
+	// A spelling is compared as the build compares it: by accents, except
+	// where enclisis moves them.
+	matchKey := func(s string, enclitic bool) string {
+		if enclitic {
+			return greek.LetterKey(s)
+		}
+		return greek.AccentKey(greek.DropEncliticAccent(s))
+	}
+	// Which voices the course itself gives each spelling of a cell, so that a
+	// token belonging to a sister form is not counted against this one.
+	taught := map[string][]string{}
+	for i := range b.Forms {
+		f := &b.Forms[i]
+		for _, sp := range f.Spellings() {
+			k := f.LexemeID + "|" + f.Features.Tense + "|" + f.Features.PN() + "|" + matchKey(sp, f.Provenance.Enclitic)
+			taught[k] = append(taught[k], f.Features.Voice)
+		}
+	}
+	for i := range b.Forms {
+		f := &b.Forms[i]
+		agree, total := 0, 0
+		disagree := map[string]int{} // "spelling key|corpus voice" -> tokens
+		for _, cv := range []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive} {
+			for _, a := range cells[f.LexemeID][f.Features.Tense+"."+cv+"."+f.Features.PN()] {
+				key := matchKey(a.Surface, f.Provenance.Enclitic)
+				mine := false
+				for _, sp := range f.Spellings() {
+					mine = mine || matchKey(sp, f.Provenance.Enclitic) == key
+				}
+				if !mine {
+					continue
+				}
+				if compatibleVoice(f.Features.Voice, cv) {
+					agree += a.Count
+					total += a.Count
+					continue
+				}
+				sister := false
+				for _, tv := range taught[f.LexemeID+"|"+f.Features.Tense+"|"+f.Features.PN()+"|"+key] {
+					sister = sister || compatibleVoice(tv, cv)
+				}
+				if !sister {
+					disagree[key+"|"+cv] += a.Count
+					total += a.Count
+				}
+			}
+		}
+		// Attestation.
+		switch {
+		case f.Provenance.Kind == "attested" && total == 0:
+			v.err("attestation", f.ID, "is recorded as attested but the corpus has no token of %s for this verb, tense, person and number", f.Surface)
+		case f.Provenance.Kind == "attested" && f.Provenance.Count != total:
+			v.err("attestation", f.ID, "records %d tokens; the corpus has %d", f.Provenance.Count, total)
+		case f.Provenance.Kind != "attested" && total > 0:
+			v.err("attestation", f.ID, "%s occurs %d× in the New Testament but is recorded as unattested; the corpus tags it with a voice the course does not give it, which needs an annotation override, not silence", f.Surface, total)
+		}
+		if total > 0 {
+			v.rep.Stats["annotation.attestedForms"]++
+		}
+		// Annotation.
+		declared := map[string]int{}
+		for _, o := range f.Provenance.Overrides {
+			declared[matchKey(o.Spelling, f.Provenance.Enclitic)+"|"+o.CorpusVoice] += o.Count
+			switch {
+			case o.Reason == "" || o.Count < 1:
+				v.err("annotation", f.ID, "the override for %s needs a reason and a token count", o.Spelling)
+			case compatibleVoice(f.Features.Voice, o.CorpusVoice):
+				v.err("annotation", f.ID, "the override for %s is not one: the corpus tag %s agrees with the course", o.Spelling, content.VoiceNames[o.CorpusVoice])
+			default:
+				v.rep.Stats["annotation.overrides"]++
+				v.warn("annotation", f.ID, "%s is attested (%d×) and tagged %s by the corpus; the course teaches it as %s. The corpus is unchanged. Reason: %s",
+					o.Spelling, o.Count, content.VoiceNames[o.CorpusVoice], content.VoiceNames[f.Features.Voice], o.Reason)
+			}
+		}
+		for k, n := range disagree {
+			if declared[k] != n {
+				_, cv, _ := strings.Cut(k, "|")
+				v.err("annotation", f.ID, "the corpus tags %d token(s) of this form as %s and the course teaches it as %s; correct the paradigm or declare an annotation override with a reason (%d declared)",
+					n, content.VoiceNames[cv], content.VoiceNames[f.Features.Voice], declared[k])
+			}
+		}
+		for k, n := range declared {
+			if disagree[k] != n {
+				v.err("annotation", f.ID, "an override declares %d token(s) the corpus does not have under that tag (%d found)", n, disagree[k])
+			}
+		}
+		if len(disagree) == 0 && agree > 0 {
+			v.rep.Stats["annotation.agree"]++
 		}
 	}
 }

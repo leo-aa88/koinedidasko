@@ -105,18 +105,26 @@ func (s *Service) progressMap(db *gorm.DB, userID uuid.UUID) (map[string]store.L
 
 // statusOf derives a lesson's status: the first lesson is always available,
 // every other lesson once its predecessor is completed.
+//
+// One exception keeps a content update from taking anything away: a lesson
+// the learner has already opened stays open. A progress row exists only for
+// a lesson that was unlocked when the learner worked on it, so when a new
+// lesson is later added in front of it, the new lesson becomes available and
+// the one in progress is not locked behind it. Lessons never opened still
+// wait for their predecessor, the new lesson included.
 func (s *Service) statusOf(ref *content.LessonRef, prog map[string]store.LessonProgress) (status, reason string) {
-	if p, ok := prog[ref.Lesson.ID]; ok && p.Status == LessonCompleted {
+	own, started := prog[ref.Lesson.ID]
+	if started && own.Status == LessonCompleted {
 		return LessonCompleted, ""
+	}
+	if started {
+		return LessonInProgress, ""
 	}
 	if ref.Index > 0 {
 		prev := s.B.Lessons()[ref.Index-1]
 		if p, ok := prog[prev.Lesson.ID]; !ok || p.Status != LessonCompleted {
 			return LessonLocked, "Pass “" + prev.Lesson.Title + "” first."
 		}
-	}
-	if _, ok := prog[ref.Lesson.ID]; ok {
-		return LessonInProgress, ""
 	}
 	return LessonAvailable, ""
 }

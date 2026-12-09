@@ -78,6 +78,14 @@ func (v *View) Generate(req Request, rng *rand.Rand) (*Item, bool) {
 		return nil, false
 	}
 	it.Prompt.Kind = it.Kind
+	if f := e.B.Form(it.FormID); f != nil && f.VoiceConceptID != "" {
+		if g.voiceTaught(f) {
+			// The item exercises the concept that taught this form's voice.
+			it.ConceptIDs = append(append([]string{}, it.ConceptIDs...), f.VoiceConceptID)
+		} else {
+			g.voiceEvidence(f, it)
+		}
+	}
 	return it, true
 }
 
@@ -240,7 +248,9 @@ next:
 			continue
 		}
 		for _, s := range shown {
-			if sameSpelling(s, d) {
+			// Nor two wrong choices that say the same thing (εἰμί's ἦμεν
+			// and ἤμεθα are both “we were”): one of them teaches nothing.
+			if sameSpelling(s, d) || s.English[0] == d.English[0] {
 				continue next
 			}
 		}
@@ -346,7 +356,7 @@ func subjectOf(f *content.Form) string {
 func (g *gen) voices(tense string) []string {
 	seen := map[string]bool{}
 	for _, f := range g.eligible {
-		if f.Features.Tense == tense {
+		if f.Features.Tense == tense && g.voiceTaught(f) {
 			seen[f.Features.Voice] = true
 		}
 	}
@@ -395,6 +405,9 @@ func (g *gen) grammar(f *content.Form, variant string) *Item {
 		name = func(v string) string { return content.TenseNames[v] }
 		it.Evidence = []Evidence{{Target: TargetTense(f.Features.Tense)}}
 	case "voice":
+		if !g.voiceTaught(f) {
+			return nil
+		}
 		it.Prompt.Instruction = "Which voice is this form?"
 		values, own = g.voices(f.Features.Tense), f.Features.Voice
 		name = func(v string) string { return content.VoiceNames[v] }
@@ -405,11 +418,20 @@ func (g *gen) grammar(f *content.Form, variant string) *Item {
 	if len(values) < 2 {
 		return nil
 	}
+	// A label that overlaps the right one is never a wrong option:
+	// "middle/passive" covers "middle" and "passive", and the reverse.
+	overlaps := func(a, b string) bool {
+		return variant == "voice" && ((a == content.VoiceMP && (b == content.VoiceMiddle || b == content.VoicePassive)) ||
+			(b == content.VoiceMP && (a == content.VoiceMiddle || a == content.VoicePassive)))
+	}
 	var others []string
 	for _, v := range values {
-		if v != own {
+		if v != own && !overlaps(own, v) {
 			others = append(others, v)
 		}
+	}
+	if len(others) == 0 {
+		return nil
 	}
 	g.rng.Shuffle(len(others), func(i, j int) { others[i], others[j] = others[j], others[i] })
 	if len(others) > 3 {
@@ -630,8 +652,13 @@ func (g *gen) assemble(f *content.Form) *Item {
 func (g *gen) transform(f *content.Form) *Item {
 	// Find targets that differ from f in exactly one feature.
 	var targets []*content.Form
+	if !g.voiceTaught(f) {
+		return nil // the prompt describes the form in full, voice included
+	}
 	for _, c := range g.neighbours(f) {
-		if c.LexemeID == f.LexemeID && distance(f, c) == 1 && !sameSpelling(f, c) {
+		// A change that leaves the meaning as it was is no exercise: εἰμί's
+		// ἦμεν and ἤμεθα differ in voice and both say "we were".
+		if c.LexemeID == f.LexemeID && distance(f, c) == 1 && !sameSpelling(f, c) && g.voiceTaught(c) && c.English[0] != f.English[0] {
 			targets = append(targets, c)
 		}
 	}
@@ -673,7 +700,7 @@ next:
 		}
 		// A second form with the target's own description (ἵστημι has two
 		// aorists, ἔστησα and ἔστην) would be an equally right answer.
-		if len(blame(t, d)) == 0 {
+		if sameAnalysis(t, d) {
 			continue
 		}
 		for _, s := range shown {
@@ -703,7 +730,7 @@ func (g *gen) conjugate(f *content.Form) *Item {
 	}
 	it := &Item{Kind: KindConjugate, Key: "conjugate:" + f.ID, Mode: ModeProduction, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
 		Prompt: Prompt{Instruction: "Type this form in Greek.", English: f.English[0],
-			Cue: lx.Lemma + " · " + Describe(f), TypedInput: true, MaxLength: 40},
+			Cue: lx.Lemma + " · " + g.describe(f), TypedInput: true, MaxLength: 40},
 		Answer: Answer{Texts: f.Spellings(), Other: map[string]string{}, Blame: map[string][]string{}},
 		// Typing the form shows every dimension of it. A wrong answer is
 		// charged to the cell, and to tense, voice or person and number only
@@ -764,7 +791,9 @@ func (g *gen) parseFields(correctLexeme string) ([]Field, map[string]map[string]
 	voice := Field{Name: "voice", Label: "Voice"}
 	seen := map[string]bool{}
 	for _, f := range g.eligible {
-		seen[f.Features.Voice] = true
+		if g.voiceTaught(f) {
+			seen[f.Features.Voice] = true
+		}
 	}
 	for _, v := range []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive, content.VoiceMP} {
 		if seen[v] || v == content.VoiceActive {
@@ -830,6 +859,9 @@ func parseEvidence(f *content.Form) []Evidence {
 }
 
 func (g *gen) parse(f *content.Form) *Item {
+	if !g.voiceTaught(f) {
+		return nil // a parse asks the voice
+	}
 	fields, ids := g.parseFields(f.LexemeID)
 	var readings [][5]string
 	for _, h := range g.e.B.Homographs(f.Surface) {
@@ -907,7 +939,7 @@ func (g *gen) ntGrammar(p *content.Passage, tokenID, variant string) *Item {
 
 func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
 	f, tok, view := g.verseOf(p, tokenID)
-	if f == nil {
+	if f == nil || !g.voiceTaught(f) {
 		return nil
 	}
 	fields, ids := g.parseFields(f.LexemeID)

@@ -84,6 +84,7 @@ function Paradigm({ paradigm }: { paradigm: ParadigmView }) {
                     <Greek>{form.surface}</Greek>
                     <span className="sr-only"> — show how it is built</span>
                   </button>
+                  {form.voiceNote ? <span className="tag tag--plain paradigm__voice">{form.voiceNote}</span> : null}
                 </td>
                 <td>{form.english}</td>
                 <td>

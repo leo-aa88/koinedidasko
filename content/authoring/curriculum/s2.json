@@ -46,6 +46,12 @@
          "teaches": ["pat:impf.mp:sg"], "worked": ["lyo.impf.mp.3sg", "tereo.impf.mp.3sg"], "focus": ["impf.mp"], "items": 10},
         {"id": "s2-mp-2", "title": "-μεθα, -σθε, -ντο", "summary": "The plural, and telling the four present-stem sets of forms apart.",
          "teaches": ["pat:impf.mp:pl"], "worked": ["poieo.impf.mp.3pl"], "focus": ["impf.mp", "pres.mp"], "items": 10},
+        {"id": "s2-mp-eimi", "title": "εἰμί again: ἤμην and ἤμεθα", "summary": "“I was” and “we were” wear middle endings, and mean just what they always did.",
+         "teaches": ["irr:eimi.impf.mid"], "worked": ["eimi.impf.mid.1sg", "eimi.impf.mid.1pl", "eimi.impf.act.1pl"], "focus": ["impf.act", "impf.mp"], "items": 8,
+         "guided": [
+           {"prompt": "ἤμεθα and ἦμεν: what is the difference?", "options": ["ἤμεθα is passive: “we were being”", "Only the ending: both mean “we were”", "ἤμεθα is present, ἦμεν is past"], "answer": 1, "why": "ἤμεθα has the middle ending -μεθα and ἦμεν an active ending, but εἰμί has no middle or passive meaning. Both are “we were”."}
+         ],
+         "capstones": [{"passage": "cap-s2-mp-eimi-1"}, {"passage": "cap-s2-mp-eimi-2"}, {"passage": "cap-s2-mp-eimi-3"}]},
         {"id": "s2-mp-3", "title": "Reading the imperfect middle/passive in the New Testament", "summary": "All four present-stem patterns together, read in the New Testament: every question shows a real verse.",
          "focus": ["impf.mp", "impf.act", "pres.mp"], "items": 12,
          "capstones": [{"passage": "cap-s2-mp-1"}, {"passage": "cap-s2-mp-2"}, {"passage": "cap-s2-mp-3"}, {"passage": "cap-s2-mp-4"}]}

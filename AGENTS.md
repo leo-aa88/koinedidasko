@@ -7,7 +7,7 @@ repository. Read this first; then [`README.md`](README.md) for the overview and
 ## What this is
 
 Koine Didasko teaches the indicative verbs of New Testament Greek: 60 verbs,
-6 tense sections, 88 lessons. **It is a teaching engine, not a conjugation
+6 tense sections, 89 lessons. **It is a teaching engine, not a conjugation
 engine.** When pedagogy and implementation convenience conflict, pedagogy wins;
 after that, prefer the simpler implementation.
 
@@ -68,6 +68,13 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   cross-checked against the corpus. If the corpus does not attest something,
   say so in the content (there is a documented-exception mechanism), do not
   smooth it over.
+- **Attestation is not annotation.** A form is attested if its spelling is in
+  the text; the corpus's voice tag is an analysis. Where the course
+  classifies a form otherwise, declare it per spelling in
+  `annotationOverrides` with a reason. Never edit the corpus, and never add a
+  paradigm the text does not have (εἰμί has no aorist, perfect or
+  pluperfect). A paradigm of mixed voice stays one paradigm (`formVoices`,
+  ADR 0010).
 - **Never type a frequency count.** Counts come from `make content-import` and
   are recounted by the validator.
 - **Never mark anything as reviewed.** `content/authoring/editorial-review.json`
