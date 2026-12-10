@@ -244,6 +244,9 @@
             "focusParadigms": [
               "impf.act",
               "pres.act"
+            ],
+            "compareParadigms": [
+              "pres.act"
             ]
           }
         },
@@ -756,6 +759,9 @@
               "impf.act",
               "pres.act"
             ],
+            "compareParadigms": [
+              "pres.act"
+            ],
             "capstones": [
               {
                 "passageId": "cap-s2-act-1",
@@ -934,6 +940,9 @@
             "focusParadigms": [
               "impf.mp",
               "pres.mp"
+            ],
+            "compareParadigms": [
+              "pres.mp"
             ]
           }
         },
@@ -1038,6 +1047,9 @@
               "impf.act",
               "pres.mp"
             ],
+            "compareParadigms": [
+              "pres.mp"
+            ],
             "capstones": [
               {
                 "passageId": "cap-s2-mp-1",
@@ -1078,15 +1090,13 @@
           "position": 15,
           "kind": "challenge",
           "title": "Imperfect indicative challenge",
-          "summary": "Present and imperfect, active and middle/passive, all twenty verbs. Pass it to open the future.",
+          "summary": "The imperfect, active and middle/passive, across all twenty verbs. Pass it to open the future.",
           "steps": null,
           "practice": {
             "items": 16,
             "focusParadigms": [
               "impf.act",
-              "impf.mp",
-              "pres.act",
-              "pres.mp"
+              "impf.mp"
             ],
             "capstones": [
               {

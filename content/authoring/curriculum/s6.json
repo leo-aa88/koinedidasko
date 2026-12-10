@@ -7,12 +7,12 @@
       "id": "s6-act", "title": "Pluperfect active", "voice": "act",
       "lessons": [
         {"id": "s6-act-1", "title": "The perfect, one step back", "summary": "Perfect stem + κ + -ειν, -εις, -ει: πεπιστεύκεισαν, “they had believed”. A tense to recognise more than to produce.",
-         "teaches": ["tense:plup", "pat:plup.act:sg", "pat:plup.act:pl"], "worked": ["pisteuo.plup.act.3pl", "didomi.plup.act.3sg", "histemi.plup.act.3sg"], "focus": ["plup.act", "perf.act"], "items": 12,
+         "teaches": ["tense:plup", "pat:plup.act:sg", "pat:plup.act:pl"], "worked": ["pisteuo.plup.act.3pl", "didomi.plup.act.3sg", "histemi.plup.act.3sg"], "focus": ["plup.act", "perf.act"], "compare": ["perf.act"], "items": 12,
          "guided": [
            {"prompt": "δέδωκεν / δεδώκει. Which is “he had given”?", "options": ["δέδωκεν", "δεδώκει"], "answer": 1, "why": "-κει is the pluperfect: “he had given”. δέδωκεν is perfect, “he has given”."}
          ]},
         {"id": "s6-act-2", "title": "ᾔδειν, ἐληλύθει: pluperfects without κ", "summary": "The pluperfect of second perfects, and ᾔδειν, the everyday past of οἶδα: “I knew”.",
-         "teaches": ["pat:plup2.act:sg", "pat:plup2.act:pl", "irr:oida.plup", "stem:meno.perf"], "worked": ["oida.plup.act.3sg", "erchomai.plup.act.3sg", "ginomai.plup.act.3sg"], "focus": ["plup.act", "perf.act"], "items": 12},
+         "teaches": ["pat:plup2.act:sg", "pat:plup2.act:pl", "irr:oida.plup", "stem:meno.perf"], "worked": ["oida.plup.act.3sg", "erchomai.plup.act.3sg", "ginomai.plup.act.3sg"], "focus": ["plup.act", "perf.act"], "compare": ["perf.act"], "items": 12},
         {"id": "s6-act-3", "title": "Going up and going down", "summary": "ἀναβαίνω and καταβαίνω: two compounds of one verb, with the root aorist -έβην.",
          "lexemes": ["anabaino", "katabaino"], "teaches": ["stem:baino.be"], "worked": ["anabaino.aor.act.3sg", "katabaino.fut.mid.3sg", "anabaino.perf.act.1sg"], "focus": ["pres.act", "impf.act", "aor.act", "fut.mid", "perf.act"], "items": 14},
         {"id": "s6-act-4", "title": "Going in and going out", "summary": "εἰσέρχομαι and ἐξέρχομαι: ἔρχομαι with a prefix, in every tense you know.",
@@ -22,7 +22,7 @@
         {"id": "s6-act-6", "title": "Worshiping: προσκυνέω", "summary": "A compound contract verb that uses nothing you have not seen.",
          "lexemes": ["proskyneo"], "worked": ["proskyneo.impf.act.3sg", "proskyneo.aor.act.3pl"], "focus": ["pres.act", "impf.act", "fut.act", "aor.act"], "items": 10},
         {"id": "s6-act-7", "title": "Reading the pluperfect active in the New Testament", "summary": "Pluperfect against perfect, aorist and imperfect, read in the New Testament: every question shows a real verse.",
-         "focus": ["plup.act", "perf.act", "aor.act", "impf.act"], "items": 14,
+         "focus": ["plup.act", "perf.act", "aor.act", "impf.act"], "compare": ["perf.act", "aor.act", "impf.act"], "items": 14,
          "capstones": [{"passage": "cap-s6-act-1"}, {"passage": "cap-s6-act-2"}, {"passage": "cap-s6-act-3"}, {"passage": "cap-s6-act-4"}, {"passage": "cap-s6-act-5"}, {"passage": "cap-s6-act-6"}, {"passage": "cap-s6-act-7"}]}
       ]
     },
@@ -31,13 +31,13 @@
       "sharedNote": "The pluperfect middle and passive share one set of forms, like the perfect. Among the sixty verbs of this course the New Testament has a single such form, ἐβέβλητο (Luke 16:20), so the reading passages of this part also draw on the perfect middle/passive, which is built on the same stem.",
       "lessons": [
         {"id": "s6-mp-1", "title": "It had been done: -μην, -σο, -το on the perfect stem", "summary": "ἐβέβλητο, “he had been laid”: (augment +) reduplication + stem + secondary middle/passive endings.",
-         "teaches": ["pat:plup.mp:sg", "pat:plup.mp:pl"], "worked": ["ballo.plup.mp.3sg", "ballo.perf.mp.3sg"], "focus": ["plup.mp", "perf.mp"], "items": 10},
+         "teaches": ["pat:plup.mp:sg", "pat:plup.mp:pl"], "worked": ["ballo.plup.mp.3sg", "ballo.perf.mp.3sg"], "focus": ["plup.mp", "perf.mp"], "compare": ["perf.mp"], "items": 10},
         {"id": "s6-mp-2", "title": "Going and praying", "summary": "πορεύομαι and προσεύχομαι: middle and passive forms, active meanings.",
          "lexemes": ["poreuomai", "proseuchomai"], "worked": ["poreuomai.aor.pas.3sg", "proseuchomai.impf.mp.3sg", "proseuchomai.aor.mid.3sg"], "focus": ["pres.mp", "impf.mp", "fut.mid", "aor.pas", "aor.mid"], "items": 14},
         {"id": "s6-mp-3", "title": "Being able: δύναμαι", "summary": "Endings straight onto the stem, like a μι-verb, and an aorist that is passive in form: ἠδυνήθην.",
          "lexemes": ["dynamai"], "teaches": ["pat:impf.mi.mp:sg", "pat:impf.mi.mp:pl", "stem:dynamai.aor"], "worked": ["dynamai.pres.mp.3sg", "dynamai.impf.mp.3sg", "dynamai.aor.pas.3pl"], "focus": ["pres.mp", "impf.mp", "fut.mid", "aor.pas"], "items": 14},
         {"id": "s6-mp-4", "title": "Reading the perfect system in the New Testament", "summary": "Perfect and pluperfect, active and middle/passive, read in the New Testament: every question shows a real verse.",
-         "focus": ["plup.mp", "perf.mp", "plup.act", "perf.act"], "items": 14,
+         "focus": ["plup.mp", "perf.mp", "plup.act", "perf.act"], "compare": ["perf.mp", "perf.act"], "items": 14,
          "capstones": [{"passage": "cap-s6-mp-1"}, {"passage": "cap-s6-mp-2"}, {"passage": "cap-s6-mp-3"}, {"passage": "cap-s6-mp-4"}]}
       ]
     },
@@ -45,7 +45,7 @@
       "id": "s6-challenge", "title": "Course challenge", "voice": "challenge",
       "lessons": [
         {"id": "s6-challenge", "title": "The whole indicative", "summary": "Six tenses, every voice, all sixty verbs: the final cumulative challenge.",
-         "focus": ["plup.act", "plup.mp", "perf.act", "perf.mp", "aor.act", "aor.mid", "aor.pas", "fut.act", "fut.mid", "fut.pas", "impf.act", "impf.mp", "pres.act", "pres.mp"], "items": 18,
+         "focus": ["plup.act", "plup.mp", "perf.act", "perf.mp", "aor.act", "aor.mid", "aor.pas", "fut.act", "fut.mid", "fut.pas", "impf.act", "impf.mp", "pres.act", "pres.mp"], "compare": ["perf.act", "perf.mp", "aor.act", "aor.mid", "aor.pas", "fut.act", "fut.mid", "fut.pas", "impf.act", "impf.mp", "pres.act", "pres.mp"], "items": 18,
          "capstones": [{"passage": "cap-s6-act-3"}, {"passage": "cap-s6-mp-1"}, {"passage": "cap-s5-mp-1"}, {"passage": "cap-s4-act-2"}, {"passage": "cap-s3-mid-1"}, {"passage": "cap-s2-act-2"}, {"passage": "cap-s1-act-1"}]}
       ]
     }

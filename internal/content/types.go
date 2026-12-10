@@ -482,6 +482,12 @@ type Practice struct {
 	RequiredConceptIDs []string `json:"requiredConceptIds,omitempty"`
 	// FocusParadigms are the "tense.voice" patterns this lesson drills.
 	FocusParadigms []string `json:"focusParadigms,omitempty"`
+	// CompareParadigms are the paradigms of another tense that this lesson
+	// explicitly sets beside its own (the aorist against the imperfect; the
+	// present beside the imperfect). They are part of FocusParadigms. A
+	// paradigm of another tense that is not listed here is in the lesson's
+	// scope only for the verbs the lesson introduces (ADR 0013).
+	CompareParadigms []string `json:"compareParadigms,omitempty"`
 	// Capstones are contextual NT parses; the first is used first, the
 	// others are parallel items for a retry.
 	Capstones []Capstone `json:"capstones,omitempty"`

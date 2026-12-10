@@ -12,7 +12,7 @@
            {"prompt": "ἐπίστευσα / πεπίστευκα. Which has reduplication?", "options": ["ἐπίστευσα", "πεπίστευκα"], "answer": 1, "why": "πε- repeats the first consonant of the stem: that is reduplication, the sign of the perfect. ἐ- in ἐπίστευσα is the augment of the aorist."}
          ]},
         {"id": "s5-act-2", "title": "We have, you have, they have; and verbs that begin with a vowel", "summary": "The plural of the perfect, and ἠγάπηκα: reduplication by lengthening.",
-         "teaches": ["pat:perf.act:pl", "rule:reduplication-vocalic"], "worked": ["pisteuo.perf.act.1pl", "agapao.perf.act.1pl", "akoloutheo.perf.act.1pl"], "focus": ["perf.act", "aor.act"], "items": 12},
+         "teaches": ["pat:perf.act:pl", "rule:reduplication-vocalic"], "worked": ["pisteuo.perf.act.1pl", "agapao.perf.act.1pl", "akoloutheo.perf.act.1pl"], "focus": ["perf.act", "aor.act"], "compare": ["aor.act"], "items": 12},
         {"id": "s5-act-3", "title": "Four perfects to know by sight", "summary": "ἔσχηκα, εἴρηκα, ἑώρακα, ἔγνωκα: the perfects of ἔχω, λέγω, ὁράω and γινώσκω.",
          "teaches": ["stem:echo.perf", "stem:lego.perf", "stem:horao.perf", "stem:ginosko.perf"], "worked": ["horao.perf.act.1sg", "lego.perf.act.3sg", "ginosko.perf.act.1pl"], "focus": ["perf.act"], "items": 12},
         {"id": "s5-act-4", "title": "Second perfects: no κ", "summary": "γέγραφα, γέγονα, ἐλήλυθα, ἀκήκοα, εἴληφα: reduplication and perfect endings without the κ.",
@@ -34,7 +34,7 @@
         {"id": "s5-act-9", "title": "Fathering and handing over", "summary": "γεννάω, and παραδίδωμι: δίδωμι with a prefix.",
          "lexemes": ["gennao", "paradidomi"], "worked": ["gennao.aor.act.3sg", "paradidomi.aor.act.3sg"], "focus": ["pres.act", "aor.act", "perf.act", "fut.act"], "items": 12},
         {"id": "s5-act-10", "title": "Reading the perfect active in the New Testament", "summary": "Perfect against aorist and present, read in the New Testament: every question shows a real verse.",
-         "focus": ["perf.act", "aor.act", "pres.act"], "items": 14,
+         "focus": ["perf.act", "aor.act", "pres.act"], "compare": ["aor.act", "pres.act"], "items": 14,
          "capstones": [{"passage": "cap-s5-act-1"}, {"passage": "cap-s5-act-2"}, {"passage": "cap-s5-act-3"}, {"passage": "cap-s5-act-4"}, {"passage": "cap-s5-act-5"}, {"passage": "cap-s5-act-6"}, {"passage": "cap-s5-act-7"}]}
       ]
     },
@@ -52,15 +52,15 @@
         {"id": "s5-mp-3", "title": "Receiving: δέχομαι and the first aorist middle", "summary": "A middle-only verb, and the last aorist pattern: -σάμην, -σω, -σατο.",
          "lexemes": ["dechomai"], "teaches": ["pat:aor1.mid:sg", "pat:aor1.mid:pl"], "worked": ["dechomai.aor.mid.3sg", "dechomai.perf.mp.3sg"], "focus": ["aor.mid", "pres.mp", "perf.mp"], "items": 12},
         {"id": "s5-mp-4", "title": "Reading the perfect middle/passive in the New Testament", "summary": "Perfect active and middle/passive together, read in the New Testament: every question shows a real verse.",
-         "focus": ["perf.mp", "perf.act", "aor.pas"], "items": 14,
+         "focus": ["perf.mp", "perf.act"], "items": 14,
          "capstones": [{"passage": "cap-s5-mp-1"}, {"passage": "cap-s5-mp-2"}, {"passage": "cap-s5-mp-3"}, {"passage": "cap-s5-mp-4"}, {"passage": "cap-s5-mp-5"}]}
       ]
     },
     {
       "id": "s5-challenge", "title": "Section challenge", "voice": "challenge",
       "lessons": [
-        {"id": "s5-challenge", "title": "Perfect indicative challenge", "summary": "Five tenses, every voice, fifty verbs. Pass it to open the pluperfect.",
-         "focus": ["perf.act", "perf.mp", "aor.act", "aor.mid", "aor.pas", "fut.act", "fut.mid", "fut.pas", "impf.act", "pres.act", "pres.mp", "impf.mp"], "items": 18,
+        {"id": "s5-challenge", "title": "Perfect indicative challenge", "summary": "The perfect, active and middle/passive, across fifty verbs. Pass it to open the pluperfect.",
+         "focus": ["perf.act", "perf.mp"], "items": 18,
          "capstones": [{"passage": "cap-s5-act-2"}, {"passage": "cap-s5-mp-1"}, {"passage": "cap-s5-act-4"}, {"passage": "cap-s5-mp-2"}, {"passage": "cap-s5-act-1"}]}
       ]
     }

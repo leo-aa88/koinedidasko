@@ -256,6 +256,9 @@
             "focusParadigms": [
               "perf.act",
               "aor.act"
+            ],
+            "compareParadigms": [
+              "aor.act"
             ]
           }
         },
@@ -1120,6 +1123,10 @@
               "aor.act",
               "pres.act"
             ],
+            "compareParadigms": [
+              "aor.act",
+              "pres.act"
+            ],
             "capstones": [
               {
                 "passageId": "cap-s5-act-1",
@@ -1509,8 +1516,7 @@
             "items": 14,
             "focusParadigms": [
               "perf.mp",
-              "perf.act",
-              "aor.pas"
+              "perf.act"
             ],
             "capstones": [
               {
@@ -1548,23 +1554,13 @@
           "position": 15,
           "kind": "challenge",
           "title": "Perfect indicative challenge",
-          "summary": "Five tenses, every voice, fifty verbs. Pass it to open the pluperfect.",
+          "summary": "The perfect, active and middle/passive, across fifty verbs. Pass it to open the pluperfect.",
           "steps": null,
           "practice": {
             "items": 18,
             "focusParadigms": [
               "perf.act",
-              "perf.mp",
-              "aor.act",
-              "aor.mid",
-              "aor.pas",
-              "fut.act",
-              "fut.mid",
-              "fut.pas",
-              "impf.act",
-              "pres.act",
-              "pres.mp",
-              "impf.mp"
+              "perf.mp"
             ],
             "capstones": [
               {

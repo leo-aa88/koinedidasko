@@ -239,6 +239,9 @@
             "focusParadigms": [
               "aor.act",
               "impf.act"
+            ],
+            "compareParadigms": [
+              "impf.act"
             ]
           }
         },
@@ -601,6 +604,9 @@
             ],
             "focusParadigms": [
               "aor.act",
+              "impf.act"
+            ],
+            "compareParadigms": [
               "impf.act"
             ]
           }
@@ -1319,8 +1325,11 @@
             "focusParadigms": [
               "aor.act",
               "impf.act",
-              "fut.act",
-              "pres.act"
+              "fut.act"
+            ],
+            "compareParadigms": [
+              "impf.act",
+              "fut.act"
             ],
             "capstones": [
               {
@@ -1520,8 +1529,7 @@
             "items": 12,
             "focusParadigms": [
               "aor.mid",
-              "aor.act",
-              "fut.mid"
+              "aor.act"
             ],
             "capstones": [
               {
@@ -1817,8 +1825,7 @@
             "focusParadigms": [
               "aor.pas",
               "aor.act",
-              "aor.mid",
-              "fut.pas"
+              "aor.mid"
             ],
             "capstones": [
               {
@@ -1856,21 +1863,14 @@
           "position": 18,
           "kind": "challenge",
           "title": "Aorist indicative challenge",
-          "summary": "Aorist against imperfect and future, in every voice, across forty verbs. Pass it to open the perfect.",
+          "summary": "The aorist in every voice, across forty verbs. Pass it to open the perfect.",
           "steps": null,
           "practice": {
             "items": 18,
             "focusParadigms": [
               "aor.act",
               "aor.mid",
-              "aor.pas",
-              "impf.act",
-              "fut.act",
-              "fut.mid",
-              "fut.pas",
-              "pres.act",
-              "impf.mp",
-              "pres.mp"
+              "aor.pas"
             ],
             "capstones": [
               {

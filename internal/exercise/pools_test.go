@@ -269,7 +269,7 @@ func TestVerseSelectionPrefersWhatWasNotSeenLately(t *testing.T) {
 		if !ok {
 			t.Fatal("no item")
 		}
-		rem, ok := eng.Remedial(missed, nil, full, 3, []string{missed.Key}, list)
+		rem, ok := eng.Remedial(missed, nil, full, nil, 3, []string{missed.Key}, list)
 		if rp := b.Passage(rem.PassageID); !ok || rp == nil || !rp.SharesVerse(oldest) {
 			t.Fatalf("after everything else was met more recently, the retry shows %s, want the verse met longest ago (%s, %s)", rem.PassageID, oldest.ID, oldest.Verses[0])
 		}
@@ -415,7 +415,7 @@ func TestReviewDrawsVersesFromThePoolOfItsTarget(t *testing.T) {
 		exercise.TargetPN(mf.Features.PN()):     func(f *content.Form) bool { return f.Features.PN() == mf.Features.PN() },
 	} {
 		for seed := int64(1); seed <= 10; seed++ {
-			rem, ok := eng.Remedial(missed, []string{target}, full, seed, []string{missed.Key}, nil)
+			rem, ok := eng.Remedial(missed, []string{target}, full, nil, seed, []string{missed.Key}, nil)
 			if !ok {
 				continue // a pool of one verse has no other verse to offer
 			}
@@ -432,7 +432,11 @@ func TestReviewDrawsVersesFromThePoolOfItsTarget(t *testing.T) {
 // the pools, over 600 sessions a lesson).
 func TestContextualQuestionsKeepTheirFrequency(t *testing.T) {
 	load(t)
-	before := map[string]float64{"s1-mp-3": 1.51, "s2-mp-3": 1.85, "s3-mid-4": 0.65, "s5-mp-4": 1.64, "s6-mp-4": 1.09}
+	// (The reading lesson of the future middle had 0.65 a session while its
+	// focus reached into the present middle/passive. That entry was not
+	// among the lesson's stated objectives and was removed by ADR 0013, so
+	// the lesson has no shared middle/passive form left to ask about.)
+	before := map[string]float64{"s1-mp-3": 1.51, "s2-mp-3": 1.85, "s5-mp-4": 1.64, "s6-mp-4": 1.09}
 	const sessions = 250
 	total, was := 0.0, 0.0
 	for _, ref := range b.Lessons() {

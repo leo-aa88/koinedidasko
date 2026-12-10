@@ -151,6 +151,9 @@
             "focusParadigms": [
               "plup.act",
               "perf.act"
+            ],
+            "compareParadigms": [
+              "perf.act"
             ]
           }
         },
@@ -273,6 +276,9 @@
             ],
             "focusParadigms": [
               "plup.act",
+              "perf.act"
+            ],
+            "compareParadigms": [
               "perf.act"
             ]
           }
@@ -658,6 +664,11 @@
               "aor.act",
               "impf.act"
             ],
+            "compareParadigms": [
+              "perf.act",
+              "aor.act",
+              "impf.act"
+            ],
             "capstones": [
               {
                 "passageId": "cap-s6-act-1",
@@ -790,6 +801,9 @@
             ],
             "focusParadigms": [
               "plup.mp",
+              "perf.mp"
+            ],
+            "compareParadigms": [
               "perf.mp"
             ]
           }
@@ -1029,6 +1043,10 @@
               "plup.act",
               "perf.act"
             ],
+            "compareParadigms": [
+              "perf.mp",
+              "perf.act"
+            ],
             "capstones": [
               {
                 "passageId": "cap-s6-mp-1",
@@ -1068,6 +1086,20 @@
             "focusParadigms": [
               "plup.act",
               "plup.mp",
+              "perf.act",
+              "perf.mp",
+              "aor.act",
+              "aor.mid",
+              "aor.pas",
+              "fut.act",
+              "fut.mid",
+              "fut.pas",
+              "impf.act",
+              "impf.mp",
+              "pres.act",
+              "pres.mp"
+            ],
+            "compareParadigms": [
               "perf.act",
               "perf.mp",
               "aor.act",

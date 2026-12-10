@@ -128,6 +128,17 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   twice in one, and compare verses by canonical reference (`ROM 1:9`).
   Regular lessons are pinned by `TestRegularLessonsPlanAsBefore`; do not
   change how they are planned.
+- What the learner has acquired and what a session is about are two things
+  (ADR 0013). A lesson's session is generated from `Engine.SessionView`:
+  only forms of the lesson's own grammatical scope, cut off at its place in
+  the course. Never plan a lesson question, wrong choice, transformation,
+  verse or retry from `View(scope)` of everything the learner knows; that is
+  for Review. Names of tenses and voices come from what was taught; what a
+  spelling can be comes from the whole inventory.
+- A lesson's focus keeps to its section's tense. Another tense needs
+  `compare` (the lesson explicitly compares it) or verbs the lesson
+  introduces. Section challenges are about their own tense; only "The whole
+  indicative" is cumulative.
 - Grading, evidence, XP and progress for one answer happen in one database
   transaction and are idempotent. Keep it that way.
 - One gate on progression: 70% or more right without a hint passes a lesson

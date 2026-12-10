@@ -355,7 +355,7 @@ func TestContextualReadingIsReviewedByTheSameEngine(t *testing.T) {
 	}
 	// A missed question about meaning comes back on another verse.
 	missed := gen(t, sc, useRequest(passage(t, "cap-s2-mp-4")))
-	rem, ok := eng.Remedial(missed, []string{exercise.TargetContextVoice}, sc, 4, []string{missed.Key}, nil)
+	rem, ok := eng.Remedial(missed, []string{exercise.TargetContextVoice}, sc, nil, 4, []string{missed.Key}, nil)
 	if !ok || rem.PassageID == missed.PassageID || !strings.HasPrefix(rem.Key, "nt:use:") {
 		t.Fatalf("remedial after a contextual miss: ok=%v %+v", ok, rem)
 	}

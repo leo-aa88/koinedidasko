@@ -22,7 +22,7 @@
          "lexemes": ["lego", "lambano"], "worked": ["lego.impf.act.3sg"], "focus": ["pres.act", "impf.act", "pres.mp"], "items": 12},
         {"id": "s3-act-5", "title": "Liquid futures: judging and raising", "summary": "Stems in λ, μ, ν, ρ avoid σ. Their future looks like a contract verb: κρινῶ, μενῶ, ἐγερῶ; and λέγω borrows ἐρῶ.",
          "lexemes": ["krino", "egeiro"], "teaches": ["rule:liquid-future", "pat:fut.liq.act:sg", "pat:fut.liq.act:pl", "stem:lego.fut", "stem:egeiro.eger"],
-         "worked": ["meno.fut.act.3sg", "krino.fut.act.1pl", "lego.fut.act.1sg"], "focus": ["fut.act", "pres.act"], "items": 14,
+         "worked": ["meno.fut.act.3sg", "krino.fut.act.1pl", "lego.fut.act.1sg"], "focus": ["fut.act", "pres.act"], "compare": ["pres.act"], "items": 14,
          "guided": [
            {"prompt": "μένει and μενεῖ differ only in accent. Which is future?", "options": ["μένει", "μενεῖ"], "answer": 1, "why": "μενεῖ comes from μεν-ε-ει with contraction, so the accent falls on the contracted syllable: “he will remain”."}
          ]},
@@ -34,7 +34,7 @@
         {"id": "s3-act-8", "title": "Seeing: ὁράω", "summary": "A contract verb in -άω in the present. Its future is on the way in the next subsection.",
          "lexemes": ["horao"], "worked": ["horao.pres.act.1sg"], "focus": ["pres.act", "fut.act"], "items": 10},
         {"id": "s3-act-9", "title": "Reading the future active in the New Testament", "summary": "Present, imperfect and future across twenty-eight verbs, read in the New Testament: every question shows a real verse.",
-         "focus": ["fut.act", "pres.act", "impf.act"], "items": 12,
+         "focus": ["fut.act", "pres.act", "impf.act"], "compare": ["pres.act", "impf.act"], "items": 12,
          "capstones": [{"passage": "cap-s3-act-1"}, {"passage": "cap-s3-act-2"}, {"passage": "cap-s3-act-3"}, {"passage": "cap-s3-act-4"}, {"passage": "cap-s3-act-5"}]}
       ]
     },
@@ -53,7 +53,7 @@
         {"id": "s3-mid-3", "title": "εἰμί in the future: ἔσται", "summary": "“I will be”: middle endings on the stem ἐσ-.",
          "teaches": ["irr:eimi.fut"], "worked": ["eimi.fut.mid.1sg", "eimi.fut.mid.3sg"], "focus": ["fut.mid"], "items": 10},
         {"id": "s3-mid-4", "title": "Reading the future middle in the New Testament", "summary": "Active and middle futures side by side, read in the New Testament: every question shows a real verse.",
-         "focus": ["fut.mid", "fut.act", "pres.mp"], "items": 12,
+         "focus": ["fut.mid", "fut.act"], "items": 12,
          "capstones": [{"passage": "cap-s3-mid-1"}, {"passage": "cap-s3-mid-2"}, {"passage": "cap-s3-mid-3"}, {"passage": "cap-s3-mid-4"}, {"passage": "cap-s3-mid-5"}]}
       ]
     },
@@ -74,8 +74,8 @@
     {
       "id": "s3-challenge", "title": "Section challenge", "voice": "challenge",
       "lessons": [
-        {"id": "s3-challenge", "title": "Future indicative challenge", "summary": "Present, imperfect and future in every voice, all thirty verbs. Pass it to open the aorist.",
-         "focus": ["fut.act", "fut.mid", "fut.pas", "pres.act", "impf.act", "pres.mp", "impf.mp"], "items": 16,
+        {"id": "s3-challenge", "title": "Future indicative challenge", "summary": "The future in every voice, across all thirty verbs. Pass it to open the aorist.",
+         "focus": ["fut.act", "fut.mid", "fut.pas"], "items": 16,
          "capstones": [{"passage": "cap-s3-act-3"}, {"passage": "cap-s3-mid-1"}, {"passage": "cap-s3-pas-1"}, {"passage": "cap-s3-mid-2"}]}
       ]
     }

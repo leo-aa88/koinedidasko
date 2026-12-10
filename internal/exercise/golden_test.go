@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"flag"
+	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -15,11 +16,17 @@ import (
 
 var updateGolden = flag.Bool("update", false, "rewrite testdata/regular_plans.golden.json from the current planner")
 
-// Regular lessons are planned exactly as before the passage pools existed:
-// the same questions in the same order for the same seed. The golden file
-// was written from the planner as it stood before the pools (2026-12-10).
+// Sessions are pinned: the same questions in the same order for the same
+// seed. The golden file was first written from the planner as it stood
+// before the passage pools (2026-12-10), and the pools left every regular
+// lesson as it was. It was rewritten on 2026-12-11 for ADR 0013, which gives
+// a lesson a grammatical scope of its own: warm-up and review questions from
+// other tenses left the lessons, by design, and the section challenges of
+// the imperfect, future, aorist and perfect were narrowed to their tense.
+// The review sessions in the file were not affected by that change and must
+// never be (they are compared before and after in the commit that made it).
 // For a section challenge everything but its last question, the New
-// Testament parse, is pinned; that one is now drawn from the pools.
+// Testament parse, is pinned; that one is drawn from the pools.
 //
 // A change to the forms or lessons of the course legitimately changes these
 // sessions: rerun with -update and say why in the commit.
@@ -53,6 +60,28 @@ func TestRegularLessonsPlanAsBefore(t *testing.T) {
 			}
 		}
 		got[l.ID] = hex.EncodeToString(h.Sum(nil))
+	}
+	// Review and practice sessions range over everything the learner has
+	// acquired and are not narrowed by any lesson: pinned from the planner as
+	// it stood before sessions had a grammatical scope (2026-12-10).
+	for i, at := range []string{"s1-mp-3", "s3-challenge", "s6-challenge"} {
+		ref := b.Lesson(at)
+		lex, con := b.TaughtThrough(ref.Index)
+		sc := exercise.Scope{Lexemes: lex, Concepts: con}
+		for j, in := range []exercise.PlanInput{
+			{Scope: sc, Seed: 11},
+			{Scope: sc, Seed: 12, Due: []string{"tense:pres", "voice:mp", "pn:3pl", "lex:pisteuo", "piece:ending", exercise.TargetContextVoice}},
+			{Scope: sc, Seed: 13, Due: []string{"cell:pres.act.3sg", "lex:lyo"}, Focus: []string{"pn:1pl"}, Filter: exercise.Filter{Tense: "pres"}},
+			{Scope: sc, Seed: 14, Filter: exercise.Filter{LexemeID: "pisteuo"}},
+		} {
+			plan, err := eng.Plan(in)
+			if err != nil {
+				t.Fatalf("review at %s, input %d: %v", at, j, err)
+			}
+			raw, _ := json.Marshal(plan)
+			sum := sha256.Sum256(raw)
+			got[fmt.Sprintf("review:%d:%d", i, j)] = hex.EncodeToString(sum[:])
+		}
 	}
 	const path = "testdata/regular_plans.golden.json"
 	if *updateGolden {

@@ -209,15 +209,18 @@ type SubsectionSpec struct {
 // LessonSpec is one authored lesson. Lexeme cards, concept explanations and
 // worked examples become unscored steps; Guided adds try-it questions.
 type LessonSpec struct {
-	ID        string         `json:"id"`
-	Kind      string         `json:"kind,omitempty"`
-	Title     string         `json:"title"`
-	Summary   string         `json:"summary"`
-	Lexemes   []string       `json:"lexemes,omitempty"`
-	Teaches   []string       `json:"teaches,omitempty"`
-	Worked    []string       `json:"worked,omitempty"`
-	Guided    []GuidedSpec   `json:"guided,omitempty"`
-	Focus     []string       `json:"focus,omitempty"`
+	ID      string       `json:"id"`
+	Kind    string       `json:"kind,omitempty"`
+	Title   string       `json:"title"`
+	Summary string       `json:"summary"`
+	Lexemes []string     `json:"lexemes,omitempty"`
+	Teaches []string     `json:"teaches,omitempty"`
+	Worked  []string     `json:"worked,omitempty"`
+	Guided  []GuidedSpec `json:"guided,omitempty"`
+	Focus   []string     `json:"focus,omitempty"`
+	// Compare lists the paradigms of Focus that belong to another tense and
+	// that the lesson explicitly compares with its own.
+	Compare   []string       `json:"compare,omitempty"`
 	Items     int            `json:"items,omitempty"`
 	Capstones []CapstoneSpec `json:"capstones,omitempty"`
 }

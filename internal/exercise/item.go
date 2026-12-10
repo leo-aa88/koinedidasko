@@ -197,30 +197,50 @@ func (e *Engine) Tenses(sc Scope) []string { return e.View(sc).tenses }
 
 // ---- helpers ---------------------------------------------------------------
 
-// View is a scope indexed once, so that many items can be generated for the
-// same learner without rescanning the bundle.
+// View is what one session may draw on, indexed once.
+//
+// It keeps two things apart (ADR 0013). What the learner has been taught
+// (sc, known) decides which names may be offered: the tenses and voices of a
+// "which tense?" question or a parse, the verbs of a "which verb?" field.
+// What the session is about (eligible) decides which Greek it may show: the
+// form a question is on, the form a transformation leads to, the forms
+// offered as wrong choices, the verb highlighted in a verse. Every question
+// is generated from eligible alone, so nothing outside the session's
+// grammatical scope can reach a question by any path. For a review the two
+// are the same.
 type View struct {
 	e        *Engine
 	sc       Scope
-	eligible []*content.Form
+	known    []*content.Form // everything taught: labels only
+	eligible []*content.Form // the session's scope: every Greek form shown
+	in       map[string]bool // ids of eligible
 	byLexeme map[string][]*content.Form
 	byCell   map[string][]*content.Form
-	tenses   []string
+	tenses   []string // tenses taught, in course order (labels)
 }
 
-// View indexes a scope.
-func (e *Engine) View(sc Scope) *View {
-	v := &View{e: e, sc: sc, byLexeme: map[string][]*content.Form{}, byCell: map[string][]*content.Form{}}
+// View indexes everything a learner has been taught: the scope of a review.
+func (e *Engine) View(sc Scope) *View { return e.ViewWithin(sc, nil) }
+
+// ViewWithin indexes a session: of what the learner has been taught, the
+// forms that allow admits. allow == nil admits everything.
+func (e *Engine) ViewWithin(sc Scope, allow func(*content.Form) bool) *View {
+	v := &View{e: e, sc: sc, in: map[string]bool{}, byLexeme: map[string][]*content.Form{}, byCell: map[string][]*content.Form{}}
 	seen := map[string]bool{}
 	for i := range e.B.Forms {
 		f := &e.B.Forms[i]
 		if !sc.Eligible(f) {
 			continue
 		}
+		v.known = append(v.known, f)
+		seen[f.Features.Tense] = true
+		if allow != nil && !allow(f) {
+			continue
+		}
 		v.eligible = append(v.eligible, f)
+		v.in[f.ID] = true
 		v.byLexeme[f.LexemeID] = append(v.byLexeme[f.LexemeID], f)
 		v.byCell[f.CellKey()] = append(v.byCell[f.CellKey()], f)
-		seen[f.Features.Tense] = true
 	}
 	for _, t := range content.Tenses {
 		if seen[t] {
@@ -230,8 +250,86 @@ func (e *Engine) View(sc Scope) *View {
 	return v
 }
 
-// Forms returns the eligible forms in stable order.
+// Forms returns the forms the session may show, in stable order.
 func (v *View) Forms() []*content.Form { return v.eligible }
+
+// Has reports whether a form is in the session's scope.
+func (v *View) Has(f *content.Form) bool { return f != nil && v.in[f.ID] }
+
+// LessonScope is the grammatical scope of a lesson's practice: what the
+// lesson is about, cut off at its place in the course. It does not depend on
+// how far the learner has gone since.
+//
+// A form belongs to it when it had been taught by this lesson (Known) and
+//
+//   - for a reading lesson or a challenge, its paradigm is in the focus;
+//   - for a regular lesson, it is a paradigm of the section's own tense in
+//     the focus; or a paradigm the lesson explicitly compares; or a form of a
+//     verb the lesson introduces, in any paradigm of the focus (a new verb is
+//     taught in every tense met so far); or a form that carries a concept the
+//     lesson teaches.
+type LessonScope struct {
+	// Known is the knowledge at the lesson's place: the learner's own,
+	// without anything taught after this lesson.
+	Known Scope
+	allow func(*content.Form) bool
+}
+
+// Allows reports whether a form the learner knows is inside the lesson.
+func (ls LessonScope) Allows(f *content.Form) bool { return ls.Known.Eligible(f) && ls.allow(f) }
+
+// LessonScope computes the scope of a lesson for a learner who has acquired
+// sc. Knowledge the learner gained after the lesson is left out, so a lesson
+// revisited later is the lesson it was.
+func (e *Engine) LessonScope(sc Scope, ref *content.LessonRef) LessonScope {
+	lex, con := e.B.TaughtThrough(ref.Index)
+	known := Scope{Lexemes: map[string]bool{}, Concepts: map[string]bool{}}
+	for id := range lex {
+		known.Lexemes[id] = sc.Lexemes[id]
+	}
+	for id := range con {
+		known.Concepts[id] = sc.Concepts[id]
+	}
+	l := ref.Lesson
+	set := func(list []string) map[string]bool {
+		m := map[string]bool{}
+		for _, k := range list {
+			m[k] = true
+		}
+		return m
+	}
+	focus, compare, intro, teaches := set(l.Practice.FocusParadigms), set(l.Practice.CompareParadigms), set(l.IntroLexemeIDs), set(l.TeachesConceptIDs)
+	tense := ref.Section.Tense
+	allow := func(f *content.Form) bool {
+		key := f.ParadigmKey()
+		if l.Kind != content.LessonOrdinary {
+			return focus[key]
+		}
+		switch {
+		case focus[key] && f.Features.Tense == tense, compare[key], focus[key] && intro[f.LexemeID]:
+			return true
+		case f.VoiceConceptID != "" && teaches[f.VoiceConceptID]:
+			return true
+		}
+		for _, c := range f.ConceptIDs {
+			if teaches[c] {
+				return true
+			}
+		}
+		return false
+	}
+	return LessonScope{Known: known, allow: allow}
+}
+
+// SessionView is the view a session is generated from: a lesson's scope for
+// a lesson, everything the learner knows for a review or practice session.
+func (e *Engine) SessionView(sc Scope, lesson *content.LessonRef) *View {
+	if lesson == nil {
+		return e.View(sc)
+	}
+	ls := e.LessonScope(sc, lesson)
+	return e.ViewWithin(ls.Known, ls.allow)
+}
 
 type gen struct {
 	*View

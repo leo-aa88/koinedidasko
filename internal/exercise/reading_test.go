@@ -132,7 +132,7 @@ func TestAMissedVerseComesBackAsAnotherVerse(t *testing.T) {
 	for _, pl := range plan {
 		missed := pl.Item
 		wrong := []string{missed.Evidence[0].Target}
-		rem, ok := eng.Remedial(missed, wrong, sc, 77, keys, nil)
+		rem, ok := eng.Remedial(missed, wrong, sc, nil, 77, keys, nil)
 		if !ok {
 			t.Fatalf("no second look for %s", missed.Key)
 		}

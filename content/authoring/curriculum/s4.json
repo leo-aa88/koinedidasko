@@ -12,7 +12,7 @@
            {"prompt": "ἔγραφον / ἔγραψα. Which simply reports “I wrote”?", "options": ["ἔγραφον", "ἔγραψα"], "answer": 1, "why": "ἔγραψα is aorist: it states the act as a whole. ἔγραφον is imperfect, “I was writing”."}
          ]},
         {"id": "s4-act-2", "title": "We, you, they: aorist against imperfect", "summary": "The plural of the first aorist, and choosing between the two past tenses.",
-         "teaches": ["pat:aor1.act:pl"], "worked": ["akouo.aor.act.1pl", "laleo.aor.act.3pl"], "focus": ["aor.act", "impf.act"], "items": 12,
+         "teaches": ["pat:aor1.act:pl"], "worked": ["akouo.aor.act.1pl", "laleo.aor.act.3pl"], "focus": ["aor.act", "impf.act"], "compare": ["impf.act"], "items": 12,
          "guided": [
            {"prompt": "Does an aorist tell you the action was instantaneous?", "options": ["Yes, always", "No: it only presents the action as a whole"], "answer": 1, "why": "The aorist leaves duration unstated. A reign of forty years can be told with an aorist."}
          ]},
@@ -22,7 +22,7 @@
          "teaches": ["pat:aor.k.act:sg", "pat:aor.k.act:pl"], "worked": ["didomi.aor.act.1sg", "didomi.aor.act.3pl"], "focus": ["aor.act"], "items": 10},
         {"id": "s4-act-5", "title": "Second aorists: a new stem, familiar endings", "summary": "ἔλαβον, ἦλθον, ἔσχον: no σ at all. The stem changes and the endings are those of the imperfect.",
          "teaches": ["pat:aor2.act:sg", "pat:aor2.act:pl", "stem:lambano.aor", "stem:erchomai.aor", "stem:echo.aor"],
-         "worked": ["lambano.aor.act.1sg", "erchomai.aor.act.3sg", "echo.aor.act.3sg"], "focus": ["aor.act", "impf.act"], "items": 14,
+         "worked": ["lambano.aor.act.1sg", "erchomai.aor.act.3sg", "echo.aor.act.3sg"], "focus": ["aor.act", "impf.act"], "compare": ["impf.act"], "items": 14,
          "guided": [
            {"prompt": "ἐλάμβανον / ἔλαβον. What tells them apart?", "options": ["The endings", "The stem: λαμβαν- is present, λαβ- is aorist", "The augment"], "answer": 1, "why": "Both have the augment and the same endings. Only the stem shows which is imperfect and which is aorist."}
          ]},
@@ -44,7 +44,7 @@
          "lexemes": ["aphiemi"], "teaches": ["stem:aphiemi.pres", "stem:aphiemi.he"], "worked": ["aphiemi.pres.act.1sg", "aphiemi.aor.act.3sg"],
          "focus": ["pres.act", "aor.act", "fut.act", "pres.mp"], "items": 12},
         {"id": "s4-act-12", "title": "Reading the aorist active in the New Testament", "summary": "Every kind of aorist active next to the imperfect and the future, read in the New Testament: every question shows a real verse.",
-         "focus": ["aor.act", "impf.act", "fut.act", "pres.act"], "items": 14,
+         "focus": ["aor.act", "impf.act", "fut.act"], "compare": ["impf.act", "fut.act"], "items": 14,
          "capstones": [{"passage": "cap-s4-act-1"}, {"passage": "cap-s4-act-2"}, {"passage": "cap-s4-act-3"}, {"passage": "cap-s4-act-4"}, {"passage": "cap-s4-act-5"}, {"passage": "cap-s4-act-6"}, {"passage": "cap-s4-act-7"}]}
       ]
     },
@@ -58,7 +58,7 @@
            {"prompt": "ἐγένετο is middle in form. How do you translate it?", "options": ["it was become", "it happened / it came to be", "it made itself"], "answer": 1, "why": "γίνομαι is middle in form with active meaning: ἐγένετο, “it happened, it came to be”."}
          ]},
         {"id": "s4-mid-2", "title": "Reading the aorist middle in the New Testament", "summary": "Aorist active and middle together, read in the New Testament: every question shows a real verse.",
-         "focus": ["aor.mid", "aor.act", "fut.mid"], "items": 12,
+         "focus": ["aor.mid", "aor.act"], "items": 12,
          "capstones": [{"passage": "cap-s4-mid-1"}, {"passage": "cap-s4-mid-2"}, {"passage": "cap-s4-mid-3"}, {"passage": "cap-s4-mid-4"}]}
       ]
     },
@@ -73,15 +73,15 @@
         {"id": "s4-pas-2", "title": "Passives without θ, and passives that are not passive", "summary": "ἐγράφη and ἀπεστάλη drop the θ; ἀπεκρίθη and ἐγενήθη look passive but mean “he answered”, “he became”.",
          "teaches": ["pat:aor2.pas:sg", "pat:aor2.pas:pl", "stem:apostello.stal"], "worked": ["grapho.aor.pas.3sg", "apostello.aor.pas.1sg", "apokrinomai.aor.pas.3sg"], "focus": ["aor.pas"], "items": 12},
         {"id": "s4-pas-3", "title": "Reading the aorist passive in the New Testament", "summary": "All three aorist voices, read in the New Testament: every question shows a real verse.",
-         "focus": ["aor.pas", "aor.act", "aor.mid", "fut.pas"], "items": 14,
+         "focus": ["aor.pas", "aor.act", "aor.mid"], "items": 14,
          "capstones": [{"passage": "cap-s4-pas-1"}, {"passage": "cap-s4-pas-2"}, {"passage": "cap-s4-pas-3"}, {"passage": "cap-s4-pas-4"}, {"passage": "cap-s4-pas-5"}]}
       ]
     },
     {
       "id": "s4-challenge", "title": "Section challenge", "voice": "challenge",
       "lessons": [
-        {"id": "s4-challenge", "title": "Aorist indicative challenge", "summary": "Aorist against imperfect and future, in every voice, across forty verbs. Pass it to open the perfect.",
-         "focus": ["aor.act", "aor.mid", "aor.pas", "impf.act", "fut.act", "fut.mid", "fut.pas", "pres.act", "impf.mp", "pres.mp"], "items": 18,
+        {"id": "s4-challenge", "title": "Aorist indicative challenge", "summary": "The aorist in every voice, across forty verbs. Pass it to open the perfect.",
+         "focus": ["aor.act", "aor.mid", "aor.pas"], "items": 18,
          "capstones": [{"passage": "cap-s4-act-2"}, {"passage": "cap-s4-mid-1"}, {"passage": "cap-s4-pas-3"}, {"passage": "cap-s4-act-3"}, {"passage": "cap-s4-pas-1"}]}
       ]
     }

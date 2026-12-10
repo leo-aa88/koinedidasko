@@ -595,6 +595,9 @@
             "focusParadigms": [
               "fut.act",
               "pres.act"
+            ],
+            "compareParadigms": [
+              "pres.act"
             ]
           }
         },
@@ -896,6 +899,10 @@
             "items": 12,
             "focusParadigms": [
               "fut.act",
+              "pres.act",
+              "impf.act"
+            ],
+            "compareParadigms": [
               "pres.act",
               "impf.act"
             ],
@@ -1282,8 +1289,7 @@
             "items": 12,
             "focusParadigms": [
               "fut.mid",
-              "fut.act",
-              "pres.mp"
+              "fut.act"
             ],
             "capstones": [
               {
@@ -1523,18 +1529,14 @@
           "position": 16,
           "kind": "challenge",
           "title": "Future indicative challenge",
-          "summary": "Present, imperfect and future in every voice, all thirty verbs. Pass it to open the aorist.",
+          "summary": "The future in every voice, across all thirty verbs. Pass it to open the aorist.",
           "steps": null,
           "practice": {
             "items": 16,
             "focusParadigms": [
               "fut.act",
               "fut.mid",
-              "fut.pas",
-              "pres.act",
-              "impf.act",
-              "pres.mp",
-              "impf.mp"
+              "fut.pas"
             ],
             "capstones": [
               {

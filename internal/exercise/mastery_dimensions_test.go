@@ -296,7 +296,7 @@ func TestReviewDrillsAWeakComponentAcrossVerbs(t *testing.T) {
 	}
 	// A missed piece gets a parallel question about the same kind of piece.
 	missed := gen(t, sc, exercise.Request{Kind: exercise.KindDecompose, FormID: "lyo.aor.act.1pl", Variant: "augment"})
-	rem, ok := eng.Remedial(missed, []string{"piece:augment"}, sc, 9, []string{missed.Key}, nil)
+	rem, ok := eng.Remedial(missed, []string{"piece:augment"}, sc, nil, 9, []string{missed.Key}, nil)
 	if !ok || !has(rem, "piece:augment") || rem.FormID == missed.FormID {
 		t.Fatalf("remedial for a missed augment: %+v", rem)
 	}

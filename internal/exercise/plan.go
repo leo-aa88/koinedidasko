@@ -69,7 +69,9 @@ type planner struct {
 }
 
 func newPlanner(e *Engine, in PlanInput, seed int64) *planner {
-	p := &planner{e: e, v: e.View(in.Scope), in: in, rng: rand.New(rand.NewSource(seed)), used: map[string]bool{}, uses: map[string]int{},
+	// The session's view: a lesson's own grammatical scope, or everything
+	// the learner knows for a review. Everything below is planned from it.
+	p := &planner{e: e, v: e.SessionView(in.Scope, in.Lesson), in: in, rng: rand.New(rand.NewSource(seed)), used: map[string]bool{}, uses: map[string]int{},
 		verseUsed: map[string]bool{}, seenAt: map[string]int{}}
 	for i, ref := range in.Seen {
 		if _, dup := p.seenAt[ref]; !dup {
@@ -186,7 +188,8 @@ func (p *planner) forTarget(target, slot string, avoidForm string) bool {
 	var reqs []Request
 	switch kind {
 	case "lex":
-		if !p.in.Scope.Lexemes[rest] || (p.in.Filter.LexemeID != "" && p.in.Filter.LexemeID != rest) {
+		// A verb's meaning is asked only in a session that has a form of it.
+		if !p.in.Scope.Lexemes[rest] || len(p.v.byLexeme[rest]) == 0 || (p.in.Filter.LexemeID != "" && p.in.Filter.LexemeID != rest) {
 			return false
 		}
 		variants := []Request{{Kind: KindLexical, LexemeID: rest, Variant: "g2e"}, {Kind: KindLexical, LexemeID: rest, Variant: "e2g"}}
@@ -499,7 +502,7 @@ func (p *planner) versesIn(focus []string) []verse {
 	var out []verse
 	add := func(list []*content.Passage) {
 		for _, ps := range list {
-			if f := p.e.B.TargetForm(ps); f != nil && p.in.Scope.Eligible(f) && p.in.Filter.match(f) {
+			if f := p.e.B.TargetForm(ps); p.v.Has(f) && p.in.Filter.match(f) {
 				out = append(out, verse{ps, f})
 			}
 		}
@@ -585,7 +588,7 @@ func (p *planner) contextual(slot, avoidForm string, focus ...string) bool {
 	}
 	for _, ps := range p.e.B.ReadingPassages() {
 		f := p.e.B.TargetForm(ps)
-		if f == nil || !p.in.Scope.Eligible(f) || !p.in.Filter.match(f) || !p.free(ps) || (len(focus) > 0 && !inFocus[f.ParadigmKey()]) {
+		if !p.v.Has(f) || !p.in.Filter.match(f) || !p.free(ps) || (len(focus) > 0 && !inFocus[f.ParadigmKey()]) {
 			continue
 		}
 		vs = append(vs, verse{ps, f})
@@ -905,8 +908,12 @@ func (p *planner) review(eligible []*content.Form) ([]Planned, error) {
 // Remedial builds a guided retry for a missed item: a parallel item on the
 // first target the learner got wrong, on a different form when one exists.
 // usedKeys are the keys already in the session.
-func (e *Engine) Remedial(missed *Item, wrong []string, sc Scope, seed int64, usedKeys []string, seen []string) (*Item, bool) {
-	p := newPlanner(e, PlanInput{Scope: sc, Seed: seed, Seen: seen}, seed)
+//
+// lesson is the lesson the session belongs to, nil for a review: a retry is
+// drawn from the same grammatical scope as the session it is part of, never
+// from everything the learner knows (ADR 0013).
+func (e *Engine) Remedial(missed *Item, wrong []string, sc Scope, lesson *content.LessonRef, seed int64, usedKeys []string, seen []string) (*Item, bool) {
+	p := newPlanner(e, PlanInput{Scope: sc, Lesson: lesson, Seed: seed, Seen: seen}, seed)
 	for _, k := range usedKeys {
 		p.used[k] = true
 		// The verses already in the session, by canonical reference.

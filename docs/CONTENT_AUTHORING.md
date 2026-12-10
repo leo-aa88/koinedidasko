@@ -85,6 +85,26 @@ The build then:
 
 Read the error list; it names the verse of every mismatch.
 
+## A lesson's grammatical scope
+
+`focus` lists the paradigms a lesson practises, and it keeps to the section's
+tense. A paradigm of another tense is in a lesson's practice in three cases
+only (ADR 0013):
+
+- the lesson **introduces verbs** (`lexemes`): those verbs are practised in
+  every paradigm the focus lists, because a verb met in the aorist section is
+  new in the present too. No other verb is asked about in those paradigms.
+- the lesson **explicitly compares** the two (its concept text or summary
+  says so): list the paradigm in `focus` and again in `compare`. Every taught
+  verb may then be asked about in it.
+- a form **carries a concept the lesson teaches**.
+
+The build refuses a focus that reaches into another tense otherwise. A
+reading lesson or a challenge introduces no verbs, so every other tense in
+its focus is declared in `compare`; the section challenges declare none.
+Do not widen a focus to make a session longer: places that the scope cannot
+fill go to in-scope material.
+
 ## Passage pools
 
 Verse questions draw on pools: every passage with one highlighted, studied

@@ -12,7 +12,7 @@
            {"prompt": "λύει → ἔλυε(ν). What two things changed?", "options": ["Only the ending", "An augment was added and the ending changed", "The stem changed"], "answer": 1, "why": "ἐ- marks the past, and the ending -ει gives way to the secondary -ε(ν). The stem λυ- stays the same."}
          ]},
         {"id": "s2-act-2", "title": "We were, you were, they were …ing", "summary": "The plural of the imperfect, and present and imperfect side by side.",
-         "teaches": ["pat:impf.act:pl"], "worked": ["lyo.impf.act.1pl", "grapho.impf.act.3pl"], "focus": ["impf.act", "pres.act"], "items": 10,
+         "teaches": ["pat:impf.act:pl"], "worked": ["lyo.impf.act.1pl", "grapho.impf.act.3pl"], "focus": ["impf.act", "pres.act"], "compare": ["pres.act"], "items": 10,
          "guided": [
            {"prompt": "ἔλυον can mean:", "options": ["only “I was releasing”", "only “they were releasing”", "either: the two forms are spelled alike"], "answer": 2, "why": "1st singular and 3rd plural of the imperfect are identical. Context tells them apart."}
          ]},
@@ -34,7 +34,7 @@
         {"id": "s2-act-9", "title": "εἰμί in the past: ἦν", "summary": "“I was, you were, he was”: six forms to learn whole.",
          "teaches": ["irr:eimi.impf"], "worked": ["eimi.impf.act.3sg", "eimi.impf.act.3pl"], "focus": ["impf.act"], "items": 10},
         {"id": "s2-act-10", "title": "Reading the imperfect active in the New Testament", "summary": "Present and imperfect across twenty verbs, read in the New Testament: every question shows a real verse.",
-         "focus": ["impf.act", "pres.act"], "items": 12,
+         "focus": ["impf.act", "pres.act"], "compare": ["pres.act"], "items": 12,
          "capstones": [{"passage": "cap-s2-act-1"}, {"passage": "cap-s2-act-2"}, {"passage": "cap-s2-act-3"}, {"passage": "cap-s2-act-4"}, {"passage": "cap-s2-act-5"}, {"passage": "cap-s2-act-6"}]}
       ]
     },
@@ -45,7 +45,7 @@
         {"id": "s2-mp-1", "title": "-μην, -ου, -το", "summary": "The past of the middle/passive: augment + present stem + a new trio of endings.",
          "teaches": ["pat:impf.mp:sg"], "worked": ["lyo.impf.mp.3sg", "tereo.impf.mp.3sg"], "focus": ["impf.mp"], "items": 10},
         {"id": "s2-mp-2", "title": "-μεθα, -σθε, -ντο", "summary": "The plural, and telling the four present-stem sets of forms apart.",
-         "teaches": ["pat:impf.mp:pl"], "worked": ["poieo.impf.mp.3pl"], "focus": ["impf.mp", "pres.mp"], "items": 10},
+         "teaches": ["pat:impf.mp:pl"], "worked": ["poieo.impf.mp.3pl"], "focus": ["impf.mp", "pres.mp"], "compare": ["pres.mp"], "items": 10},
         {"id": "s2-mp-eimi", "title": "εἰμί again: ἤμην and ἤμεθα", "summary": "“I was” and “we were” wear middle endings, and mean just what they always did.",
          "teaches": ["irr:eimi.impf.mid"], "worked": ["eimi.impf.mid.1sg", "eimi.impf.mid.1pl", "eimi.impf.act.1pl"], "focus": ["impf.act", "impf.mp"], "items": 8,
          "guided": [
@@ -53,15 +53,15 @@
          ],
          "capstones": [{"passage": "cap-s2-mp-eimi-1"}, {"passage": "cap-s2-mp-eimi-2"}, {"passage": "cap-s2-mp-eimi-3"}]},
         {"id": "s2-mp-3", "title": "Reading the imperfect middle/passive in the New Testament", "summary": "All four present-stem patterns together, read in the New Testament: every question shows a real verse.",
-         "focus": ["impf.mp", "impf.act", "pres.mp"], "items": 12,
+         "focus": ["impf.mp", "impf.act", "pres.mp"], "compare": ["pres.mp"], "items": 12,
          "capstones": [{"passage": "cap-s2-mp-1"}, {"passage": "cap-s2-mp-2"}, {"passage": "cap-s2-mp-3"}, {"passage": "cap-s2-mp-4"}, {"passage": "cap-s2-mp-5"}, {"passage": "cap-s2-mp-6"}]}
       ]
     },
     {
       "id": "s2-challenge", "title": "Section challenge", "voice": "challenge",
       "lessons": [
-        {"id": "s2-challenge", "title": "Imperfect indicative challenge", "summary": "Present and imperfect, active and middle/passive, all twenty verbs. Pass it to open the future.",
-         "focus": ["impf.act", "impf.mp", "pres.act", "pres.mp"], "items": 16,
+        {"id": "s2-challenge", "title": "Imperfect indicative challenge", "summary": "The imperfect, active and middle/passive, across all twenty verbs. Pass it to open the future.",
+         "focus": ["impf.act", "impf.mp"], "items": 16,
          "capstones": [{"passage": "cap-s2-act-2"}, {"passage": "cap-s2-mp-1"}, {"passage": "cap-s2-act-5"}]}
       ]
     }

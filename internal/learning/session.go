@@ -600,7 +600,13 @@ func (s *Service) addRemedial(tx *gorm.DB, sess *store.LearningSession, row *sto
 			return false, err
 		}
 	}
-	rem, ok := s.Eng.Remedial(it, wrong, sc, sess.Seed+int64(row.Position)+1, keys, seen)
+	// The retry belongs to the session: for a lesson it stays inside the
+	// lesson's grammatical scope, whatever else the learner knows.
+	var lesson *content.LessonRef
+	if sess.LessonID != nil {
+		lesson = s.B.Lesson(*sess.LessonID)
+	}
+	rem, ok := s.Eng.Remedial(it, wrong, sc, lesson, sess.Seed+int64(row.Position)+1, keys, seen)
 	if !ok {
 		return false, nil
 	}

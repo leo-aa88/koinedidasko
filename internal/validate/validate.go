@@ -83,6 +83,7 @@ func Run(b *content.Bundle, opt Options) *Report {
 	v.passages(opt)
 	v.pools(opt)
 	v.curriculum()
+	v.focus()
 	if !opt.Quick {
 		v.items()
 	}
@@ -961,13 +962,16 @@ func (v *validator) items() {
 		}
 		// Session plans: several seeds and retry attempts.
 		variety := map[string]bool{}
+		session := v.eng.SessionView(sc, ref)
 		for seed := int64(1); seed <= 8; seed++ {
-			plan, err := v.eng.Plan(exercise.PlanInput{Lesson: ref, Scope: sc, Seed: seed, Attempt: int(seed) % 3})
+			in := exercise.PlanInput{Lesson: ref, Scope: sc, Seed: seed, Attempt: int(seed) % 3}
+			plan, err := v.eng.Plan(in)
 			if err != nil {
 				v.err("plan", l.ID, "%v", err)
 				break
 			}
 			v.rep.Stats["plans.checked"]++
+			v.sessionScope(session, ref, in, plan)
 			keys := map[string]bool{}
 			var sig []string
 			cover, lexCover := map[string]int{}, map[string]int{}
@@ -1092,5 +1096,110 @@ func (v *validator) release() {
 	}
 	if n := v.rep.Stats["forms.unanchored"]; n > 0 {
 		v.block("unverified-forms", "forms", "%d taught form(s) belong to paradigms with no attested cell and need explicit reviewer sign-off", n)
+	}
+}
+
+// sessionScope checks a planned session against the grammatical scope of its
+// lesson (ADR 0013): every form a question is on, every Greek form offered as
+// a choice, and every highlighted verb of a verse belongs to the lesson, and
+// so does the retry of each question. It also checks that a learner who has
+// finished the course gets the very same session: what was learned after a
+// lesson never changes the lesson.
+func (v *validator) sessionScope(session *exercise.View, ref *content.LessonRef, in exercise.PlanInput, plan []exercise.Planned) {
+	l := ref.Lesson
+	inScope := func(greek string) bool {
+		forms := v.b.Homographs(greek)
+		if len(forms) == 0 {
+			return true // a piece or a stem, not a whole form
+		}
+		for _, f := range forms {
+			if session.Has(f) {
+				return true
+			}
+		}
+		return false
+	}
+	check := func(it *exercise.Item, what string) {
+		if f := v.b.Form(it.FormID); f != nil && !session.Has(f) {
+			v.err("scope", l.ID, "%s %s is on %s (%s), outside the lesson's grammatical scope", what, it.Key, f.Surface, f.ParadigmKey())
+		}
+		if it.Kind == exercise.KindLexical {
+			return // dictionary forms and glosses, not inflected forms
+		}
+		if it.Prompt.Greek != "" && !inScope(it.Prompt.Greek) {
+			v.err("scope", l.ID, "%s %s shows %s, outside the lesson's grammatical scope", what, it.Key, it.Prompt.Greek)
+		}
+		for _, o := range it.Prompt.Options {
+			if o.Lang == "grc" && !strings.HasPrefix(o.Text, "-") && !strings.HasSuffix(o.Text, "-") && !inScope(o.Text) {
+				v.err("scope", l.ID, "%s %s offers %s, outside the lesson's grammatical scope", what, it.Key, o.Text)
+			}
+		}
+	}
+	var keys []string
+	for _, pl := range plan {
+		keys = append(keys, pl.Item.Key)
+	}
+	for _, pl := range plan {
+		check(pl.Item, "question")
+		var wrong []string
+		for _, ev := range pl.Item.Evidence {
+			wrong = append(wrong, ev.Target)
+		}
+		if rem, ok := v.eng.Remedial(pl.Item, wrong, in.Scope, ref, in.Seed+1, keys, nil); ok {
+			check(rem, "the retry of "+pl.Item.Key+",")
+		}
+	}
+	// The same lesson for a learner who has since finished the course.
+	refs := v.b.Lessons()
+	lex, con := v.b.TaughtThrough(refs[len(refs)-1].Index)
+	later := in
+	later.Scope = exercise.Scope{Lexemes: lex, Concepts: con}
+	again, err := v.eng.Plan(later)
+	if err != nil || len(again) != len(plan) {
+		v.err("scope", l.ID, "a learner who has finished the course gets a different session (seed %d): %d questions for %d, %v", in.Seed, len(again), len(plan), err)
+		return
+	}
+	for i := range plan {
+		if again[i].Item.Key != plan[i].Item.Key {
+			v.err("scope", l.ID, "a learner who has finished the course gets a different session (seed %d): question %d is %s, not %s", in.Seed, i+1, again[i].Item.Key, plan[i].Item.Key)
+			return
+		}
+	}
+}
+
+// focus holds every lesson's focus to its own tense (ADR 0013): a paradigm
+// of another tense is declared as an explicit comparison, or belongs to a
+// lesson that introduces verbs, which it then covers in every tense listed.
+func (v *validator) focus() {
+	for _, ref := range v.b.Lessons() {
+		l := ref.Lesson
+		tense := ref.Section.Tense
+		focus, compare := map[string]bool{}, map[string]bool{}
+		for _, k := range l.Practice.FocusParadigms {
+			focus[k] = true
+		}
+		for _, k := range l.Practice.CompareParadigms {
+			compare[k] = true
+			if !focus[k] || strings.HasPrefix(k, tense+".") {
+				v.err("scope", l.ID, "compares %s, which is not a paradigm of another tense in its focus", k)
+			}
+		}
+		introduces := l.Kind == content.LessonOrdinary && len(l.IntroLexemeIDs) > 0
+		own := false
+		for _, k := range l.Practice.FocusParadigms {
+			if strings.HasPrefix(k, tense+".") {
+				own = true
+			} else if !compare[k] && !introduces {
+				v.err("scope", l.ID, "focus reaches into another tense (%s) without declaring the comparison", k)
+			}
+		}
+		if l.Kind == content.LessonChallenge && !own {
+			v.err("scope", l.ID, "a challenge without a paradigm of its own tense")
+		}
+		// Only the last challenge of the course is cumulative.
+		last := v.b.Lessons()[len(v.b.Lessons())-1].Lesson.ID
+		if l.Kind == content.LessonChallenge && l.ID != last && len(compare) > 0 {
+			v.err("scope", l.ID, "a section challenge keeps to its own tense; only the course challenge is cumulative")
+		}
 	}
 }

@@ -54,7 +54,7 @@ func BenchmarkRemedialVerse(bm *testing.B) {
 	}
 	bm.ResetTimer()
 	for i := 0; i < bm.N; i++ {
-		if _, ok := eng.Remedial(missed, []string{"tense:impf"}, sc, int64(i+1), []string{missed.Key}, nil); !ok {
+		if _, ok := eng.Remedial(missed, []string{"tense:impf"}, sc, nil, int64(i+1), []string{missed.Key}, nil); !ok {
 			bm.Fatal("no remedial")
 		}
 	}

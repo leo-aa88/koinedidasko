@@ -428,7 +428,7 @@ func TestReviewPlanTargetsDueItemsAndRespectsFilters(t *testing.T) {
 func TestRemedialIsAParallelItem(t *testing.T) {
 	sc := scopeAt(t, "s1-act-5")
 	missed := gen(t, sc, exercise.Request{Kind: exercise.KindE2G, FormID: "lyo.pres.act.3pl"})
-	rem, ok := eng.Remedial(missed, []string{"cell:pres.act.3pl"}, sc, 99, []string{missed.Key}, nil)
+	rem, ok := eng.Remedial(missed, []string{"cell:pres.act.3pl"}, sc, nil, 99, []string{missed.Key}, nil)
 	if !ok {
 		t.Fatal("no remedial item")
 	}

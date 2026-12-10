@@ -1189,3 +1189,112 @@ func TestVerseQuestionsKnowWhatTheLearnerMetLately(t *testing.T) {
 		t.Fatalf("the index for a learner's latest sessions is missing (plan: %v)", plan)
 	}
 }
+
+// A lesson revisited keeps to its own grammatical scope, whatever the
+// learner has learned since (ADR 0013). The reported case: someone who has
+// started the imperfect goes back to the present challenge and is asked
+// about ἐλάλει. Every question of the revisited session, the retry of a
+// missed one included, must be a present.
+func TestARevisitedLessonKeepsToItsScope(t *testing.T) {
+	c, email := signedIn(t)
+	uid := userID(t, email)
+	var challenge, next *content.LessonRef
+	for _, ref := range bundle.Lessons() {
+		if challenge != nil {
+			next = ref
+			break
+		}
+		passLesson(t, c, ref.Lesson.ID)
+		if ref.Lesson.Kind == content.LessonChallenge {
+			challenge = ref
+		}
+	}
+	if challenge.Lesson.ID != "s1-challenge" || next.Section.Tense != "impf" {
+		t.Fatalf("challenge %s, next %s", challenge.Lesson.ID, next.Lesson.ID)
+	}
+	// On into the imperfect: the learner now knows imperfect forms, and has
+	// review targets for them.
+	passLesson(t, c, next.Lesson.ID)
+	if n := count(t, "SELECT count(*) FROM review_targets WHERE user_id = ? AND target_id = 'tense:impf'", uid); n != 1 {
+		t.Fatal("the learner has not met the imperfect")
+	}
+	// Everything they know about the imperfect is weak and due right now.
+	if err := env.db.Exec("UPDATE review_targets SET last_result = 'wrong', lapse_count = 2, stage = 0, due_at = ? WHERE user_id = ?", env.app.Clock.Now(), uid).Error; err != nil {
+		t.Fatal(err)
+	}
+	tenses := func(sessionID, want string) map[string]int {
+		var snaps []string
+		if err := env.db.Raw("SELECT snapshot::text FROM session_items WHERE session_id = ? ORDER BY position", sessionID).Scan(&snaps).Error; err != nil {
+			t.Fatal(err)
+		}
+		out := map[string]int{}
+		for _, raw := range snaps {
+			var it struct {
+				FormID string `json:"formId"`
+				Prompt struct {
+					Options []struct {
+						Text string `json:"text"`
+						Lang string `json:"lang"`
+					} `json:"options"`
+				} `json:"prompt"`
+			}
+			if err := json.Unmarshal([]byte(raw), &it); err != nil {
+				t.Fatal(err)
+			}
+			if f := bundle.Form(it.FormID); f != nil {
+				out[f.Features.Tense]++
+			}
+			// Greek choices too: no form of another tense is offered either.
+			for _, o := range it.Prompt.Options {
+				if o.Lang != "grc" {
+					continue
+				}
+				for _, h := range bundle.Homographs(o.Text) {
+					if h.Features.Tense != want {
+						out["choice:"+h.Features.Tense]++
+					}
+				}
+			}
+		}
+		return out
+	}
+	for round := 0; round < 3; round++ {
+		s := c.start("lesson", challenge.Lesson.ID)
+		if got := tenses(s.ID, "pres"); len(got) != 1 || got["pres"] == 0 {
+			t.Fatalf("round %d: the present challenge, revisited, asks about %v", round, got)
+		}
+		// Miss the first two questions: their retries stay in the present too.
+		s = c.run(s, map[int]bool{0: true, 1: true})
+		if got := tenses(s.ID, "pres"); len(got) != 1 || got["pres"] == 0 {
+			t.Fatalf("round %d: after two misses the session holds %v", round, got)
+		}
+		if n := count(t, "SELECT count(*) FROM session_items WHERE session_id = ? AND remedial", s.ID); n == 0 {
+			t.Fatalf("round %d: no retry was added", round)
+		}
+	}
+	// The imperfect lesson itself, revisited: imperfects only, since its
+	// focus is the imperfect active and nothing in it is compared.
+	s := c.start("lesson", next.Lesson.ID)
+	if got := tenses(s.ID, "impf"); len(got) != 1 || got["impf"] == 0 {
+		t.Fatalf("%s asks about %v", next.Lesson.ID, got)
+	}
+	c.run(s, nil)
+	// What is due from elsewhere is not lost: a review still ranges over both tenses.
+	seen := map[string]int{}
+	for i := 0; i < 4 && len(seen) < 2; i++ {
+		r := c.start("review", "")
+		for k, v := range tenses(r.ID, "") {
+			if strings.HasPrefix(k, "choice:") {
+				continue
+			}
+			seen[k] += v
+		}
+		c.run(r, nil)
+		if err := env.db.Exec("UPDATE review_targets SET last_result = 'wrong', stage = 0, due_at = ? WHERE user_id = ?", env.app.Clock.Now(), uid).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	if seen["pres"] == 0 || seen["impf"] == 0 {
+		t.Fatalf("review sessions cover %v; want present and imperfect", seen)
+	}
+}

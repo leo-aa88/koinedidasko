@@ -938,6 +938,33 @@ func (b *builder) contextReading(p *content.Passage, rs *ReadingSpec) {
 	}
 }
 
+// checkScope holds a lesson's focus to its own tense (ADR 0013). A paradigm
+// of another tense may be in the focus only if the lesson declares it as an
+// explicit comparison, or if the lesson introduces verbs, whose forms it then
+// covers in every tense listed. A reading lesson or a challenge has no verbs
+// of its own, so every other tense it reaches into is declared.
+func (b *builder) checkScope(tense string, l *content.Lesson) {
+	focus, compare := map[string]bool{}, map[string]bool{}
+	for _, k := range l.Practice.FocusParadigms {
+		focus[k] = true
+	}
+	for _, k := range l.Practice.CompareParadigms {
+		compare[k] = true
+		switch {
+		case !focus[k]:
+			b.errf("lesson %s: compares %s, which is not in its focus", l.ID, k)
+		case strings.HasPrefix(k, tense+"."):
+			b.errf("lesson %s: %s is the lesson's own tense, not a comparison", l.ID, k)
+		}
+	}
+	introduces := l.Kind == content.LessonOrdinary && len(l.IntroLexemeIDs) > 0
+	for _, k := range l.Practice.FocusParadigms {
+		if !strings.HasPrefix(k, tense+".") && !compare[k] && !introduces {
+			b.errf("lesson %s: focus reaches into another tense (%s) without declaring the comparison; list it under \"compare\" if the lesson teaches it, or remove it", l.ID, k)
+		}
+	}
+}
+
 // formForToken links a corpus token to the studied form it instantiates:
 // same lexeme, same tense, person and number, a compatible voice and the
 // same spelling. It returns "" when the inventory has no such form.
@@ -1131,6 +1158,8 @@ func (b *builder) buildSections() {
 					}
 				}
 				l.Practice.FocusParadigms = ls.Focus
+				l.Practice.CompareParadigms = ls.Compare
+				b.checkScope(sec.Tense, &l)
 				for _, c := range ls.Capstones {
 					p := b.passByID[c.Passage]
 					if p == nil {

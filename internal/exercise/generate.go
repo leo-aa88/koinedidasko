@@ -34,7 +34,7 @@ func (e *Engine) Generate(req Request, sc Scope, rng *rand.Rand) (*Item, bool) {
 // Generate builds one item within this view; see Engine.Generate.
 func (v *View) Generate(req Request, rng *rand.Rand) (*Item, bool) {
 	g := &gen{View: v, rng: rng}
-	e, sc := v.e, v.sc
+	e := v.e
 	var it *Item
 	switch req.Kind {
 	case KindLexical:
@@ -46,12 +46,12 @@ func (v *View) Generate(req Request, rng *rand.Rand) (*Item, bool) {
 			it = g.ntGrammar(e.B.Passage(req.PassageID), req.TokenID, req.Variant)
 			break
 		}
-		if f := e.B.Form(req.FormID); f != nil && sc.Eligible(f) {
+		if f := e.B.Form(req.FormID); v.Has(f) {
 			it = g.grammar(f, req.Variant)
 		}
 	default:
 		f := e.B.Form(req.FormID)
-		if f == nil || !sc.Eligible(f) {
+		if !v.Has(f) { // outside the session's scope, or not taught
 			return nil, false
 		}
 		switch req.Kind {
@@ -305,7 +305,7 @@ func endingOf(f *content.Form) string {
 func (g *gen) paradigm(f *content.Form) []*content.Form {
 	var out []*content.Form
 	for _, o := range g.e.B.FormsOf(f.LexemeID) {
-		if o.ParadigmID == f.ParadigmID && g.sc.Eligible(o) {
+		if o.ParadigmID == f.ParadigmID && g.Has(o) {
 			out = append(out, o)
 		}
 	}
@@ -354,9 +354,12 @@ func subjectOf(f *content.Form) string {
 	return map[string]string{"1sg": "I", "2sg": "you (one person)", "3sg": "he, she or it", "1pl": "we", "2pl": "you (several people)", "3pl": "they"}[f.Features.PN()]
 }
 
+// voices are the voice names a learner has been taught for a tense. Names
+// come from everything taught, not from the session's scope: a lesson on the
+// imperfect active may still ask "active or middle/passive?".
 func (g *gen) voices(tense string) []string {
 	seen := map[string]bool{}
-	for _, f := range g.eligible {
+	for _, f := range g.known {
 		if f.Features.Tense == tense && g.voiceTaught(f) {
 			seen[f.Features.Voice] = true
 		}
@@ -801,7 +804,7 @@ func (g *gen) parseFields(correctLexeme string) ([]Field, map[string]map[string]
 	}
 	voice := Field{Name: "voice", Label: "Voice"}
 	seen := map[string]bool{}
-	for _, f := range g.eligible {
+	for _, f := range g.known { // names: everything taught
 		if g.voiceTaught(f) {
 			seen[f.Features.Voice] = true
 		}
@@ -905,7 +908,7 @@ func (g *gen) verseOf(p *content.Passage, tokenID string) (*content.Form, *conte
 		return nil, nil, nil
 	}
 	f := g.e.B.Form(tok.FormID)
-	if f == nil || !g.sc.Eligible(f) {
+	if !g.Has(f) {
 		return nil, nil, nil
 	}
 	view := &PromptPassage{Reference: p.Reference, IsExcerpt: p.IsExcerpt, Credits: p.Credits}
