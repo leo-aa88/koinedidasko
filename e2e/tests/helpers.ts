@@ -190,3 +190,23 @@ export type Curriculum = {
 export async function curriculum(page: Page): Promise<Curriculum> {
   return apiGet<Curriculum>(page, "/curriculum");
 }
+
+/**
+ * Wait until the entrance animations on the screen have finished (the pieces
+ * of a verb fade in one after another), for at most a second and a half;
+ * endless ones never hold the test up. A measurement taken half-way through
+ * a fade sees text that is not there yet.
+ */
+export async function settled(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    Promise.race([
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+          .map((a) => a.finished.catch(() => undefined)),
+      ),
+      new Promise((done) => setTimeout(done, 1500)),
+    ]),
+  );
+}

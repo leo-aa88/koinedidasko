@@ -1,9 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-import { keyOf, newEmail, nextStep, playSession, readLessonAndStart, sessionIdOf, signIn } from "./helpers";
+import { keyOf, newEmail, nextStep, playSession, readLessonAndStart, sessionIdOf, settled, signIn } from "./helpers";
 
 async function scan(page: Page, where: string) {
+  // A piece caught half-way through its fade-in reads as low contrast.
+  await settled(page);
   // The axe package types against its own copy of the Playwright types.
   const results = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");

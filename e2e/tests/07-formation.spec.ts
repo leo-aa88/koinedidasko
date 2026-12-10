@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-import { apiGet, newEmail, nextStep, passLessonViaAPI, signIn } from "./helpers";
+import { apiGet, newEmail, nextStep, passLessonViaAPI, settled, signIn } from "./helpers";
 
 // The model paradigm shown with the explanation of a pattern (ADR 0014).
 
@@ -54,6 +54,8 @@ async function shown(page: Page) {
 }
 
 async function scan(page: Page, where: string) {
+  // A piece caught half-way through its fade-in reads as low contrast.
+  await settled(page);
   const results = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`), `axe on ${where}`).toEqual([]);

@@ -1,6 +1,6 @@
 import { test, type Page } from "@playwright/test";
 
-import { advanceClock, answerInUI, apiGet, keyOf, newEmail, nextStep, passLessonViaAPI, sessionIdOf, signIn } from "./helpers";
+import { advanceClock, answerInUI, apiGet, keyOf, newEmail, nextStep, passLessonViaAPI, sessionIdOf, settled, signIn } from "./helpers";
 
 // Design review tool, not a test: `SHOTS=1 npx playwright test screenshots`
 // writes one PNG per screen to e2e/shots/<project>/.
@@ -8,19 +8,7 @@ test.skip(!process.env.SHOTS, "set SHOTS=1 to capture screenshots");
 
 async function shot(page: Page, name: string, full = true) {
   await page.evaluate(() => document.fonts.ready);
-  // Let entrance animations finish (pieces arrive one after another), for at
-  // most a second and a half; endless ones never hold the picture up.
-  await page.evaluate(() =>
-    Promise.race([
-      Promise.all(
-        document
-          .getAnimations()
-          .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
-          .map((a) => a.finished.catch(() => undefined)),
-      ),
-      new Promise((done) => setTimeout(done, 1500)),
-    ]),
-  );
+  await settled(page);
   await page.screenshot({ path: `shots/${test.info().project.name}/${name}.png`, fullPage: full });
 }
 
