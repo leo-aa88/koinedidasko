@@ -290,7 +290,15 @@ type Concept struct {
 	Prereqs        []string `json:"prereqs,omitempty"`
 	Explanation    []string `json:"explanation"`
 	ExampleFormIDs []string `json:"exampleFormIds,omitempty"`
-	ReviewEligible bool     `json:"reviewEligible"`
+	// ModelParadigmID is the paradigm shown as a table with the concept's
+	// explanation: for a pattern, the same verb in its singular and plural
+	// steps; for an irregular paradigm, the paradigm itself; for a
+	// contraction rule, a contract verb's paradigm (its present where the
+	// course has one). Every form of it shown at
+	// the lesson that teaches the concept has been taught by then. The build
+	// chooses it; no Greek is authored for it (ADR 0014).
+	ModelParadigmID string `json:"modelParadigmId,omitempty"`
+	ReviewEligible  bool   `json:"reviewEligible"`
 }
 
 // PassageToken is one exact corpus token of a passage.

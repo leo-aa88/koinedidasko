@@ -50,8 +50,7 @@
               "title": "Future active endings — singular",
               "body": [
                 "Future active = stem + σ + present active endings: λυ-σ-ω → λύσω, “I will release”; πιστεύσω, “I will believe”.",
-                "The only difference from the present is the σ: πιστεύω / πιστεύσω, πιστεύεις / πιστεύσεις, πιστεύει / πιστεύσει.",
-                "Singular endings: -σω (I), -σεις (you (sg.)), -σει (he/she/it)."
+                "The only difference from the present is the σ: πιστεύω / πιστεύσω, πιστεύεις / πιστεύσεις, πιστεύει / πιστεύσει."
               ],
               "conceptId": "pat:fut.act:sg"
             },
@@ -148,8 +147,7 @@
               "kind": "explain",
               "title": "Future active endings — plural",
               "body": [
-                "Plural: πιστεύσομεν, “we will believe”; πιστεύσετε, “you (all) will believe”; πιστεύσουσι(ν), “they will believe”.",
-                "Plural endings: -σομεν (we), -σετε (you (pl.)), -σουσι(ν) (they)."
+                "Plural: πιστεύσομεν, “we will believe”; πιστεύσετε, “you (all) will believe”; πιστεύσουσι(ν), “they will believe”."
               ],
               "conceptId": "pat:fut.act:pl"
             },
@@ -477,8 +475,7 @@
               "title": "Liquid future active — singular",
               "body": [
                 "A liquid future is the stem + εσ + present active endings, after the σ has dropped and ε has contracted: μενῶ, μενεῖς, μενεῖ.",
-                "The endings look exactly like those of an -έω contract verb in the present.",
-                "Singular endings: -εσω (I), -εσεις (you (sg.)), -εσει (he/she/it)."
+                "The endings look exactly like those of an -έω contract verb in the present."
               ],
               "conceptId": "pat:fut.liq.act:sg"
             },
@@ -487,8 +484,7 @@
               "kind": "explain",
               "title": "Liquid future active — plural",
               "body": [
-                "Plural: μενοῦμεν, μενεῖτε, μενοῦσι(ν).",
-                "Plural endings: -εσομεν (we), -εσετε (you (pl.)), -εσουσι(ν) (they)."
+                "Plural: μενοῦμεν, μενεῖτε, μενοῦσι(ν)."
               ],
               "conceptId": "pat:fut.liq.act:pl"
             },
@@ -735,8 +731,7 @@
               "body": [
                 "A small group of very common verbs has a dictionary form in -μι instead of -ω: δίδωμι, “I give”; τίθημι, “I put”; ἵστημι, “I set, stand”.",
                 "In the present they add their endings directly to the stem, with no connecting vowel: -μι, -ς, -σι(ν). The stem vowel is long in the singular: δίδω-μι, δίδω-ς, δίδω-σι(ν).",
-                "Their present stem also begins with a kind of reduplication using ι (δι-δω-), which the other tenses do not have.",
-                "Singular endings: -μι (I), -ς (you (sg.)), -σι(ν) (he/she/it)."
+                "Their present stem also begins with a kind of reduplication using ι (δι-δω-), which the other tenses do not have."
               ],
               "conceptId": "pat:pres.mi.act:sg"
             },
@@ -745,8 +740,7 @@
               "kind": "explain",
               "title": "μι-verbs: present active — plural",
               "body": [
-                "Plural: the stem vowel is short and the endings are -μεν, -τε, -ασι(ν): δίδομεν, δίδοτε, διδόασι(ν).",
-                "Plural endings: -μεν (we), -τε (you (pl.)), -ασι(ν) (they)."
+                "Plural: the stem vowel is short and the endings are -μεν, -τε, -ασι(ν): δίδομεν, δίδοτε, διδόασι(ν)."
               ],
               "conceptId": "pat:pres.mi.act:pl"
             },
@@ -983,8 +977,7 @@
               "title": "Present middle/passive without a connecting vowel — singular",
               "body": [
                 "A few verbs add the middle/passive endings directly to the stem, with no connecting vowel: δύνα-μαι, “I am able”; δύνα-σαι; δύνα-ται.",
-                "Because there is no connecting vowel, the “you” form keeps its σ: δύνασαι.",
-                "Singular endings: -μαι (I), -σαι (you (sg.)), -ται (he/she/it)."
+                "Because there is no connecting vowel, the “you” form keeps its σ: δύνασαι."
               ],
               "conceptId": "pat:pres.mi.mp:sg"
             },
@@ -993,8 +986,7 @@
               "kind": "explain",
               "title": "Present middle/passive without a connecting vowel — plural",
               "body": [
-                "Plural: δυνάμεθα, δύνασθε, δύνανται.",
-                "Plural endings: -μεθα (we), -σθε (you (pl.)), -νται (they)."
+                "Plural: δυνάμεθα, δύνασθε, δύνανται."
               ],
               "conceptId": "pat:pres.mi.mp:pl"
             },
@@ -1093,8 +1085,7 @@
               "body": [
                 "Future middle = stem + σ + the present middle/passive endings: -σομαι, -σῃ, -σεται.",
                 "Unlike the present, the future has separate middle and passive forms, so these are middle only.",
-                "Most future middles you will meet belong to verbs whose future is middle in form but active in meaning: ἀκούσομαι, “I will hear”; λήμψομαι, “I will receive”; γνώσομαι, “I will know”.",
-                "Singular endings: -σομαι (I), -σῃ (you (sg.)), -σεται (he/she/it)."
+                "Most future middles you will meet belong to verbs whose future is middle in form but active in meaning: ἀκούσομαι, “I will hear”; λήμψομαι, “I will receive”; γνώσομαι, “I will know”."
               ],
               "conceptId": "pat:fut.mid:sg"
             },
@@ -1103,8 +1094,7 @@
               "kind": "explain",
               "title": "Future middle endings — plural",
               "body": [
-                "Plural: -σόμεθα, -σεσθε, -σονται.",
-                "Plural endings: -σομεθα (we), -σεσθε (you (pl.)), -σονται (they)."
+                "Plural: -σόμεθα, -σεσθε, -σονται."
               ],
               "conceptId": "pat:fut.mid:pl"
             },
@@ -1342,8 +1332,7 @@
               "title": "Future passive endings — singular",
               "body": [
                 "Future passive = stem + θησ + the middle/passive endings: λυ-θησ-ο-μαι → λυθήσομαι, “I will be released”.",
-                "The marker θησ is the passive sign θη plus the future σ. These forms are passive only.",
-                "Singular endings: -θησομαι (I), -θησῃ (you (sg.)), -θησεται (he/she/it)."
+                "The marker θησ is the passive sign θη plus the future σ. These forms are passive only."
               ],
               "conceptId": "pat:fut.pas:sg"
             },
@@ -1352,8 +1341,7 @@
               "kind": "explain",
               "title": "Future passive endings — plural",
               "body": [
-                "Plural: λυθησόμεθα, λυθήσεσθε, λυθήσονται.",
-                "Plural endings: -θησομεθα (we), -θησεσθε (you (pl.)), -θησονται (they)."
+                "Plural: λυθησόμεθα, λυθήσεσθε, λυθήσονται."
               ],
               "conceptId": "pat:fut.pas:pl"
             },

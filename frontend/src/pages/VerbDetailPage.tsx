@@ -8,6 +8,7 @@ import { useLoad } from "../api/useLoad";
 import { Greek, RichText } from "../components/Greek";
 import { ArrowLeftIcon, CrossIcon } from "../components/Icons";
 import { LexemeCardView } from "../components/LexemeCardView";
+import { ParadigmTable, PronounCell } from "../components/ParadigmTable";
 import { ErrorState, InlineAlert, Loading } from "../components/States";
 import { WorkedExample } from "../components/WorkedExample";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -41,66 +42,43 @@ function Paradigm({ paradigm }: { paradigm: ParadigmView }) {
   const panelId = `breakdown-${paradigm.key}`;
   return (
     <section className="paradigm">
-      <div className="table-scroll" tabIndex={0} role="group" aria-label={`${paradigm.title} forms (scrolls sideways on small screens)`}>
-        <table className="paradigm__table">
-          <caption>{paradigm.title}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Person</th>
-              <th scope="col">Pronoun</th>
-              <th scope="col">Greek</th>
-              <th scope="col">English</th>
-              <th scope="col">In the NT?</th>
-            </tr>
-          </thead>
-          <tbody>
-            {forms.map((form) => (
-              <tr key={form.formId}>
-                <th scope="row">{form.person}</th>
-                <td className="paradigm__pronoun">
-                  {(form.pronouns ?? []).map((pronoun, index) => (
-                    <Fragment key={pronoun.form}>
-                      {index > 0 ? <span aria-hidden="true"> / </span> : null}
-                      <Greek>{pronoun.form}</Greek>
-                      {pronoun.attested ? null : (
-                        <>
-                          <sup aria-hidden="true">*</sup>
-                          <span className="sr-only"> (regular form, not in the New Testament)</span>
-                        </>
-                      )}
-                    </Fragment>
-                  ))}
-                </td>
-                <td>
-                  <button
-                    type="button"
-                    className="form-btn"
-                    aria-expanded={breakdown?.formId === form.formId}
-                    aria-controls={panelId}
-                    onClick={() => void open(form)}
-                    data-testid="form-breakdown"
-                    data-form-id={form.formId}
-                  >
-                    <Greek>{form.surface}</Greek>
-                    <span className="sr-only"> — show how it is built</span>
-                  </button>
-                  {form.voiceNote ? <span className="tag tag--plain paradigm__voice">{form.voiceNote}</span> : null}
-                </td>
-                <td>{form.english}</td>
-                <td>
-                  {form.attested ? (
-                    "yes"
-                  ) : (
-                    <>
-                      no<span className="sr-only"> (a regular form of the pattern)</span>
-                    </>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ParadigmTable
+        caption={paradigm.title}
+        label={`${paradigm.title} forms (scrolls sideways on small screens)`}
+        columns={["Person", "Pronoun", "Greek", "English", "In the NT?"]}
+      >
+        {forms.map((form) => (
+          <tr key={form.formId}>
+            <th scope="row">{form.person}</th>
+            <PronounCell pronouns={form.pronouns} />
+            <td>
+              <button
+                type="button"
+                className="form-btn"
+                aria-expanded={breakdown?.formId === form.formId}
+                aria-controls={panelId}
+                onClick={() => void open(form)}
+                data-testid="form-breakdown"
+                data-form-id={form.formId}
+              >
+                <Greek>{form.surface}</Greek>
+                <span className="sr-only"> — show how it is built</span>
+              </button>
+              {form.voiceNote ? <span className="tag tag--plain paradigm__voice">{form.voiceNote}</span> : null}
+            </td>
+            <td>{form.english}</td>
+            <td>
+              {form.attested ? (
+                "yes"
+              ) : (
+                <>
+                  no<span className="sr-only"> (a regular form of the pattern)</span>
+                </>
+              )}
+            </td>
+          </tr>
+        ))}
+      </ParadigmTable>
       {paradigm.note ? (
         <p className="paradigm__note">
           <RichText text={paradigm.note} />

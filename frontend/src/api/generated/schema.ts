@@ -552,6 +552,25 @@ export interface components {
             surface: string;
             voiceNote?: string;
         };
+        FormationRow: {
+            english: string;
+            formId: string;
+            new: boolean;
+            person: string;
+            pieces: components["schemas"]["BlockView"][] | null;
+            pn: string;
+            pronouns: components["schemas"]["PronounView"][] | null;
+            surface: string;
+            voiceNote?: string;
+        };
+        FormationTable: {
+            /** @enum {string} */
+            column?: "Ending" | "Formation";
+            lemma: string;
+            rows: components["schemas"]["FormationRow"][] | null;
+            title: string;
+            whole: boolean;
+        };
         GuidedView: {
             /** Format: int64 */
             answer: number;
@@ -873,6 +892,7 @@ export interface components {
             kind: "lexeme" | "explain" | "worked" | "guided";
             lexeme?: components["schemas"]["LexemeCard"];
             seen: boolean;
+            table?: components["schemas"]["FormationTable"];
             title: string;
             worked?: components["schemas"]["WorkedView"];
         };

@@ -105,6 +105,29 @@ its focus is declared in `compare`; the section challenges declare none.
 Do not widen a focus to make a session longer: places that the scope cannot
 fill go to in-scope material.
 
+## The table of a pattern
+
+The step that explains a pattern, a contraction rule or an irregular
+paradigm shows a conjugation table (ADR 0014). There is nothing to author
+for it: `make content-build` chooses the model paradigm and writes it to the
+concept as `modelParadigmId`, and the server fills the table from the forms
+of that paradigm which the lesson has taught.
+
+- The model is a paradigm that carries the concept and is complete where it
+  is needed: three singular persons at the lesson of the `:sg` half, six at
+  the lesson of the `:pl` half, the same verb for both. The build prefers
+  the verb of the concept's `example`, then the verbs of the lesson's
+  `worked` examples. To show another verb, change the `example` of the
+  concept or the worked examples of the lesson; do not edit the bundle.
+- The build fails if no paradigm qualifies, which means the lesson explains
+  endings that no verb taught by then has in full. Fix the curriculum, not
+  the table.
+- The last paragraph of a pattern's explanation (the generated "Singular
+  endings: …") is not shown in the lesson; the table says it. Keep the
+  authored prose about what the endings are and why.
+- The column shows the pieces as the decomposition has them. If a table
+  looks wrong, the decomposition is what to look at.
+
 ## Passage pools
 
 Verse questions draw on pools: every passage with one highlighted, studied

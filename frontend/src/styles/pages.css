@@ -1278,6 +1278,223 @@ a.lesson-node:hover {
   white-space: nowrap;
 }
 
+/* The model paradigm of a lesson step: the verb page's table, with the
+   pieces of each form in the colours of the verb pieces. */
+.paradigm__table caption .greek {
+  text-transform: none;
+}
+
+.formation {
+  margin: 1.1rem 0 1.25rem;
+  /* The table answers to the room it is given, not to the screen. */
+  container-type: inline-size;
+}
+
+.formation__table {
+  min-width: 0;
+}
+
+.formation__table caption {
+  text-transform: none;
+}
+
+.formation__meaning-inline {
+  display: none;
+}
+
+.formation__table tbody th {
+  white-space: nowrap;
+}
+
+.formation__pieces {
+  white-space: nowrap;
+}
+
+.formation__piece {
+  display: inline-block;
+  min-width: 1.9rem;
+  margin-right: 0.2rem;
+  padding: 0.05rem 0.5rem 0.12rem;
+  border-radius: 6px;
+  background: var(--brick-bg, var(--c-sand));
+  font-size: 1.2rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.formation__piece .greek {
+  font-size: 1em;
+}
+
+.formation__form {
+  font-size: 1.3rem;
+  white-space: nowrap;
+}
+
+.formation__form .greek {
+  font-size: 1em;
+}
+
+/* In a table that holds both, the forms already known step back and the new
+   ones carry a bar, a tint, heavier type and the word "new". */
+.formation__row--known .formation__piece {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+
+.formation__row--known .formation__form,
+.formation__row--known td {
+  color: var(--c-ink-soft);
+}
+
+.formation__row--new th,
+.formation__row--new td {
+  background: var(--c-terracotta-tint);
+}
+
+.formation__row--new th {
+  box-shadow: inset 4px 0 0 var(--c-terracotta);
+}
+
+.formation__row--new .formation__form {
+  font-weight: 700;
+}
+
+.formation__new {
+  margin-left: 0.45rem;
+  color: var(--c-terracotta-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.formation__note {
+  margin-top: 0.4rem;
+  color: var(--c-ink-soft);
+  font-size: 0.925rem;
+}
+
+/* Too narrow for five columns: the meaning moves under the form and the
+   person's name may wrap. */
+@container (max-width: 46rem) {
+  .formation__meaning,
+  .formation__table thead th:last-child {
+    display: none;
+  }
+
+  .formation__meaning-inline {
+    display: block;
+    color: var(--c-ink-soft);
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  .formation__table tbody th {
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .formation__new {
+    display: block;
+    margin-left: 0;
+  }
+
+}
+
+/* Narrower still: the pronouns stand one per line. */
+@container (max-width: 36rem) {
+  .formation__table .paradigm__pronoun {
+    line-height: 1.3;
+  }
+
+  .formation__table .paradigm__pronoun-one {
+    display: block;
+  }
+
+  .formation__table .paradigm__pronoun-sep {
+    display: none;
+  }
+}
+
+/* A phone: smaller type and less room between the columns. */
+@container (max-width: 30rem) {
+  .formation__table th,
+  .formation__table td {
+    padding: 0.4rem 0.45rem;
+  }
+
+  .formation__table th:first-child {
+    padding-left: 0.7rem;
+  }
+
+  .formation__table tbody th {
+    font-size: 0.85rem;
+  }
+
+  .formation__table .paradigm__pronoun {
+    font-size: 1.05rem;
+  }
+
+  .formation__piece {
+    min-width: 1.5rem;
+    margin-right: 0.12rem;
+    padding: 0.05rem 0.35rem 0.1rem;
+    font-size: 1.05rem;
+  }
+
+  .formation__form {
+    font-size: 1.15rem;
+  }
+}
+
+/* Narrower than most phones' full width: everything a little closer
+   together, and the pieces of a long formation may take a second line. */
+@container (max-width: 24rem) {
+  .formation__pieces {
+    white-space: normal;
+  }
+
+  .formation__table th,
+  .formation__table td {
+    padding: 0.4rem 0.3rem;
+  }
+
+  .formation__table th:first-child {
+    padding-left: 0.55rem;
+  }
+
+  .formation__table thead th {
+    font-size: 0.76rem;
+  }
+
+  .formation__table tbody th {
+    font-size: 0.8rem;
+  }
+
+  .formation__table .paradigm__pronoun {
+    font-size: 1rem;
+  }
+
+  .formation__piece {
+    min-width: 1.3rem;
+    margin: 0.08rem 0.1rem 0.08rem 0;
+    padding: 0.05rem 0.28rem 0.1rem;
+    font-size: 1rem;
+  }
+
+  .formation__form {
+    font-size: 1.08rem;
+  }
+
+  .formation__meaning-inline {
+    font-size: 0.88rem;
+  }
+}
+
 .paradigm__pronoun-note {
   margin-top: 0.75rem;
 }

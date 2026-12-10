@@ -51,8 +51,7 @@
               "title": "Pluperfect active — singular",
               "body": [
                 "Pluperfect active = (augment) + reduplication + stem + κ + the endings -ειν, -εις, -ει.",
-                "πε-πιστευ-κ-ειν → πεπιστεύκειν, “I had believed”. The tell-tale sign is ει after the κ.",
-                "Singular endings: -κειν (I), -κεις (you (sg.)), -κει (he/she/it)."
+                "πε-πιστευ-κ-ειν → πεπιστεύκειν, “I had believed”. The tell-tale sign is ει after the κ."
               ],
               "conceptId": "pat:plup.act:sg"
             },
@@ -61,8 +60,7 @@
               "kind": "explain",
               "title": "Pluperfect active — plural",
               "body": [
-                "Plural: -ειμεν, -ειτε, -εισαν: πεπιστεύκεισαν, “they had believed” (Acts 14:23).",
-                "Plural endings: -κειμεν (we), -κειτε (you (pl.)), -κεισαν (they)."
+                "Plural: -ειμεν, -ειτε, -εισαν: πεπιστεύκεισαν, “they had believed” (Acts 14:23)."
               ],
               "conceptId": "pat:plup.act:pl"
             },
@@ -176,8 +174,7 @@
               "title": "Second pluperfect active — singular",
               "body": [
                 "Verbs with a second perfect (no κ) have a pluperfect without κ too: ἐληλύθει, “he had come”.",
-                "The endings are the same: -ειν, -εις, -ει.",
-                "Singular endings: -ειν (I), -εις (you (sg.)), -ει (he/she/it)."
+                "The endings are the same: -ειν, -εις, -ει."
               ],
               "conceptId": "pat:plup2.act:sg"
             },
@@ -186,8 +183,7 @@
               "kind": "explain",
               "title": "Second pluperfect active — plural",
               "body": [
-                "Plural: -ειμεν, -ειτε, -εισαν.",
-                "Plural endings: -ειμεν (we), -ειτε (you (pl.)), -εισαν (they)."
+                "Plural: -ειμεν, -ειτε, -εισαν."
               ],
               "conceptId": "pat:plup2.act:pl"
             },
@@ -726,8 +722,7 @@
               "title": "Pluperfect middle/passive — singular",
               "body": [
                 "Pluperfect middle/passive = (augment) + reduplication + stem + the secondary endings -μην, -σο, -το, attached directly.",
-                "ἐβέβλητο, “he had been laid” (Luke 16:20). Middle and passive share these forms.",
-                "Singular endings: -μην (I), -σο (you (sg.)), -το (he/she/it)."
+                "ἐβέβλητο, “he had been laid” (Luke 16:20). Middle and passive share these forms."
               ],
               "conceptId": "pat:plup.mp:sg"
             },
@@ -736,8 +731,7 @@
               "kind": "explain",
               "title": "Pluperfect middle/passive — plural",
               "body": [
-                "Plural: -μεθα, -σθε, -ντο.",
-                "Plural endings: -μεθα (we), -σθε (you (pl.)), -ντο (they)."
+                "Plural: -μεθα, -σθε, -ντο."
               ],
               "conceptId": "pat:plup.mp:pl"
             },
@@ -931,8 +925,7 @@
               "kind": "explain",
               "title": "Imperfect middle/passive without a connecting vowel — singular",
               "body": [
-                "The same verbs form their imperfect with the secondary endings attached directly: -μην, -σο, -το.",
-                "Singular endings: -μην (I), -σο (you (sg.)), -το (he/she/it)."
+                "The same verbs form their imperfect with the secondary endings attached directly: -μην, -σο, -το."
               ],
               "conceptId": "pat:impf.mi.mp:sg"
             },
@@ -941,8 +934,7 @@
               "kind": "explain",
               "title": "Imperfect middle/passive without a connecting vowel — plural",
               "body": [
-                "Plural: -μεθα, -σθε, -ντο.",
-                "Plural endings: -μεθα (we), -σθε (you (pl.)), -ντο (they)."
+                "Plural: -μεθα, -σθε, -ντο."
               ],
               "conceptId": "pat:impf.mi.mp:pl"
             },

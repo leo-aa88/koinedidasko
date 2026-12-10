@@ -226,6 +226,15 @@ learner state.
   beginner does not need yet (verb type, principal parts, why a form other than
   the dictionary form is shown) sits in a closed `<details>`. Do not put it
   back on the main path.
+- The step that explains a pattern shows its model paradigm as a table
+  (ADR 0014). The build chooses the paradigm (`Concept.ModelParadigmID`,
+  `authoring.assignModels`), the server derives the rows from the bundle's
+  forms taught at that lesson (`learning.FormationTable`), and
+  `components/ParadigmTable.tsx` draws it. Never type a Greek form, an
+  ending or a decomposition into the frontend or into a table; a paradigm
+  the course has as whole words gets no pieces. The column is "Ending" only
+  when it holds nothing but personal endings, otherwise "Formation". Both
+  halves of a pattern show the same verb.
 - The lesson that closes a voice subsection ("Reading … in the New
   Testament", kind `capstone`) shows a real verse with every question, no verse
   twice (`planner.reading`, ADR 0009). It draws on passages already in the

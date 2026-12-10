@@ -1,6 +1,6 @@
 import { test, type Page } from "@playwright/test";
 
-import { answerInUI, keyOf, newEmail, nextStep, passLessonViaAPI, sessionIdOf, signIn } from "./helpers";
+import { advanceClock, answerInUI, apiGet, keyOf, newEmail, nextStep, passLessonViaAPI, sessionIdOf, signIn } from "./helpers";
 
 // Design review tool, not a test: `SHOTS=1 npx playwright test screenshots`
 // writes one PNG per screen to e2e/shots/<project>/.
@@ -25,6 +25,7 @@ async function shot(page: Page, name: string, full = true) {
 }
 
 test("capture every screen", async ({ page }) => {
+  test.skip(process.env.SHOTS === "tables", "SHOTS=tables captures the formation tables only");
   test.setTimeout(300_000);
   if (test.info().project.name === "desktop") {
     await page.setViewportSize({ width: 1600, height: 940 });
@@ -99,6 +100,7 @@ test("capture every screen", async ({ page }) => {
 // The three new-verb screens for other kinds of verb: a contract verb whose
 // dictionary spelling never occurs (λαλέω) and a verb learned as whole words (εἰμί).
 test("capture the verb screens of other kinds of verb", async ({ page }) => {
+  test.skip(process.env.SHOTS === "tables", "SHOTS=tables captures the formation tables only");
   test.setTimeout(300_000);
   if (process.env.SHOTS === "landing") return;
   if (test.info().project.name === "desktop") {
@@ -122,4 +124,38 @@ test("capture the verb screens of other kinds of verb", async ({ page }) => {
   await page.goto("/verbs/eimi");
   await page.getByTestId("form-breakdown").first().waitFor();
   await shot(page, "21-verb-eimi-forms");
+});
+
+// Every model paradigm shown in a lesson step (ADR 0014), across the whole
+// course: `SHOTS=tables npx playwright test screenshots` writes one PNG per
+// table to e2e/shots/<project>/tables/.
+test("capture the formation tables of every lesson", async ({ page }) => {
+  test.skip(process.env.SHOTS !== "tables", "set SHOTS=tables to capture the formation tables");
+  test.setTimeout(900_000);
+  if (test.info().project.name === "desktop") {
+    await page.setViewportSize({ width: 1600, height: 940 });
+  }
+  await signIn(page, newEmail("shots-tables"));
+  const course = await apiGet<{ sections: { subsections: { lessons: { id: string }[] }[] }[] }>(page, "/curriculum");
+  const lessons = course.sections.flatMap((section) => section.subsections.flatMap((sub) => sub.lessons.map((lesson) => lesson.id)));
+  for (const [done, lesson] of lessons.entries()) {
+    if (done > 0 && done % 20 === 0) {
+      await advanceClock(page, 16 * 60); // let the per-learner session limit window roll over
+    }
+    const view = await apiGet<{ steps: { table?: unknown }[] }>(page, `/lessons/${lesson}`);
+    if (view.steps.some((step) => step.table)) {
+      await page.goto(`/learn/lesson/${lesson}`);
+      await page.getByTestId("step-next").waitFor();
+      let n = 0;
+      for (let i = 0; i < 40; i++) {
+        if (await page.getByTestId("formation-table").isVisible()) {
+          n++;
+          await page.evaluate(() => document.fonts.ready);
+          await page.locator(".focus-grid__main").screenshot({ path: `shots/${test.info().project.name}/tables/${lesson}-${n}.png` });
+        }
+        if (!(await nextStep(page))) break;
+      }
+    }
+    await passLessonViaAPI(page, lesson);
+  }
 });

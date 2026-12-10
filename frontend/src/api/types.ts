@@ -38,5 +38,7 @@ export type VerbList = S["VerbList"];
 export type VerbDetail = S["VerbDetail"];
 export type ParadigmView = S["ParadigmView"];
 export type FormRow = S["FormRow"];
+export type FormationTable = S["FormationTable"];
+export type FormationRow = S["FormationRow"];
 export type SourcesView = S["SourcesView"];
 export type SourceView = S["SourceView"];

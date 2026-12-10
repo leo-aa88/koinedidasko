@@ -62,8 +62,7 @@
               "title": "Perfect active — singular",
               "body": [
                 "Perfect active = reduplication + stem + κ + α endings: πε-πιστευ-κ-α → πεπίστευκα, “I have believed”; πεπίστευκας; πεπίστευκε(ν).",
-                "The endings are those of the first aorist, with κ in place of σ.",
-                "Singular endings: -κα (I), -κας (you (sg.)), -κε(ν) (he/she/it)."
+                "The endings are those of the first aorist, with κ in place of σ."
               ],
               "conceptId": "pat:perf.act:sg"
             },
@@ -170,8 +169,7 @@
               "kind": "explain",
               "title": "Perfect active — plural",
               "body": [
-                "Plural: πεπιστεύκαμεν, πεπιστεύκατε, πεπιστεύκασι(ν). Only the “they” form differs from the aorist: -κασι(ν), not -σαν.",
-                "Plural endings: -καμεν (we), -κατε (you (pl.)), -κασι(ν) (they)."
+                "Plural: πεπιστεύκαμεν, πεπιστεύκατε, πεπιστεύκασι(ν). Only the “they” form differs from the aorist: -κασι(ν), not -σαν."
               ],
               "conceptId": "pat:perf.act:pl"
             },
@@ -400,8 +398,7 @@
               "title": "Second perfect active — singular",
               "body": [
                 "Some verbs form the perfect active without κ: γέγραφα, “I have written”; γέγονα, “I have become”; ἐλήλυθα, “I have come”.",
-                "The endings are the same α endings. Second perfects often change the vowel of the stem, so they are listed on the verb cards.",
-                "Singular endings: -α (I), -ας (you (sg.)), -ε(ν) (he/she/it)."
+                "The endings are the same α endings. Second perfects often change the vowel of the stem, so they are listed on the verb cards."
               ],
               "conceptId": "pat:perf2.act:sg"
             },
@@ -410,8 +407,7 @@
               "kind": "explain",
               "title": "Second perfect active — plural",
               "body": [
-                "Plural: -αμεν, -ατε, -ασι(ν).",
-                "Plural endings: -αμεν (we), -ατε (you (pl.)), -ασι(ν) (they)."
+                "Plural: -αμεν, -ατε, -ασι(ν)."
               ],
               "conceptId": "pat:perf2.act:pl"
             },
@@ -912,8 +908,7 @@
               "title": "Second future passive — singular",
               "body": [
                 "A few verbs build their passive without θ. Their future passive marker is ησ instead of θησ; the endings are the same.",
-                "There is no difference in meaning. Which verbs do this must be learned with the verb.",
-                "Singular endings: -ησομαι (I), -ησῃ (you (sg.)), -ησεται (he/she/it)."
+                "There is no difference in meaning. Which verbs do this must be learned with the verb."
               ],
               "conceptId": "pat:fut2.pas:sg"
             },
@@ -922,8 +917,7 @@
               "kind": "explain",
               "title": "Second future passive — plural",
               "body": [
-                "Plural: -ησόμεθα, -ήσεσθε, -ήσονται.",
-                "Plural endings: -ησομεθα (we), -ησεσθε (you (pl.)), -ησονται (they)."
+                "Plural: -ησόμεθα, -ήσεσθε, -ήσονται."
               ],
               "conceptId": "pat:fut2.pas:pl"
             },
@@ -1185,8 +1179,7 @@
               "body": [
                 "Perfect middle/passive = reduplication + stem + the endings -μαι, -σαι, -ται, attached directly. There is no tense marker and no connecting vowel.",
                 "λέ-λυ-μαι → λέλυμαι, “I have been released”; λέλυσαι; λέλυται.",
-                "Because there is no connecting vowel, the “you” form keeps its σ here: λέλυσαι. As in the present, middle and passive share these forms.",
-                "Singular endings: -μαι (I), -σαι (you (sg.)), -ται (he/she/it)."
+                "Because there is no connecting vowel, the “you” form keeps its σ here: λέλυσαι. As in the present, middle and passive share these forms."
               ],
               "conceptId": "pat:perf.mp:sg"
             },
@@ -1195,8 +1188,7 @@
               "kind": "explain",
               "title": "Perfect middle/passive — plural",
               "body": [
-                "Plural: λελύμεθα, λέλυσθε, λέλυνται.",
-                "Plural endings: -μεθα (we), -σθε (you (pl.)), -νται (they)."
+                "Plural: λελύμεθα, λέλυσθε, λέλυνται."
               ],
               "conceptId": "pat:perf.mp:pl"
             },
@@ -1425,8 +1417,7 @@
               "body": [
                 "In the aorist, as in the future, the middle and the passive part company: each has its own forms. These are middle only.",
                 "First aorist middle = augment + stem + σ + α middle endings: -σάμην, -σω, -σατο. The “you” form again hides a lost σ: -σα-σο → -σω.",
-                "Most aorist middles in this course belong to verbs that are middle in form but active in meaning: ἐδεξάμην, “I received”; ἠρξάμην, “I began”.",
-                "Singular endings: -σαμην (I), -σω (you (sg.)), -σατο (he/she/it)."
+                "Most aorist middles in this course belong to verbs that are middle in form but active in meaning: ἐδεξάμην, “I received”; ἠρξάμην, “I began”."
               ],
               "conceptId": "pat:aor1.mid:sg"
             },
@@ -1435,8 +1426,7 @@
               "kind": "explain",
               "title": "First aorist middle — plural",
               "body": [
-                "Plural: -σάμεθα, -σασθε, -σαντο.",
-                "Plural endings: -σαμεθα (we), -σασθε (you (pl.)), -σαντο (they)."
+                "Plural: -σάμεθα, -σασθε, -σαντο."
               ],
               "conceptId": "pat:aor1.mid:pl"
             },

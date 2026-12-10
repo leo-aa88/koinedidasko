@@ -138,6 +138,7 @@ func Build(opt Options) ([]string, error) {
 	b.buildPassages()
 	b.buildIntros()
 	b.buildSections()
+	b.assignModels()
 	if len(b.errs) > 0 {
 		return b.warns, fmt.Errorf("%d authoring problem(s):\n  - %s", len(b.errs), strings.Join(b.errs, "\n  - "))
 	}
@@ -1125,7 +1126,13 @@ func (b *builder) buildSections() {
 						b.errf("lesson %s: unknown concept %q", ls.ID, id)
 						continue
 					}
-					l.Steps = append(l.Steps, content.LessonStep{ID: ls.ID + ":concept:" + id, Kind: content.StepExplain, Title: c.Title, Body: c.Explanation, ConceptID: id})
+					// A pattern's last line lists its endings in a sentence; in
+					// the lesson a table shows them instead (assignModels).
+					body := c.Explanation
+					if c.Type == "pattern" && len(body) > 1 {
+						body = body[:len(body)-1]
+					}
+					l.Steps = append(l.Steps, content.LessonStep{ID: ls.ID + ":concept:" + id, Kind: content.StepExplain, Title: c.Title, Body: body, ConceptID: id})
 					if c.Type == "pattern" || c.Type == "rule" {
 						l.Practice.RequiredConceptIDs = append(l.Practice.RequiredConceptIDs, id)
 					}

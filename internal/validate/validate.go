@@ -84,6 +84,7 @@ func Run(b *content.Bundle, opt Options) *Report {
 	v.pools(opt)
 	v.curriculum()
 	v.focus()
+	v.models()
 	if !opt.Quick {
 		v.items()
 	}

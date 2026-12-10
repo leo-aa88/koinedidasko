@@ -63,8 +63,7 @@
               "body": [
                 "Imperfect active = augment + present stem + connecting vowel + secondary ending.",
                 "Singular: ἐ-λυ-ο-ν → ἔλυον, “I was releasing”; ἐ-λυ-ε-ς → ἔλυες, “you were releasing”; ἐ-λυ-ε → ἔλυε(ν), “he, she or it was releasing”. The 3rd singular has no ending at all, only the connecting vowel, and may add a movable ν.",
-                "Compare the present: λύω / ἔλυον, λύεις / ἔλυες, λύει / ἔλυε(ν).",
-                "Singular endings: -ον (I), -ες (you (sg.)), -ε(ν) (he/she/it)."
+                "Compare the present: λύω / ἔλυον, λύεις / ἔλυες, λύει / ἔλυε(ν)."
               ],
               "conceptId": "pat:impf.act:sg"
             },
@@ -163,8 +162,7 @@
               "body": [
                 "Plural: ἐ-λυ-ο-μεν → ἐλύομεν, “we were releasing”; ἐ-λυ-ε-τε → ἐλύετε, “you (all) were releasing”; ἐ-λυ-ο-ν → ἔλυον, “they were releasing”.",
                 "ἔλυον is both “I was releasing” and “they were releasing”: the two forms are spelled alike, and only the context tells them apart.",
-                "-μεν and -τε are the same as in the present. The augment alone tells ἐλύομεν from λύομεν.",
-                "Plural endings: -ομεν (we), -ετε (you (pl.)), -ον (they)."
+                "-μεν and -τε are the same as in the present. The augment alone tells ἐλύομεν from λύομεν."
               ],
               "conceptId": "pat:impf.act:pl"
             },
@@ -816,8 +814,7 @@
                 "Imperfect middle/passive = augment + present stem + connecting vowel + secondary middle/passive ending: -μην, -σο, -το.",
                 "ἐ-λυ-ο-μην → ἐλυόμην, “I was being released”; ἐ-λυ-ε-το → ἐλύετο, “he, she or it was being released”.",
                 "As in the present, the “you” form lost its σ between vowels: ἐ-λυ-ε-σο → ἐλύου.",
-                "As in the present, the same forms serve for middle and passive.",
-                "Singular endings: -ομην (I), -ου (you (sg.)), -ετο (he/she/it)."
+                "As in the present, the same forms serve for middle and passive."
               ],
               "conceptId": "pat:impf.mp:sg"
             },
@@ -900,8 +897,7 @@
               "title": "Imperfect middle/passive endings — plural",
               "body": [
                 "Plural: ἐλυόμεθα, “we were being released”; ἐλύεσθε, “you (all) were being released”; ἐλύοντο, “they were being released”.",
-                "-μεθα and -σθε are the same as in the present; -ντο answers to present -νται.",
-                "Plural endings: -ομεθα (we), -εσθε (you (pl.)), -οντο (they)."
+                "-μεθα and -σθε are the same as in the present; -ντο answers to present -νται."
               ],
               "conceptId": "pat:impf.mp:pl"
             },

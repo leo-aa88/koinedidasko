@@ -1,6 +1,6 @@
 {
   "contentVersion": "0.1.0-candidate",
-  "hash": "2d3e1fe87d9efd5b2dded157ba03eafac2aa11a77c5db68554ed76ab494543c3",
+  "hash": "437b8a12a5fe9263cc0d0947a6c130f38c34c1da6200ec91754e834b4941e7c9",
   "valid": true,
   "releaseReady": false,
   "errors": [],
@@ -208,6 +208,7 @@
     "annotation.attestedForms": 986,
     "annotation.overrides": 2,
     "concepts": 146,
+    "formationTables": 67,
     "forms": 2194,
     "forms.attested": 986,
     "forms.unanchored": 6,

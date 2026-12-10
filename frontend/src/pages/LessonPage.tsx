@@ -8,6 +8,7 @@ import { useLoad } from "../api/useLoad";
 import { Greek, RichText } from "../components/Greek";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, CrossIcon, LockIcon } from "../components/Icons";
 import { LexemeConstruction, LexemeMeet, LexemeReference, LexemeScripture } from "../components/LexemeCardView";
+import { FormationTable } from "../components/ParadigmTable";
 import { PiecesKey } from "../components/PiecesKey";
 import { ErrorState, InlineAlert, Loading } from "../components/States";
 import { WorkedExample } from "../components/WorkedExample";
@@ -155,6 +156,7 @@ function StepContent({ screen }: { screen: Screen }) {
           <RichText text={paragraph} />
         </p>
       ))}
+      {step.table ? <FormationTable table={step.table} /> : null}
       {step.kind === "worked" && step.worked ? <WorkedExample key={step.worked.formId} worked={step.worked} /> : null}
       {step.kind === "guided" && step.guided ? <GuidedQuestion guided={step.guided} name={step.id} /> : null}
     </>
@@ -292,7 +294,11 @@ function LessonBody({ lesson, onLesson }: { lesson: LessonView; onLesson: (lesso
   const verse = step?.kind === "lexeme" ? undefined : (recent ?? cards[0]);
   // Kinds of piece shown anywhere in this lesson, so its key is never short.
   const introducing = steps.flatMap((item) =>
-    [...(item.worked?.blocks ?? []), ...(item.lexeme?.worked?.blocks ?? [])].map((block) => block.kind),
+    [
+      ...(item.worked?.blocks ?? []),
+      ...(item.lexeme?.worked?.blocks ?? []),
+      ...(item.table?.rows ?? []).flatMap((row) => row.pieces ?? []),
+    ].map((block) => block.kind),
   );
 
   return (

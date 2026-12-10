@@ -1,7 +1,7 @@
 # Koine Greek Verb Trainer — Technical Design Document
 
 **Version:** 1.0 · MVP implementation contract  
-**Date:** 2026-12-06 · **Revised:** 2026-12-11 (§4: accents that make another form; §6: mixed paradigms, attestation apart from annotation; §7: one 70% gate, mastery dimensions, verse-only reading lessons, parsing apart from reading in context, cell evidence; passage pools, session scope; ADR 0007–0013)  
+**Date:** 2026-12-06 · **Revised:** 2026-12-11 (§4: accents that make another form; §6: mixed paradigms, attestation apart from annotation; §7: one 70% gate, mastery dimensions, verse-only reading lessons, parsing apart from reading in context, cell evidence; passage pools, session scope; §3.5: the table of a pattern; ADR 0007–0014)  
 **Status:** Proposed technical baseline; product scope fixed, technical defaults identified below.  
 **Working name:** Koine Greek Verb Trainer (not a branding or domain decision).
 
@@ -100,6 +100,8 @@ Example: λέγω, “to say/speak; I say,” Matthew 5:44 excerpt with λέγω
 Use reusable color + label conventions: augment/reduplication, stem, thematic vowel, tense/voice marker, personal ending. Color is supplementary, never the only cue. Show underlying pieces, intermediate transformations and exact accented surface (not necessarily concatenation). E.g. ἐ + γραφ + σ + α → ἐγραψα → ἔγραψα, with φ + σ → ψ explained as a fusion. An alternative defensible segmentation is allowed only if the editorial convention is documented and internally consistent. Do not label an ambiguous surface segment as independently encoding everything.
 
 For irregulars, expose the actual alternate stem or whole-form exception; no pretending that arbitrary pieces concatenate to produce it. For λέγω → εἶπον, explain the suppletive aorist stem and teach applicable endings. Treat accent/breathing as part of the displayed word, distinguish underlying pieces from surface spelling, and don't require premature accent mastery.
+
+*Added 2026-12-10, ADR 0014.* The step that explains a set of endings shows one model paradigm as a table under its prose: person and number, the subject pronouns, the pieces that follow the stem in the colours of the verb pieces, the form and its meaning. The singular step shows three forms; the plural step shows all six of the same verb with the plural marked as new. A contract verb is shown with its uncontracted pieces beside the contracted spelling; an irregular paradigm learned as whole words has no column of pieces. The column is headed "Ending" only when it holds nothing but personal endings, otherwise "Formation". The table holds only forms the lesson has taught, and every Greek string in it comes from the validated forms of the bundle: the build chooses the model, the server derives the table, the frontend spells nothing.
 
 ## 4. Exercise contract
 

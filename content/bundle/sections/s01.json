@@ -91,8 +91,7 @@
               "body": [
                 "A present active form is two bricks: the present stem and an ending. λυ- + -ω → λύω, “I release”; λυ- + -εις → λύεις, “you release”; λυ- + -ει → λύει, “he, she or it releases”.",
                 "Each ending is really a connecting vowel (ο or ε) plus a personal ending. In the singular the two have melted together, so you learn them as single pieces: -ω, -εις, -ει.",
-                "One Greek form covers “he”, “she” and “it”: the context tells you which.",
-                "Singular endings: -ω (I), -εις (you (sg.)), -ει (he/she/it)."
+                "One Greek form covers “he”, “she” and “it”: the context tells you which."
               ],
               "conceptId": "pat:pres.act:sg"
             },
@@ -187,8 +186,7 @@
               "body": [
                 "In the plural the connecting vowel stays visible: λυ- + ο + μεν → λύομεν, “we release”; λυ- + ε + τε → λύετε, “you (all) release”.",
                 "The “they” form hides an older -νσι: ο + νσι became -ουσι. Before a vowel or at the end of a sentence it usually adds a movable ν: λύουσιν. Both spellings are the same form.",
-                "Greek keeps “you” singular and “you” plural apart: λύεις speaks to one person, λύετε to several.",
-                "Plural endings: -ομεν (we), -ετε (you (pl.)), -ουσι(ν) (they)."
+                "Greek keeps “you” singular and “you” plural apart: λύεις speaks to one person, λύετε to several."
               ],
               "conceptId": "pat:pres.act:pl"
             },
@@ -767,8 +765,7 @@
               "body": [
                 "The middle/passive uses the same present stem and the same connecting vowels (ο before μ and ν, ε elsewhere) but its own personal endings: -μαι, -σαι, -ται.",
                 "λυ- + ο + μαι → λύομαι, “I am being released”. λυ- + ε + ται → λύεται, “he, she or it is being released”.",
-                "The “you” form hides its ending: in λυ-ε-σαι the σ dropped out between the two vowels and ε + αι contracted, leaving λύῃ. Notice the iota subscript.",
-                "Singular endings: -ομαι (I), -ῃ (you (sg.)), -εται (he/she/it)."
+                "The “you” form hides its ending: in λυ-ε-σαι the σ dropped out between the two vowels and ε + αι contracted, leaving λύῃ. Notice the iota subscript."
               ],
               "conceptId": "pat:pres.mp:sg"
             },
@@ -864,8 +861,7 @@
               "title": "Present middle/passive endings — plural",
               "body": [
                 "Plural: λυ- + ο + μεθα → λυόμεθα, “we are being released”; λυ- + ε + σθε → λύεσθε, “you (all) are being released”; λυ- + ο + νται → λύονται, “they are being released”.",
-                "A quick test for middle/passive: look for -μαι, -ται, -μεθα, -σθε or -νται at the end of the word.",
-                "Plural endings: -ομεθα (we), -εσθε (you (pl.)), -ονται (they)."
+                "A quick test for middle/passive: look for -μαι, -ται, -μεθα, -σθε or -νται at the end of the word."
               ],
               "conceptId": "pat:pres.mp:pl"
             },

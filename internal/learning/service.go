@@ -396,6 +396,45 @@ type StepView struct {
 	Lexeme *LexemeCard `json:"lexeme,omitempty"`
 	Worked *WorkedView `json:"worked,omitempty"`
 	Guided *GuidedView `json:"guided,omitempty"`
+	// Table is the paradigm shown with an explanation that introduces
+	// endings, an irregular paradigm or a contraction.
+	Table *FormationTable `json:"table,omitempty"`
+}
+
+// FormationTable is a model paradigm shown in a lesson step (ADR 0014). It
+// is derived from the bundle's validated forms; no Greek is authored for it,
+// and it holds only forms taught by the lesson's place in the course.
+type FormationTable struct {
+	// Title names the model: "λύω · present active".
+	Title string `json:"title"`
+	Lemma string `json:"lemma"`
+	// Column names the column of pieces: "Ending" when every row adds only a
+	// personal ending to the stem, "Formation" when a connecting vowel, a
+	// tense marker or (for a contract verb) the stem itself is shown too. It
+	// is empty for a paradigm learned as whole words, which has no such
+	// column.
+	Column string `json:"column,omitempty" enum:"Ending,Formation"`
+	// Whole: the forms are irregular and learned as whole words.
+	Whole bool           `json:"whole"`
+	Rows  []FormationRow `json:"rows"`
+}
+
+// FormationRow is one person of a FormationTable.
+type FormationRow struct {
+	PN       string        `json:"pn"`
+	Person   string        `json:"person"`
+	Pronouns []PronounView `json:"pronouns"`
+	// New marks a row this step introduces.
+	New bool `json:"new"`
+	// Pieces are the form's pieces as its validated decomposition has them:
+	// what follows the stem, or every piece for a contract verb. Empty for a
+	// whole-word form.
+	Pieces  []BlockView `json:"pieces"`
+	Surface string      `json:"surface"`
+	English string      `json:"english"`
+	// VoiceNote marks a form whose voice differs from its table's.
+	VoiceNote string `json:"voiceNote,omitempty"`
+	FormID    string `json:"formId"`
 }
 
 // LessonView is a lesson with its teaching steps for one learner.
@@ -560,6 +599,8 @@ func (s *Service) Lesson(ctx context.Context, userID uuid.UUID, lessonID string)
 			sv.Worked = s.Worked(s.B.Form(st.FormID))
 		case content.StepGuided:
 			sv.Guided = &GuidedView{Prompt: st.Guided.Prompt, Options: st.Guided.Options, Answer: st.Guided.Answer, Why: st.Guided.Why}
+		case content.StepExplain:
+			sv.Table = s.FormationTable(ref, st.ConceptID)
 		}
 		v.PracticeReady = v.PracticeReady && sv.Seen
 		v.Steps = append(v.Steps, sv)
@@ -634,4 +675,80 @@ func (s *Service) CompleteStep(ctx context.Context, userID uuid.UUID, lessonID, 
 		return nil, err
 	}
 	return s.Lesson(ctx, userID, lessonID)
+}
+
+// FormationTable builds the table shown with the explanation of a concept in
+// a lesson, or nil when the concept has none. Rows are the forms of the
+// concept's model paradigm that have been taught by this lesson's place in
+// the course, whatever the learner has learned since: a singular step shows
+// the singular, a plural step all six persons, an irregular paradigm the
+// forms met so far.
+func (s *Service) FormationTable(ref *content.LessonRef, conceptID string) *FormationTable {
+	c := s.B.Concept(conceptID)
+	if c == nil || c.ModelParadigmID == "" {
+		return nil
+	}
+	lex, con := s.B.TaughtThrough(ref.Index)
+	at := exercise.Scope{Lexemes: lex, Concepts: con}
+	lexemeID, _, _ := strings.Cut(c.ModelParadigmID, ".")
+	lx := s.B.Lexeme(lexemeID)
+	if lx == nil {
+		return nil
+	}
+	pattern := c.Type == "pattern"
+	singularOnly := pattern && strings.HasSuffix(c.ID, ":sg")
+	contract := strings.HasPrefix(c.ID, "rule:")
+	t := &FormationTable{Lemma: lx.Lemma, Rows: []FormationRow{}}
+	endingsOnly := true
+	for _, f := range s.B.FormsOf(lexemeID) {
+		if f.ParadigmID != c.ModelParadigmID || !at.Eligible(f) || (singularOnly && f.Features.Number != "singular") {
+			continue
+		}
+		if t.Title == "" {
+			key := strings.SplitN(f.ParadigmKey(), ".", 2)
+			t.Title = lx.Lemma + " · " + content.TenseNames[key[0]] + " " + content.VoiceNames[key[1]]
+		}
+		row := FormationRow{PN: f.Features.PN(), Person: content.PersonNumberNames[f.Features.PN()], Pronouns: s.pronounViews(f.Features.PN()),
+			Pieces: []BlockView{}, Surface: f.Citation, English: f.English[0], FormID: f.ID}
+		// New: the forms this step introduces. A contraction rule introduces
+		// no form; it shows how forms already known are spelled.
+		if !contract {
+			row.New = f.VoiceConceptID == c.ID
+			for _, id := range f.ConceptIDs {
+				row.New = row.New || id == c.ID
+			}
+		}
+		// As on the verb's page: marked once its voice has been taught.
+		if f.OwnVoice() && (f.VoiceConceptID == "" || con[f.VoiceConceptID]) {
+			row.VoiceNote = content.VoiceNames[f.Features.Voice] + " in form"
+		}
+		if f.Decomposition.WholeForm {
+			t.Whole = true
+		} else {
+			afterStem := contract // a contract verb shows its stem: the stem vowel is what contracts
+			for _, b := range f.Decomposition.Blocks {
+				if afterStem {
+					row.Pieces = append(row.Pieces, BlockView{Kind: b.Kind, Text: b.Text, Label: b.Label})
+					endingsOnly = endingsOnly && b.Kind == content.BlockEnding
+				}
+				afterStem = afterStem || b.Kind == content.BlockStem
+			}
+		}
+		t.Rows = append(t.Rows, row)
+	}
+	if len(t.Rows) == 0 {
+		return nil
+	}
+	switch {
+	case t.Whole:
+		// Whole words have no pieces to show, in any row.
+		for i := range t.Rows {
+			t.Rows[i].Pieces = []BlockView{}
+		}
+	case endingsOnly:
+		t.Column = "Ending"
+	default:
+		t.Column = "Formation"
+	}
+	return t
 }

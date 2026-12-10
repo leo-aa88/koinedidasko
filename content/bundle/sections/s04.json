@@ -52,8 +52,7 @@
               "body": [
                 "The first, or sigmatic, aorist = augment + stem + σ + a set of endings built on α: -α, -ας, -ε(ν).",
                 "ἐ-λυ-σ-α → ἔλυσα, “I released”; ἔλυσας, “you released”; ἔλυσε(ν), “he, she or it released”.",
-                "The σ behaves just as in the future: γραφ-σ → γραψ (ἔγραψα), and contract verbs lengthen their vowel (ἐλάλησα).",
-                "Singular endings: -σα (I), -σας (you (sg.)), -σε(ν) (he/she/it)."
+                "The σ behaves just as in the future: γραφ-σ → γραψ (ἔγραψα), and contract verbs lengthen their vowel (ἐλάλησα)."
               ],
               "conceptId": "pat:aor1.act:sg"
             },
@@ -159,8 +158,7 @@
               "title": "First aorist active — plural",
               "body": [
                 "Plural: ἐλύσαμεν, “we released”; ἐλύσατε, “you (all) released”; ἔλυσαν, “they released”.",
-                "Look for σα before the ending. Only the 3rd singular, ἔλυσε(ν), has ε instead of α.",
-                "Plural endings: -σαμεν (we), -σατε (you (pl.)), -σαν (they)."
+                "Look for σα before the ending. Only the 3rd singular, ἔλυσε(ν), has ε instead of α."
               ],
               "conceptId": "pat:aor1.act:pl"
             },
@@ -272,8 +270,7 @@
               "kind": "explain",
               "title": "Liquid aorist active — singular",
               "body": [
-                "Augment + lengthened liquid stem + the α endings, with no σ: ἔμεινα, ἔμεινας, ἔμεινε(ν).",
-                "Singular endings: -α (I), -ας (you (sg.)), -ε(ν) (he/she/it)."
+                "Augment + lengthened liquid stem + the α endings, with no σ: ἔμεινα, ἔμεινας, ἔμεινε(ν)."
               ],
               "conceptId": "pat:aor.liq.act:sg"
             },
@@ -282,8 +279,7 @@
               "kind": "explain",
               "title": "Liquid aorist active — plural",
               "body": [
-                "Plural: ἐμείναμεν, ἐμείνατε, ἔμειναν.",
-                "Plural endings: -αμεν (we), -ατε (you (pl.)), -αν (they)."
+                "Plural: ἐμείναμεν, ἐμείνατε, ἔμειναν."
               ],
               "conceptId": "pat:aor.liq.act:pl"
             },
@@ -377,8 +373,7 @@
               "title": "Kappa aorists — singular",
               "body": [
                 "Three very common μι-verbs use κ where other verbs use σ: ἔδωκα, “I gave”; ἔθηκα, “I put”; ἀφῆκα, “I let go, forgave”.",
-                "The endings are the ordinary α endings. Do not mistake these for perfects: a perfect has reduplication (δέδωκα), an aorist has an augment (ἔδωκα).",
-                "Singular endings: -κα (I), -κας (you (sg.)), -κε(ν) (he/she/it)."
+                "The endings are the ordinary α endings. Do not mistake these for perfects: a perfect has reduplication (δέδωκα), an aorist has an augment (ἔδωκα)."
               ],
               "conceptId": "pat:aor.k.act:sg"
             },
@@ -387,8 +382,7 @@
               "kind": "explain",
               "title": "Kappa aorists — plural",
               "body": [
-                "Plural: ἐδώκαμεν, ἐδώκατε, ἔδωκαν.",
-                "Plural endings: -καμεν (we), -κατε (you (pl.)), -καν (they)."
+                "Plural: ἐδώκαμεν, ἐδώκατε, ἔδωκαν."
               ],
               "conceptId": "pat:aor.k.act:pl"
             },
@@ -478,8 +472,7 @@
                 "Many of the commonest verbs form a second aorist: no σ at all. Instead the aorist has its own stem, different from the present stem, and takes the same endings as the imperfect.",
                 "λαμβάνω, “I take”: present stem λαμβαν-, aorist stem λαβ-. ἔλαβον is aorist, “I took”; ἐλάμβανον is imperfect, “I was taking”. Only the stem tells them apart.",
                 "So a second aorist stem has to be learned with its verb, just as English speakers learn take / took. The verb cards list it.",
-                "In the New Testament second aorists sometimes borrow α endings from the first aorist: εἶπαν beside εἶπον, “they said”. Both are accepted.",
-                "Singular endings: -ον (I), -ες (you (sg.)), -ε(ν) (he/she/it)."
+                "In the New Testament second aorists sometimes borrow α endings from the first aorist: εἶπαν beside εἶπον, “they said”. Both are accepted."
               ],
               "conceptId": "pat:aor2.act:sg"
             },
@@ -488,8 +481,7 @@
               "kind": "explain",
               "title": "Second aorist active — plural",
               "body": [
-                "Plural: ἐλάβομεν, “we took”; ἐλάβετε, “you (all) took”; ἔλαβον, “they took”. As in the imperfect, the 1st singular and 3rd plural are spelled alike.",
-                "Plural endings: -ομεν (we), -ετε (you (pl.)), -ον (they)."
+                "Plural: ἐλάβομεν, “we took”; ἐλάβετε, “you (all) took”; ἔλαβον, “they took”. As in the imperfect, the 1st singular and 3rd plural are spelled alike."
               ],
               "conceptId": "pat:aor2.act:pl"
             },
@@ -755,8 +747,7 @@
               "title": "Root aorists — singular",
               "body": [
                 "A few verbs add the endings straight onto a long-vowel aorist stem, with no connecting vowel: ἔβην, “I went”; ἔγνων, “I came to know”; ἔστην, “I stood”.",
-                "The endings are -ν, -ς, none: ἔγνων, ἔγνως, ἔγνω.",
-                "Singular endings: -ν (I), -ς (you (sg.)), - (he/she/it)."
+                "The endings are -ν, -ς, none: ἔγνων, ἔγνως, ἔγνω."
               ],
               "conceptId": "pat:aor.root.act:sg"
             },
@@ -765,8 +756,7 @@
               "kind": "explain",
               "title": "Root aorists — plural",
               "body": [
-                "Plural: -μεν, -τε, -σαν: ἔγνωμεν, ἔγνωτε, ἔγνωσαν.",
-                "Plural endings: -μεν (we), -τε (you (pl.)), -σαν (they)."
+                "Plural: -μεν, -τε, -σαν: ἔγνωμεν, ἔγνωτε, ἔγνωσαν."
               ],
               "conceptId": "pat:aor.root.act:pl"
             },
@@ -906,8 +896,7 @@
               "title": "Liquid future middle — singular",
               "body": [
                 "The liquid future also has middle forms, used by verbs whose future is middle with active meaning: ἀποθανοῦμαι, “I will die”.",
-                "Stem + εσ + middle endings, contracted: -οῦμαι, -ῇ, -εῖται.",
-                "Singular endings: -εσομαι (I), -εσῃ (you (sg.)), -εσεται (he/she/it)."
+                "Stem + εσ + middle endings, contracted: -οῦμαι, -ῇ, -εῖται."
               ],
               "conceptId": "pat:fut.liq.mid:sg"
             },
@@ -916,8 +905,7 @@
               "kind": "explain",
               "title": "Liquid future middle — plural",
               "body": [
-                "Plural: -ούμεθα, -εῖσθε, -οῦνται.",
-                "Plural endings: -εσομεθα (we), -εσεσθε (you (pl.)), -εσονται (they)."
+                "Plural: -ούμεθα, -εῖσθε, -οῦνται."
               ],
               "conceptId": "pat:fut.liq.mid:pl"
             },
@@ -1399,8 +1387,7 @@
               "body": [
                 "In the aorist, as in the future, the middle and the passive part company: each has its own forms. These are middle only.",
                 "Second aorist middle = augment + second aorist stem + the imperfect middle/passive endings: ἐγενόμην, “I became”; ἐγένου; ἐγένετο.",
-                "ἐγένετο, “it happened, it came to be”, is one of the most frequent verb forms in the New Testament.",
-                "Singular endings: -ομην (I), -ου (you (sg.)), -ετο (he/she/it)."
+                "ἐγένετο, “it happened, it came to be”, is one of the most frequent verb forms in the New Testament."
               ],
               "conceptId": "pat:aor2.mid:sg"
             },
@@ -1409,8 +1396,7 @@
               "kind": "explain",
               "title": "Second aorist middle — plural",
               "body": [
-                "Plural: ἐγενόμεθα, ἐγένεσθε, ἐγένοντο.",
-                "Plural endings: -ομεθα (we), -εσθε (you (pl.)), -οντο (they)."
+                "Plural: ἐγενόμεθα, ἐγένεσθε, ἐγένοντο."
               ],
               "conceptId": "pat:aor2.mid:pl"
             },
@@ -1421,8 +1407,7 @@
               "body": [
                 "In the aorist, as in the future, the middle and the passive part company: each has its own forms. These are middle only.",
                 "A liquid aorist middle is augment + liquid stem + middle endings built on α, with no σ: -άμην, -ω, -ατο. ἀπ-ε-κριν-άμην → ἀπεκρινάμην, “I answered”; ἀπεκρίνατο, “he answered”.",
-                "The “you” form again hides a lost σ: -α-σο → -ω.",
-                "Singular endings: -αμην (I), -ω (you (sg.)), -ατο (he/she/it)."
+                "The “you” form again hides a lost σ: -α-σο → -ω."
               ],
               "conceptId": "pat:aor.liq.mid:sg"
             },
@@ -1431,8 +1416,7 @@
               "kind": "explain",
               "title": "Liquid aorist middle — plural",
               "body": [
-                "Plural: -άμεθα, -ασθε, -αντο.",
-                "Plural endings: -αμεθα (we), -ασθε (you (pl.)), -αντο (they)."
+                "Plural: -άμεθα, -ασθε, -αντο."
               ],
               "conceptId": "pat:aor.liq.mid:pl"
             },
@@ -1577,8 +1561,7 @@
               "body": [
                 "Aorist passive = augment + stem + θη + endings: ἐ-λυ-θη-ν → ἐλύθην, “I was released”; ἐλύθης; ἐλύθη.",
                 "Surprisingly, the endings are active-looking: -ν, -ς, none. It is the marker θη that says “passive”.",
-                "Some verbs use these passive forms with an active meaning: ἀπεκρίθη, “he answered”; ἐπορεύθη, “he went”.",
-                "Singular endings: -θην (I), -θης (you (sg.)), -θη (he/she/it)."
+                "Some verbs use these passive forms with an active meaning: ἀπεκρίθη, “he answered”; ἐπορεύθη, “he went”."
               ],
               "conceptId": "pat:aor.pas:sg"
             },
@@ -1587,8 +1570,7 @@
               "kind": "explain",
               "title": "Aorist passive — plural",
               "body": [
-                "Plural: ἐλύθημεν, ἐλύθητε, ἐλύθησαν.",
-                "Plural endings: -θημεν (we), -θητε (you (pl.)), -θησαν (they)."
+                "Plural: ἐλύθημεν, ἐλύθητε, ἐλύθησαν."
               ],
               "conceptId": "pat:aor.pas:pl"
             },
@@ -1715,8 +1697,7 @@
               "title": "Second aorist passive — singular",
               "body": [
                 "Some verbs form the aorist passive with η alone, without θ: ἐγράφην, “I was written”; ἐγράφη, “it was written”.",
-                "The endings and the meaning are exactly those of the ordinary aorist passive.",
-                "Singular endings: -ην (I), -ης (you (sg.)), -η (he/she/it)."
+                "The endings and the meaning are exactly those of the ordinary aorist passive."
               ],
               "conceptId": "pat:aor2.pas:sg"
             },
@@ -1725,8 +1706,7 @@
               "kind": "explain",
               "title": "Second aorist passive — plural",
               "body": [
-                "Plural: -ημεν, -ητε, -ησαν.",
-                "Plural endings: -ημεν (we), -ητε (you (pl.)), -ησαν (they)."
+                "Plural: -ημεν, -ητε, -ησαν."
               ],
               "conceptId": "pat:aor2.pas:pl"
             },
