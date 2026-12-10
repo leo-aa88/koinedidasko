@@ -37,7 +37,10 @@ func TestReadingLessonsUseOnlyNewTestamentVerses(t *testing.T) {
 			}
 			seen := map[string]bool{}
 			kinds := map[string]int{}
-			own := 0
+			focus := map[string]bool{}
+			for _, k := range l.Practice.FocusParadigms {
+				focus[k] = true
+			}
 			for _, pl := range plan {
 				it := pl.Item
 				ps := b.Passage(it.PassageID)
@@ -47,10 +50,14 @@ func TestReadingLessonsUseOnlyNewTestamentVerses(t *testing.T) {
 				if it.Prompt.Greek != "" && it.Kind != exercise.KindNTParse {
 					t.Errorf("%s: %s shows the bare form as well as the verse", l.ID, it.Key)
 				}
-				if seen[ps.Reference] {
-					t.Errorf("%s: %s appears twice", l.ID, ps.Reference)
+				// No verse twice, by its canonical reference: an excerpt and
+				// the whole verse are the same verse.
+				for _, vref := range ps.Verses {
+					if seen[vref] {
+						t.Errorf("%s: %s appears twice", l.ID, vref)
+					}
+					seen[vref] = true
 				}
-				seen[ps.Reference] = true
 				// The verse is the corpus text, token for token, with exactly the tested word highlighted.
 				marked := 0
 				for i, tok := range it.Prompt.Passage.Tokens {
@@ -74,21 +81,17 @@ func TestReadingLessonsUseOnlyNewTestamentVerses(t *testing.T) {
 				if f := b.Form(it.FormID); f == nil || !sc.Eligible(f) {
 					t.Fatalf("%s: %s tests a form not yet taught", l.ID, it.Key)
 				}
-				kinds[it.Kind]++
-				for _, c := range l.Practice.Capstones {
-					if c.PassageID == it.PassageID {
-						own++
-					}
+				// Inside the lesson's own grammatical scope.
+				if f := b.Form(it.FormID); !focus[f.ParadigmKey()] {
+					t.Errorf("%s: %s (%s) is outside the lesson's focus %v", l.ID, it.Key, f.ParadigmKey(), l.Practice.FocusParadigms)
 				}
+				kinds[it.Kind]++
 			}
 			if kinds[exercise.KindNTParse] == 0 || kinds[exercise.KindGrammar] == 0 || len(kinds) != 2 {
 				t.Errorf("%s: kinds %v, want verse parses and one-feature verse questions only", l.ID, kinds)
 			}
 			if plan[len(plan)-1].Item.Kind != exercise.KindNTParse {
 				t.Errorf("%s: the session does not end with a parse", l.ID)
-			}
-			if own != len(l.Practice.Capstones) {
-				t.Errorf("%s: %d of the lesson's own %d verses were used", l.ID, own, len(l.Practice.Capstones))
 			}
 			var refs []string
 			for r := range seen {
@@ -129,7 +132,7 @@ func TestAMissedVerseComesBackAsAnotherVerse(t *testing.T) {
 	for _, pl := range plan {
 		missed := pl.Item
 		wrong := []string{missed.Evidence[0].Target}
-		rem, ok := eng.Remedial(missed, wrong, sc, 77, keys)
+		rem, ok := eng.Remedial(missed, wrong, sc, 77, keys, nil)
 		if !ok {
 			t.Fatalf("no second look for %s", missed.Key)
 		}

@@ -81,6 +81,7 @@ func Run(b *content.Bundle, opt Options) *Report {
 	v.corpus(opt)
 	v.annotation(opt)
 	v.passages(opt)
+	v.pools(opt)
 	v.curriculum()
 	if !opt.Quick {
 		v.items()
@@ -581,7 +582,7 @@ func (v *validator) passages(opt Options) {
 				v.warn("reading", p.ID, "the course reads %s (%s) as %s; the corpus tags the token %s. %s", t.Surface, p.Reference, content.VoiceNames[r.Voice], content.VoiceNames[t.Analysis.Voice], r.Reason)
 			}
 		}
-		if p.Use == "capstone" {
+		if p.Use == "capstone" || p.Use == content.UsePool {
 			f := v.b.Form(t.FormID)
 			switch {
 			case t.Analysis.Mood != content.MoodIndicative:

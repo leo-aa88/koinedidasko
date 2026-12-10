@@ -27,7 +27,7 @@ Test locations: Go tests are `internal/<package>/*_test.go`; integration tests
 | A8 | LEGO-style assembly with the real phonological changes | `internal/authoring/{patterns,assemble}.go`; `Decomposition` on every form; `Brick`, `WorkedExample` components | build proves pieces + rules spell each of the 2,193 forms; `TestAssembleProvesTheAuthoredSpelling`, `TestSoundChangeTables` | ✅ |
 | A9 | Forms agree with the corpus | two-way cross-check at build: every attested indicative token of the 60 verbs is in a paradigm or explicitly ignored with a reason; every form marked attested occurs | `content build` (fails otherwise); validator | ✅ |
 | A10 | Translations are original; licences and attribution stored | `content/ATTRIBUTION.md`, `sources.lock.json`, manifest, `/sources` page | validator (sources, licences present); e2e `01-journey` (/sources shows revision and licence) | ✅ |
-| A11 | **Greek accuracy and pedagogy of all shipped material** | 800 review units, 21 open questions in `editorial-review.json` | **human review; none has taken place.** Release gate fails by design | 🟡 blocked |
+| A11 | **Greek accuracy and pedagogy of all shipped material** | 3,800 review units, 23 open questions in `editorial-review.json` | **human review; none has taken place.** Release gate fails by design | 🟡 blocked |
 
 ## B. Exercises
 
@@ -53,6 +53,7 @@ Test locations: Go tests are `internal/<package>/*_test.go`; integration tests
 | C4b | The reading lesson of each voice subsection uses only New Testament verses, none twice; retries too (ADR 0009) | `planner.reading`, `gen.ntGrammar`, `Engine.Remedial` | `TestReadingLessonsUseOnlyNewTestamentVerses`; `TestAMissedVerseComesBackAsAnotherVerse`; `TestWholeCourse`; e2e `02-course` | ✅ |
 | C4c | εἰμί follows the corpus: three paradigms only (defective), one imperfect paradigm of mixed voice (ἤμην, ἤμεθα middle; never passive), voice asked only after its lesson; attestation validated apart from the corpus's voice tag, with per-spelling overrides (ADR 0010) | `authoring.slotGroups`, `Form.VoiceConceptID`, `validate.annotation`, `Service.statusOf` | `internal/exercise/eimi_test.go`; `internal/validate/annotation_test.go`; `TestSlotGroupsSplitASlotByVoice`; `TestAStartedLessonStaysOpenWhenALessonIsAddedBeforeIt`; `TestEimiImperfectIsOneTableOnTheVerbPage` | ✅ |
 | C4d | Accents are forgiven unless they spell another form of the verb (μενεῖ for μένει), accepted spellings first; parsing is graded apart from reading a shared middle/passive form in its verse, which needs an explicit editorial reading and has its own mastery target; the cell is credited by a parse only with tense, voice, person and number all right (ADR 0011) | `exercise` `TestAFormThatOnlyTheAccentTellsApartIsNotAccepted`, `TestAccentToleranceIsOtherwiseUnchanged`, `TestAnAcceptedSpellingTakesPrecedenceOverAConflictingForm`, `TestAccentTwinsAreToldApartInRecognition`, `TestTheContextualQuestionNeedsAnEditorialReading`, `TestAContextualMistakeDoesNotTouchMorphology`, `TestAVerseParseNamesTheFormWhateverTheVerseMeans`, `TestTheMiddleVersesAreReadInTheirLesson`, `TestTheCellNeedsTenseVoicePersonAndNumber`; `validate` `TestContextReadingsAreEditorialJudgements`; `app` `TestAContextualMisreadingIsTrackedApartFromMorphology` | ✅ (the readings and glosses themselves are unreviewed: A11) |
+| C4e | Passage pools (ADR 0012): verse questions in reading lessons, review and challenge capstones draw on one inventory by verb, tense and morphological voice, at most 20 verses a pool, sampled by seed with verb balance, no verse twice, least recently met first; contextual questions keep their rate; regular lessons unchanged; pools checked against the pinned text | `exercise` `TestPoolsAreIndexedByVerbTenseAndVoice`, `TestReadingSessionsSampleThePoolsEvenly`, `TestVerseSelectionPrefersWhatWasNotSeenLately`, `TestChallengesCloseOnAPooledVerse`, `TestReviewDrawsVersesFromThePoolOfItsTarget`, `TestContextualQuestionsKeepTheirFrequency`, `TestRegularLessonsPlanAsBefore`; `validate` `TestPassagePoolsAgainstThePinnedText`; `app` `TestVerseQuestionsKnowWhatTheLearnerMetLately` | ✅ all six tenses complete: 367 pools, 3,136 places |
 | C5 | XP, streaks, achievements: supportive only, never gate content or punish | `internal/gamify` | `TestXPAmounts`, `TestStreak`, `TestLocalDateAcrossDaylightSaving`, `TestXPStreakAndAchievements`; e2e `01-journey` | ✅ |
 | C6 | Resume after refresh and after signing in again; one active session | partial unique index; session snapshot | `TestSessionsAreOwnedResumableAndSharedAcrossTabs`; e2e `01-journey` (reload mid-feedback, re-login), `03-auth` (second tab) | ✅ |
 | C7 | Idempotent, race-safe answers | idempotency key + row lock in one transaction | `TestAnswerIsIdempotentAndConflictsOnDifferentReplay`, `TestConcurrentSubmissionsGradeOnce`, `TestGradingIsOneTransaction` | ✅ |
@@ -135,7 +136,7 @@ Node 24.13.1, PostgreSQL 16 in Docker, Chromium via Playwright 1.57.
 | `TEST_DATABASE_URL=… go test -race -count=1 ./...` | all 10 packages with tests `ok`; 67 tests passed, 0 failed, 0 skipped (PostgreSQL suite included; `TestWholeCourse`: "walked 88 lessons, 6 sections, 60 verbs") |
 | `npm run typecheck`, `npm run lint`, `npm test` in `frontend/` | clean; 27 tests in 3 files passed |
 | `go run ./cmd/content build` | all 14 bundle files byte-identical to the previous build |
-| `go run ./cmd/content validate` | exit 0: `0 errors, 9 warnings, 28 release blockers; 479229 items and 712 session plans checked` |
+| `go run ./cmd/content validate` | exit 0: `0 errors, 9 warnings, 30 release blockers; 491209 items and 712 session plans checked` |
 | `go run ./cmd/content validate --release` | **exit 1, as intended**: "valid candidate but NOT release-ready: 24 release blocker(s)" |
 | `make build` | `bin/server`, `bin/manage` built |
 | `npx playwright test` in `e2e/` | **15 passed, 0 failed** in 5.5 min (13 desktop Chromium, 2 emulated Pixel 7); includes `manage client check`: no contract drift |
@@ -146,3 +147,26 @@ Node 24.13.1, PostgreSQL 16 in Docker, Chromium via Playwright 1.57.
 Not run, because they need accounts, credentials or people this project does not
 have yet: the GitHub Actions workflow, any Fly.io / Resend / Cloudflare step, a
 real email, a restore drill, a screen-reader pass, and the editorial review.
+
+## Passage pools: measurements (ADR 0012)
+
+Measured on the development machine. "Before" is commit `8b7a735` (136
+passages, fixed lists); "now" is the full inventory of 2026-12-11.
+
+| | Before | Now |
+| --- | --- | --- |
+| Passages | 136 | 3,136 |
+| `content/bundle/passages.json` | 0.32 MB | 10.0 MB (0.9 MB gzipped) |
+| Whole bundle | 4.8 MB | 14.9 MB |
+| `content/corpus/nt-verses.json` | 0.46 MB | 10.7 MB |
+| Authored pool files | none | 0.54 MB |
+| Server binary | 78.2 MB | 84.7 MB |
+| Bundle load at start | 57 ms, 5.8 MB heap | 161–169 ms, 19.9 MB heap |
+| `make content-validate` | 1 min 36 s | 1 min 37 s |
+| Plan a reading session, early / late lesson | 0.29 / 0.85 ms | 0.50 / 1.07 ms |
+| Plan a section challenge | 2.5 ms | 2.9 ms |
+| Plan a regular lesson | 1.7 ms | 1.7 ms |
+| Plan a review | 2.0 ms | 2.1 ms |
+| Retry of a missed verse question | 0.89 ms | 1.5 ms |
+
+Re-measure with `go test -bench 'Plan|Remedial' -run XXX ./internal/exercise`.

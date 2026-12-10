@@ -85,6 +85,49 @@ The build then:
 
 Read the error list; it names the verse of every mismatch.
 
+## Passage pools
+
+Verse questions draw on pools: every passage with one highlighted, studied
+verb, by verb, tense and the form's own voice (ADR 0012). A pool holds twenty
+distinct verses, or every eligible verse when the text has fewer. The
+passages of `passages.json` are in the pools under their own ids; further
+verses are authored by tense in `pools/<tense>.json`:
+
+```json
+{"verse": "JHN 6:17", "from": "JHN 6:17!11", "to": "JHN 6:17!21",
+ "targets": ["JHN 6:17!14", "JHN 6:17!17"],
+ "translation": "And darkness had already come, and Jesus had not yet come to them,"}
+```
+
+1. `go run ./cmd/content pools --out /tmp/sheet.json plup` writes the verses
+   that would fill the pools of a tense, each with its words numbered and the
+   words to highlight. The choice is deterministic: what a pool has, then
+   variety of person and number, of spelling and of book, and verses that
+   already serve another pool first.
+2. For each verse write an original translation in the style of the others
+   (never a published one), and `from`/`to` when only a clause of a long
+   verse is shown. One entry may highlight several words; the build makes
+   one passage per word, named after the verse and the word's place
+   (`nt-jhn-6-17-14`).
+3. `make content-import content-build content-validate`. When every pool of
+   the tense is full, add the tense to `complete` in `pools/policy.json`; the
+   validator then fails if a place is empty.
+
+`pools/policy.json` also holds `exclusions` (an eligible verse left out of a
+pool, with the reason) and `unlinked`: every indicative token of a course
+verb that is no studied form, classed as `variant`, `corpus` (a question
+about the corpus or the edition, for the reviewer) or `excluded` (a paradigm
+the course does not teach). The validator fails on an unlisted one.
+
+Two rules narrow what a pool takes. No verse of the passages the edition
+prints in double brackets is used (John 7:53–8:11; Mark 16:9–20). And a verse
+in which εἰμί is construed with a participle is not used for a pool of εἰμί:
+`content pools` takes one only when a pool has nothing else, the shown
+stretch of an εἰμί verse contains no participle, and a periphrastic verse is
+excluded in the policy with its reason. Do not
+add a contextual `reading` to a pool verse unless you can justify it (next
+section); without one the verse is parsed and nothing more.
+
 ## A contextual reading of a verse
 
 A passage whose highlighted verb is a shared middle/passive form may carry the
@@ -131,7 +174,7 @@ differ between seeds; no item has a second correct option.
 ## Editorial review
 
 `editorial-review.json` is the only place approvals live. The build enumerates
-every review unit (60 verb cards, 369 paradigms, 136 passages, 146 concepts,
+every review unit (60 verb cards, 369 paradigms, 3,136 passages, 146 concepts,
 89 lessons) as `unreviewed`. A reviewer's entry looks like:
 
 ```json

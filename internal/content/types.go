@@ -359,6 +359,52 @@ type ContextReading struct {
 	CorpusVoice string `json:"corpusVoice"`
 }
 
+// UsePool marks a passage authored for the passage pools; "intro" and
+// "capstone" passages are in the pools as well.
+const UsePool = "pool"
+
+// MaxPool is the most distinct verses a passage pool holds.
+const MaxPool = 20
+
+// PoolPolicy is the editorial side of the passage pools: which tenses are
+// declared complete, which eligible verses are left out and why, and what is
+// known about the corpus tokens that link to no studied form.
+type PoolPolicy struct {
+	// Complete lists the tenses whose pools are finished: each holds twenty
+	// verses, or every eligible verse when there are fewer. The validator
+	// enforces that for these tenses and only reports the others.
+	Complete []string `json:"complete"`
+	// Exclusions are eligible verses deliberately left out of a pool.
+	Exclusions []PoolExclusion `json:"exclusions"`
+	// Unlinked classifies every indicative token of a course verb that is no
+	// studied form, so that none falls out of the pools unnoticed.
+	Unlinked []UnlinkedToken `json:"unlinked"`
+}
+
+// PoolExclusion leaves one verse out of one pool, with the reason.
+type PoolExclusion struct {
+	Pool   string `json:"pool"`
+	Verse  string `json:"verse"`
+	Reason string `json:"reason"`
+}
+
+// Classes of unlinked token.
+const (
+	UnlinkedVariant  = "variant"  // a real form or spelling the course does not list
+	UnlinkedCorpus   = "corpus"   // the corpus's lemma or parse is in question; for the reviewer
+	UnlinkedExcluded = "excluded" // a paradigm the course deliberately does not teach
+)
+
+// UnlinkedToken is one corpus token that is no studied form.
+type UnlinkedToken struct {
+	Token   string `json:"token"`
+	Ref     string `json:"ref"`
+	Surface string `json:"surface"`
+	Lexeme  string `json:"lexeme"`
+	Class   string `json:"class"`
+	Note    string `json:"note"`
+}
+
 // Section is one of the six tense sections.
 type Section struct {
 	ID             string       `json:"id"`

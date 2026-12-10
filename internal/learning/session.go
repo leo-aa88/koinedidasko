@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 
@@ -192,6 +193,14 @@ func (s *Service) Start(ctx context.Context, userID uuid.UUID, in StartInput) (*
 			sess.Filters, _ = json.Marshal(in.Filter)
 		default:
 			return fail(CodeInvalid, "Unknown session kind.")
+		}
+		// The verses this learner met lately, so that verse questions prefer
+		// ones they have not seen. A regular lesson shows at most its own
+		// fixed verse and has no use for the list.
+		if ref := pin.Lesson; ref == nil || ref.Lesson.Kind == content.LessonCapstone || ref.Lesson.Kind == content.LessonChallenge {
+			if pin.Seen, err = s.recentVerses(tx, userID); err != nil {
+				return err
+			}
 		}
 		plan, err := s.Eng.Plan(pin)
 		if err != nil {
@@ -504,6 +513,58 @@ func (s *Service) awardXP(tx *gorm.DB, userID uuid.UUID, key string, amount int,
 
 const maxRemedial = 4
 
+// Recency of verses is read from the learner's latest sessions only: a fixed
+// number of session rows, found newest first through the index on (user,
+// created), and the verse questions of those sessions. The cost does not
+// grow with the learner's history.
+const (
+	recentVerseSessions = 40
+	recentVerseLimit    = 400
+)
+
+// recentVerses returns the canonical references ("ROM 1:9") of the verses
+// the learner met in their latest sessions, newest first, without
+// repetition. A verse question records its passage in its item key, so
+// nothing is stored for this and no snapshot is opened.
+func (s *Service) recentVerses(tx *gorm.DB, userID uuid.UUID) ([]string, error) {
+	var sessions []uuid.UUID
+	if err := tx.Model(&store.LearningSession{}).Where("user_id = ?", userID).Order("created_at DESC").Limit(recentVerseSessions).Pluck("id", &sessions).Error; err != nil {
+		return nil, err
+	}
+	if len(sessions) == 0 {
+		return nil, nil
+	}
+	var items []store.SessionItem
+	if err := tx.Select("session_id", "position", "item_key").Where("session_id IN ? AND item_key LIKE ?", sessions, "nt%").Find(&items).Error; err != nil {
+		return nil, err
+	}
+	age := map[uuid.UUID]int{}
+	for i, id := range sessions {
+		age[id] = i
+	}
+	sort.Slice(items, func(i, j int) bool {
+		if a, b := age[items[i].SessionID], age[items[j].SessionID]; a != b {
+			return a < b
+		}
+		return items[i].Position > items[j].Position
+	})
+	var out []string
+	seen := map[string]bool{}
+	for _, it := range items {
+		ps := s.B.Passage(exercise.PassageOfKey(it.ItemKey))
+		if ps == nil {
+			continue
+		}
+		for _, ref := range ps.Verses {
+			if !seen[ref] && len(out) < recentVerseLimit {
+				seen[ref] = true
+				out = append(out, ref)
+			}
+		}
+	}
+	return out, nil
+}
+
 func (s *Service) addRemedial(tx *gorm.DB, sess *store.LearningSession, row *store.SessionItem, it *exercise.Item, res exercise.Result) (bool, error) {
 	var items []store.SessionItem
 	if err := tx.Select("id", "item_key", "position", "remedial").Where("session_id = ?", sess.ID).Find(&items).Error; err != nil {
@@ -533,7 +594,13 @@ func (s *Service) addRemedial(tx *gorm.DB, sess *store.LearningSession, row *sto
 	if err != nil {
 		return false, err
 	}
-	rem, ok := s.Eng.Remedial(it, wrong, sc, sess.Seed+int64(row.Position)+1, keys)
+	var seen []string
+	if it.PassageID != "" { // only a verse question is retried on another verse
+		if seen, err = s.recentVerses(tx, sess.UserID); err != nil {
+			return false, err
+		}
+	}
+	rem, ok := s.Eng.Remedial(it, wrong, sc, sess.Seed+int64(row.Position)+1, keys, seen)
 	if !ok {
 		return false, nil
 	}

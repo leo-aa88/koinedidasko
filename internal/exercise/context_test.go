@@ -271,8 +271,10 @@ func TestTheMiddleVersesAreReadInTheirLesson(t *testing.T) {
 		}
 	}
 	for id := range verses {
-		if shown[id] < sessions/3 {
-			t.Errorf("%s was read in %d of %d sessions of %s", id, shown[id], sessions, lessonID)
+		// The lesson's passages are no longer forced in (ADR 0012); each of
+		// these is drawn in some sessions, like any verse of its pool.
+		if shown[id] == 0 {
+			t.Errorf("%s was read in none of %d sessions of %s", id, sessions, lessonID)
 		}
 		if asked[id] == 0 {
 			t.Errorf("%s was never asked about its meaning in %d sessions", id, sessions)
@@ -353,7 +355,7 @@ func TestContextualReadingIsReviewedByTheSameEngine(t *testing.T) {
 	}
 	// A missed question about meaning comes back on another verse.
 	missed := gen(t, sc, useRequest(passage(t, "cap-s2-mp-4")))
-	rem, ok := eng.Remedial(missed, []string{exercise.TargetContextVoice}, sc, 4, []string{missed.Key})
+	rem, ok := eng.Remedial(missed, []string{exercise.TargetContextVoice}, sc, 4, []string{missed.Key}, nil)
 	if !ok || rem.PassageID == missed.PassageID || !strings.HasPrefix(rem.Key, "nt:use:") {
 		t.Fatalf("remedial after a contextual miss: ok=%v %+v", ok, rem)
 	}

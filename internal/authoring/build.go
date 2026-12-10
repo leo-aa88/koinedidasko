@@ -102,6 +102,7 @@ type builder struct {
 	cand       map[string]corpus.Candidate
 	verses     map[string]corpus.Verse
 	pronouns   []content.Pronoun
+	pools      content.PoolPolicy
 	lexemes    []content.Lexeme
 	lexByID    map[string]*content.Lexeme
 	lexByLemma map[string]string
@@ -809,6 +810,8 @@ func (b *builder) buildPassages() {
 		b.errf("%v", err)
 		return
 	}
+	specs = append(specs, b.poolSpecs()...)
+	byTarget := map[string]string{} // highlighted token -> passage
 	for _, ps := range specs {
 		p := content.Passage{ID: ps.ID, CorpusID: corpus.SourceNT, Reference: ps.Reference, Verses: ps.Verses, Use: ps.Use,
 			VerseSHA256: map[string]string{}, Translation: strings.TrimSpace(ps.Translation), TranslationNote: ps.Note,
@@ -859,6 +862,16 @@ func (b *builder) buildPassages() {
 			continue
 		}
 		p.IsExcerpt = from > 0 || to < len(all)-1
+		if ps.Use == content.UsePool && p.IsExcerpt {
+			p.Reference += " (excerpt)"
+		}
+		// One passage per highlighted word: a verse already in the course
+		// with this word highlighted is reused, never authored again.
+		if other, dup := byTarget[all[ti].ID]; dup {
+			b.errf("passage %s: %s already highlights the same word; reuse it", ps.ID, other)
+			continue
+		}
+		byTarget[all[ti].ID] = ps.ID
 		glossAt := map[int]string{}
 		for pos, g := range ps.Glosses {
 			if gi := index(pos); gi >= 0 {
@@ -1202,7 +1215,7 @@ func (b *builder) write() error {
 	files := map[string]any{
 		"lexemes.json": b.lexemes, "forms.json": b.forms, "concepts.json": b.concepts, "passages.json": b.passages,
 		"templates.json": templates, "editorial-review.json": review, "build-audit.json": b.audit,
-		"pronouns.json": b.pronouns,
+		"pronouns.json": b.pronouns, "pools.json": b.pools,
 	}
 	for _, s := range b.sections {
 		files[fmt.Sprintf("sections/s%02d.json", s.Order)] = s

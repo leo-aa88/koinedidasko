@@ -1098,3 +1098,94 @@ func TestAContextualMisreadingIsTrackedApartFromMorphology(t *testing.T) {
 		t.Fatalf("review did not complete: %s", done.Status)
 	}
 }
+
+// Verse questions prefer verses the learner has not met lately (ADR 0012).
+// What "lately" means is read from the learner's own latest sessions, a
+// bounded list, newest first, of canonical verse references; the session is
+// then exactly what the planner gives for that list and the session's seed.
+func TestVerseQuestionsKnowWhatTheLearnerMetLately(t *testing.T) {
+	c, email := signedIn(t)
+	uid := userID(t, email)
+	var reading *content.LessonRef
+	for _, ref := range bundle.Lessons() {
+		if ref.Lesson.Kind == content.LessonCapstone {
+			reading = ref
+			break
+		}
+		passLesson(t, c, ref.Lesson.ID)
+	}
+	eng := &exercise.Engine{B: bundle}
+	lex, con := bundle.TaughtThrough(reading.Index)
+	sc := exercise.Scope{Lexemes: lex, Concepts: con}
+	type stored struct {
+		ID   string
+		Seed int64
+	}
+	keysOf := func(sessionID string) (keys []string) {
+		if err := env.db.Raw("SELECT item_key FROM session_items WHERE session_id = ? AND NOT remedial ORDER BY position", sessionID).Scan(&keys).Error; err != nil {
+			t.Fatal(err)
+		}
+		return keys
+	}
+	planned := func(seed int64, seen []string) (keys []string) {
+		plan, err := eng.Plan(exercise.PlanInput{Lesson: reading, Scope: sc, Seed: seed, Seen: seen})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, pl := range plan {
+			keys = append(keys, pl.Item.Key)
+		}
+		return keys
+	}
+	c.completeSteps(reading.Lesson.ID)
+	var seen []string // newest first
+	for round := 1; round <= 3; round++ {
+		s := c.start("lesson", reading.Lesson.ID)
+		var row stored
+		if err := env.db.Raw("SELECT id::text AS id, seed FROM learning_sessions WHERE id = ?", s.ID).Scan(&row).Error; err != nil {
+			t.Fatal(err)
+		}
+		got := keysOf(s.ID)
+		if want := planned(row.Seed, seen); strings.Join(got, "\n") != strings.Join(want, "\n") {
+			t.Fatalf("round %d: the session is not the plan for its seed and the %d verses met before:\n got %v\nwant %v", round, len(seen), got, want)
+		}
+		if round > 1 {
+			if same := planned(row.Seed, nil); strings.Join(got, "\n") == strings.Join(same, "\n") {
+				t.Logf("round %d: with so few verses in scope the list changed nothing", round)
+			}
+		}
+		// This session's verses become the newest of what was met, last question first.
+		var latest []string
+		in := map[string]bool{}
+		for i := len(got) - 1; i >= 0; i-- {
+			ps := bundle.Passage(exercise.PassageOfKey(got[i]))
+			if ps == nil {
+				t.Fatalf("round %d: %s shows no verse", round, got[i])
+			}
+			for _, ref := range ps.Verses {
+				if in[ref] {
+					t.Fatalf("round %d: %s twice in one session", round, ref)
+				}
+				in[ref] = true
+				latest = append(latest, ref)
+			}
+		}
+		for _, ref := range seen {
+			if !in[ref] {
+				in[ref] = true
+				latest = append(latest, ref)
+			}
+		}
+		seen = latest
+		c.run(s, nil)
+	}
+	// The lookup is bounded: it reads the latest sessions through the index
+	// on (user, created) and nothing older.
+	var plan []string
+	if err := env.db.Raw("EXPLAIN SELECT id FROM learning_sessions WHERE user_id = ? ORDER BY created_at DESC LIMIT 40", uid).Scan(&plan).Error; err != nil {
+		t.Fatal(err)
+	}
+	if n := count(t, "SELECT count(*) FROM pg_indexes WHERE tablename = 'learning_sessions' AND indexname = 'idx_learning_sessions_user_created'"); n != 1 {
+		t.Fatalf("the index for a learner's latest sessions is missing (plan: %v)", plan)
+	}
+}

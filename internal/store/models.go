@@ -103,17 +103,19 @@ const (
 // LearningSession is one planned, resumable run of exercise items. The
 // partial unique index allows at most one active session per user.
 type LearningSession struct {
-	ID               uuid.UUID       `gorm:"type:uuid;primaryKey"`
-	UserID           uuid.UUID       `gorm:"type:uuid;not null;index;uniqueIndex:idx_learning_sessions_one_active,where:status = 'active'"`
-	User             User            `gorm:"constraint:OnDelete:CASCADE"`
-	Kind             string          `gorm:"size:16;not null;check:chk_learning_sessions_kind,kind IN ('lesson','review','practice')"`
-	LessonID         *string         `gorm:"size:64"`
-	ContentVersion   string          `gorm:"size:64;not null"`
-	Seed             int64           `gorm:"not null"`
-	Status           string          `gorm:"size:16;not null;check:chk_learning_sessions_status,status IN ('active','completed','abandoned')"`
-	CurrentPosition  int             `gorm:"not null;default:0"`
-	Filters          json.RawMessage `gorm:"type:jsonb;serializer:json"`
-	CreatedAt        time.Time       `gorm:"not null"`
+	ID              uuid.UUID       `gorm:"type:uuid;primaryKey"`
+	UserID          uuid.UUID       `gorm:"type:uuid;not null;index;index:idx_learning_sessions_user_created,priority:1;uniqueIndex:idx_learning_sessions_one_active,where:status = 'active'"`
+	User            User            `gorm:"constraint:OnDelete:CASCADE"`
+	Kind            string          `gorm:"size:16;not null;check:chk_learning_sessions_kind,kind IN ('lesson','review','practice')"`
+	LessonID        *string         `gorm:"size:64"`
+	ContentVersion  string          `gorm:"size:64;not null"`
+	Seed            int64           `gorm:"not null"`
+	Status          string          `gorm:"size:16;not null;check:chk_learning_sessions_status,status IN ('active','completed','abandoned')"`
+	CurrentPosition int             `gorm:"not null;default:0"`
+	Filters         json.RawMessage `gorm:"type:jsonb;serializer:json"`
+	// With UserID: a learner's latest sessions are read newest first without
+	// touching the rest of their history (recent verses, ADR 0012).
+	CreatedAt        time.Time `gorm:"not null;index:idx_learning_sessions_user_created,priority:2,sort:desc"`
 	CompletedAt      *time.Time
 	CheckpointResult json.RawMessage `gorm:"type:jsonb;serializer:json"`
 }

@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 
+	"github.com/leo-aa88/koinedidasko/internal/authoring"
 	"github.com/leo-aa88/koinedidasko/internal/corpus"
 )
 
@@ -73,6 +74,17 @@ func runImport() error {
 				seen[r] = true
 				refs = append(refs, r)
 			}
+		}
+	}
+	// And by the verses authored for the passage pools.
+	poolVerses, err := authoring.PoolVerses(authorDir)
+	if err != nil {
+		return err
+	}
+	for _, r := range poolVerses {
+		if !seen[r] {
+			seen[r] = true
+			refs = append(refs, r)
 		}
 	}
 	res, err := corpus.Import(lock, cacheDir, queries, refs, logf)

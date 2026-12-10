@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/leo-aa88/koinedidasko/internal/greek"
@@ -434,6 +435,11 @@ func neighborKey(s string) string {
 	}, greek.NFD(greek.LetterKey(s)))), "γιγν", "γιν")
 }
 
+// InPericope reports whether a verse belongs to John 7:53–8:11, which the
+// edition prints in double brackets. Its tokens are counted separately by
+// the import and its verses are never drawn for a passage pool.
+func InPericope(ref string) bool { return inPericope(ref) }
+
 func inPericope(ref string) bool {
 	if !strings.HasPrefix(ref, "JHN ") {
 		return false
@@ -456,4 +462,30 @@ func WriteVerbTokens(path string, toks []Token) error {
 		return err
 	}
 	return os.WriteFile(path, []byte(b.String()), 0o644)
+}
+
+// ReadVerbTokens reads the per-lexeme token extract written by
+// WriteVerbTokens: every token of the course's verbs in the pinned text.
+func ReadVerbTokens(path string) ([]Token, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	lines := strings.Split(strings.TrimRight(string(raw), "\n"), "\n")
+	if len(lines) == 0 || lines[0] != "id\tref\tpos\tsurface\tlemma\ttense\tvoice\tmood\tperson\tnumber" {
+		return nil, fmt.Errorf("%s: unexpected header", path)
+	}
+	out := make([]Token, 0, len(lines)-1)
+	for i, line := range lines[1:] {
+		f := strings.Split(line, "\t")
+		if len(f) != 10 {
+			return nil, fmt.Errorf("%s: line %d has %d fields", path, i+2, len(f))
+		}
+		pos, err := strconv.Atoi(f[2])
+		if err != nil {
+			return nil, fmt.Errorf("%s: line %d: %v", path, i+2, err)
+		}
+		out = append(out, Token{ID: f[0], Ref: f[1], Pos: pos, Surface: f[3], Lemma: f[4], Class: "verb", Tense: f[5], Voice: f[6], Mood: f[7], Person: f[8], Number: f[9]})
+	}
+	return out, nil
 }

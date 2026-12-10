@@ -3,6 +3,7 @@ package exercise
 import (
 	"fmt"
 	"math/rand"
+	"sort"
 	"strings"
 
 	"github.com/leo-aa88/koinedidasko/internal/content"
@@ -32,6 +33,11 @@ type PlanInput struct {
 	// Attempt counts earlier sessions of this lesson, so a retry draws a
 	// parallel capstone instead of repeating the same one.
 	Attempt int
+	// Seen are the canonical references ("ROM 1:9") of the verses the
+	// learner met most recently, newest first. A verse question prefers a
+	// verse that is not in the list, then the one seen longest ago. It is an
+	// input like any other: the same list gives the same session.
+	Seen []string
 }
 
 // Planned is one item of a plan with the slot it fills.
@@ -56,6 +62,21 @@ type planner struct {
 	used        map[string]bool // item keys
 	uses        map[string]int  // form id -> times used
 	out         []Planned
+	// verseUsed are the canonical verse references already in the session;
+	// no verse is shown twice. seenAt is the place of a verse in in.Seen.
+	verseUsed map[string]bool
+	seenAt    map[string]int
+}
+
+func newPlanner(e *Engine, in PlanInput, seed int64) *planner {
+	p := &planner{e: e, v: e.View(in.Scope), in: in, rng: rand.New(rand.NewSource(seed)), used: map[string]bool{}, uses: map[string]int{},
+		verseUsed: map[string]bool{}, seenAt: map[string]int{}}
+	for i, ref := range in.Seen {
+		if _, dup := p.seenAt[ref]; !dup {
+			p.seenAt[ref] = i
+		}
+	}
+	return p
 }
 
 func (p *planner) try(req Request, slot string) bool {
@@ -92,6 +113,17 @@ func (p *planner) try(req Request, slot string) bool {
 	// A filter applies to the form the item actually tests.
 	if f := p.e.B.Form(it.FormID); f != nil && !p.in.Filter.match(f) {
 		return false
+	}
+	// No verse twice in a session, whichever passage or question shows it.
+	if ps := p.e.B.Passage(it.PassageID); ps != nil {
+		for _, ref := range ps.Verses {
+			if p.verseUsed[ref] {
+				return false
+			}
+		}
+		for _, ref := range ps.Verses {
+			p.verseUsed[ref] = true
+		}
 	}
 	p.used[it.Key] = true
 	if it.PassageID == "" {
@@ -195,20 +227,7 @@ func (p *planner) forTarget(target, slot string, avoidForm string) bool {
 		if target != TargetContextVoice {
 			return false
 		}
-		vs := p.verses(nil)
-		p.rng.Shuffle(len(vs), func(i, j int) { vs[i], vs[j] = vs[j], vs[i] })
-		for pass := 0; pass < 2; pass++ { // first pass avoids the form just missed
-			for _, v := range vs {
-				ps := p.e.B.Passage(v.passageID)
-				if f := p.e.B.Form(ps.Token(v.tokenID).FormID); (pass == 0 && f.ID == avoidForm) || !p.in.Filter.match(f) {
-					continue
-				}
-				if p.try(Request{Kind: KindGrammar, Variant: VariantUse, PassageID: v.passageID, TokenID: v.tokenID}, slot) {
-					return true
-				}
-			}
-		}
-		return false
+		return p.contextual(slot, avoidForm)
 	case "pn": // one person and number, in any tense and voice taught so far
 		for _, f := range eligible {
 			if f.Features.PN() == rest {
@@ -269,7 +288,7 @@ func (p *planner) forTarget(target, slot string, avoidForm string) bool {
 
 // Plan composes a session (TDD §7.2). The result depends only on its input.
 func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
-	p := &planner{e: e, v: e.View(in.Scope), in: in, rng: rand.New(rand.NewSource(in.Seed)), used: map[string]bool{}, uses: map[string]int{}}
+	p := newPlanner(e, in, in.Seed)
 	eligible := p.v.eligible
 	if in.Lesson == nil {
 		return p.review(eligible)
@@ -444,6 +463,11 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 	// Contextual capstone: always the last planned item.
 	if capstone == 1 {
 		ok := false
+		if l.Kind == content.LessonChallenge {
+			// A challenge closes on a verse drawn from the pools its
+			// grammatical scope allows, not from a short fixed list.
+			ok = p.challengeVerse(focus)
+		}
 		for i := 0; i < len(l.Practice.Capstones) && !ok; i++ {
 			c := l.Practice.Capstones[(in.Attempt+i)%len(l.Practice.Capstones)]
 			ok = p.try(Request{Kind: KindNTParse, PassageID: c.PassageID, TokenID: c.TokenID}, "capstone")
@@ -458,35 +482,82 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 	return p.out, nil
 }
 
-// verse is one passage with the taught verb highlighted in it.
-type verse struct{ passageID, tokenID string }
+// ---- verses from the passage pools (ADR 0012) -------------------------------
 
-// verses returns every passage of the bundle whose highlighted verb is a
-// form this learner has been taught, optionally only those in the given
-// paradigms, in bundle order.
-func (p *planner) verses(focus map[string]bool) []verse {
+// verse is one passage with the taught verb highlighted in it.
+type verse struct {
+	ps *content.Passage
+	f  *content.Form
+}
+
+func (v verse) tokenID() string { return v.ps.TargetTokenIDs[0] }
+
+// versesIn returns the pooled passages whose highlighted verb is a form this
+// learner has been taught and that the session's filter allows, optionally
+// only those of the given paradigms, in bundle order.
+func (p *planner) versesIn(focus []string) []verse {
 	var out []verse
-	for i := range p.e.B.Passages {
-		ps := &p.e.B.Passages[i]
-		if len(ps.TargetTokenIDs) != 1 {
-			continue
+	add := func(list []*content.Passage) {
+		for _, ps := range list {
+			if f := p.e.B.TargetForm(ps); f != nil && p.in.Scope.Eligible(f) && p.in.Filter.match(f) {
+				out = append(out, verse{ps, f})
+			}
 		}
-		tok := ps.Token(ps.TargetTokenIDs[0])
-		if tok == nil || tok.FormID == "" || tok.Analysis == nil {
-			continue
-		}
-		f := p.e.B.Form(tok.FormID)
-		if f == nil || !p.in.Scope.Eligible(f) || (len(focus) > 0 && !focus[f.ParadigmKey()]) {
-			continue
-		}
-		out = append(out, verse{ps.ID, tok.ID})
+	}
+	if focus == nil {
+		add(p.e.B.PooledPassages())
+		return out
+	}
+	for _, k := range focus {
+		add(p.e.B.VersesOf(k))
 	}
 	return out
 }
 
+// staleness ranks a passage by how long ago the learner met it: never is
+// best, then the longest ago. A passage is as recent as its most recently
+// seen verse.
+func (p *planner) staleness(ps *content.Passage) int {
+	const never = 1 << 30
+	at := never
+	for _, ref := range ps.Verses {
+		if i, seen := p.seenAt[ref]; seen && i < at {
+			at = i
+		}
+	}
+	return at
+}
+
+// free reports whether none of the passage's verses is in the session yet.
+func (p *planner) free(ps *content.Passage) bool {
+	for _, ref := range ps.Verses {
+		if p.verseUsed[ref] {
+			return false
+		}
+	}
+	return true
+}
+
+// ranked orders verses for choosing: least recently met first, then a
+// person and number the session has shown least, and a seeded shuffle
+// between equals. pn may be nil.
+func (p *planner) ranked(vs []verse, pn map[string]int) []verse {
+	out := append([]verse{}, vs...)
+	p.rng.Shuffle(len(out), func(i, j int) { out[i], out[j] = out[j], out[i] })
+	sort.SliceStable(out, func(i, j int) bool {
+		si, sj := p.staleness(out[i].ps), p.staleness(out[j].ps)
+		if si != sj {
+			return si > sj
+		}
+		return pn[out[i].f.Features.PN()] < pn[out[j].f.Features.PN()]
+	})
+	return out
+}
+
 // verseKinds are the single-feature questions that can be asked of a verb
-// in its verse; a full parse is the other verse question.
-var verseKinds = []string{"pn", "tense", "voice", VariantUse}
+// in its verse; a full parse is the other verse question. What a shared
+// form means in its verse (VariantUse) is asked separately, see contextual.
+var verseKinds = []string{"pn", "tense", "voice"}
 
 // tryVerse adds one question on a verse: a full parse, or one feature of the
 // highlighted verb (falling back to the parse when no feature can be asked).
@@ -494,44 +565,181 @@ func (p *planner) tryVerse(v verse, parse bool, slot string) bool {
 	if !parse {
 		start := p.rng.Intn(len(verseKinds))
 		for k := range verseKinds {
-			if p.try(Request{Kind: KindGrammar, Variant: verseKinds[(start+k)%len(verseKinds)], PassageID: v.passageID, TokenID: v.tokenID}, slot) {
+			if p.try(Request{Kind: KindGrammar, Variant: verseKinds[(start+k)%len(verseKinds)], PassageID: v.ps.ID, TokenID: v.tokenID()}, slot) {
 				return true
 			}
 		}
 	}
-	return p.try(Request{Kind: KindNTParse, PassageID: v.passageID, TokenID: v.tokenID}, slot)
+	return p.try(Request{Kind: KindNTParse, PassageID: v.ps.ID, TokenID: v.tokenID()}, slot)
+}
+
+// contextual adds one question about what a shared middle/passive form means
+// in its verse. Its verses are the ones with an explicit editorial reading
+// (ADR 0011): a small set of its own, sampled apart from the pools used for
+// morphology, least recently met first.
+func (p *planner) contextual(slot, avoidForm string, focus ...string) bool {
+	var vs []verse
+	inFocus := map[string]bool{}
+	for _, k := range focus {
+		inFocus[k] = true
+	}
+	for _, ps := range p.e.B.ReadingPassages() {
+		f := p.e.B.TargetForm(ps)
+		if f == nil || !p.in.Scope.Eligible(f) || !p.in.Filter.match(f) || !p.free(ps) || (len(focus) > 0 && !inFocus[f.ParadigmKey()]) {
+			continue
+		}
+		vs = append(vs, verse{ps, f})
+	}
+	vs = p.ranked(vs, nil)
+	for pass := 0; pass < 2; pass++ { // first pass avoids the form just missed
+		for _, v := range vs {
+			if pass == 0 && v.f.ID == avoidForm {
+				continue
+			}
+			if p.try(Request{Kind: KindGrammar, Variant: VariantUse, PassageID: v.ps.ID, TokenID: v.tokenID()}, slot) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// contextualShare is how many questions about contextual meaning a reading
+// session has. It is the rate the lessons had when each drew on a handful of
+// fixed passages (measured 2026-12-10: 1.5 a session on average where the
+// lesson's own paradigm is a shared middle/passive one, 0.65 where such a
+// paradigm is only part of its scope, none elsewhere), and it does not
+// depend on how many verses the pools hold.
+func (p *planner) contextualShare(focus []string) int {
+	shared := func(k string) bool { return strings.HasSuffix(k, "."+content.VoiceMP) }
+	switch {
+	case len(focus) > 0 && shared(focus[0]):
+		return 1 + p.rng.Intn(2)
+	default:
+		for _, k := range focus {
+			if shared(k) {
+				if p.rng.Intn(100) < 65 {
+					return 1
+				}
+				return 0
+			}
+		}
+	}
+	return 0
 }
 
 // reading plans the lesson that closes a voice subsection, "Reading … in
 // the New Testament": every question shows a real verse with one verb
-// highlighted, and no verse appears twice. The lesson's own passages come
-// first (rotated on a retry), then other verses of the course whose verb is
-// in the lesson's focus. About half the questions ask one feature of the
-// verb, the others a full parse; the session ends with a parse.
+// highlighted, and no verse appears twice.
+//
+// The verses are sampled from the pools the lesson's paradigms allow. Half
+// of them come from the lesson's own paradigm (the first of its focus) and
+// the rest from the others in turn, so that a large pool cannot crowd the
+// lesson's subject out. Within a paradigm the verb shown least so far in the
+// session comes next, so a very frequent verb does not dominate; of that
+// verb's verses the one the learner met longest ago (or never), then a
+// person and number the session has not shown yet. About half the questions
+// ask one feature of the verb, the others a full parse; the session ends
+// with a parse.
 func (p *planner) reading(l *content.Lesson, n int) ([]Planned, error) {
-	focus := map[string]bool{}
-	for _, k := range l.Practice.FocusParadigms {
-		focus[k] = true
-	}
-	seenRef := map[string]bool{}
-	add := func(v verse) {
-		ps := p.e.B.Passage(v.passageID)
-		if ps == nil || seenRef[ps.Reference] || len(p.out) >= n {
-			return
-		}
-		if p.tryVerse(v, len(p.out)%2 == 1, "reading") {
-			seenRef[ps.Reference] = true
+	focus := l.Practice.FocusParadigms
+	// Questions about contextual meaning take some of the single-feature
+	// places; they add none.
+	singles, parses := 0, 0
+	for k := p.contextualShare(focus); k > 0 && singles < (n+1)/2; k-- {
+		if p.contextual("reading", "", focus...) {
+			singles++
 		}
 	}
-	caps := l.Practice.Capstones
-	for i := range caps {
-		c := caps[(p.in.Attempt+i)%len(caps)]
-		add(verse{c.PassageID, c.TokenID})
+	byKey := map[string][]verse{}
+	for _, v := range p.versesIn(focus) {
+		byKey[v.f.ParadigmKey()] = append(byKey[v.f.ParadigmKey()], v)
 	}
-	others := p.verses(focus)
-	p.rng.Shuffle(len(others), func(i, j int) { others[i], others[j] = others[j], others[i] })
-	for _, v := range others {
-		add(v)
+	verbShown, pnShown := map[string]int{}, map[string]int{}
+	for _, pl := range p.out {
+		verbShown[pl.Item.LexemeID]++
+	}
+	// pick takes one verse of a paradigm and asks a question on it.
+	pick := func(key string) bool {
+		for {
+			// The verbs with a verse still free: those shown least in the
+			// session, and of those the ones with a verse the learner met
+			// longest ago; a seeded draw between equals.
+			type waiting struct{ shown, stale int }
+			verbs := map[string]waiting{}
+			for _, v := range byKey[key] {
+				if !p.free(v.ps) {
+					continue
+				}
+				w, ok := verbs[v.f.LexemeID]
+				if st := p.staleness(v.ps); !ok || st > w.stale {
+					verbs[v.f.LexemeID] = waiting{verbShown[v.f.LexemeID], st}
+				}
+			}
+			if len(verbs) == 0 {
+				return false
+			}
+			var names []string
+			best := waiting{-1, -1}
+			for id, w := range verbs {
+				switch {
+				case best.shown < 0 || w.shown < best.shown || (w.shown == best.shown && w.stale > best.stale):
+					best, names = w, []string{id}
+				case w == best:
+					names = append(names, id)
+				}
+			}
+			sort.Strings(names)
+			verb := names[p.rng.Intn(len(names))]
+			var cands []verse
+			for _, v := range byKey[key] {
+				if v.f.LexemeID == verb && p.free(v.ps) {
+					cands = append(cands, v)
+				}
+			}
+			parse := parses < singles && parses < n/2 || singles >= (n+1)/2
+			for _, v := range p.ranked(cands, pnShown) {
+				if !p.tryVerse(v, parse, "reading") {
+					continue
+				}
+				if p.out[len(p.out)-1].Item.Kind == KindNTParse {
+					parses++
+				} else {
+					singles++
+				}
+				verbShown[verb]++
+				pnShown[v.f.Features.PN()]++
+				return true
+			}
+			// No question could be asked of any verse of this verb: leave
+			// the verb out of this paradigm and look again.
+			var rest []verse
+			for _, v := range byKey[key] {
+				if v.f.LexemeID != verb {
+					rest = append(rest, v)
+				}
+			}
+			byKey[key] = rest
+		}
+	}
+	for turn := 0; len(p.out) < n; turn++ {
+		// Even turns belong to the lesson's own paradigm, odd turns to the
+		// others in rotation; when the paradigm whose turn it is has no
+		// verse left, any paradigm of the focus will do.
+		order := []string{focus[0]}
+		if others := focus[1:]; turn%2 == 1 && len(others) > 0 {
+			order = []string{others[(turn/2)%len(others)], focus[0]}
+		}
+		order = append(order, focus...)
+		ok := false
+		for _, k := range order {
+			if ok = pick(k); ok {
+				break
+			}
+		}
+		if !ok {
+			break
+		}
 	}
 	p.rng.Shuffle(len(p.out), func(i, j int) { p.out[i], p.out[j] = p.out[j], p.out[i] })
 	if len(p.out) < 4 {
@@ -548,6 +756,87 @@ func (p *planner) reading(l *content.Lesson, n int) ([]Planned, error) {
 		return nil, fmt.Errorf("lesson %s: no verse could be parsed in full", l.ID)
 	}
 	return p.out, nil
+}
+
+// challengeVerse adds the one New Testament parse that closes a section
+// challenge. The paradigm is drawn first, evenly over the challenge's whole
+// scope, so that earlier sections stay as likely as the latest; then a verb
+// of that paradigm, evenly; then the verse of that verb the learner met
+// longest ago.
+func (p *planner) challengeVerse(focus map[string]bool) bool {
+	var keys []string
+	for k := range focus {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	p.rng.Shuffle(len(keys), func(i, j int) { keys[i], keys[j] = keys[j], keys[i] })
+	for _, key := range keys {
+		byVerb := map[string][]verse{}
+		var verbs []string
+		for _, v := range p.versesIn([]string{key}) {
+			if len(byVerb[v.f.LexemeID]) == 0 {
+				verbs = append(verbs, v.f.LexemeID)
+			}
+			byVerb[v.f.LexemeID] = append(byVerb[v.f.LexemeID], v)
+		}
+		sort.Strings(verbs)
+		p.rng.Shuffle(len(verbs), func(i, j int) { verbs[i], verbs[j] = verbs[j], verbs[i] })
+		for _, verb := range verbs {
+			for _, v := range p.ranked(byVerb[verb], nil) {
+				if p.try(Request{Kind: KindNTParse, PassageID: v.ps.ID, TokenID: v.tokenID()}, "capstone") {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+// PassageOfKey returns the id of the passage a verse question is about, read
+// from its item key, or "" for a question that shows no verse.
+func PassageOfKey(key string) string {
+	rest := ""
+	switch {
+	case strings.HasPrefix(key, "nt_parse:"):
+		rest = strings.TrimPrefix(key, "nt_parse:")
+	case strings.HasPrefix(key, "nt:use:"):
+		rest = strings.TrimPrefix(key, "nt:use:")
+	case strings.HasPrefix(key, "nt:"):
+		i := strings.LastIndex(key, "@")
+		if i < 0 {
+			return ""
+		}
+		rest = key[i+1:]
+	default:
+		return ""
+	}
+	if i := strings.LastIndex(rest, ":"); i > 0 {
+		return rest[:i]
+	}
+	return ""
+}
+
+// onTarget reports whether a verse can be evidence about a knowledge target,
+// so that a retry looks only at verses of the right pool.
+func onTarget(v verse, target string) bool {
+	kind, rest, _ := strings.Cut(target, ":")
+	switch kind {
+	case "":
+		return true
+	case "lex":
+		return v.f.LexemeID == rest
+	case "cell":
+		return v.f.CellKey() == rest
+	case "tense":
+		return v.f.Features.Tense == rest
+	case "voice":
+		return v.f.Features.Voice == rest
+	case "pn":
+		return v.f.Features.PN() == rest
+	case "ctx":
+		return v.ps.Reading != nil
+	}
+	return false
 }
 
 func stableByMode(items []Planned) {
@@ -616,32 +905,45 @@ func (p *planner) review(eligible []*content.Form) ([]Planned, error) {
 // Remedial builds a guided retry for a missed item: a parallel item on the
 // first target the learner got wrong, on a different form when one exists.
 // usedKeys are the keys already in the session.
-func (e *Engine) Remedial(missed *Item, wrong []string, sc Scope, seed int64, usedKeys []string) (*Item, bool) {
-	p := &planner{e: e, v: e.View(sc), in: PlanInput{Scope: sc}, rng: rand.New(rand.NewSource(seed)), used: map[string]bool{}, uses: map[string]int{}}
+func (e *Engine) Remedial(missed *Item, wrong []string, sc Scope, seed int64, usedKeys []string, seen []string) (*Item, bool) {
+	p := newPlanner(e, PlanInput{Scope: sc, Seed: seed, Seen: seen}, seed)
 	for _, k := range usedKeys {
 		p.used[k] = true
+		// The verses already in the session, by canonical reference.
+		if ps := e.B.Passage(PassageOfKey(k)); ps != nil {
+			for _, ref := range ps.Verses {
+				p.verseUsed[ref] = true
+			}
+		}
 	}
 	// A missed verse question comes back as another verse, never as a bare
 	// form: a lesson read in the New Testament stays in the New Testament.
+	// The verse comes from the pool of what was missed (the tense, the
+	// voice, the person, the verb), the one met longest ago first; failing
+	// that, any other verse.
 	if missed.PassageID != "" {
-		inSession := func(passageID string) bool {
-			for _, k := range usedKeys {
-				if strings.Contains(k, passageID+":") {
-					return true
+		if ps := e.B.Passage(missed.PassageID); ps != nil {
+			for _, ref := range ps.Verses {
+				p.verseUsed[ref] = true
+			}
+		}
+		all := p.versesIn(nil)
+		for _, t := range append(append([]string{}, wrong...), "") {
+			var pool []verse
+			for _, v := range all {
+				if onTarget(v, t) && p.free(v.ps) {
+					pool = append(pool, v)
 				}
 			}
-			return false
-		}
-		pool := p.verses(nil)
-		p.rng.Shuffle(len(pool), func(i, j int) { pool[i], pool[j] = pool[j], pool[i] })
-		targets := append(append([]string{}, wrong...), "")
-		for _, t := range targets { // first a verse that tests what was missed, then any other verse
 			p.needTarget = t
-			for _, v := range pool {
-				if v.passageID == missed.PassageID || inSession(v.passageID) {
-					continue
+			for _, v := range p.ranked(pool, nil) {
+				ok := false
+				if t == TargetContextVoice {
+					ok = p.try(Request{Kind: KindGrammar, Variant: VariantUse, PassageID: v.ps.ID, TokenID: v.tokenID()}, "remedial")
+				} else {
+					ok = p.tryVerse(v, missed.Kind == KindNTParse, "remedial")
 				}
-				if p.tryVerse(v, missed.Kind == KindNTParse, "remedial") {
+				if ok {
 					p.needTarget = ""
 					return p.out[0].Item, true
 				}

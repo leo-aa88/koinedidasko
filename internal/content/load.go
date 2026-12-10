@@ -25,6 +25,10 @@ type Bundle struct {
 	Review    Review
 	// Pronouns are the subject pronouns attested in the New Testament.
 	Pronouns []Pronoun
+	// Pools is the editorial policy of the passage pools (ADR 0012).
+	Pools PoolPolicy
+
+	byLemma map[string]*Lexeme
 
 	lexemes  map[string]*Lexeme
 	forms    map[string]*Form
@@ -34,6 +38,12 @@ type Bundle struct {
 	order    []*LessonRef
 	byLexeme map[string][]*Form
 	bySpell  map[string][]*Form // LetterKey of every accepted spelling -> forms
+	// Passage pools (ADR 0012): every passage with one highlighted, studied
+	// verb, by verb, tense and morphological voice, and by paradigm.
+	pools      map[string][]*Passage
+	poolKeys   []string
+	byParadigm map[string][]*Passage
+	readings   []*Passage
 }
 
 // LessonRef is a lesson with its place in the curriculum.
@@ -68,7 +78,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	targets := map[string]any{
 		"lexemes.json": &b.Lexemes, "forms.json": &b.Forms, "concepts.json": &b.Concepts,
 		"passages.json": &b.Passages, "templates.json": &b.Templates, "editorial-review.json": &b.Review,
-		"pronouns.json": &b.Pronouns,
+		"pronouns.json": &b.Pronouns, "pools.json": &b.Pools,
 	}
 	var names []string
 	for name := range b.Manifest.Files {
@@ -110,8 +120,10 @@ func (b *Bundle) index() {
 	b.lexemes, b.forms, b.concepts = map[string]*Lexeme{}, map[string]*Form{}, map[string]*Concept{}
 	b.passages, b.lessons = map[string]*Passage{}, map[string]*LessonRef{}
 	b.byLexeme, b.bySpell = map[string][]*Form{}, map[string][]*Form{}
+	b.byLemma = map[string]*Lexeme{}
 	for i := range b.Lexemes {
 		b.lexemes[b.Lexemes[i].ID] = &b.Lexemes[i]
+		b.byLemma[b.Lexemes[i].Lemma] = &b.Lexemes[i]
 	}
 	for i := range b.Forms {
 		f := &b.Forms[i]
@@ -128,6 +140,23 @@ func (b *Bundle) index() {
 	for i := range b.Concepts {
 		b.concepts[b.Concepts[i].ID] = &b.Concepts[i]
 	}
+	b.pools, b.byParadigm, b.poolKeys, b.readings = map[string][]*Passage{}, map[string][]*Passage{}, nil, nil
+	for i := range b.Passages {
+		if p := &b.Passages[i]; len(p.TargetTokenIDs) == 1 {
+			if f := b.forms[p.targetFormID()]; f != nil {
+				k := f.PoolKey()
+				if len(b.pools[k]) == 0 {
+					b.poolKeys = append(b.poolKeys, k)
+				}
+				b.pools[k] = append(b.pools[k], p)
+				b.byParadigm[f.ParadigmKey()] = append(b.byParadigm[f.ParadigmKey()], p)
+				if p.Reading != nil {
+					b.readings = append(b.readings, p)
+				}
+			}
+		}
+	}
+	sort.Strings(b.poolKeys)
 	for i := range b.Passages {
 		b.passages[b.Passages[i].ID] = &b.Passages[i]
 	}
@@ -216,6 +245,109 @@ func (b *Bundle) Lessons() []*LessonRef { return b.order }
 
 // FormsOf returns the forms of a lexeme in paradigm order.
 func (b *Bundle) FormsOf(lexemeID string) []*Form { return b.byLexeme[lexemeID] }
+
+// FormForToken links an indicative token of the corpus to the studied form
+// it is: the same verb, tense, person and number, the same spelling (a
+// second accent thrown back by an enclitic is not part of the spelling), and
+// a voice the form answers to: its own, either voice for a shared
+// middle/passive form, or a tag declared in an annotation override
+// (ADR 0010). It returns nil when the course teaches no such form. The build
+// links passage targets by the same rule.
+func (b *Bundle) FormForToken(lemma, tense, voice string, person int, number, surface string) *Form {
+	lx := b.byLemma[lemma]
+	if lx == nil {
+		return nil
+	}
+	key := func(s string, enclitic bool) string {
+		if enclitic {
+			return greek.LetterKey(s)
+		}
+		return greek.AccentKey(greek.DropEncliticAccent(s))
+	}
+	for _, f := range b.byLexeme[lx.ID] {
+		if f.Features.Tense != tense || f.Features.Person != person || f.Features.Number != number {
+			continue
+		}
+		enc := f.Provenance.Enclitic
+		for _, sp := range f.Spellings() {
+			if key(sp, enc) != key(surface, enc) {
+				continue
+			}
+			if f.Features.Voice == voice || (f.Features.Voice == VoiceMP && (voice == VoiceMiddle || voice == VoicePassive)) {
+				return f
+			}
+			for _, o := range f.Provenance.Overrides {
+				if o.CorpusVoice == voice && key(o.Spelling, enc) == key(surface, enc) {
+					return f
+				}
+			}
+		}
+	}
+	return nil
+}
+
+// PoolKey names a passage pool: one verb in one tense and one morphological
+// voice ("poieo|impf|mp"). The voice is the form's own, so a shared
+// middle/passive form is in the middle/passive pool whatever it means in a
+// verse, and εἰμί's ἤμην is in a middle pool of its own.
+func PoolKey(lexemeID, tense, voice string) string { return lexemeID + "|" + tense + "|" + voice }
+
+// PoolKey is the pool a verse with this form highlighted belongs to.
+func (f *Form) PoolKey() string { return PoolKey(f.LexemeID, f.Features.Tense, f.Features.Voice) }
+
+func (p *Passage) targetFormID() string {
+	if len(p.TargetTokenIDs) != 1 {
+		return ""
+	}
+	if t := p.Token(p.TargetTokenIDs[0]); t != nil {
+		return t.FormID
+	}
+	return ""
+}
+
+// TargetForm returns the studied form highlighted in the passage, or nil.
+func (b *Bundle) TargetForm(p *Passage) *Form { return b.forms[p.targetFormID()] }
+
+// Pool returns the passages of one pool, in bundle order.
+func (b *Bundle) Pool(key string) []*Passage { return b.pools[key] }
+
+// PoolKeys returns the keys of every pool that has a passage, sorted.
+func (b *Bundle) PoolKeys() []string { return b.poolKeys }
+
+// VersesOf returns the passages whose highlighted form belongs to a
+// paradigm ("impf.mp"), in bundle order. Lessons state their grammatical
+// scope in paradigms, so this is how a lesson reaches the pools.
+func (b *Bundle) VersesOf(paradigmKey string) []*Passage { return b.byParadigm[paradigmKey] }
+
+// PooledPassages returns every passage that is in a pool, in bundle order.
+func (b *Bundle) PooledPassages() []*Passage {
+	var out []*Passage
+	for i := range b.Passages {
+		if p := &b.Passages[i]; b.TargetForm(p) != nil {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// ReadingPassages returns the passages that carry an editorial reading of a
+// shared middle/passive form (ADR 0011), in bundle order.
+func (b *Bundle) ReadingPassages() []*Passage { return b.readings }
+
+// SharesVerse reports whether two passages show any verse in common. Verses
+// are compared by their canonical reference ("ROM 1:9"), never by the
+// displayed reference or the passage id, so an excerpt and the whole verse
+// are the same verse.
+func (p *Passage) SharesVerse(o *Passage) bool {
+	for _, a := range p.Verses {
+		for _, b := range o.Verses {
+			if a == b {
+				return true
+			}
+		}
+	}
+	return false
+}
 
 // Homographs returns every form (of any verb) with a spelling that is s,
 // accents included. A surface string may have several legitimate analyses.

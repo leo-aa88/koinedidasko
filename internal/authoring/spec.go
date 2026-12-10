@@ -9,6 +9,8 @@
 // every authored paradigm against every attested token of the pinned NT.
 package authoring
 
+import "github.com/leo-aa88/koinedidasko/internal/content"
+
 // VerbSpec is one authored verb in content/authoring/verbs/sN.json.
 type VerbSpec struct {
 	ID           string         `json:"id"`
@@ -158,6 +160,27 @@ type PassageSpec struct {
 	// reason. It is a judgement about meaning, written by an editor; the
 	// corpus tag is not one and is never copied here by the build.
 	Reading *ReadingSpec `json:"reading,omitempty"`
+}
+
+// PoolGroupSpec is one entry of content/authoring/pools/<tense>.json: a verse
+// (or a contiguous excerpt of it) with its translation, and every verb of it
+// that is highlighted for a passage pool. The build makes one passage per
+// target, so a verse that serves two pools is authored, and translated, once.
+type PoolGroupSpec struct {
+	Verse       string            `json:"verse"`
+	From        string            `json:"from,omitempty"`
+	To          string            `json:"to,omitempty"`
+	Targets     []string          `json:"targets"`
+	Translation string            `json:"translation"`
+	Note        string            `json:"note,omitempty"`
+	Glosses     map[string]string `json:"glosses,omitempty"`
+}
+
+// PoolPolicySpec is content/authoring/pools/policy.json.
+type PoolPolicySpec struct {
+	Complete   []string                `json:"complete"`
+	Exclusions []content.PoolExclusion `json:"exclusions"`
+	Unlinked   []content.UnlinkedToken `json:"unlinked"`
 }
 
 // ReadingSpec is a contextual reading with its justification.

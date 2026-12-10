@@ -2,14 +2,15 @@
   "schemaVersion": 1,
   "contentVersion": "0.1.0-candidate",
   "releaseStatus": "candidate",
-  "hash": "1e0f6b5f64b2fae0b5c2a578d8768fbd55157db2c8984b58e07c55d7a07e2363",
+  "hash": "7b5ac9c1f52333b1e4473cb81a6e37cddac363e3b1942313f5ed095108fd746e",
   "files": {
     "build-audit.json": "8689684bfc90bcf80aafddd0b71d4b91f0a944420133d99eb2b5f3fc13c5446c",
     "concepts.json": "b001703bc8643a55c956a1ec2c040f48b5c5512cf00b3254be60e1bcbce44b11",
-    "editorial-review.json": "f3642ed9ba8a67cca50b40dbcee9fd8dd4c0d1f31a43dcbf2bd4f51dc2b2ba99",
+    "editorial-review.json": "1d95cf7c690af7c840acd1a3825081f2db1edaf9c051cad23a7449a7290cdd45",
     "forms.json": "9719b801705c16fe618a0e9d6e22ac1bb5e1a02790d0cca86d70d800b406342e",
     "lexemes.json": "9d1caacc5f768ba3ee4642c2d987a5b76f36635a0d75d1e3858df91ddcad25c0",
-    "passages.json": "c4e5742a471b0159a9b12b71a1d69e90ad191c0164850f5c8bca360ed0c0298f",
+    "passages.json": "0d7a232d00cecdab2ec1ba726fd89a5e7e32ff2a20ca0de2acd1bcaf40fe056e",
+    "pools.json": "a5e879d33e79995d63f661723dd3934531f3bae3d9bdfa0c4c1344a56f249733",
     "pronouns.json": "a4cf23ab9ff1f00643c33139e8dc95e9c040f1dd95e6b4bd3e99337f45e53969",
     "sections/s01.json": "21417679a39541cf7150f942d2ad33d3bdd6aede08873e05436b84dd30c2b223",
     "sections/s02.json": "c9f0af9dc686082df2e38e298613f04941b68bd34ed65436acab288e2c900b9a",
@@ -54,7 +55,7 @@
     "forms": 2194,
     "lessons": 89,
     "lexemes": 60,
-    "passages": 136,
+    "passages": 3136,
     "sections": 6
   },
   "conventions": [

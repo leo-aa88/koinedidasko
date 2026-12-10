@@ -27,7 +27,7 @@ bug reports and pull requests are welcome: see [Contributing](#contributing).
 | | |
 | --- | --- |
 | Curriculum | 6 sections (present, imperfect, future, aorist, perfect, pluperfect indicative), 10 new verbs each, 89 lessons, each voice subsection ending in a New Testament parsing capstone |
-| Content | 60 lexical cards with computed NT and LXX lemma counts, 2,194 verb forms with brick decompositions, 146 concept explanations, 136 NT passages with original teaching translations |
+| Content | 60 lexical cards with computed NT and LXX lemma counts, 2,194 verb forms with brick decompositions, 146 concept explanations, 3,136 NT passages with original teaching translations, in pools by verb, tense and voice (up to twenty verses a pool) |
 | Practice | 12 exercise kinds, server-graded, with diagnostic feedback and parallel remedial items |
 | Review | due/weak targets on a six-step ladder (same day, 1, 3, 7, 14, 30 days), filters by tense, voice and verb |
 | Account | passwordless email sign-in, settings (time zone, daily goal), account deletion; a privacy notice and terms |
@@ -191,7 +191,7 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 | --- | --- |
 | Software | complete for the MVP scope; all automated suites pass locally |
 | Content | complete as a **candidate**: 60 verbs, 89 lessons, all capstones; 0 validation errors |
-| Linguistic review | **not done.** 800 review units are unapproved and 21 linguistic questions are open; `make content-release-gate` fails and lists them |
+| Linguistic review | **not done.** 3,800 review units are unapproved and 23 linguistic questions are open; `make content-release-gate` fails and lists them |
 | Deployment | live at <https://koinedidasko.com>, in preview mode: the Fly app and database run in São Paulo and every push to `main` deploys automatically ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)) |
 | Notices and licence | privacy notice and terms are on the site (`/privacy`, `/terms`); the code is under the AGPL-3.0 ([`LICENSE`](LICENSE)) |
 

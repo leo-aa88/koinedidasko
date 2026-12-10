@@ -28,6 +28,7 @@ automatically from `main`.
 | Browser end-to-end tests (needs `make build` first) | `make e2e` |
 | Rebuild the content bundle | `make content-build` |
 | Validate the content | `make content-validate` |
+| Propose verses for the passage pools of a tense | `go run ./cmd/content pools --out FILE plup` |
 | Preview a lesson's practice session | `go run ./cmd/content preview --seed 1 s1-act-1` (flags before the lesson id) |
 | Regenerate `openapi.json` and the TypeScript client (server must be running) | `make api-generate` |
 | New migration from changed GORM models | `gombit db makemigrations <name> --driver postgres --model <pkg>.<Model>…`, then `make migrate` |
@@ -84,6 +85,11 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   guessing.
 - Do not copy a published modern Bible translation. Passage translations are
   original.
+- Verses for the pools go in `content/authoring/pools/<tense>.json`, proposed
+  by `go run ./cmd/content pools --out FILE TENSE` and translated by an
+  editor. Never change the id of an existing passage. An indicative token of
+  a course verb that is no studied form must be classified in
+  `pools/policy.json`; do not add a paradigm to make it fit.
 - Edit only `content/authoring/`. After any change run `make content-build
   content-validate` and commit the regenerated `content/bundle/` with it; CI
   fails if the committed bundle differs from a rebuild.
@@ -115,6 +121,13 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
 - Accents are forgiven in a typed answer unless they spell another real form
   of the verb (μενεῖ for μένει); an accepted spelling always takes precedence.
   Two forms are the same word only if spelled alike accents included.
+- Verse questions draw on the passage pools (ADR 0012): reading lessons,
+  the verse questions of review, and the last question of a challenge. A
+  pool is one verb in one tense and morphological voice, at most twenty
+  verses. Do not force a fixed passage into a session, do not show a verse
+  twice in one, and compare verses by canonical reference (`ROM 1:9`).
+  Regular lessons are pinned by `TestRegularLessonsPlanAsBefore`; do not
+  change how they are planned.
 - Grading, evidence, XP and progress for one answer happen in one database
   transaction and are idempotent. Keep it that way.
 - One gate on progression: 70% or more right without a hint passes a lesson

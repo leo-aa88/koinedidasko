@@ -1,0 +1,150 @@
+{
+  "complete": [
+    "pres",
+    "impf",
+    "fut",
+    "aor",
+    "perf",
+    "plup"
+  ],
+  "exclusions": [
+    {
+      "pool": "eimi|pres|act",
+      "verse": "LUK 24:38",
+      "reason": "τεταραγμένοι ἐστέ is a periphrastic construction, εἰμί with a participle; those are left to the participles module."
+    },
+    {
+      "pool": "eimi|impf|mid",
+      "verse": "MRK 14:49",
+      "reason": "ἤμην … διδάσκων is εἰμί construed with a participle (periphrastic, or arguably so); those are left to the participles module."
+    },
+    {
+      "pool": "eimi|impf|mid",
+      "verse": "ACT 10:30",
+      "reason": "ἤμην … προσευχόμενος is εἰμί construed with a participle (periphrastic, or arguably so); those are left to the participles module."
+    },
+    {
+      "pool": "eimi|impf|mid",
+      "verse": "ACT 11:5",
+      "reason": "ἤμην … προσευχόμενος is εἰμί construed with a participle (periphrastic, or arguably so); those are left to the participles module."
+    },
+    {
+      "pool": "eimi|impf|mid",
+      "verse": "ACT 22:19",
+      "reason": "ἤμην φυλακίζων καὶ δέρων is εἰμί construed with a participle (periphrastic, or arguably so); those are left to the participles module."
+    },
+    {
+      "pool": "eimi|impf|mid",
+      "verse": "ACT 22:20",
+      "reason": "ἤμην ἐφεστὼς καὶ συνευδοκῶν καὶ φυλάσσων is εἰμί construed with a participle (periphrastic, or arguably so); those are left to the participles module."
+    },
+    {
+      "pool": "eimi|impf|mid",
+      "verse": "GAL 1:22",
+      "reason": "ἤμην … ἀγνοούμενος is εἰμί construed with a participle (periphrastic, or arguably so); those are left to the participles module."
+    },
+    {
+      "pool": "eimi|impf|mid",
+      "verse": "GAL 4:3",
+      "reason": "ἤμεθα δεδουλωμένοι is εἰμί construed with a participle (periphrastic, or arguably so); those are left to the participles module."
+    }
+  ],
+  "unlinked": [
+    {
+      "token": "n42010015011",
+      "ref": "LUK 10:15",
+      "surface": "καταβιβασθήσῃ",
+      "lexeme": "katabaino",
+      "class": "corpus",
+      "note": "The edition reads καταβιβασθήσῃ, the future passive of καταβιβάζω, “you will be brought down” (so also the Byzantine text and the Textus Receptus; Nestle 1904 and Westcott–Hort read καταβήσῃ, from καταβαίνω). The corpus gives the token the lemma καταβαίνω, which fits the other reading; MorphGNT gives καταβιβάζω. Not a form of καταβαίνω: not used."
+    },
+    {
+      "token": "n42019022007",
+      "ref": "LUK 19:22",
+      "surface": "κρίνω",
+      "lexeme": "krino",
+      "class": "corpus",
+      "note": "The edition prints κρίνω with the accent of the present, “I judge” (so Nestle 1904, Westcott–Hort, Tischendorf); the Byzantine text and the Textus Receptus accent κρινῶ, the future. The corpus and MorphGNT both parse the token as a future although it is accented as a present. Present and future of κρίνω differ by the accent alone, and the course teaches κρίνω as the present: the token is left out rather than shown under either tense."
+    },
+    {
+      "token": "n48003016004",
+      "ref": "GAL 3:16",
+      "surface": "ἐρρέθησαν",
+      "lexeme": "lego",
+      "class": "excluded",
+      "note": "Aorist passive of λέγω, “were spoken”. The course teaches no aorist passive of λέγω; the one indicative token is not used."
+    },
+    {
+      "token": "n58008011020",
+      "ref": "HEB 8:11",
+      "surface": "εἰδήσουσίν",
+      "lexeme": "oida",
+      "class": "excluded",
+      "note": "Future of οἶδα, “they will know”, in a quotation of Jeremiah. The course teaches οἶδα in the perfect and pluperfect only; the one token is not used."
+    },
+    {
+      "token": "n66018003010",
+      "ref": "REV 18:3",
+      "surface": "πέπτωκαν",
+      "lexeme": "pino",
+      "class": "corpus",
+      "note": "The edition reads πέπτωκαν, “have fallen”, the perfect of πίπτω (so Westcott–Hort); Nestle 1904 and the Byzantine text read πέπωκαν, “have drunk”, the perfect of πίνω, and the Textus Receptus πέπωκεν. The corpus and MorphGNT both give the token the lemma πίνω, which fits the other reading. As printed it is not a form of πίνω: not used."
+    },
+    {
+      "token": "n46011023019",
+      "ref": "1CO 11:23",
+      "surface": "παρεδίδετο",
+      "lexeme": "paradidomi",
+      "class": "excluded",
+      "note": "Imperfect middle/passive of παραδίδωμι, “he was being handed over”. The course teaches no imperfect of παραδίδωμι; the one token is not used."
+    },
+    {
+      "token": "n43014023028",
+      "ref": "JHN 14:23",
+      "surface": "ποιησόμεθα",
+      "lexeme": "poieo",
+      "class": "excluded",
+      "note": "Future middle of ποιέω, “we will make (our home)”. The course teaches no future middle of ποιέω (decided 2026-12-09); the one token is not used."
+    },
+    {
+      "token": "n44001001005",
+      "ref": "ACT 1:1",
+      "surface": "ἐποιησάμην",
+      "lexeme": "poieo",
+      "class": "excluded",
+      "note": "Aorist middle of ποιέω, “I made (the first account)”. The course teaches no aorist middle of ποιέω (decided 2026-12-09); the one token is not used."
+    },
+    {
+      "token": "n41001034014",
+      "ref": "MRK 1:34",
+      "surface": "ἤφιεν",
+      "lexeme": "aphiemi",
+      "class": "excluded",
+      "note": "Imperfect of ἀφίημι, “he was not allowing”. The course teaches no imperfect of ἀφίημι; its two tokens are not used."
+    },
+    {
+      "token": "n41011016003",
+      "ref": "MRK 11:16",
+      "surface": "ἤφιεν",
+      "lexeme": "aphiemi",
+      "class": "excluded",
+      "note": "Imperfect of ἀφίημι, “he was not allowing”. The course teaches no imperfect of ἀφίημι; its two tokens are not used."
+    },
+    {
+      "token": "n43008044026",
+      "ref": "JHN 8:44",
+      "surface": "ἔστηκεν",
+      "lexeme": "histemi",
+      "class": "corpus",
+      "note": "The edition prints ἔστηκεν with a smooth breathing, usually taken as the imperfect of στήκω, “he was not standing” (the Byzantine text prints ἕστηκεν, the perfect of ἵστημι). The corpus and MorphGNT both parse it as an imperfect and give it the lemma ἵστημι. The course teaches no such imperfect of ἵστημι: not used."
+    },
+    {
+      "token": "n45003031011",
+      "ref": "ROM 3:31",
+      "surface": "ἱστάνομεν",
+      "lexeme": "histemi",
+      "class": "variant",
+      "note": "Present of the by-form ἱστάνω, “we uphold”, which the corpus files under ἵστημι. The course teaches no present of ἵστημι in this spelling; the one token is not used."
+    }
+  ]
+}

@@ -1,0 +1,6565 @@
+[
+  {
+    "verse": "MAT 1:2",
+    "targets": [
+      "MAT 1:2!2"
+    ],
+    "translation": "Abraham fathered Isaac, and Isaac fathered Jacob, and Jacob fathered Judah and his brothers,"
+  },
+  {
+    "verse": "MAT 1:3",
+    "targets": [
+      "MAT 1:3!3"
+    ],
+    "translation": "And Judah fathered Perez and Zerah by Tamar, and Perez fathered Hezron, and Hezron fathered Aram,"
+  },
+  {
+    "verse": "MAT 1:4",
+    "targets": [
+      "MAT 1:4!3"
+    ],
+    "translation": "And Aram fathered Amminadab, and Amminadab fathered Nahshon, and Nahshon fathered Salmon,"
+  },
+  {
+    "verse": "MAT 1:6",
+    "targets": [
+      "MAT 1:6!3"
+    ],
+    "translation": "And Jesse fathered David the king. And David fathered Solomon by the (wife) of Uriah,"
+  },
+  {
+    "verse": "MAT 1:7",
+    "targets": [
+      "MAT 1:7!3"
+    ],
+    "translation": "And Solomon fathered Rehoboam, and Rehoboam fathered Abijah, and Abijah fathered Asaph,"
+  },
+  {
+    "verse": "MAT 1:8",
+    "targets": [
+      "MAT 1:8!3"
+    ],
+    "translation": "And Asaph fathered Jehoshaphat, and Jehoshaphat fathered Joram, and Joram fathered Uzziah,"
+  },
+  {
+    "verse": "MAT 1:9",
+    "targets": [
+      "MAT 1:9!3"
+    ],
+    "translation": "And Uzziah fathered Jotham, and Jotham fathered Ahaz, and Ahaz fathered Hezekiah,"
+  },
+  {
+    "verse": "MAT 1:10",
+    "targets": [
+      "MAT 1:10!3"
+    ],
+    "translation": "And Hezekiah fathered Manasseh, and Manasseh fathered Amos, and Amos fathered Josiah,"
+  },
+  {
+    "verse": "MAT 1:11",
+    "targets": [
+      "MAT 1:11!3"
+    ],
+    "translation": "And Josiah fathered Jeconiah and his brothers at the time of the deportation to Babylon."
+  },
+  {
+    "verse": "MAT 1:12",
+    "targets": [
+      "MAT 1:12!7"
+    ],
+    "translation": "And after the deportation to Babylon, Jeconiah fathered Shealtiel, and Shealtiel fathered Zerubbabel,"
+  },
+  {
+    "verse": "MAT 1:13",
+    "targets": [
+      "MAT 1:13!3"
+    ],
+    "translation": "And Zerubbabel fathered Abiud, and Abiud fathered Eliakim, and Eliakim fathered Azor,"
+  },
+  {
+    "verse": "MAT 1:14",
+    "targets": [
+      "MAT 1:14!3"
+    ],
+    "translation": "And Azor fathered Zadok, and Zadok fathered Achim, and Achim fathered Eliud,"
+  },
+  {
+    "verse": "MAT 1:15",
+    "targets": [
+      "MAT 1:15!3"
+    ],
+    "translation": "And Eliud fathered Eleazar, and Eleazar fathered Matthan, and Matthan fathered Jacob,"
+  },
+  {
+    "verse": "MAT 1:16",
+    "targets": [
+      "MAT 1:16!3",
+      "MAT 1:16!11"
+    ],
+    "translation": "And Jacob fathered Joseph the husband of Mary, from whom Jesus was born, the one called Christ."
+  },
+  {
+    "verse": "MAT 1:18",
+    "from": "MAT 1:18!9",
+    "to": "MAT 1:18!26",
+    "targets": [
+      "MAT 1:18!20"
+    ],
+    "translation": "When his mother Mary had been betrothed to Joseph, before they came together she was found to be pregnant by the Holy Spirit."
+  },
+  {
+    "verse": "MAT 2:9",
+    "targets": [
+      "MAT 2:9!6",
+      "MAT 2:9!12",
+      "MAT 2:9!20"
+    ],
+    "translation": "And after hearing the king they went on their way, and look, the star that they saw in the east was going ahead of them, until it came and stood over the place where the child was.",
+    "note": "ἐστάθη is passive in form but means “stood, came to a stop”."
+  },
+  {
+    "verse": "MAT 2:11",
+    "from": "MAT 2:11!1",
+    "to": "MAT 2:11!17",
+    "targets": [
+      "MAT 2:11!16"
+    ],
+    "translation": "And coming into the house they saw the child with Mary his mother, and falling down they worshiped him,"
+  },
+  {
+    "verse": "MAT 2:15",
+    "from": "MAT 2:15!8",
+    "to": "MAT 2:15!23",
+    "targets": [
+      "MAT 2:15!20"
+    ],
+    "translation": "so that there might be fulfilled what was spoken by the Lord through the prophet, saying, “Out of Egypt I called my son.”"
+  },
+  {
+    "verse": "MAT 2:17",
+    "targets": [
+      "MAT 2:17!2"
+    ],
+    "translation": "Then what was spoken through Jeremiah the prophet was fulfilled, saying:"
+  },
+  {
+    "verse": "MAT 2:18",
+    "targets": [
+      "MAT 2:18!4"
+    ],
+    "translation": "“A voice was heard in Ramah, weeping and great lamentation; Rachel weeping for her children, and she was not willing to be comforted, because they are no more.”"
+  },
+  {
+    "verse": "MAT 3:16",
+    "from": "MAT 3:16!10",
+    "to": "MAT 3:16!24",
+    "targets": [
+      "MAT 3:16!12"
+    ],
+    "translation": "and look, the heavens were opened, and he saw the Spirit of God descending like a dove, coming upon him;"
+  },
+  {
+    "verse": "MAT 4:5",
+    "targets": [
+      "MAT 4:5!11"
+    ],
+    "translation": "Then the devil takes him along into the holy city, and he set him on the pinnacle of the temple,"
+  },
+  {
+    "verse": "MAT 4:12",
+    "targets": [
+      "MAT 4:12!5"
+    ],
+    "translation": "Now when he heard that John was handed over, he withdrew into Galilee."
+  },
+  {
+    "verse": "MAT 4:20",
+    "targets": [
+      "MAT 4:20!7"
+    ],
+    "translation": "And immediately, leaving the nets, they followed him."
+  },
+  {
+    "verse": "MAT 4:21",
+    "from": "MAT 4:21!17",
+    "to": "MAT 4:21!31",
+    "targets": [
+      "MAT 4:21!30"
+    ],
+    "translation": "in the boat with Zebedee their father, mending their nets, and he called them."
+  },
+  {
+    "verse": "MAT 5:1",
+    "targets": [
+      "MAT 5:1!5",
+      "MAT 5:1!12"
+    ],
+    "translation": "Now when he saw the crowds, he went up onto the mountain; and after he sat down, his disciples came to him;"
+  },
+  {
+    "verse": "MAT 6:12",
+    "targets": [
+      "MAT 6:12!10"
+    ],
+    "translation": "and forgive us our debts, as we also forgave our debtors;"
+  },
+  {
+    "verse": "MAT 7:22",
+    "from": "MAT 7:22!8",
+    "to": "MAT 7:22!27",
+    "targets": [
+      "MAT 7:22!27"
+    ],
+    "translation": "‘Lord, Lord, was it not in your name that we prophesied, and in your name that we cast out demons, and in your name that we did many mighty works?’"
+  },
+  {
+    "verse": "MAT 7:23",
+    "targets": [
+      "MAT 7:23!7"
+    ],
+    "translation": "And then I will declare to them, ‘I never knew you; depart from me, you who practice lawlessness.’"
+  },
+  {
+    "verse": "MAT 7:25",
+    "from": "MAT 7:25!1",
+    "to": "MAT 7:25!20",
+    "targets": [
+      "MAT 7:25!2"
+    ],
+    "translation": "And the rain came down and the rivers came and the winds blew and fell upon that house, and it did not fall,"
+  },
+  {
+    "verse": "MAT 7:27",
+    "from": "MAT 7:27!1",
+    "to": "MAT 7:27!19",
+    "targets": [
+      "MAT 7:27!2"
+    ],
+    "translation": "And the rain came down and the rivers came and the winds blew and struck against that house, and it fell,"
+  },
+  {
+    "verse": "MAT 8:1",
+    "targets": [
+      "MAT 8:1!7"
+    ],
+    "translation": "Now when he came down from the mountain, large crowds followed him."
+  },
+  {
+    "verse": "MAT 8:5",
+    "targets": [
+      "MAT 8:5!6"
+    ],
+    "translation": "Now when he entered Capernaum, a centurion came to him, pleading with him"
+  },
+  {
+    "verse": "MAT 8:10",
+    "targets": [
+      "MAT 8:10!20"
+    ],
+    "translation": "Now when Jesus heard (this), he marveled and said to those who were following, “Truly I tell you, with no one in Israel did I find such great faith."
+  },
+  {
+    "verse": "MAT 8:13",
+    "targets": [
+      "MAT 8:13!9"
+    ],
+    "translation": "And Jesus said to the centurion, “Go; as you believed, let it be done for you”; and the servant was healed in that hour."
+  },
+  {
+    "verse": "MAT 8:15",
+    "targets": [
+      "MAT 8:15!12"
+    ],
+    "translation": "and he touched her hand, and the fever left her, and she rose and began to serve him.",
+    "note": "Literally “was raised”; the passive of ἐγείρω often means “rose, got up”."
+  },
+  {
+    "verse": "MAT 8:23",
+    "targets": [
+      "MAT 8:23!6"
+    ],
+    "translation": "And when he got into a boat, his disciples followed him."
+  },
+  {
+    "verse": "MAT 8:25",
+    "targets": [
+      "MAT 8:25!3"
+    ],
+    "translation": "And they came and woke him, saying, “Lord, save (us), we are perishing.”"
+  },
+  {
+    "verse": "MAT 8:29",
+    "targets": [
+      "MAT 8:29!12"
+    ],
+    "translation": "And look, they cried out, saying, “What is there between us and you, Son of God? Did you come here before the time to torment us?”"
+  },
+  {
+    "verse": "MAT 8:32",
+    "from": "MAT 8:32!12",
+    "to": "MAT 8:32!28",
+    "targets": [
+      "MAT 8:32!25"
+    ],
+    "translation": "and look, the whole herd rushed down the steep bank into the sea, and they died in the waters."
+  },
+  {
+    "verse": "MAT 9:7",
+    "targets": [
+      "MAT 9:7!3"
+    ],
+    "translation": "And he got up and went away to his house."
+  },
+  {
+    "verse": "MAT 9:8",
+    "targets": [
+      "MAT 9:8!7"
+    ],
+    "translation": "But when the crowds saw (it), they were afraid and glorified God, who gave such authority to human beings."
+  },
+  {
+    "verse": "MAT 9:9",
+    "targets": [
+      "MAT 9:9!21"
+    ],
+    "translation": "And as Jesus was passing on from there, he saw a man sitting at the tax booth, called Matthew, and he says to him, “Follow me”; and he got up and followed him."
+  },
+  {
+    "verse": "MAT 9:22",
+    "from": "MAT 9:22!16",
+    "to": "MAT 9:22!23",
+    "targets": [
+      "MAT 9:22!17"
+    ],
+    "translation": "And the woman was made well from that hour.",
+    "note": "σῴζω (“save”) is used here of healing."
+  },
+  {
+    "verse": "MAT 9:25",
+    "targets": [
+      "MAT 9:25!12"
+    ],
+    "translation": "But when the crowd was put outside, he went in and took hold of her hand, and the girl rose.",
+    "note": "Literally “was raised”; the passive of ἐγείρω often means “rose, got up”."
+  },
+  {
+    "verse": "MAT 9:28",
+    "from": "MAT 9:28!1",
+    "to": "MAT 9:28!9",
+    "targets": [
+      "MAT 9:28!6"
+    ],
+    "translation": "And when he came into the house, the blind men came to him,"
+  },
+  {
+    "verse": "MAT 9:30",
+    "targets": [
+      "MAT 9:30!2"
+    ],
+    "translation": "And their eyes were opened. And Jesus sternly warned them, saying, “See that no one knows (it)”;"
+  },
+  {
+    "verse": "MAT 11:8",
+    "targets": [
+      "MAT 11:8!3"
+    ],
+    "translation": "But what did you go out to see? A man dressed in soft clothing? Look, those who wear soft clothing are in the houses of kings."
+  },
+  {
+    "verse": "MAT 11:9",
+    "targets": [
+      "MAT 11:9!3"
+    ],
+    "translation": "But why did you go out? To see a prophet? Yes, I tell you, and more than a prophet."
+  },
+  {
+    "verse": "MAT 11:20",
+    "targets": [
+      "MAT 11:20!8"
+    ],
+    "translation": "Then he began to reproach the cities in which most of his mighty works took place, because they did not repent:"
+  },
+  {
+    "verse": "MAT 11:23",
+    "from": "MAT 11:23!11",
+    "to": "MAT 11:23!26",
+    "targets": [
+      "MAT 11:23!15",
+      "MAT 11:23!22"
+    ],
+    "translation": "for if the mighty works that took place in you had taken place in Sodom, it would have remained until today.",
+    "note": "In an unreal condition the Greek aorists become English “had taken place” and “would have remained”."
+  },
+  {
+    "verse": "MAT 11:27",
+    "from": "MAT 11:27!1",
+    "to": "MAT 11:27!7",
+    "targets": [
+      "MAT 11:27!3"
+    ],
+    "translation": "All things were handed over to me by my Father,"
+  },
+  {
+    "verse": "MAT 12:1",
+    "from": "MAT 12:1!1",
+    "to": "MAT 12:1!12",
+    "targets": [
+      "MAT 12:1!5"
+    ],
+    "translation": "At that time Jesus went on the Sabbath through the grainfields;"
+  },
+  {
+    "verse": "MAT 12:4",
+    "from": "MAT 12:4!1",
+    "to": "MAT 12:4!13",
+    "targets": [
+      "MAT 12:4!13"
+    ],
+    "translation": "How he entered the house of God and they ate the loaves of presentation,"
+  },
+  {
+    "verse": "MAT 13:7",
+    "targets": [
+      "MAT 13:7!8"
+    ],
+    "translation": "But others fell on the thorns, and the thorns came up and choked them."
+  },
+  {
+    "verse": "MAT 13:17",
+    "from": "MAT 13:17!1",
+    "to": "MAT 13:17!16",
+    "targets": [
+      "MAT 13:17!16"
+    ],
+    "translation": "For truly I tell you that many prophets and righteous people longed to see what you see, and they did not see (it),"
+  },
+  {
+    "verse": "MAT 13:48",
+    "targets": [
+      "MAT 13:48!3",
+      "MAT 13:48!19"
+    ],
+    "translation": "which, when it was filled, they drew up onto the shore, and sitting down they collected the good ones into containers, but the bad ones they threw out."
+  },
+  {
+    "verse": "MAT 14:2",
+    "from": "MAT 14:2!6",
+    "to": "MAT 14:2!23",
+    "targets": [
+      "MAT 14:2!12"
+    ],
+    "translation": "“This is John the Baptist; he was raised from the dead, and because of this the powers are at work in him.”"
+  },
+  {
+    "verse": "MAT 14:11",
+    "targets": [
+      "MAT 14:11!2",
+      "MAT 14:11!9",
+      "MAT 14:11!13"
+    ],
+    "translation": "and his head was brought on a platter and was given to the girl, and she brought (it) to her mother."
+  },
+  {
+    "verse": "MAT 14:20",
+    "targets": [
+      "MAT 14:20!2"
+    ],
+    "translation": "And they all ate and were satisfied, and they took up what was left over of the broken pieces, twelve baskets full."
+  },
+  {
+    "verse": "MAT 14:29",
+    "targets": [
+      "MAT 14:29!11"
+    ],
+    "translation": "and he said, “Come.” And getting down from the boat, Peter walked on the waters and came to Jesus."
+  },
+  {
+    "verse": "MAT 14:33",
+    "targets": [
+      "MAT 14:33!6"
+    ],
+    "translation": "And those in the boat worshiped him, saying, “Truly you are God’s Son.”"
+  },
+  {
+    "verse": "MAT 14:35",
+    "targets": [
+      "MAT 14:35!9"
+    ],
+    "translation": "And when the men of that place recognized him, they sent (word) into that whole surrounding region, and they brought to him all who were sick,"
+  },
+  {
+    "verse": "MAT 15:24",
+    "targets": [
+      "MAT 15:24!6"
+    ],
+    "translation": "But he answered and said, “I was not sent except to the lost sheep of the house of Israel.”"
+  },
+  {
+    "verse": "MAT 15:31",
+    "targets": [
+      "MAT 15:31!17"
+    ],
+    "translation": "so that the crowd marveled as they saw the mute speaking, the crippled healthy, and the lame walking, and the blind seeing; and they glorified the God of Israel."
+  },
+  {
+    "verse": "MAT 15:37",
+    "targets": [
+      "MAT 15:37!2"
+    ],
+    "translation": "And they all ate and were satisfied, and what was left over of the broken pieces they took up, seven baskets full."
+  },
+  {
+    "verse": "MAT 16:7",
+    "targets": [
+      "MAT 16:7!10"
+    ],
+    "translation": "But they were discussing among themselves, saying, “We did not take any loaves.”"
+  },
+  {
+    "verse": "MAT 17:3",
+    "targets": [
+      "MAT 17:3!3"
+    ],
+    "translation": "And look, Moses and Elijah appeared to them, talking with him.",
+    "note": "Literally “was seen by them”."
+  },
+  {
+    "verse": "MAT 17:7",
+    "targets": [
+      "MAT 17:7!2"
+    ],
+    "translation": "And Jesus came up and, touching them, said, “Get up, and do not be afraid.”"
+  },
+  {
+    "verse": "MAT 17:12",
+    "from": "MAT 17:12!1",
+    "to": "MAT 17:12!17",
+    "targets": [
+      "MAT 17:12!17"
+    ],
+    "translation": "but I tell you that Elijah already came, and they did not recognize him, but did with him whatever they wanted;"
+  },
+  {
+    "verse": "MAT 17:14",
+    "targets": [
+      "MAT 17:14!6"
+    ],
+    "translation": "And when they came to the crowd, a man came up to him, kneeling before him"
+  },
+  {
+    "verse": "MAT 17:16",
+    "targets": [
+      "MAT 17:16!9"
+    ],
+    "translation": "And I brought him to your disciples, and they were not able to heal him.”"
+  },
+  {
+    "verse": "MAT 17:19",
+    "targets": [
+      "MAT 17:19!9",
+      "MAT 17:19!14"
+    ],
+    "translation": "Then the disciples came to Jesus privately and said, “Why were we not able to cast it out?”"
+  },
+  {
+    "verse": "MAT 18:1",
+    "targets": [
+      "MAT 18:1!5"
+    ],
+    "translation": "In that hour the disciples came to Jesus, saying, “Who then is greatest in the kingdom of heaven?”"
+  },
+  {
+    "verse": "MAT 18:2",
+    "targets": [
+      "MAT 18:2!4"
+    ],
+    "translation": "And calling a child to him, he set it in the middle of them"
+  },
+  {
+    "verse": "MAT 18:23",
+    "targets": [
+      "MAT 18:23!11"
+    ],
+    "translation": "For this reason the kingdom of heaven was likened to a king who wanted to settle accounts with his slaves;"
+  },
+  {
+    "verse": "MAT 18:32",
+    "targets": [
+      "MAT 18:32!15"
+    ],
+    "translation": "Then his master summoned him and says to him, ‘Wicked slave, I forgave you all that debt, since you begged me;"
+  },
+  {
+    "verse": "MAT 19:2",
+    "targets": [
+      "MAT 19:2!2"
+    ],
+    "translation": "And large crowds followed him, and he healed them there."
+  },
+  {
+    "verse": "MAT 19:3",
+    "targets": [
+      "MAT 19:3!2"
+    ],
+    "translation": "And Pharisees came to him, testing him and saying, “Is it lawful for a man to divorce his wife for any reason at all?”"
+  },
+  {
+    "verse": "MAT 19:12",
+    "from": "MAT 19:12!1",
+    "to": "MAT 19:12!9",
+    "targets": [
+      "MAT 19:12!8"
+    ],
+    "translation": "For there are eunuchs who were born so from their mother’s womb,"
+  },
+  {
+    "verse": "MAT 19:15",
+    "targets": [
+      "MAT 19:15!6"
+    ],
+    "translation": "And after laying his hands on them, he went on from there."
+  },
+  {
+    "verse": "MAT 19:27",
+    "targets": [
+      "MAT 19:27!9",
+      "MAT 19:27!12"
+    ],
+    "translation": "Then Peter answered and said to him, “Look, we left everything and followed you; what then will there be for us?”"
+  },
+  {
+    "verse": "MAT 19:29",
+    "from": "MAT 19:29!1",
+    "to": "MAT 19:29!23",
+    "targets": [
+      "MAT 19:29!4"
+    ],
+    "translation": "And everyone who left houses or brothers or sisters or father or mother or wife or children or fields for the sake of my name,"
+  },
+  {
+    "verse": "MAT 20:20",
+    "targets": [
+      "MAT 20:20!2"
+    ],
+    "translation": "Then the mother of the sons of Zebedee came to him with her sons, bowing down and asking something from him."
+  },
+  {
+    "verse": "MAT 20:29",
+    "targets": [
+      "MAT 20:29!6"
+    ],
+    "translation": "And as they were going out from Jericho, a large crowd followed him."
+  },
+  {
+    "verse": "MAT 21:7",
+    "targets": [
+      "MAT 21:7!1"
+    ],
+    "translation": "they brought the donkey and the colt, and they put the cloaks on them, and he sat on top of them."
+  },
+  {
+    "verse": "MAT 21:14",
+    "targets": [
+      "MAT 21:14!2"
+    ],
+    "translation": "And blind and lame people came to him in the temple, and he healed them."
+  },
+  {
+    "verse": "MAT 21:23",
+    "from": "MAT 21:23!1",
+    "to": "MAT 21:23!17",
+    "targets": [
+      "MAT 21:23!7"
+    ],
+    "translation": "And when he came into the temple, the chief priests and the elders of the people came to him as he was teaching, saying:"
+  },
+  {
+    "verse": "MAT 21:25",
+    "from": "MAT 21:25!18",
+    "to": "MAT 21:25!29",
+    "targets": [
+      "MAT 21:25!28"
+    ],
+    "translation": "“If we say, ‘From heaven,’ he will say to us, ‘Why then did you not believe him?’"
+  },
+  {
+    "verse": "MAT 22:12",
+    "targets": [
+      "MAT 22:12!6"
+    ],
+    "translation": "and he says to him, ‘Friend, how did you come in here without having a wedding garment?’ But he was struck silent."
+  },
+  {
+    "verse": "MAT 22:22",
+    "targets": [
+      "MAT 22:22!7"
+    ],
+    "translation": "And when they heard (this), they marveled, and leaving him they went away."
+  },
+  {
+    "verse": "MAT 22:23",
+    "targets": [
+      "MAT 22:23!5"
+    ],
+    "translation": "On that day Sadducees came to him, saying that there is no resurrection, and they questioned him"
+  },
+  {
+    "verse": "MAT 22:28",
+    "targets": [
+      "MAT 22:28!12"
+    ],
+    "translation": "In the resurrection, then, of which of the seven will she be the wife? For they all had her.”"
+  },
+  {
+    "verse": "MAT 23:23",
+    "from": "MAT 23:23!17",
+    "to": "MAT 23:23!30",
+    "targets": [
+      "MAT 23:23!18"
+    ],
+    "translation": "and you neglected the weightier matters of the law, justice and mercy and faithfulness;"
+  },
+  {
+    "verse": "MAT 23:37",
+    "from": "MAT 23:37!13",
+    "to": "MAT 23:37!28",
+    "targets": [
+      "MAT 23:37!14"
+    ],
+    "translation": "how often I wanted to gather your children together, the way a hen gathers her chicks under her wings,"
+  },
+  {
+    "verse": "MAT 24:22",
+    "targets": [
+      "MAT 24:22!10"
+    ],
+    "translation": "And if those days had not been cut short, no flesh would have been saved; but for the sake of the elect those days will be cut short.",
+    "note": "In a contrary-to-fact condition the aorist with ἄν becomes “would have been saved”."
+  },
+  {
+    "verse": "MAT 25:7",
+    "targets": [
+      "MAT 25:7!2"
+    ],
+    "translation": "Then all those virgins rose and trimmed their lamps.",
+    "note": "Passive in form (“were raised”), here with the sense “rose, got up”."
+  },
+  {
+    "verse": "MAT 25:10",
+    "targets": [
+      "MAT 25:10!11"
+    ],
+    "translation": "But while they were going away to buy, the bridegroom came, and those who were ready went in with him to the wedding feast, and the door was shut."
+  },
+  {
+    "verse": "MAT 25:14",
+    "targets": [
+      "MAT 25:14!5",
+      "MAT 25:14!10"
+    ],
+    "translation": "For (it is) just as a man going on a journey called his own slaves and handed his possessions over to them,"
+  },
+  {
+    "verse": "MAT 25:20",
+    "targets": [
+      "MAT 25:20!17"
+    ],
+    "translation": "and the one who had received the five talents came forward and brought five more talents, saying, ‘Master, you handed five talents over to me; see, I gained five more talents.’"
+  },
+  {
+    "verse": "MAT 25:22",
+    "targets": [
+      "MAT 25:22!13"
+    ],
+    "translation": "And the one with the two talents also came forward and said, ‘Master, you handed two talents over to me; see, I gained two more talents.’"
+  },
+  {
+    "verse": "MAT 25:24",
+    "from": "MAT 25:24!10",
+    "to": "MAT 25:24!25",
+    "targets": [
+      "MAT 25:24!11"
+    ],
+    "translation": "‘Master, I knew you, that you are a hard man, reaping where you did not sow and gathering from where you did not scatter;"
+  },
+  {
+    "verse": "MAT 25:39",
+    "targets": [
+      "MAT 25:39!4",
+      "MAT 25:39!10"
+    ],
+    "translation": "And when did we see you sick or in prison and come to you?’"
+  },
+  {
+    "verse": "MAT 25:42",
+    "targets": [
+      "MAT 25:42!5"
+    ],
+    "translation": "For I was hungry and you did not give me (anything) to eat, I was thirsty and you did not give me a drink,"
+  },
+  {
+    "verse": "MAT 26:7",
+    "targets": [
+      "MAT 26:7!1"
+    ],
+    "translation": "a woman came up to him with an alabaster jar of very costly perfume, and she poured it on his head as he was reclining at table."
+  },
+  {
+    "verse": "MAT 26:17",
+    "targets": [
+      "MAT 26:17!6"
+    ],
+    "translation": "Now on the first (day) of Unleavened Bread the disciples came to Jesus, saying, “Where do you want us to prepare for you to eat the Passover?”"
+  },
+  {
+    "verse": "MAT 26:24",
+    "from": "MAT 26:24!23",
+    "to": "MAT 26:24!31",
+    "targets": [
+      "MAT 26:24!28"
+    ],
+    "translation": "it would have been good for him if that man had not been born.”",
+    "note": "In a contrary-to-fact condition English needs “had not been born” for the Greek aorist."
+  },
+  {
+    "verse": "MAT 26:42",
+    "targets": [
+      "MAT 26:42!5"
+    ],
+    "translation": "Again, for a second time, he went away and prayed, saying, “My Father, if this cannot pass by unless I drink it, let your will be done.”"
+  },
+  {
+    "verse": "MAT 26:44",
+    "targets": [
+      "MAT 26:44!6"
+    ],
+    "translation": "And leaving them, he went away again and prayed for the third time, saying the same words again."
+  },
+  {
+    "verse": "MAT 26:64",
+    "from": "MAT 26:64!1",
+    "to": "MAT 26:64!6",
+    "targets": [
+      "MAT 26:64!6"
+    ],
+    "translation": "Jesus says to him, “You said (it);"
+  },
+  {
+    "verse": "MAT 26:69",
+    "targets": [
+      "MAT 26:69!10"
+    ],
+    "translation": "Now Peter was sitting outside in the courtyard; and a servant girl came up to him, saying, “You too were with Jesus the Galilean”;"
+  },
+  {
+    "verse": "MAT 27:8",
+    "targets": [
+      "MAT 27:8!2"
+    ],
+    "translation": "Therefore that field was called Field of Blood, to this day."
+  },
+  {
+    "verse": "MAT 27:9",
+    "from": "MAT 27:9!1",
+    "to": "MAT 27:9!9",
+    "targets": [
+      "MAT 27:9!2"
+    ],
+    "translation": "Then was fulfilled what was spoken through Jeremiah the prophet, who said:"
+  },
+  {
+    "verse": "MAT 27:11",
+    "from": "MAT 27:11!1",
+    "to": "MAT 27:11!7",
+    "targets": [
+      "MAT 27:11!4"
+    ],
+    "translation": "Now Jesus stood before the governor;",
+    "note": "Passive in form, with the sense “stood”."
+  },
+  {
+    "verse": "MAT 27:12",
+    "targets": [
+      "MAT 27:12!12"
+    ],
+    "translation": "And while he was being accused by the chief priests and elders, he answered nothing."
+  },
+  {
+    "verse": "MAT 27:18",
+    "targets": [
+      "MAT 27:18!6"
+    ],
+    "translation": "For he knew that they had handed him over out of envy."
+  },
+  {
+    "verse": "MAT 27:34",
+    "targets": [
+      "MAT 27:34!11"
+    ],
+    "translation": "they gave him wine mixed with gall to drink; and after tasting it, he did not want to drink."
+  },
+  {
+    "verse": "MAT 27:52",
+    "targets": [
+      "MAT 27:52!4",
+      "MAT 27:52!11"
+    ],
+    "translation": "and the tombs were opened, and many bodies of the saints who had fallen asleep were raised,"
+  },
+  {
+    "verse": "MAT 27:53",
+    "targets": [
+      "MAT 27:53!10"
+    ],
+    "translation": "and coming out of the tombs after his resurrection they went into the holy city and appeared to many."
+  },
+  {
+    "verse": "MAT 27:60",
+    "targets": [
+      "MAT 27:60!2"
+    ],
+    "translation": "and he placed it in his own new tomb, which he had cut in the rock, and after rolling a large stone against the door of the tomb he went away."
+  },
+  {
+    "verse": "MAT 27:64",
+    "from": "MAT 27:64!10",
+    "to": "MAT 27:64!24",
+    "targets": [
+      "MAT 27:64!21"
+    ],
+    "translation": "so that his disciples do not come and steal him and say to the people, ‘He was raised from the dead,’"
+  },
+  {
+    "verse": "MAT 28:4",
+    "targets": [
+      "MAT 28:4!10"
+    ],
+    "translation": "And from fear of him those keeping guard trembled and became like dead men."
+  },
+  {
+    "verse": "MAT 28:6",
+    "targets": [
+      "MAT 28:6!4"
+    ],
+    "translation": "he is not here, for he was raised, just as he said; come, see the place where he was lying;"
+  },
+  {
+    "verse": "MAT 28:7",
+    "from": "MAT 28:7!1",
+    "to": "MAT 28:7!12",
+    "targets": [
+      "MAT 28:7!9"
+    ],
+    "translation": "and go quickly and tell his disciples, ‘He was raised from the dead,"
+  },
+  {
+    "verse": "MAT 28:9",
+    "targets": [
+      "MAT 28:9!16"
+    ],
+    "translation": "And look, Jesus met them, saying, “Greetings”; and they came up, took hold of his feet, and worshiped him."
+  },
+  {
+    "verse": "MAT 28:15",
+    "targets": [
+      "MAT 28:15!6",
+      "MAT 28:15!8"
+    ],
+    "translation": "And they took the silver coins and did as they were taught. And this story was spread among Jews to this very day."
+  },
+  {
+    "verse": "MAT 28:16",
+    "targets": [
+      "MAT 28:16!5"
+    ],
+    "translation": "Now the eleven disciples went to Galilee, to the mountain where Jesus had directed them,"
+  },
+  {
+    "verse": "MAT 28:17",
+    "targets": [
+      "MAT 28:17!4"
+    ],
+    "translation": "and when they saw him they worshiped, but some doubted."
+  },
+  {
+    "verse": "MAT 28:18",
+    "targets": [
+      "MAT 28:18!5",
+      "MAT 28:18!8"
+    ],
+    "translation": "And Jesus came up and spoke to them, saying, “All authority in heaven and on earth was given to me;"
+  },
+  {
+    "verse": "MRK 1:18",
+    "targets": [
+      "MRK 1:18!6"
+    ],
+    "translation": "And immediately they left the nets and followed him."
+  },
+  {
+    "verse": "MRK 1:20",
+    "targets": [
+      "MRK 1:20!3"
+    ],
+    "translation": "and immediately he called them. And leaving their father Zebedee in the boat with the hired men, they went away after him."
+  },
+  {
+    "verse": "MRK 1:24",
+    "targets": [
+      "MRK 1:24!8",
+      "MRK 1:24!11"
+    ],
+    "translation": "saying, “What have we to do with you, Jesus of Nazareth? Did you come to destroy us? I know you, who you are: the Holy One of God.”"
+  },
+  {
+    "verse": "MRK 1:31",
+    "targets": [
+      "MRK 1:31!3"
+    ],
+    "translation": "And he came up and raised her, taking hold of her hand; and the fever left her, and she began to serve them."
+  },
+  {
+    "verse": "MRK 2:1",
+    "targets": [
+      "MRK 2:1!8"
+    ],
+    "translation": "And when he had come into Capernaum again after some days, it was heard that he was at home;"
+  },
+  {
+    "verse": "MRK 2:12",
+    "targets": [
+      "MRK 2:12!2"
+    ],
+    "translation": "And he rose, and immediately picking up the mat he went out in front of everyone, so that all were amazed and glorified God, saying, “We never saw (anything) like this.”",
+    "note": "Passive in form (“was raised”), here with the sense “rose, got up”."
+  },
+  {
+    "verse": "MRK 2:14",
+    "targets": [
+      "MRK 2:14!3",
+      "MRK 2:14!19"
+    ],
+    "translation": "And as he was passing by he saw Levi the son of Alphaeus sitting at the tax booth, and he says to him, “Follow me.” And he got up and followed him."
+  },
+  {
+    "verse": "MRK 2:25",
+    "targets": [
+      "MRK 2:25!11"
+    ],
+    "translation": "And he says to them, “Did you never read what David did when he had need and was hungry, he and those with him?"
+  },
+  {
+    "verse": "MRK 2:26",
+    "from": "MRK 2:26!1",
+    "to": "MRK 2:26!16",
+    "targets": [
+      "MRK 2:26!16"
+    ],
+    "translation": "How he went into the house of God in the time of Abiathar the high priest and ate the loaves of the presentation,"
+  },
+  {
+    "verse": "MRK 3:7",
+    "targets": [
+      "MRK 3:7!18"
+    ],
+    "translation": "And Jesus with his disciples withdrew to the sea; and a great multitude from Galilee followed, and from Judea"
+  },
+  {
+    "verse": "MRK 3:31",
+    "targets": [
+      "MRK 3:31!13"
+    ],
+    "translation": "And his mother and his brothers come, and standing outside they sent to him, calling him."
+  },
+  {
+    "verse": "MRK 4:7",
+    "targets": [
+      "MRK 4:7!8",
+      "MRK 4:7!17"
+    ],
+    "translation": "And other (seed) fell among the thorns, and the thorns came up and choked it, and it gave no fruit."
+  },
+  {
+    "verse": "MRK 5:6",
+    "targets": [
+      "MRK 5:6!9"
+    ],
+    "translation": "And seeing Jesus from a distance, he ran and bowed down before him,"
+  },
+  {
+    "verse": "MRK 5:13",
+    "from": "MRK 5:13!4",
+    "to": "MRK 5:13!13",
+    "targets": [
+      "MRK 5:13!10"
+    ],
+    "translation": "And the unclean spirits came out and went into the pigs,"
+  },
+  {
+    "verse": "MRK 6:16",
+    "targets": [
+      "MRK 6:16!11"
+    ],
+    "translation": "But when Herod heard (of it), he was saying, “The one whom I beheaded, John, he was raised.”"
+  },
+  {
+    "verse": "MRK 6:26",
+    "targets": [
+      "MRK 6:26!13"
+    ],
+    "translation": "And the king became deeply grieved, (but) because of his oaths and those reclining at table he did not want to refuse her;"
+  },
+  {
+    "verse": "MRK 6:28",
+    "targets": [
+      "MRK 6:28!2"
+    ],
+    "translation": "and he brought his head on a platter and gave it to the girl, and the girl gave it to her mother."
+  },
+  {
+    "verse": "MRK 6:29",
+    "targets": [
+      "MRK 6:29!13"
+    ],
+    "translation": "And when his disciples heard, they came and took his corpse and laid it in a tomb."
+  },
+  {
+    "verse": "MRK 6:30",
+    "targets": [
+      "MRK 6:30!13",
+      "MRK 6:30!16"
+    ],
+    "translation": "And the apostles gather to Jesus, and they reported to him everything that they did and that they taught."
+  },
+  {
+    "verse": "MRK 6:42",
+    "targets": [
+      "MRK 6:42!2"
+    ],
+    "translation": "And they all ate and were satisfied;"
+  },
+  {
+    "verse": "MRK 6:49",
+    "targets": [
+      "MRK 6:49!9"
+    ],
+    "translation": "But when they saw him walking on the sea, they thought that it was a ghost, and they cried out,"
+  },
+  {
+    "verse": "MRK 6:51",
+    "targets": [
+      "MRK 6:51!2"
+    ],
+    "translation": "And he went up to them into the boat, and the wind stopped. And within themselves they were utterly, exceedingly amazed,"
+  },
+  {
+    "verse": "MRK 7:13",
+    "targets": [
+      "MRK 7:13!10"
+    ],
+    "translation": "nullifying the word of God by your tradition that you handed down; and you do many similar things of this kind."
+  },
+  {
+    "verse": "MRK 7:24",
+    "targets": [
+      "MRK 7:24!18"
+    ],
+    "translation": "Now from there he got up and went away to the region of Tyre. And entering a house, he wanted no one to know (it), and he was not able to escape notice;"
+  },
+  {
+    "verse": "MRK 7:33",
+    "targets": [
+      "MRK 7:33!9"
+    ],
+    "translation": "And taking him aside from the crowd privately, he put his fingers into his ears, and after spitting he touched his tongue,"
+  },
+  {
+    "verse": "MRK 7:35",
+    "targets": [
+      "MRK 7:35!2",
+      "MRK 7:35!7"
+    ],
+    "translation": "and his ears were opened, and the bond of his tongue was loosed, and he began to speak plainly;"
+  },
+  {
+    "verse": "MRK 8:8",
+    "targets": [
+      "MRK 8:8!2"
+    ],
+    "translation": "And they ate and were satisfied, and they picked up what was left over of the broken pieces, seven baskets."
+  },
+  {
+    "verse": "MRK 9:4",
+    "targets": [
+      "MRK 9:4!2"
+    ],
+    "translation": "And Elijah appeared to them with Moses, and they were talking with Jesus.",
+    "note": "Literally “was seen by them”."
+  },
+  {
+    "verse": "MRK 9:17",
+    "targets": [
+      "MRK 9:17!9"
+    ],
+    "translation": "And one from the crowd answered him, “Teacher, I brought my son to you, who has a mute spirit;"
+  },
+  {
+    "verse": "MRK 9:18",
+    "from": "MRK 9:18!16",
+    "to": "MRK 9:18!26",
+    "targets": [
+      "MRK 9:18!17"
+    ],
+    "translation": "and I told your disciples to cast it out, and they were not able to.”"
+  },
+  {
+    "verse": "MRK 9:20",
+    "targets": [
+      "MRK 9:20!2"
+    ],
+    "translation": "And they brought him to him. And when the spirit saw him, it immediately convulsed him, and falling on the ground he was rolling around, foaming at the mouth."
+  },
+  {
+    "verse": "MRK 9:22",
+    "targets": [
+      "MRK 9:22!7"
+    ],
+    "translation": "and often it threw him both into fire and into water to destroy him; but if you can do anything, help us, having compassion on us.”"
+  },
+  {
+    "verse": "MRK 9:27",
+    "targets": [
+      "MRK 9:27!8"
+    ],
+    "translation": "But Jesus, taking hold of his hand, raised him, and he stood up."
+  },
+  {
+    "verse": "MRK 9:28",
+    "targets": [
+      "MRK 9:28!16"
+    ],
+    "translation": "And when he had gone into a house, his disciples were asking him privately, “Why were we not able to cast it out?”"
+  },
+  {
+    "verse": "MRK 9:36",
+    "targets": [
+      "MRK 9:36!4"
+    ],
+    "translation": "And taking a child, he set it in the midst of them, and taking it in his arms he said to them:"
+  },
+  {
+    "verse": "MRK 10:5",
+    "targets": [
+      "MRK 10:5!10"
+    ],
+    "translation": "But Jesus said to them, “Because of your hardness of heart he wrote this commandment for you;"
+  },
+  {
+    "verse": "MRK 10:21",
+    "from": "MRK 10:21!1",
+    "to": "MRK 10:21!13",
+    "targets": [
+      "MRK 10:21!6"
+    ],
+    "translation": "And Jesus, looking at him, loved him and said to him, “One thing you lack;"
+  },
+  {
+    "verse": "MRK 10:28",
+    "targets": [
+      "MRK 10:28!8",
+      "MRK 10:28!11"
+    ],
+    "translation": "Peter began to say to him, “Look, we left everything and have followed you.”"
+  },
+  {
+    "verse": "MRK 11:6",
+    "targets": [
+      "MRK 11:6!3",
+      "MRK 11:6!10"
+    ],
+    "translation": "And they said to them just as Jesus said; and they let them go."
+  },
+  {
+    "verse": "MRK 11:13",
+    "from": "MRK 11:13!15",
+    "to": "MRK 11:13!29",
+    "targets": [
+      "MRK 11:13!20"
+    ],
+    "translation": "and when he came to it he found nothing except leaves, for it was not the season for figs."
+  },
+  {
+    "verse": "MRK 11:31",
+    "targets": [
+      "MRK 11:31!17"
+    ],
+    "translation": "And they were discussing among themselves, saying, “What should we say? If we say, ‘From heaven,’ he will say, ‘Why then did you not believe him?’"
+  },
+  {
+    "verse": "MRK 12:3",
+    "targets": [
+      "MRK 12:3!6"
+    ],
+    "translation": "and taking him they beat him and sent him away empty-handed."
+  },
+  {
+    "verse": "MRK 12:10",
+    "targets": [
+      "MRK 12:10!12"
+    ],
+    "translation": "Did you not even read this scripture: ‘A stone that the builders rejected, this became the head of the corner;"
+  },
+  {
+    "verse": "MRK 12:16",
+    "targets": [
+      "MRK 12:16!3"
+    ],
+    "translation": "And they brought (one). And he says to them, “Whose image is this, and whose inscription?” And they said to him, “Caesar’s.”"
+  },
+  {
+    "verse": "MRK 12:19",
+    "from": "MRK 12:19!1",
+    "to": "MRK 12:19!16",
+    "targets": [
+      "MRK 12:19!3"
+    ],
+    "translation": "“Teacher, Moses wrote for us that if someone’s brother dies and leaves behind a wife and does not leave a child,"
+  },
+  {
+    "verse": "MRK 12:20",
+    "targets": [
+      "MRK 12:20!12"
+    ],
+    "translation": "There were seven brothers; and the first took a wife, and when he died he left no offspring;"
+  },
+  {
+    "verse": "MRK 12:22",
+    "targets": [
+      "MRK 12:22!5",
+      "MRK 12:22!12"
+    ],
+    "translation": "and the seven left no offspring; last of all the woman also died."
+  },
+  {
+    "verse": "MRK 12:23",
+    "targets": [
+      "MRK 12:23!13"
+    ],
+    "translation": "In the resurrection, when they rise, of which of them will she be the wife? For the seven had her as wife.”"
+  },
+  {
+    "verse": "MRK 12:42",
+    "targets": [
+      "MRK 12:42!6"
+    ],
+    "translation": "and one poor widow came and threw in two lepta, which is a quadrans."
+  },
+  {
+    "verse": "MRK 12:44",
+    "targets": [
+      "MRK 12:44!7"
+    ],
+    "translation": "for they all threw in out of their abundance, but she out of her poverty threw in everything that she had, her whole livelihood.”"
+  },
+  {
+    "verse": "MRK 13:20",
+    "targets": [
+      "MRK 13:20!10"
+    ],
+    "translation": "And if the Lord had not cut short the days, no flesh would have been saved. But for the sake of the elect whom he chose, he cut short the days.",
+    "note": "In a contrary-to-fact condition the aorist with ἄν becomes “would have been saved”."
+  },
+  {
+    "verse": "MRK 14:8",
+    "targets": [
+      "MRK 14:8!2",
+      "MRK 14:8!3"
+    ],
+    "translation": "what she could, she did; she anointed my body beforehand for the burial.",
+    "note": "Literally “what she had, she did”."
+  },
+  {
+    "verse": "MRK 14:21",
+    "from": "MRK 14:21!24",
+    "to": "MRK 14:21!31",
+    "targets": [
+      "MRK 14:21!28"
+    ],
+    "translation": "(it would have been) good for him if that man had not been born.”",
+    "note": "In a contrary-to-fact condition English needs “had not been born” for the Greek aorist."
+  },
+  {
+    "verse": "MRK 14:23",
+    "targets": [
+      "MRK 14:23!8"
+    ],
+    "translation": "And taking a cup, after giving thanks he gave it to them, and they all drank from it."
+  },
+  {
+    "verse": "MRK 14:39",
+    "targets": [
+      "MRK 14:39!4"
+    ],
+    "translation": "And again he went away and prayed, saying the same words."
+  },
+  {
+    "verse": "MRK 14:48",
+    "targets": [
+      "MRK 14:48!10"
+    ],
+    "translation": "And Jesus answered and said to them, “As against a robber you came out with swords and clubs to arrest me?"
+  },
+  {
+    "verse": "MRK 14:54",
+    "from": "MRK 14:54!1",
+    "to": "MRK 14:54!14",
+    "targets": [
+      "MRK 14:54!6"
+    ],
+    "translation": "And Peter followed him from a distance, as far as inside the courtyard of the high priest"
+  },
+  {
+    "verse": "MRK 14:61",
+    "from": "MRK 14:61!1",
+    "to": "MRK 14:61!7",
+    "targets": [
+      "MRK 14:61!6"
+    ],
+    "translation": "But he was keeping silent and answered nothing."
+  },
+  {
+    "verse": "MRK 15:1",
+    "from": "MRK 15:1!17",
+    "to": "MRK 15:1!23",
+    "targets": [
+      "MRK 15:1!22"
+    ],
+    "translation": "they bound Jesus, led him away, and handed him over to Pilate."
+  },
+  {
+    "verse": "MRK 15:31",
+    "targets": [
+      "MRK 15:31!13"
+    ],
+    "translation": "In the same way the chief priests also, mocking among themselves with the scribes, were saying, “Others he saved, himself he cannot save;"
+  },
+  {
+    "verse": "MRK 16:6",
+    "targets": [
+      "MRK 16:6!13",
+      "MRK 16:6!21"
+    ],
+    "translation": "But he says to them, “Do not be alarmed; you are looking for Jesus the Nazarene, the one who was crucified; he was raised, he is not here; look, the place where they laid him;"
+  },
+  {
+    "verse": "LUK 1:2",
+    "targets": [
+      "LUK 1:2!2"
+    ],
+    "translation": "just as those who from the beginning became eyewitnesses and servants of the word handed (them) down to us,"
+  },
+  {
+    "verse": "LUK 1:3",
+    "targets": [
+      "LUK 1:3!1"
+    ],
+    "translation": "it seemed good to me also, having followed everything carefully from the start, to write (it) for you in order, most excellent Theophilus,"
+  },
+  {
+    "verse": "LUK 1:11",
+    "targets": [
+      "LUK 1:11!1"
+    ],
+    "translation": "and an angel of the Lord appeared to him, standing at the right side of the altar of incense.",
+    "note": "Literally “was seen by him”."
+  },
+  {
+    "verse": "LUK 1:19",
+    "from": "LUK 1:19!7",
+    "to": "LUK 1:19!23",
+    "targets": [
+      "LUK 1:19!16"
+    ],
+    "translation": "“I am Gabriel, who stands before God, and I was sent to speak to you and to bring you this good news;"
+  },
+  {
+    "verse": "LUK 1:26",
+    "targets": [
+      "LUK 1:26!7"
+    ],
+    "translation": "Now in the sixth month the angel Gabriel was sent from God to a town of Galilee whose name was Nazareth"
+  },
+  {
+    "verse": "LUK 1:30",
+    "targets": [
+      "LUK 1:30!9"
+    ],
+    "translation": "And the angel said to her, “Do not be afraid, Mary, for you found favor with God;"
+  },
+  {
+    "verse": "LUK 1:39",
+    "targets": [
+      "LUK 1:39!8"
+    ],
+    "translation": "Now Mary got up in those days and went into the hill country with haste, to a town of Judah,"
+  },
+  {
+    "verse": "LUK 1:51",
+    "targets": [
+      "LUK 1:51!1"
+    ],
+    "translation": "He did a mighty deed with his arm, he scattered those who were proud in the thinking of their heart;"
+  },
+  {
+    "verse": "LUK 1:56",
+    "targets": [
+      "LUK 1:56!1"
+    ],
+    "translation": "And Mary stayed with her about three months, and she returned to her home."
+  },
+  {
+    "verse": "LUK 1:57",
+    "targets": [
+      "LUK 1:57!11"
+    ],
+    "translation": "Now for Elizabeth the time was fulfilled for her to give birth, and she bore a son."
+  },
+  {
+    "verse": "LUK 1:63",
+    "targets": [
+      "LUK 1:63!4"
+    ],
+    "translation": "And he asked for a writing tablet and wrote, saying, “John is his name.” And they all marveled."
+  },
+  {
+    "verse": "LUK 1:66",
+    "from": "LUK 1:66!1",
+    "to": "LUK 1:66!16",
+    "targets": [
+      "LUK 1:66!2"
+    ],
+    "translation": "and all who heard stored (these things) up in their heart, saying, “What then will this child be?”"
+  },
+  {
+    "verse": "LUK 1:69",
+    "targets": [
+      "LUK 1:69!2"
+    ],
+    "translation": "and he raised up a horn of salvation for us in the house of David his servant,"
+  },
+  {
+    "verse": "LUK 2:20",
+    "targets": [
+      "LUK 2:20!17"
+    ],
+    "translation": "And the shepherds returned, glorifying and praising God for all that they had heard and seen, just as it was spoken to them."
+  },
+  {
+    "verse": "LUK 2:21",
+    "from": "LUK 2:21!1",
+    "to": "LUK 2:21!14",
+    "targets": [
+      "LUK 2:21!10"
+    ],
+    "translation": "And when eight days were completed for circumcising him, his name was called Jesus,"
+  },
+  {
+    "verse": "LUK 2:28",
+    "targets": [
+      "LUK 2:28!3"
+    ],
+    "translation": "then he himself received him into his arms and blessed God and said:"
+  },
+  {
+    "verse": "LUK 2:51",
+    "from": "LUK 2:51!1",
+    "to": "LUK 2:51!8",
+    "targets": [
+      "LUK 2:51!2"
+    ],
+    "translation": "And he went down with them and came to Nazareth,"
+  },
+  {
+    "verse": "LUK 3:16",
+    "from": "LUK 3:16!1",
+    "to": "LUK 3:16!10",
+    "targets": [
+      "LUK 3:16!1"
+    ],
+    "translation": "John answered, saying to them all, “I baptize you with water;"
+  },
+  {
+    "verse": "LUK 4:2",
+    "targets": [
+      "LUK 4:2!9"
+    ],
+    "translation": "for forty days, being tempted by the devil. And he ate nothing in those days, and when they were completed he was hungry."
+  },
+  {
+    "verse": "LUK 4:9",
+    "from": "LUK 4:9!1",
+    "to": "LUK 4:9!12",
+    "targets": [
+      "LUK 4:9!1",
+      "LUK 4:9!7"
+    ],
+    "translation": "And he led him to Jerusalem and set (him) on the pinnacle of the temple,"
+  },
+  {
+    "verse": "LUK 4:23",
+    "from": "LUK 4:23!14",
+    "to": "LUK 4:23!26",
+    "targets": [
+      "LUK 4:23!15"
+    ],
+    "translation": "the things we heard happened in Capernaum, do here also in your hometown.’”"
+  },
+  {
+    "verse": "LUK 4:26",
+    "targets": [
+      "LUK 4:26!5"
+    ],
+    "translation": "and to none of them was Elijah sent, except to Zarephath in the land of Sidon, to a woman who was a widow."
+  },
+  {
+    "verse": "LUK 4:29",
+    "from": "LUK 4:29!8",
+    "to": "LUK 4:29!20",
+    "targets": [
+      "LUK 4:29!9"
+    ],
+    "translation": "and they led him to the brow of the hill on which their town had been built,"
+  },
+  {
+    "verse": "LUK 4:34",
+    "targets": [
+      "LUK 4:34!8"
+    ],
+    "translation": "“Ah! What do we have to do with you, Jesus the Nazarene? Did you come to destroy us? I know who you are, the Holy One of God.”"
+  },
+  {
+    "verse": "LUK 4:39",
+    "targets": [
+      "LUK 4:39!9"
+    ],
+    "translation": "And standing over her he rebuked the fever, and it left her; and at once she got up and began serving them."
+  },
+  {
+    "verse": "LUK 4:40",
+    "from": "LUK 4:40!1",
+    "to": "LUK 4:40!14",
+    "targets": [
+      "LUK 4:40!11"
+    ],
+    "translation": "Now as the sun was setting, all who had people sick with various diseases brought them to him;"
+  },
+  {
+    "verse": "LUK 4:42",
+    "from": "LUK 4:42!1",
+    "to": "LUK 4:42!8",
+    "targets": [
+      "LUK 4:42!5"
+    ],
+    "translation": "Now when day came, he left and went to a deserted place;"
+  },
+  {
+    "verse": "LUK 4:43",
+    "targets": [
+      "LUK 4:43!21"
+    ],
+    "translation": "But he said to them, “I must proclaim the good news of the kingdom of God to the other towns also, because for this I was sent.”"
+  },
+  {
+    "verse": "LUK 5:11",
+    "targets": [
+      "LUK 5:11!10"
+    ],
+    "translation": "And when they had brought the boats to land, they left everything and followed him."
+  },
+  {
+    "verse": "LUK 6:4",
+    "from": "LUK 6:4!1",
+    "to": "LUK 6:4!19",
+    "targets": [
+      "LUK 6:4!14"
+    ],
+    "translation": "How he entered the house of God and, taking the loaves of presentation, ate (them) and gave (some) to those with him,"
+  },
+  {
+    "verse": "LUK 7:1",
+    "targets": [
+      "LUK 7:1!2"
+    ],
+    "translation": "After he completed all his sayings in the hearing of the people, he entered Capernaum."
+  },
+  {
+    "verse": "LUK 7:6",
+    "from": "LUK 7:6!7",
+    "to": "LUK 7:6!21",
+    "targets": [
+      "LUK 7:6!16"
+    ],
+    "translation": "And when he was already not far from the house, the centurion sent friends, saying to him:"
+  },
+  {
+    "verse": "LUK 7:11",
+    "targets": [
+      "LUK 7:11!6"
+    ],
+    "translation": "And it happened soon afterward that he went to a town called Nain, and his disciples and a large crowd were going along with him."
+  },
+  {
+    "verse": "LUK 7:14",
+    "targets": [
+      "LUK 7:14!9"
+    ],
+    "translation": "And he came up and touched the bier, and the bearers stood still, and he said, “Young man, I say to you, arise.”"
+  },
+  {
+    "verse": "LUK 7:19",
+    "targets": [
+      "LUK 7:19!1"
+    ],
+    "translation": "sent (them) to the Lord, saying, “Are you the one who is coming, or are we to expect another?”"
+  },
+  {
+    "verse": "LUK 7:22",
+    "from": "LUK 7:22!1",
+    "to": "LUK 7:22!11",
+    "targets": [
+      "LUK 7:22!9",
+      "LUK 7:22!11"
+    ],
+    "translation": "And he answered and said to them, “Go and report to John what you saw and heard:"
+  },
+  {
+    "verse": "LUK 7:25",
+    "targets": [
+      "LUK 7:25!3"
+    ],
+    "translation": "But what did you go out to see? A man dressed in soft clothes? Look, those who live in splendid clothing and luxury are in the royal palaces."
+  },
+  {
+    "verse": "LUK 7:26",
+    "targets": [
+      "LUK 7:26!3"
+    ],
+    "translation": "But what did you go out to see? A prophet? Yes, I tell you, and more than a prophet."
+  },
+  {
+    "verse": "LUK 7:43",
+    "targets": [
+      "LUK 7:43!15"
+    ],
+    "translation": "Simon answered and said, “I suppose that (it is the one) to whom he forgave more.” And he said to him, “You judged rightly.”"
+  },
+  {
+    "verse": "LUK 7:44",
+    "from": "LUK 7:44!13",
+    "to": "LUK 7:44!23",
+    "targets": [
+      "LUK 7:44!13",
+      "LUK 7:44!23"
+    ],
+    "translation": "I entered your house; you did not give me water for my feet;"
+  },
+  {
+    "verse": "LUK 7:45",
+    "targets": [
+      "LUK 7:45!4",
+      "LUK 7:45!9"
+    ],
+    "translation": "You did not give me a kiss; but she, from the time I came in, has not stopped kissing my feet."
+  },
+  {
+    "verse": "LUK 8:5",
+    "from": "LUK 8:5!1",
+    "to": "LUK 8:5!8",
+    "targets": [
+      "LUK 8:5!1"
+    ],
+    "translation": "“The sower went out to sow his seed."
+  },
+  {
+    "verse": "LUK 8:23",
+    "targets": [
+      "LUK 8:23!6"
+    ],
+    "translation": "And as they were sailing he fell asleep. And a windstorm came down on the lake, and they were being swamped and were in danger."
+  },
+  {
+    "verse": "LUK 8:36",
+    "targets": [
+      "LUK 8:36!7"
+    ],
+    "translation": "And those who had seen it reported to them how the man who had been demon-possessed was saved."
+  },
+  {
+    "verse": "LUK 8:44",
+    "targets": [
+      "LUK 8:44!11"
+    ],
+    "translation": "came up behind and touched the fringe of his garment, and immediately the flow of her blood stopped.",
+    "note": "Literally “stood still”."
+  },
+  {
+    "verse": "LUK 8:46",
+    "targets": [
+      "LUK 8:46!10"
+    ],
+    "translation": "But Jesus said, “Someone touched me, for I knew that power had gone out from me.”"
+  },
+  {
+    "verse": "LUK 8:51",
+    "from": "LUK 8:51!1",
+    "to": "LUK 8:51!18",
+    "targets": [
+      "LUK 8:51!7"
+    ],
+    "translation": "And when he came to the house, he did not allow anyone to go in with him except Peter and John and James"
+  },
+  {
+    "verse": "LUK 9:7",
+    "targets": [
+      "LUK 9:7!1",
+      "LUK 9:7!18"
+    ],
+    "translation": "Now Herod the tetrarch heard about all that was happening, and he was perplexed, because it was said by some that John was raised from the dead,"
+  },
+  {
+    "verse": "LUK 9:11",
+    "targets": [
+      "LUK 9:11!5"
+    ],
+    "translation": "But the crowds, when they learned of it, followed him. And he welcomed them and was speaking to them about the kingdom of God, and he was healing those who had need of healing."
+  },
+  {
+    "verse": "LUK 9:17",
+    "targets": [
+      "LUK 9:17!2"
+    ],
+    "translation": "And they ate and all were satisfied, and what was left over to them was taken up, twelve baskets of broken pieces."
+  },
+  {
+    "verse": "LUK 9:36",
+    "targets": [
+      "LUK 9:36!7",
+      "LUK 9:36!22"
+    ],
+    "translation": "And when the voice had come, Jesus was found alone. And they kept silent and reported to no one in those days anything of what they had seen."
+  },
+  {
+    "verse": "LUK 9:40",
+    "targets": [
+      "LUK 9:40!11"
+    ],
+    "translation": "and I begged your disciples to cast it out, and they were not able.”"
+  },
+  {
+    "verse": "LUK 9:46",
+    "targets": [
+      "LUK 9:46!1"
+    ],
+    "translation": "Now an argument arose among them, as to which of them might be the greatest.",
+    "note": "Literally “entered among them”."
+  },
+  {
+    "verse": "LUK 9:47",
+    "targets": [
+      "LUK 9:47!12"
+    ],
+    "translation": "But Jesus, knowing the reasoning of their heart, took hold of a child and stood him beside himself,"
+  },
+  {
+    "verse": "LUK 9:53",
+    "targets": [
+      "LUK 9:53!3"
+    ],
+    "translation": "and they did not receive him, because his face was turned toward Jerusalem."
+  },
+  {
+    "verse": "LUK 9:56",
+    "targets": [
+      "LUK 9:56!2"
+    ],
+    "translation": "And they went on to another village."
+  },
+  {
+    "verse": "LUK 10:13",
+    "from": "LUK 10:13!7",
+    "to": "LUK 10:13!27",
+    "targets": [
+      "LUK 10:13!13"
+    ],
+    "translation": "for if the mighty works that took place among you had taken place in Tyre and Sidon, they would have repented long ago, sitting in sackcloth and ashes.",
+    "note": "In an unreal condition the aorist is rendered “had taken place”."
+  },
+  {
+    "verse": "LUK 10:22",
+    "from": "LUK 10:22!1",
+    "to": "LUK 10:22!7",
+    "targets": [
+      "LUK 10:22!3"
+    ],
+    "translation": "All things were handed over to me by my Father,"
+  },
+  {
+    "verse": "LUK 10:24",
+    "from": "LUK 10:24!1",
+    "to": "LUK 10:24!16",
+    "targets": [
+      "LUK 10:24!9"
+    ],
+    "translation": "For I tell you that many prophets and kings wanted to see what you are seeing, and did not see it,"
+  },
+  {
+    "verse": "LUK 10:28",
+    "targets": [
+      "LUK 10:28!5"
+    ],
+    "translation": "And he said to him, “You answered rightly; do this, and you will live.”"
+  },
+  {
+    "verse": "LUK 10:30",
+    "from": "LUK 10:30!16",
+    "to": "LUK 10:30!25",
+    "targets": [
+      "LUK 10:30!23"
+    ],
+    "translation": "who stripped him and laid blows on him and went away, leaving (him) half dead."
+  },
+  {
+    "verse": "LUK 10:34",
+    "from": "LUK 10:34!11",
+    "to": "LUK 10:34!24",
+    "targets": [
+      "LUK 10:34!18"
+    ],
+    "translation": "and putting him on his own animal, he brought him to an inn and took care of him."
+  },
+  {
+    "verse": "LUK 11:1",
+    "from": "LUK 11:1!20",
+    "to": "LUK 11:1!30",
+    "targets": [
+      "LUK 11:1!27"
+    ],
+    "translation": "“Lord, teach us to pray, just as John also taught his disciples.”"
+  },
+  {
+    "verse": "LUK 11:52",
+    "targets": [
+      "LUK 11:52!13"
+    ],
+    "translation": "Woe to you experts in the law, because you took away the key of knowledge; you yourselves did not enter, and you hindered those who were entering.”"
+  },
+  {
+    "verse": "LUK 12:3",
+    "targets": [
+      "LUK 12:3!7",
+      "LUK 12:3!17"
+    ],
+    "translation": "Therefore whatever you said in the darkness will be heard in the light, and what you spoke to the ear in the inner rooms will be proclaimed on the housetops."
+  },
+  {
+    "verse": "LUK 13:15",
+    "from": "LUK 13:15!1",
+    "to": "LUK 13:15!7",
+    "targets": [
+      "LUK 13:15!1"
+    ],
+    "translation": "But the Lord answered him and said:"
+  },
+  {
+    "verse": "LUK 13:26",
+    "targets": [
+      "LUK 13:26!4",
+      "LUK 13:26!8",
+      "LUK 13:26!14"
+    ],
+    "translation": "Then you will begin to say, ‘We ate and drank in your presence, and you taught in our streets’;"
+  },
+  {
+    "verse": "LUK 13:31",
+    "targets": [
+      "LUK 13:31!5"
+    ],
+    "translation": "At that very hour some Pharisees came up, saying to him, “Leave and go away from here, because Herod wants to kill you.”"
+  },
+  {
+    "verse": "LUK 13:34",
+    "from": "LUK 13:34!13",
+    "to": "LUK 13:34!30",
+    "targets": [
+      "LUK 13:34!14"
+    ],
+    "translation": "how often I wanted to gather your children the way a hen (gathers) her own brood under her wings, and you were not willing."
+  },
+  {
+    "verse": "LUK 15:9",
+    "targets": [
+      "LUK 15:9!12"
+    ],
+    "translation": "And when she has found it, she calls together her friends and neighbors, saying, ‘Rejoice with me, because I found the coin that I lost.’"
+  },
+  {
+    "verse": "LUK 15:11",
+    "targets": [
+      "LUK 15:11!1"
+    ],
+    "translation": "And he said, “A certain man had two sons.”"
+  },
+  {
+    "verse": "LUK 15:15",
+    "targets": [
+      "LUK 15:15!11"
+    ],
+    "translation": "And he went and attached himself to one of the citizens of that country, and he sent him into his fields to feed pigs;"
+  },
+  {
+    "verse": "LUK 15:24",
+    "targets": [
+      "LUK 15:24!13"
+    ],
+    "translation": "because this son of mine was dead and came back to life, he was lost and was found.’ And they began to celebrate."
+  },
+  {
+    "verse": "LUK 15:32",
+    "targets": [
+      "LUK 15:32!18"
+    ],
+    "translation": "but it was necessary to celebrate and rejoice, because this brother of yours was dead and came to life, and (was) lost and was found.’”"
+  },
+  {
+    "verse": "LUK 16:4",
+    "targets": [
+      "LUK 16:4!1"
+    ],
+    "translation": "I figured out what to do, so that when I am removed from the stewardship they may receive me into their own homes.’",
+    "note": "Literally “I came to know”: he has just reached his decision."
+  },
+  {
+    "verse": "LUK 16:12",
+    "targets": [
+      "LUK 16:12!8"
+    ],
+    "translation": "And if you did not prove faithful in what belongs to another, who will give you what is your own?"
+  },
+  {
+    "verse": "LUK 17:12",
+    "targets": [
+      "LUK 17:12!12"
+    ],
+    "translation": "And as he was entering a certain village, ten men who were lepers met (him), who stood at a distance,"
+  },
+  {
+    "verse": "LUK 17:18",
+    "targets": [
+      "LUK 17:18!2"
+    ],
+    "translation": "Were none found who returned to give glory to God except this foreigner?”"
+  },
+  {
+    "verse": "LUK 18:10",
+    "targets": [
+      "LUK 18:10!3"
+    ],
+    "translation": "“Two men went up to the temple to pray, the one a Pharisee and the other a tax collector."
+  },
+  {
+    "verse": "LUK 18:14",
+    "targets": [
+      "LUK 18:14!3"
+    ],
+    "translation": "I tell you, this man went down to his house justified rather than that one; because everyone who exalts himself will be humbled, but the one who humbles himself will be exalted.”"
+  },
+  {
+    "verse": "LUK 18:23",
+    "targets": [
+      "LUK 18:23!6"
+    ],
+    "translation": "But when he heard these things he became very sad, for he was extremely rich."
+  },
+  {
+    "verse": "LUK 18:26",
+    "targets": [
+      "LUK 18:26!1"
+    ],
+    "translation": "And those who heard said, “And who is able to be saved?”"
+  },
+  {
+    "verse": "LUK 18:28",
+    "targets": [
+      "LUK 18:28!10"
+    ],
+    "translation": "And Peter said, “Look, we left what was ours and followed you.”"
+  },
+  {
+    "verse": "LUK 18:29",
+    "from": "LUK 18:29!9",
+    "to": "LUK 18:29!26",
+    "targets": [
+      "LUK 18:29!12"
+    ],
+    "translation": "there is no one who left house or wife or brothers or parents or children for the sake of the kingdom of God,"
+  },
+  {
+    "verse": "LUK 19:4",
+    "targets": [
+      "LUK 19:4!6"
+    ],
+    "translation": "And running on ahead, he went up into a sycamore tree so that he might see him, because he was about to pass through that way."
+  },
+  {
+    "verse": "LUK 19:6",
+    "targets": [
+      "LUK 19:6!3"
+    ],
+    "translation": "And he hurried and came down, and he welcomed him, rejoicing."
+  },
+  {
+    "verse": "LUK 19:12",
+    "targets": [
+      "LUK 19:12!6"
+    ],
+    "translation": "so he said, “A certain man of noble birth went to a distant country to receive a kingdom for himself and to return."
+  },
+  {
+    "verse": "LUK 19:14",
+    "targets": [
+      "LUK 19:14!8"
+    ],
+    "translation": "But his citizens hated him, and they sent a delegation after him, saying, ‘We do not want this man to reign over us.’"
+  },
+  {
+    "verse": "LUK 19:17",
+    "targets": [
+      "LUK 19:17!11"
+    ],
+    "translation": "And he said to him, ‘Well done, good servant; because you proved faithful in a very small matter, have authority over ten cities.’"
+  },
+  {
+    "verse": "LUK 19:21",
+    "targets": [
+      "LUK 19:21!11"
+    ],
+    "translation": "for I was afraid of you, because you are a harsh man; you take up what you did not put down, and you reap what you did not sow.’"
+  },
+  {
+    "verse": "LUK 19:22",
+    "from": "LUK 19:22!11",
+    "to": "LUK 19:22!25",
+    "targets": [
+      "LUK 19:22!20"
+    ],
+    "translation": "you knew that I am a harsh man, taking up what I did not put down and reaping what I did not sow?"
+  },
+  {
+    "verse": "LUK 19:23",
+    "targets": [
+      "LUK 19:23!5"
+    ],
+    "translation": "Then why did you not give my money to the bank? And I, on coming, would have collected it with interest.’"
+  },
+  {
+    "verse": "LUK 19:35",
+    "targets": [
+      "LUK 19:35!2"
+    ],
+    "translation": "And they brought it to Jesus, and throwing their cloaks on the colt, they set Jesus on it;"
+  },
+  {
+    "verse": "LUK 19:42",
+    "targets": [
+      "LUK 19:42!4"
+    ],
+    "translation": "saying, “If you had known on this day, even you, the things that lead to peace—but now they were hidden from your eyes.",
+    "note": "In an unreal condition the aorist is rendered “had known”."
+  },
+  {
+    "verse": "LUK 19:44",
+    "from": "LUK 19:44!18",
+    "to": "LUK 19:44!26",
+    "targets": [
+      "LUK 19:44!21"
+    ],
+    "translation": "because you did not recognize the time of your visitation.”"
+  },
+  {
+    "verse": "LUK 20:5",
+    "targets": [
+      "LUK 20:5!16"
+    ],
+    "translation": "And they reasoned among themselves, saying, “If we say, ‘From heaven,’ he will say, ‘Why did you not believe him?’"
+  },
+  {
+    "verse": "LUK 20:19",
+    "from": "LUK 20:19!1",
+    "to": "LUK 20:19!16",
+    "targets": [
+      "LUK 20:19!2"
+    ],
+    "translation": "And the scribes and the chief priests sought to lay hands on him in that very hour,"
+  },
+  {
+    "verse": "LUK 20:28",
+    "from": "LUK 20:28!1",
+    "to": "LUK 20:28!15",
+    "targets": [
+      "LUK 20:28!4"
+    ],
+    "translation": "saying, “Teacher, Moses wrote for us, if someone’s brother dies having a wife, and this man is childless,"
+  },
+  {
+    "verse": "LUK 20:31",
+    "targets": [
+      "LUK 20:31!4",
+      "LUK 20:31!15"
+    ],
+    "translation": "and the third took her, and likewise also the seven left no children and died;"
+  },
+  {
+    "verse": "LUK 21:3",
+    "targets": [
+      "LUK 21:3!14"
+    ],
+    "translation": "and he said, “Truly I say to you that this poor widow put in more than all of them;"
+  },
+  {
+    "verse": "LUK 21:4",
+    "from": "LUK 21:4!1",
+    "to": "LUK 21:4!11",
+    "targets": [
+      "LUK 21:4!8"
+    ],
+    "translation": "for all these, out of their abundance, put into the offerings,"
+  },
+  {
+    "verse": "LUK 22:3",
+    "targets": [
+      "LUK 22:3!1"
+    ],
+    "translation": "Then Satan entered into Judas, the one called Iscariot, who was of the number of the twelve;"
+  },
+  {
+    "verse": "LUK 22:7",
+    "targets": [
+      "LUK 22:7!1"
+    ],
+    "translation": "Then the day of Unleavened Bread came, on which the Passover lamb had to be sacrificed;"
+  },
+  {
+    "verse": "LUK 22:13",
+    "targets": [
+      "LUK 22:13!3"
+    ],
+    "translation": "And going off, they found it just as he had told them, and they prepared the Passover."
+  },
+  {
+    "verse": "LUK 22:35",
+    "targets": [
+      "LUK 22:35!5"
+    ],
+    "translation": "And he said to them, “When I sent you out without a purse and a bag and sandals, did you lack anything?” And they said, “Nothing.”"
+  },
+  {
+    "verse": "LUK 22:39",
+    "targets": [
+      "LUK 22:39!3",
+      "LUK 22:39!12"
+    ],
+    "translation": "And he came out and went, according to his custom, to the Mount of Olives; and the disciples also followed him."
+  },
+  {
+    "verse": "LUK 22:43",
+    "targets": [
+      "LUK 22:43!1"
+    ],
+    "translation": "And an angel from heaven appeared to him, strengthening him.",
+    "note": "Literally “was seen by him”."
+  },
+  {
+    "verse": "LUK 23:1",
+    "targets": [
+      "LUK 23:1!7"
+    ],
+    "translation": "And the whole multitude of them rose up and brought him before Pilate."
+  },
+  {
+    "verse": "LUK 23:2",
+    "targets": [
+      "LUK 23:2!7"
+    ],
+    "translation": "And they began to accuse him, saying, “We found this man misleading our nation and forbidding (people) to pay taxes to Caesar and saying that he himself is Christ, a king.”"
+  },
+  {
+    "verse": "LUK 23:9",
+    "targets": [
+      "LUK 23:9!10"
+    ],
+    "translation": "And he was questioning him with many words; but he answered him nothing."
+  },
+  {
+    "verse": "LUK 23:22",
+    "targets": [
+      "LUK 23:22!15"
+    ],
+    "translation": "And he said to them a third time, “Why, what evil did this man do? I found in him no ground for death; so I will discipline him and release him.”"
+  },
+  {
+    "verse": "LUK 23:34",
+    "targets": [
+      "LUK 23:34!10",
+      "LUK 23:34!18"
+    ],
+    "translation": "And Jesus was saying, “Father, forgive them, for they do not know what they are doing.” And dividing his garments among themselves, they cast lots."
+  },
+  {
+    "verse": "LUK 23:35",
+    "from": "LUK 23:35!6",
+    "to": "LUK 23:35!15",
+    "targets": [
+      "LUK 23:35!13"
+    ],
+    "translation": "And the rulers also were sneering, saying, “He saved others, let him save himself,"
+  },
+  {
+    "verse": "LUK 23:53",
+    "targets": [
+      "LUK 23:53!7"
+    ],
+    "translation": "and taking it down, he wrapped it in a linen cloth, and placed him in a tomb cut in the rock, where no one was yet lying."
+  },
+  {
+    "verse": "LUK 23:55",
+    "targets": [
+      "LUK 23:55!17"
+    ],
+    "translation": "And the women who had come with him from Galilee followed after and saw the tomb and how his body was placed,"
+  },
+  {
+    "verse": "LUK 24:6",
+    "targets": [
+      "LUK 24:6!5",
+      "LUK 24:6!8"
+    ],
+    "translation": "He is not here, but he was raised. Remember how he spoke to you while he was still in Galilee,"
+  },
+  {
+    "verse": "LUK 24:17",
+    "targets": [
+      "LUK 24:17!15"
+    ],
+    "translation": "And he said to them, “What are these words that you are exchanging with one another as you walk?” And they stood still, looking sad."
+  },
+  {
+    "verse": "LUK 24:18",
+    "from": "LUK 24:18!9",
+    "to": "LUK 24:18!23",
+    "targets": [
+      "LUK 24:18!15"
+    ],
+    "translation": "“Are you the only one staying in Jerusalem who did not learn of the things that happened in it in these days?”"
+  },
+  {
+    "verse": "LUK 24:20",
+    "targets": [
+      "LUK 24:20!3"
+    ],
+    "translation": "and how our chief priests and rulers handed him over to a sentence of death and crucified him."
+  },
+  {
+    "verse": "LUK 24:24",
+    "targets": [
+      "LUK 24:24!2",
+      "LUK 24:24!21"
+    ],
+    "translation": "And some of those with us went off to the tomb, and found it just as the women also said, but him they did not see.”"
+  },
+  {
+    "verse": "LUK 24:34",
+    "targets": [
+      "LUK 24:34!8"
+    ],
+    "translation": "saying, “The Lord has really been raised and has appeared to Simon.”"
+  },
+  {
+    "verse": "LUK 24:35",
+    "targets": [
+      "LUK 24:35!10"
+    ],
+    "translation": "And they themselves were recounting the things on the road and how he was recognized by them in the breaking of the bread."
+  },
+  {
+    "verse": "LUK 24:36",
+    "targets": [
+      "LUK 24:36!6"
+    ],
+    "translation": "And while they were saying these things, he himself stood in their midst."
+  },
+  {
+    "verse": "LUK 24:43",
+    "targets": [
+      "LUK 24:43!5"
+    ],
+    "translation": "and he took it and ate in front of them."
+  },
+  {
+    "verse": "LUK 24:44",
+    "from": "LUK 24:44!1",
+    "to": "LUK 24:44!16",
+    "targets": [
+      "LUK 24:44!10"
+    ],
+    "translation": "And he said to them, “These are my words that I spoke to you while I was still with you,"
+  },
+  {
+    "verse": "JHN 1:13",
+    "targets": [
+      "JHN 1:13!16"
+    ],
+    "translation": "who were born not of blood nor of the will of flesh nor of the will of a man, but of God."
+  },
+  {
+    "verse": "JHN 1:16",
+    "targets": [
+      "JHN 1:16!8"
+    ],
+    "translation": "for from his fullness we all received, and grace in place of grace;"
+  },
+  {
+    "verse": "JHN 1:17",
+    "targets": [
+      "JHN 1:17!6"
+    ],
+    "translation": "for the law was given through Moses, grace and truth came through Jesus Christ."
+  },
+  {
+    "verse": "JHN 1:32",
+    "targets": [
+      "JHN 1:32!2",
+      "JHN 1:32!15"
+    ],
+    "translation": "And John testified, saying, “I have seen the Spirit coming down like a dove from heaven, and it remained on him;"
+  },
+  {
+    "verse": "JHN 1:37",
+    "targets": [
+      "JHN 1:37!2",
+      "JHN 1:37!9"
+    ],
+    "translation": "And the two disciples heard him speaking, and they followed Jesus."
+  },
+  {
+    "verse": "JHN 1:48",
+    "targets": [
+      "JHN 1:48!21"
+    ],
+    "translation": "Nathanael says to him, “From where do you know me?” Jesus answered and said to him, “Before Philip called you, when you were under the fig tree, I saw you.”"
+  },
+  {
+    "verse": "JHN 2:2",
+    "targets": [
+      "JHN 2:2!1"
+    ],
+    "translation": "and Jesus too was invited, and his disciples, to the wedding."
+  },
+  {
+    "verse": "JHN 2:8",
+    "targets": [
+      "JHN 2:8!12"
+    ],
+    "translation": "And he says to them, “Draw some out now and bring it to the head steward”; and they brought it."
+  },
+  {
+    "verse": "JHN 2:12",
+    "targets": [
+      "JHN 2:12!3",
+      "JHN 2:12!20"
+    ],
+    "translation": "After this he went down to Capernaum, he and his mother and the brothers and his disciples, and they stayed there not many days."
+  },
+  {
+    "verse": "JHN 2:22",
+    "targets": [
+      "JHN 2:22!3",
+      "JHN 2:22!14"
+    ],
+    "translation": "So when he was raised from the dead, his disciples remembered that he had been saying this, and they believed the Scripture and the word that Jesus said."
+  },
+  {
+    "verse": "JHN 3:19",
+    "from": "JHN 3:19!6",
+    "to": "JHN 3:19!22",
+    "targets": [
+      "JHN 3:19!9",
+      "JHN 3:19!14"
+    ],
+    "translation": "that the light has come into the world and people loved the darkness rather than the light,"
+  },
+  {
+    "verse": "JHN 4:3",
+    "targets": [
+      "JHN 4:3!1"
+    ],
+    "translation": "he left Judea and went away again into Galilee."
+  },
+  {
+    "verse": "JHN 4:12",
+    "from": "JHN 4:12!9",
+    "to": "JHN 4:12!26",
+    "targets": [
+      "JHN 4:12!18"
+    ],
+    "translation": "who gave us the well and himself drank from it, and his sons and his livestock?”"
+  },
+  {
+    "verse": "JHN 4:18",
+    "targets": [
+      "JHN 4:18!4",
+      "JHN 4:18!15"
+    ],
+    "translation": "for you had five husbands, and the one you have now is not your husband; this you have said truly.”"
+  },
+  {
+    "verse": "JHN 4:20",
+    "targets": [
+      "JHN 4:20!8"
+    ],
+    "translation": "Our fathers worshiped on this mountain; and you say that in Jerusalem is the place where one must worship.”"
+  },
+  {
+    "verse": "JHN 4:28",
+    "targets": [
+      "JHN 4:28!1"
+    ],
+    "translation": "So the woman left her water jar and went away into the town and says to the people:"
+  },
+  {
+    "verse": "JHN 4:29",
+    "targets": [
+      "JHN 4:29!5",
+      "JHN 4:29!9"
+    ],
+    "translation": "“Come, see a man who told me everything that I did; could this be the Christ?”"
+  },
+  {
+    "verse": "JHN 4:33",
+    "targets": [
+      "JHN 4:33!9"
+    ],
+    "translation": "So the disciples were saying to one another, “No one brought him (anything) to eat, did they?”"
+  },
+  {
+    "verse": "JHN 4:38",
+    "targets": [
+      "JHN 4:38!2",
+      "JHN 4:38!17"
+    ],
+    "translation": "I sent you to reap what you have not labored for; others have labored, and you have entered into their labor.”"
+  },
+  {
+    "verse": "JHN 4:39",
+    "targets": [
+      "JHN 4:39!7",
+      "JHN 4:39!19",
+      "JHN 4:39!23"
+    ],
+    "translation": "Now from that town many of the Samaritans believed in him because of the word of the woman, who testified, “He told me everything that I did.”"
+  },
+  {
+    "verse": "JHN 4:40",
+    "targets": [
+      "JHN 4:40!14"
+    ],
+    "translation": "So when the Samaritans came to him, they were asking him to stay with them; and he stayed there two days."
+  },
+  {
+    "verse": "JHN 4:44",
+    "targets": [
+      "JHN 4:44!4"
+    ],
+    "translation": "for Jesus himself testified that a prophet has no honor in his own homeland."
+  },
+  {
+    "verse": "JHN 4:45",
+    "from": "JHN 4:45!1",
+    "to": "JHN 4:45!10",
+    "targets": [
+      "JHN 4:45!7"
+    ],
+    "translation": "So when he came into Galilee, the Galileans welcomed him,"
+  },
+  {
+    "verse": "JHN 4:52",
+    "targets": [
+      "JHN 4:52!10",
+      "JHN 4:52!18"
+    ],
+    "translation": "So he inquired of them the hour at which he got better; so they said to him, “Yesterday at the seventh hour the fever left him.”",
+    "note": "Literally “he had it better”."
+  },
+  {
+    "verse": "JHN 5:1",
+    "targets": [
+      "JHN 5:1!8"
+    ],
+    "translation": "After these things there was a feast of the Jews, and Jesus went up to Jerusalem."
+  },
+  {
+    "verse": "JHN 5:19",
+    "from": "JHN 5:19!1",
+    "to": "JHN 5:19!11",
+    "targets": [
+      "JHN 5:19!1"
+    ],
+    "translation": "So Jesus answered and was saying to them, “Truly, truly, I say to you,"
+  },
+  {
+    "verse": "JHN 5:35",
+    "targets": [
+      "JHN 5:35!11"
+    ],
+    "translation": "He was the lamp that was burning and shining, and you wanted to rejoice for a while in his light;"
+  },
+  {
+    "verse": "JHN 6:16",
+    "targets": [
+      "JHN 6:16!5"
+    ],
+    "translation": "Now when evening came, his disciples went down to the sea,"
+  },
+  {
+    "verse": "JHN 6:23",
+    "targets": [
+      "JHN 6:23!10"
+    ],
+    "translation": "but small boats came from Tiberias near the place where they ate the bread after the Lord had given thanks."
+  },
+  {
+    "verse": "JHN 6:26",
+    "from": "JHN 6:26!11",
+    "to": "JHN 6:26!24",
+    "targets": [
+      "JHN 6:26!15",
+      "JHN 6:26!19"
+    ],
+    "translation": "you are seeking me not because you saw signs but because you ate of the loaves and were filled;"
+  },
+  {
+    "verse": "JHN 6:49",
+    "targets": [
+      "JHN 6:49!4",
+      "JHN 6:49!11"
+    ],
+    "translation": "your fathers ate the manna in the wilderness, and they died;"
+  },
+  {
+    "verse": "JHN 6:57",
+    "targets": [
+      "JHN 6:57!2"
+    ],
+    "translation": "Just as the living Father sent me and I live because of the Father, so the one who feeds on me, that one also will live because of me."
+  },
+  {
+    "verse": "JHN 6:58",
+    "from": "JHN 6:58!1",
+    "to": "JHN 6:58!15",
+    "targets": [
+      "JHN 6:58!11",
+      "JHN 6:58!15"
+    ],
+    "translation": "This is the bread that came down from heaven, not as the fathers ate and died;"
+  },
+  {
+    "verse": "JHN 7:9",
+    "targets": [
+      "JHN 7:9!5"
+    ],
+    "translation": "And having said these things, he himself stayed in Galilee."
+  },
+  {
+    "verse": "JHN 7:10",
+    "targets": [
+      "JHN 7:10!3"
+    ],
+    "translation": "But when his brothers went up to the feast, then he himself also went up, not openly but as it were in secret."
+  },
+  {
+    "verse": "JHN 7:39",
+    "targets": [
+      "JHN 7:39!21"
+    ],
+    "translation": "Now he said this about the Spirit, whom those who believed in him were going to receive; for as yet there was no Spirit, because Jesus was not yet glorified."
+  },
+  {
+    "verse": "JHN 7:45",
+    "targets": [
+      "JHN 7:45!1",
+      "JHN 7:45!17"
+    ],
+    "translation": "So the officers came to the chief priests and Pharisees, and those men said to them, “Why did you not bring him?”"
+  },
+  {
+    "verse": "JHN 8:20",
+    "targets": [
+      "JHN 8:20!4"
+    ],
+    "translation": "These words he spoke in the treasury, as he was teaching in the temple; and no one seized him, because his hour had not yet come."
+  },
+  {
+    "verse": "JHN 8:28",
+    "from": "JHN 8:28!16",
+    "to": "JHN 8:28!28",
+    "targets": [
+      "JHN 8:28!23"
+    ],
+    "translation": "and I do nothing on my own, but just as the Father taught me, these things I speak."
+  },
+  {
+    "verse": "JHN 8:29",
+    "targets": [
+      "JHN 8:29!9"
+    ],
+    "translation": "And the one who sent me is with me; he did not leave me alone, because I always do the things pleasing to him.”"
+  },
+  {
+    "verse": "JHN 8:34",
+    "targets": [
+      "JHN 8:34!1"
+    ],
+    "translation": "Jesus answered them, “Truly, truly, I say to you that everyone who commits sin is a slave of sin;"
+  },
+  {
+    "verse": "JHN 8:39",
+    "from": "JHN 8:39!1",
+    "to": "JHN 8:39!9",
+    "targets": [
+      "JHN 8:39!1"
+    ],
+    "translation": "They answered and said to him, “Our father is Abraham.”"
+  },
+  {
+    "verse": "JHN 8:42",
+    "from": "JHN 8:42!14",
+    "to": "JHN 8:42!30",
+    "targets": [
+      "JHN 8:42!19",
+      "JHN 8:42!26"
+    ],
+    "translation": "for I came out from God and am here; for I have not come on my own either, but he sent me."
+  },
+  {
+    "verse": "JHN 8:48",
+    "targets": [
+      "JHN 8:48!1"
+    ],
+    "translation": "The Jews answered and said to him, “Are we not right in saying that you are a Samaritan and have a demon?”"
+  },
+  {
+    "verse": "JHN 9:10",
+    "targets": [
+      "JHN 9:10!5"
+    ],
+    "translation": "So they were saying to him, “How were your eyes opened?”"
+  },
+  {
+    "verse": "JHN 9:14",
+    "targets": [
+      "JHN 9:14!13"
+    ],
+    "translation": "Now it was a Sabbath on the day when Jesus made the mud and opened his eyes."
+  },
+  {
+    "verse": "JHN 9:17",
+    "targets": [
+      "JHN 9:17!12"
+    ],
+    "translation": "So they say to the blind man again, “What do you say about him, since he opened your eyes?” And he said, “He is a prophet.”"
+  },
+  {
+    "verse": "JHN 9:19",
+    "targets": [
+      "JHN 9:19!15"
+    ],
+    "translation": "and they asked them, saying, “Is this your son, who you say was born blind? How then does he now see?”"
+  },
+  {
+    "verse": "JHN 9:20",
+    "targets": [
+      "JHN 9:20!18"
+    ],
+    "translation": "So his parents answered and said, “We know that this is our son and that he was born blind;"
+  },
+  {
+    "verse": "JHN 9:21",
+    "from": "JHN 9:21!1",
+    "to": "JHN 9:21!15",
+    "targets": [
+      "JHN 9:21!9"
+    ],
+    "translation": "but how he now sees we do not know, or who opened his eyes we do not know;"
+  },
+  {
+    "verse": "JHN 9:26",
+    "targets": [
+      "JHN 9:26!5",
+      "JHN 9:26!8"
+    ],
+    "translation": "So they said to him, “What did he do to you? How did he open your eyes?”"
+  },
+  {
+    "verse": "JHN 9:27",
+    "targets": [
+      "JHN 9:27!3"
+    ],
+    "translation": "He answered them, “I told you already and you did not listen; why do you want to hear it again? You do not also want to become his disciples, do you?”"
+  },
+  {
+    "verse": "JHN 9:30",
+    "from": "JHN 9:30!7",
+    "to": "JHN 9:30!23",
+    "targets": [
+      "JHN 9:30!20"
+    ],
+    "translation": "“Why, this is the amazing thing, that you do not know where he is from, and yet he opened my eyes."
+  },
+  {
+    "verse": "JHN 9:32",
+    "targets": [
+      "JHN 9:32!5",
+      "JHN 9:32!7"
+    ],
+    "translation": "From of old it was not heard that anyone opened the eyes of a man born blind;"
+  },
+  {
+    "verse": "JHN 9:35",
+    "targets": [
+      "JHN 9:35!1"
+    ],
+    "translation": "Jesus heard that they had thrown him out, and finding him he said, “Do you believe in the Son of Man?”"
+  },
+  {
+    "verse": "JHN 9:38",
+    "targets": [
+      "JHN 9:38!7"
+    ],
+    "translation": "And he said, “I believe, Lord”; and he worshiped him."
+  },
+  {
+    "verse": "JHN 10:18",
+    "from": "JHN 10:18!22",
+    "to": "JHN 10:18!29",
+    "targets": [
+      "JHN 10:18!25"
+    ],
+    "translation": "this command I received from my Father.”"
+  },
+  {
+    "verse": "JHN 10:40",
+    "targets": [
+      "JHN 10:40!17"
+    ],
+    "translation": "And he went away again across the Jordan to the place where John was at first baptizing, and he stayed there."
+  },
+  {
+    "verse": "JHN 11:6",
+    "targets": [
+      "JHN 11:6!8"
+    ],
+    "translation": "So when he heard that he was sick, he then stayed two days in the place where he was;"
+  },
+  {
+    "verse": "JHN 11:17",
+    "targets": [
+      "JHN 11:17!5"
+    ],
+    "translation": "So when Jesus came, he found that he had already been four days in the tomb."
+  },
+  {
+    "verse": "JHN 11:31",
+    "from": "JHN 11:31!22",
+    "to": "JHN 11:31!32",
+    "targets": [
+      "JHN 11:31!22"
+    ],
+    "translation": "they followed her, supposing that she was going to the tomb to weep there."
+  },
+  {
+    "verse": "JHN 11:41",
+    "targets": [
+      "JHN 11:41!18"
+    ],
+    "translation": "So they took away the stone. And Jesus lifted his eyes upward and said, “Father, I thank you that you heard me,"
+  },
+  {
+    "verse": "JHN 11:54",
+    "from": "JHN 11:54!10",
+    "to": "JHN 11:54!27",
+    "targets": [
+      "JHN 11:54!11",
+      "JHN 11:54!24"
+    ],
+    "translation": "but he went away from there to the region near the wilderness, to a town called Ephraim, and there he stayed with the disciples."
+  },
+  {
+    "verse": "JHN 11:55",
+    "targets": [
+      "JHN 11:55!9"
+    ],
+    "translation": "Now the Passover of the Jews was near, and many went up to Jerusalem from the countryside before the Passover in order to purify themselves."
+  },
+  {
+    "verse": "JHN 12:1",
+    "targets": [
+      "JHN 12:1!16"
+    ],
+    "translation": "So Jesus, six days before the Passover, came to Bethany, where Lazarus was, whom Jesus raised from the dead."
+  },
+  {
+    "verse": "JHN 12:3",
+    "from": "JHN 12:3!23",
+    "to": "JHN 12:3!31",
+    "targets": [
+      "JHN 12:3!26"
+    ],
+    "translation": "and the house was filled with the fragrance of the perfume."
+  },
+  {
+    "verse": "JHN 12:5",
+    "targets": [
+      "JHN 12:5!11"
+    ],
+    "translation": "“Why was this perfume not sold for three hundred denarii and given to the poor?”"
+  },
+  {
+    "verse": "JHN 12:9",
+    "targets": [
+      "JHN 12:9!1",
+      "JHN 12:9!25"
+    ],
+    "translation": "So a large crowd of the Jews learned that he was there, and they came not only because of Jesus, but so that they might also see Lazarus, whom he raised from the dead."
+  },
+  {
+    "verse": "JHN 12:16",
+    "targets": [
+      "JHN 12:16!3",
+      "JHN 12:16!11",
+      "JHN 12:16!23"
+    ],
+    "translation": "His disciples did not understand these things at first, but when Jesus was glorified, then they remembered that these things were written about him and that they did these things to him."
+  },
+  {
+    "verse": "JHN 12:21",
+    "targets": [
+      "JHN 12:21!3"
+    ],
+    "translation": "so these came to Philip, the one from Bethsaida of Galilee, and they were asking him, saying, “Sir, we want to see Jesus.”"
+  },
+  {
+    "verse": "JHN 12:43",
+    "targets": [
+      "JHN 12:43!1"
+    ],
+    "translation": "for they loved the glory of men more than the glory of God."
+  },
+  {
+    "verse": "JHN 12:47",
+    "from": "JHN 12:47!15",
+    "to": "JHN 12:47!26",
+    "targets": [
+      "JHN 12:47!17"
+    ],
+    "translation": "for I did not come to judge the world but to save the world."
+  },
+  {
+    "verse": "JHN 13:15",
+    "targets": [
+      "JHN 13:15!3",
+      "JHN 13:15!8"
+    ],
+    "translation": "for I gave you an example, so that just as I did to you, you also should do."
+  },
+  {
+    "verse": "JHN 13:31",
+    "targets": [
+      "JHN 13:31!7"
+    ],
+    "translation": "So when he went out, Jesus says, “Now the Son of Man was glorified, and God was glorified in him;"
+  },
+  {
+    "verse": "JHN 13:34",
+    "targets": [
+      "JHN 13:34!9"
+    ],
+    "translation": "A new commandment I am giving you, that you love one another, just as I loved you, that you also love one another."
+  },
+  {
+    "verse": "JHN 15:6",
+    "from": "JHN 15:6!1",
+    "to": "JHN 15:6!13",
+    "targets": [
+      "JHN 15:6!7"
+    ],
+    "translation": "If anyone does not remain in me, he was thrown out like the branch and withered,",
+    "note": "The aorist states the outcome as already settled; natural English would say “is thrown out”."
+  },
+  {
+    "verse": "JHN 15:8",
+    "targets": [
+      "JHN 15:8!3"
+    ],
+    "translation": "in this my Father was glorified, that you bear much fruit and become my disciples.",
+    "note": "The aorist is timeless here; natural English would say “is glorified”."
+  },
+  {
+    "verse": "JHN 15:9",
+    "targets": [
+      "JHN 15:9!2"
+    ],
+    "translation": "Just as the Father loved me, I also loved you; remain in my love."
+  },
+  {
+    "verse": "JHN 15:12",
+    "targets": [
+      "JHN 15:12!11"
+    ],
+    "translation": "This is my commandment, that you love one another just as I loved you;"
+  },
+  {
+    "verse": "JHN 15:16",
+    "from": "JHN 15:16!9",
+    "to": "JHN 15:16!22",
+    "targets": [
+      "JHN 15:16!10"
+    ],
+    "translation": "and I appointed you so that you might go and bear fruit and your fruit might remain,"
+  },
+  {
+    "verse": "JHN 16:21",
+    "from": "JHN 16:21!12",
+    "to": "JHN 16:21!29",
+    "targets": [
+      "JHN 16:21!25"
+    ],
+    "translation": "but when she has given birth to the child, she no longer remembers the distress, because of the joy that a human being was born into the world."
+  },
+  {
+    "verse": "JHN 16:30",
+    "targets": [
+      "JHN 16:30!20"
+    ],
+    "translation": "Now we know that you know all things and have no need for anyone to question you; by this we believe that you came from God.”"
+  },
+  {
+    "verse": "JHN 17:2",
+    "targets": [
+      "JHN 17:2!2",
+      "JHN 17:2!10"
+    ],
+    "translation": "just as you gave him authority over all flesh, so that he might give eternal life to all whom you have given him."
+  },
+  {
+    "verse": "JHN 17:3",
+    "targets": [
+      "JHN 17:3!16"
+    ],
+    "translation": "And this is eternal life, that they know you, the only true God, and the one whom you sent, Jesus Christ."
+  },
+  {
+    "verse": "JHN 17:4",
+    "targets": [
+      "JHN 17:4!3",
+      "JHN 17:4!11"
+    ],
+    "translation": "I glorified you on the earth, having completed the work that you have given me to do;"
+  },
+  {
+    "verse": "JHN 17:6",
+    "targets": [
+      "JHN 17:6!8",
+      "JHN 17:6!22"
+    ],
+    "translation": "I revealed your name to the people whom you gave me out of the world. They were yours and you gave them to me, and they have kept your word."
+  },
+  {
+    "verse": "JHN 17:18",
+    "targets": [
+      "JHN 17:18!3"
+    ],
+    "translation": "Just as you sent me into the world, I also sent them into the world;"
+  },
+  {
+    "verse": "JHN 17:23",
+    "from": "JHN 17:23!13",
+    "to": "JHN 17:23!26",
+    "targets": [
+      "JHN 17:23!20",
+      "JHN 17:23!22"
+    ],
+    "translation": "so that the world may know that you sent me and loved them just as you loved me."
+  },
+  {
+    "verse": "JHN 17:24",
+    "from": "JHN 17:24!14",
+    "to": "JHN 17:24!28",
+    "targets": [
+      "JHN 17:24!24"
+    ],
+    "translation": "so that they may see my glory, which you have given me, because you loved me before the foundation of the world."
+  },
+  {
+    "verse": "JHN 17:25",
+    "targets": [
+      "JHN 17:25!8",
+      "JHN 17:25!19"
+    ],
+    "translation": "Righteous Father, the world did not know you, but I knew you, and these knew that you sent me,"
+  },
+  {
+    "verse": "JHN 17:26",
+    "targets": [
+      "JHN 17:26!13"
+    ],
+    "translation": "and I made your name known to them, and I will make it known, so that the love with which you loved me may be in them, and I in them.”"
+  },
+  {
+    "verse": "JHN 18:5",
+    "targets": [
+      "JHN 18:5!1"
+    ],
+    "translation": "They answered him, “Jesus the Nazarene.” He says to them, “I am he.” And Judas, the one betraying him, was also standing with them."
+  },
+  {
+    "verse": "JHN 18:8",
+    "targets": [
+      "JHN 18:8!3"
+    ],
+    "translation": "Jesus answered, “I told you that I am he; so if you are looking for me, let these men go”;"
+  },
+  {
+    "verse": "JHN 18:13",
+    "targets": [
+      "JHN 18:13!2"
+    ],
+    "translation": "and they led (him) to Annas first; for he was the father-in-law of Caiaphas, who was high priest that year;"
+  },
+  {
+    "verse": "JHN 18:20",
+    "from": "JHN 18:20!9",
+    "to": "JHN 18:20!27",
+    "targets": [
+      "JHN 18:20!11",
+      "JHN 18:20!26"
+    ],
+    "translation": "I always taught in a synagogue and in the temple, where all the Jews come together, and I spoke nothing in secret;"
+  },
+  {
+    "verse": "JHN 18:21",
+    "targets": [
+      "JHN 18:21!8"
+    ],
+    "translation": "why are you questioning me? Question those who have heard what I spoke to them; look, these know what I said.”"
+  },
+  {
+    "verse": "JHN 18:28",
+    "from": "JHN 18:28!14",
+    "to": "JHN 18:28!27",
+    "targets": [
+      "JHN 18:28!17"
+    ],
+    "translation": "and they themselves did not enter the praetorium, so that they would not be defiled but might eat the Passover."
+  },
+  {
+    "verse": "JHN 18:30",
+    "targets": [
+      "JHN 18:30!14"
+    ],
+    "translation": "They answered and said to him, “If this man were not doing evil, we would not have handed him over to you.”",
+    "note": "With ἄν the aorist indicative says what would have happened but did not."
+  },
+  {
+    "verse": "JHN 18:33",
+    "targets": [
+      "JHN 18:33!1"
+    ],
+    "translation": "So Pilate entered the praetorium again and called Jesus and said to him, “Are you the king of the Jews?”"
+  },
+  {
+    "verse": "JHN 18:35",
+    "targets": [
+      "JHN 18:35!15",
+      "JHN 18:35!19"
+    ],
+    "translation": "Pilate answered, “I am not a Jew, am I? Your own nation and the chief priests handed you over to me; what did you do?”"
+  },
+  {
+    "verse": "JHN 19:13",
+    "targets": [
+      "JHN 19:13!8"
+    ],
+    "translation": "So Pilate, having heard these words, brought Jesus outside, and he sat down on the judgment seat at a place called the Stone Pavement, but in Hebrew, Gabbatha."
+  },
+  {
+    "verse": "JHN 19:19",
+    "targets": [
+      "JHN 19:19!1",
+      "JHN 19:19!8"
+    ],
+    "translation": "And Pilate also wrote a notice and put it on the cross; and it was written: “Jesus the Nazarene, the King of the Jews.”"
+  },
+  {
+    "verse": "JHN 19:24",
+    "from": "JHN 19:24!20",
+    "to": "JHN 19:24!31",
+    "targets": [
+      "JHN 19:24!30"
+    ],
+    "translation": "“They divided my garments among themselves, and for my clothing they cast lots.”"
+  },
+  {
+    "verse": "JHN 19:42",
+    "targets": [
+      "JHN 19:42!13"
+    ],
+    "translation": "so there, because of the Preparation day of the Jews, since the tomb was near, they laid Jesus."
+  },
+  {
+    "verse": "JHN 20:2",
+    "from": "JHN 20:2!17",
+    "to": "JHN 20:2!31",
+    "targets": [
+      "JHN 20:2!30"
+    ],
+    "translation": "and she says to them, “They took the Lord out of the tomb, and we do not know where they laid him.”"
+  },
+  {
+    "verse": "JHN 20:13",
+    "targets": [
+      "JHN 20:13!19"
+    ],
+    "translation": "And they say to her, “Woman, why are you weeping?” She says to them, “They took away my Lord, and I do not know where they laid him.”"
+  },
+  {
+    "verse": "JHN 20:15",
+    "from": "JHN 20:15!17",
+    "to": "JHN 20:15!29",
+    "targets": [
+      "JHN 20:15!25"
+    ],
+    "translation": "“Sir, if you carried him away, tell me where you laid him, and I will take him away.”"
+  },
+  {
+    "verse": "JHN 20:19",
+    "from": "JHN 20:19!23",
+    "to": "JHN 20:19!35",
+    "targets": [
+      "JHN 20:19!27"
+    ],
+    "translation": "Jesus came and stood in the middle, and he says to them, “Peace to you.”"
+  },
+  {
+    "verse": "JHN 20:26",
+    "from": "JHN 20:26!15",
+    "to": "JHN 20:26!29",
+    "targets": [
+      "JHN 20:26!22"
+    ],
+    "translation": "Jesus comes, though the doors were shut, and he stood in the middle and said, “Peace to you.”"
+  },
+  {
+    "verse": "JHN 21:3",
+    "from": "JHN 21:3!14",
+    "to": "JHN 21:3!26",
+    "targets": [
+      "JHN 21:3!14"
+    ],
+    "translation": "They went out and got into the boat, and during that night they caught nothing."
+  },
+  {
+    "verse": "JHN 21:4",
+    "targets": [
+      "JHN 21:4!5"
+    ],
+    "translation": "Now when early morning had already come, Jesus stood on the shore; the disciples, however, did not know that it was Jesus."
+  },
+  {
+    "verse": "JHN 21:6",
+    "from": "JHN 21:6!16",
+    "to": "JHN 21:6!27",
+    "targets": [
+      "JHN 21:6!16"
+    ],
+    "translation": "So they cast (it), and they were no longer able to haul it in because of the great number of fish."
+  },
+  {
+    "verse": "JHN 21:7",
+    "from": "JHN 21:7!15",
+    "to": "JHN 21:7!34",
+    "targets": [
+      "JHN 21:7!30"
+    ],
+    "translation": "So Simon Peter, when he heard that it was the Lord, tied his outer garment around himself, for he was unclothed, and threw himself into the sea;"
+  },
+  {
+    "verse": "ACT 1:4",
+    "targets": [
+      "ACT 1:4!16"
+    ],
+    "translation": "and while eating with them he ordered them not to leave Jerusalem, but to wait for the promise of the Father, “which you heard from me;"
+  },
+  {
+    "verse": "ACT 1:7",
+    "targets": [
+      "ACT 1:7!15"
+    ],
+    "translation": "He said to them, “It is not for you to know times or seasons that the Father set by his own authority,"
+  },
+  {
+    "verse": "ACT 1:23",
+    "targets": [
+      "ACT 1:23!2"
+    ],
+    "translation": "And they put forward two: Joseph called Barsabbas, who was surnamed Justus, and Matthias."
+  },
+  {
+    "verse": "ACT 1:26",
+    "targets": [
+      "ACT 1:26!2"
+    ],
+    "translation": "And they gave lots for them, and the lot fell on Matthias, and he was counted with the eleven apostles."
+  },
+  {
+    "verse": "ACT 2:2",
+    "targets": [
+      "ACT 2:2!13"
+    ],
+    "translation": "and suddenly a sound came from heaven like a violent wind rushing along, and it filled the whole house where they were sitting,"
+  },
+  {
+    "verse": "ACT 2:3",
+    "targets": [
+      "ACT 2:3!2"
+    ],
+    "translation": "and tongues as of fire appeared to them, being distributed, and it rested on each one of them,",
+    "note": "Literally “were seen by them”."
+  },
+  {
+    "verse": "ACT 3:7",
+    "targets": [
+      "ACT 3:7!7"
+    ],
+    "translation": "And taking hold of him by the right hand, he raised him up; and immediately his feet and ankles were made strong,"
+  },
+  {
+    "verse": "ACT 3:12",
+    "from": "ACT 3:12!1",
+    "to": "ACT 3:12!14",
+    "targets": [
+      "ACT 3:12!5"
+    ],
+    "translation": "And when Peter saw it, he answered the people, “Men of Israel, why are you amazed at this,"
+  },
+  {
+    "verse": "ACT 3:13",
+    "from": "ACT 3:13!8",
+    "to": "ACT 3:13!26",
+    "targets": [
+      "ACT 3:13!13",
+      "ACT 3:13!21"
+    ],
+    "translation": "the God of our fathers glorified his servant Jesus, whom you handed over and denied in the presence of Pilate,"
+  },
+  {
+    "verse": "ACT 3:15",
+    "targets": [
+      "ACT 3:15!10"
+    ],
+    "translation": "but the author of life you killed, whom God raised from the dead, of which we are witnesses."
+  },
+  {
+    "verse": "ACT 3:18",
+    "targets": [
+      "ACT 3:18!15"
+    ],
+    "translation": "but God thus fulfilled what he announced beforehand through the mouth of all the prophets, that his Christ would suffer."
+  },
+  {
+    "verse": "ACT 4:3",
+    "targets": [
+      "ACT 4:3!7"
+    ],
+    "translation": "and they laid hands on them and put them in custody until the next day, for it was already evening."
+  },
+  {
+    "verse": "ACT 4:4",
+    "targets": [
+      "ACT 4:4!7",
+      "ACT 4:4!9"
+    ],
+    "translation": "But many of those who heard the word believed, and the number of the men came to about five thousand."
+  },
+  {
+    "verse": "ACT 4:7",
+    "targets": [
+      "ACT 4:7!15"
+    ],
+    "translation": "and having stood them in the middle, they were inquiring, “By what power or by what name did you do this?”"
+  },
+  {
+    "verse": "ACT 4:20",
+    "targets": [
+      "ACT 4:20!6"
+    ],
+    "translation": "for we cannot keep from speaking about what we saw and heard.”"
+  },
+  {
+    "verse": "ACT 4:37",
+    "targets": [
+      "ACT 4:37!5",
+      "ACT 4:37!9"
+    ],
+    "translation": "since a field belonged to him, he sold it and brought the money and placed it at the feet of the apostles."
+  },
+  {
+    "verse": "ACT 5:3",
+    "from": "ACT 5:3!1",
+    "to": "ACT 5:3!13",
+    "targets": [
+      "ACT 5:3!8"
+    ],
+    "translation": "But Peter said, “Ananias, why did Satan fill your heart,"
+  },
+  {
+    "verse": "ACT 5:4",
+    "from": "ACT 5:4!12",
+    "to": "ACT 5:4!21",
+    "targets": [
+      "ACT 5:4!14"
+    ],
+    "translation": "Why is it that you put this deed in your heart?"
+  },
+  {
+    "verse": "ACT 5:18",
+    "targets": [
+      "ACT 5:18!9"
+    ],
+    "translation": "and they laid hands on the apostles and put them in public custody."
+  },
+  {
+    "verse": "ACT 5:19",
+    "targets": [
+      "ACT 5:19!6"
+    ],
+    "translation": "But an angel of the Lord opened the doors of the prison during the night, and bringing them out, he said:"
+  },
+  {
+    "verse": "ACT 5:21",
+    "targets": [
+      "ACT 5:21!3",
+      "ACT 5:21!31"
+    ],
+    "translation": "And having heard this, they entered the temple at daybreak and were teaching. Now when the high priest and those with him arrived, they called together the Sanhedrin and the whole council of elders of the sons of Israel, and they sent to the jail for them to be brought."
+  },
+  {
+    "verse": "ACT 5:23",
+    "targets": [
+      "ACT 5:23!5"
+    ],
+    "translation": "saying, “We found the jail locked in all security and the guards standing at the doors, but when we opened it, we found no one inside.”"
+  },
+  {
+    "verse": "ACT 5:25",
+    "from": "ACT 5:25!7",
+    "to": "ACT 5:25!23",
+    "targets": [
+      "ACT 5:25!11"
+    ],
+    "translation": "“Look, the men whom you put in the prison are in the temple, standing and teaching the people.”"
+  },
+  {
+    "verse": "ACT 5:26",
+    "targets": [
+      "ACT 5:26!8"
+    ],
+    "translation": "Then the captain went off with the officers and brought them, not by force, for they were afraid of the people, that they might be stoned."
+  },
+  {
+    "verse": "ACT 5:27",
+    "targets": [
+      "ACT 5:27!4"
+    ],
+    "translation": "And having brought them, they stood them in the Sanhedrin. And the high priest questioned them"
+  },
+  {
+    "verse": "ACT 5:30",
+    "targets": [
+      "ACT 5:30!6"
+    ],
+    "translation": "The God of our fathers raised Jesus, whom you killed by hanging him on a tree;"
+  },
+  {
+    "verse": "ACT 6:6",
+    "targets": [
+      "ACT 6:6!2"
+    ],
+    "translation": "whom they set before the apostles, and having prayed, they laid their hands on them."
+  },
+  {
+    "verse": "ACT 6:13",
+    "targets": [
+      "ACT 6:13!1"
+    ],
+    "translation": "and they put forward false witnesses who said, “This man does not stop speaking words against the holy place and the law,"
+  },
+  {
+    "verse": "ACT 7:2",
+    "from": "ACT 7:2!9",
+    "to": "ACT 7:2!27",
+    "targets": [
+      "ACT 7:2!13"
+    ],
+    "translation": "The God of glory appeared to our father Abraham when he was in Mesopotamia, before he settled in Haran,",
+    "note": "Literally “was seen by our father Abraham”."
+  },
+  {
+    "verse": "ACT 7:8",
+    "from": "ACT 7:8!6",
+    "to": "ACT 7:8!17",
+    "targets": [
+      "ACT 7:8!8"
+    ],
+    "translation": "and so he fathered Isaac and circumcised him on the eighth day,"
+  },
+  {
+    "verse": "ACT 7:15",
+    "targets": [
+      "ACT 7:15!2"
+    ],
+    "translation": "and Jacob went down to Egypt. And he died, he and our fathers,"
+  },
+  {
+    "verse": "ACT 7:16",
+    "targets": [
+      "ACT 7:16!6"
+    ],
+    "translation": "and they were carried over to Shechem and were laid in the tomb that Abraham bought for a sum of silver from the sons of Hamor in Shechem."
+  },
+  {
+    "verse": "ACT 7:20",
+    "targets": [
+      "ACT 7:20!4"
+    ],
+    "translation": "At that time Moses was born, and he was beautiful to God; and he was brought up for three months in his father’s house;"
+  },
+  {
+    "verse": "ACT 7:26",
+    "targets": [
+      "ACT 7:26!5"
+    ],
+    "translation": "And on the following day he appeared to them as they were fighting, and he was trying to reconcile them to peace, saying, “Men, you are brothers; why are you wronging one another?”",
+    "note": "Literally “was seen by them”."
+  },
+  {
+    "verse": "ACT 7:29",
+    "targets": [
+      "ACT 7:29!15"
+    ],
+    "translation": "But at this word Moses fled and became a foreigner in the land of Midian, where he fathered two sons."
+  },
+  {
+    "verse": "ACT 7:30",
+    "targets": [
+      "ACT 7:30!5"
+    ],
+    "translation": "And when forty years had been completed, an angel appeared to him in the wilderness of Mount Sinai, in the flame of a burning bush;",
+    "note": "Literally “was seen by him”."
+  },
+  {
+    "verse": "ACT 7:34",
+    "from": "ACT 7:34!11",
+    "to": "ACT 7:34!19",
+    "targets": [
+      "ACT 7:34!17"
+    ],
+    "translation": "and I heard their groaning, and I came down to rescue them;"
+  },
+  {
+    "verse": "ACT 7:38",
+    "from": "ACT 7:38!25",
+    "to": "ACT 7:38!30",
+    "targets": [
+      "ACT 7:38!26"
+    ],
+    "translation": "who received living oracles to give to us,"
+  },
+  {
+    "verse": "ACT 7:39",
+    "targets": [
+      "ACT 7:39!3"
+    ],
+    "translation": "to whom our fathers did not want to become obedient, but they pushed him aside and turned in their hearts to Egypt,"
+  },
+  {
+    "verse": "ACT 7:52",
+    "from": "ACT 7:52!9",
+    "to": "ACT 7:52!24",
+    "targets": [
+      "ACT 7:52!24"
+    ],
+    "translation": "And they killed those who announced beforehand the coming of the Righteous One, of whom you now became betrayers and murderers,"
+  },
+  {
+    "verse": "ACT 8:15",
+    "targets": [
+      "ACT 8:15!3"
+    ],
+    "translation": "who, when they had come down, prayed for them that they might receive the Holy Spirit;"
+  },
+  {
+    "verse": "ACT 8:27",
+    "from": "ACT 8:27!1",
+    "to": "ACT 8:27!12",
+    "targets": [
+      "ACT 8:27!3"
+    ],
+    "translation": "And he got up and went, and look, an Ethiopian man, a eunuch, a court official of Candace, queen of the Ethiopians,"
+  },
+  {
+    "verse": "ACT 8:32",
+    "from": "ACT 8:32!10",
+    "to": "ACT 8:32!28",
+    "targets": [
+      "ACT 8:32!14"
+    ],
+    "translation": "“Like a sheep he was led to slaughter, and like a lamb silent before the one shearing it, so he does not open his mouth."
+  },
+  {
+    "verse": "ACT 8:38",
+    "targets": [
+      "ACT 8:38!7"
+    ],
+    "translation": "And he ordered the chariot to stop, and they both went down into the water, both Philip and the eunuch, and he baptized him."
+  },
+  {
+    "verse": "ACT 8:39",
+    "from": "ACT 8:39!1",
+    "to": "ACT 8:39!11",
+    "targets": [
+      "ACT 8:39!3"
+    ],
+    "translation": "And when they came up out of the water, the Spirit of the Lord snatched Philip away,"
+  },
+  {
+    "verse": "ACT 8:40",
+    "targets": [
+      "ACT 8:40!3"
+    ],
+    "translation": "But Philip was found at Azotus, and as he passed through he was proclaiming the good news to all the towns until he came to Caesarea."
+  },
+  {
+    "verse": "ACT 9:9",
+    "targets": [
+      "ACT 9:9!9",
+      "ACT 9:9!11"
+    ],
+    "translation": "And for three days he was without sight, and he neither ate nor drank."
+  },
+  {
+    "verse": "ACT 9:17",
+    "from": "ACT 9:17!1",
+    "to": "ACT 9:17!8",
+    "targets": [
+      "ACT 9:17!1",
+      "ACT 9:17!5"
+    ],
+    "translation": "And Ananias went away and entered the house,"
+  },
+  {
+    "verse": "ACT 9:24",
+    "targets": [
+      "ACT 9:24!1"
+    ],
+    "translation": "but their plot was made known to Saul. And they were also watching the gates closely, both day and night, so that they might kill him;"
+  },
+  {
+    "verse": "ACT 9:27",
+    "from": "ACT 9:27!1",
+    "to": "ACT 9:27!8",
+    "targets": [
+      "ACT 9:27!5"
+    ],
+    "translation": "But Barnabas took hold of him and brought him to the apostles,"
+  },
+  {
+    "verse": "ACT 9:37",
+    "targets": [
+      "ACT 9:37!12"
+    ],
+    "translation": "Now it happened in those days that she fell sick and died; and after washing her they laid her in an upper room."
+  },
+  {
+    "verse": "ACT 9:40",
+    "from": "ACT 9:40!1",
+    "to": "ACT 9:40!25",
+    "targets": [
+      "ACT 9:40!11",
+      "ACT 9:40!22"
+    ],
+    "translation": "But Peter put them all outside and, kneeling down, prayed; and turning to the body he said, “Tabitha, get up.” And she opened her eyes,"
+  },
+  {
+    "verse": "ACT 10:7",
+    "targets": [
+      "ACT 10:7!3"
+    ],
+    "translation": "And when the angel who was speaking to him went away, he called two of the household servants and a devout soldier from among those who attended him"
+  },
+  {
+    "verse": "ACT 10:14",
+    "targets": [
+      "ACT 10:14!9"
+    ],
+    "translation": "But Peter said, “By no means, Lord, because I never ate anything common and unclean.”"
+  },
+  {
+    "verse": "ACT 10:25",
+    "targets": [
+      "ACT 10:25!16"
+    ],
+    "translation": "Now when it came about that Peter entered, Cornelius met him, fell at his feet, and worshiped."
+  },
+  {
+    "verse": "ACT 10:26",
+    "targets": [
+      "ACT 10:26!4"
+    ],
+    "translation": "But Peter raised him up, saying, “Stand up; I too am a man myself.”"
+  },
+  {
+    "verse": "ACT 10:33",
+    "from": "ACT 10:33!1",
+    "to": "ACT 10:33!10",
+    "targets": [
+      "ACT 10:33!3",
+      "ACT 10:33!9"
+    ],
+    "translation": "So at once I sent to you, and you did well in coming."
+  },
+  {
+    "verse": "ACT 10:40",
+    "targets": [
+      "ACT 10:40!4"
+    ],
+    "translation": "This man God raised on the third day and granted that he should become visible,"
+  },
+  {
+    "verse": "ACT 11:1",
+    "targets": [
+      "ACT 11:1!1",
+      "ACT 11:1!17"
+    ],
+    "translation": "Now the apostles and the brothers who were throughout Judea heard that the Gentiles also received the word of God."
+  },
+  {
+    "verse": "ACT 11:3",
+    "targets": [
+      "ACT 11:3!3"
+    ],
+    "translation": "saying, “You went in to men who are uncircumcised and ate with them.”"
+  },
+  {
+    "verse": "ACT 11:12",
+    "from": "ACT 11:12!10",
+    "to": "ACT 11:12!25",
+    "targets": [
+      "ACT 11:12!20"
+    ],
+    "translation": "And these six brothers also came with me, and we entered the man’s house."
+  },
+  {
+    "verse": "ACT 11:17",
+    "from": "ACT 11:17!1",
+    "to": "ACT 11:17!18",
+    "targets": [
+      "ACT 11:17!6"
+    ],
+    "translation": "If then God gave them the same gift as also to us when we believed in the Lord Jesus Christ,"
+  },
+  {
+    "verse": "ACT 11:18",
+    "targets": [
+      "ACT 11:18!6"
+    ],
+    "translation": "And when they heard these things they fell silent and glorified God, saying, “So then, to the Gentiles also God gave the repentance that leads to life.”"
+  },
+  {
+    "verse": "ACT 11:22",
+    "targets": [
+      "ACT 11:22!1"
+    ],
+    "translation": "Now the report about them was heard in the ears of the church that was in Jerusalem, and they sent Barnabas out as far as Antioch;"
+  },
+  {
+    "verse": "ACT 11:26",
+    "from": "ACT 11:26!1",
+    "to": "ACT 11:26!5",
+    "targets": [
+      "ACT 11:26!3"
+    ],
+    "translation": "and when he found him, he brought him to Antioch."
+  },
+  {
+    "verse": "ACT 12:4",
+    "targets": [
+      "ACT 12:4!4"
+    ],
+    "translation": "whom he also seized and put in prison, handing him over to four squads of four soldiers to guard him, intending after the Passover to bring him out to the people."
+  },
+  {
+    "verse": "ACT 12:7",
+    "from": "ACT 12:7!12",
+    "to": "ACT 12:7!23",
+    "targets": [
+      "ACT 12:7!18"
+    ],
+    "translation": "and striking Peter on the side, he woke him, saying, “Get up quickly”;"
+  },
+  {
+    "verse": "ACT 12:10",
+    "from": "ACT 12:10!1",
+    "to": "ACT 12:10!21",
+    "targets": [
+      "ACT 12:10!7",
+      "ACT 12:10!20"
+    ],
+    "translation": "And when they had passed the first guard and the second, they came to the iron gate that leads into the city, which was opened for them of its own accord,"
+  },
+  {
+    "verse": "ACT 12:13",
+    "targets": [
+      "ACT 12:13!8"
+    ],
+    "translation": "And when he knocked at the door of the gateway, a servant girl named Rhoda came up to answer,"
+  },
+  {
+    "verse": "ACT 12:14",
+    "targets": [
+      "ACT 12:14!11"
+    ],
+    "translation": "and recognizing Peter’s voice, out of joy she did not open the gate, but ran in and reported that Peter was standing in front of the gate."
+  },
+  {
+    "verse": "ACT 12:17",
+    "from": "ACT 12:17!25",
+    "to": "ACT 12:17!30",
+    "targets": [
+      "ACT 12:17!27"
+    ],
+    "translation": "And going out, he went to another place."
+  },
+  {
+    "verse": "ACT 13:22",
+    "from": "ACT 13:22!1",
+    "to": "ACT 13:22!23",
+    "targets": [
+      "ACT 13:22!4",
+      "ACT 13:22!14"
+    ],
+    "translation": "and after removing him, he raised up David for them as king, of whom he also testified and said, “I found David the son of Jesse, a man after my heart,"
+  },
+  {
+    "verse": "ACT 13:23",
+    "targets": [
+      "ACT 13:23!9"
+    ],
+    "translation": "From this man’s offspring God, according to promise, brought to Israel a Savior, Jesus,"
+  },
+  {
+    "verse": "ACT 13:27",
+    "from": "ACT 13:27!10",
+    "to": "ACT 13:27!23",
+    "targets": [
+      "ACT 13:27!23"
+    ],
+    "translation": "not recognizing this man or the voices of the prophets that are read every Sabbath, they fulfilled them by condemning him,"
+  },
+  {
+    "verse": "ACT 13:29",
+    "targets": [
+      "ACT 13:29!13"
+    ],
+    "translation": "and when they completed all the things written about him, they took him down from the tree and laid him in a tomb."
+  },
+  {
+    "verse": "ACT 13:30",
+    "targets": [
+      "ACT 13:30!4"
+    ],
+    "translation": "But God raised him from the dead;"
+  },
+  {
+    "verse": "ACT 13:31",
+    "targets": [
+      "ACT 13:31!2"
+    ],
+    "translation": "who was seen over many days by those who had come up with him from Galilee to Jerusalem, who are now his witnesses to the people."
+  },
+  {
+    "verse": "ACT 13:37",
+    "targets": [
+      "ACT 13:37!5",
+      "ACT 13:37!7"
+    ],
+    "translation": "but the one whom God raised did not see decay."
+  },
+  {
+    "verse": "ACT 13:38",
+    "from": "ACT 13:38!14",
+    "to": "ACT 13:38!23",
+    "targets": [
+      "ACT 13:38!19"
+    ],
+    "translation": "and from all the things from which you were not able to be justified by the law of Moses"
+  },
+  {
+    "verse": "ACT 13:43",
+    "from": "ACT 13:43!1",
+    "to": "ACT 13:43!17",
+    "targets": [
+      "ACT 13:43!5"
+    ],
+    "translation": "And when the synagogue meeting broke up, many of the Jews and of the devout proselytes followed Paul and Barnabas,"
+  },
+  {
+    "verse": "ACT 14:8",
+    "targets": [
+      "ACT 14:8!17"
+    ],
+    "translation": "And in Lystra a certain man without strength in his feet was sitting, lame from his mother’s womb, who never walked."
+  },
+  {
+    "verse": "ACT 14:11",
+    "targets": [
+      "ACT 14:11!18"
+    ],
+    "translation": "And the crowds, seeing what Paul did, raised their voice, saying in Lycaonian, “The gods, made like men, came down to us”"
+  },
+  {
+    "verse": "ACT 14:17",
+    "targets": [
+      "ACT 14:17!5"
+    ],
+    "translation": "and yet he did not leave himself without witness, doing good, giving you rains from heaven and fruitful seasons, filling your hearts with food and gladness."
+  },
+  {
+    "verse": "ACT 14:25",
+    "targets": [
+      "ACT 14:25!7"
+    ],
+    "translation": "and after speaking the word in Perga, they went down to Attalia,"
+  },
+  {
+    "verse": "ACT 14:26",
+    "targets": [
+      "ACT 14:26!16"
+    ],
+    "translation": "and from there they sailed away to Antioch, from where they had been handed over to the grace of God for the work that they completed."
+  },
+  {
+    "verse": "ACT 14:27",
+    "targets": [
+      "ACT 14:27!16"
+    ],
+    "translation": "And when they arrived and gathered the church together, they were reporting all that God did with them and that he opened a door of faith to the Gentiles."
+  },
+  {
+    "verse": "ACT 15:8",
+    "targets": [
+      "ACT 15:8!5"
+    ],
+    "translation": "and God, who knows the heart, testified to them by giving the Holy Spirit just as also to us,"
+  },
+  {
+    "verse": "ACT 15:22",
+    "from": "ACT 15:22!1",
+    "to": "ACT 15:22!23",
+    "targets": [
+      "ACT 15:22!2"
+    ],
+    "translation": "Then it seemed good to the apostles and the elders, with the whole church, to choose men from among them and send them to Antioch with Paul and Barnabas,"
+  },
+  {
+    "verse": "ACT 15:25",
+    "targets": [
+      "ACT 15:25!1"
+    ],
+    "translation": "it seemed good to us, having come to one mind, to choose men and send them to you with our beloved Barnabas and Paul,"
+  },
+  {
+    "verse": "ACT 15:28",
+    "targets": [
+      "ACT 15:28!1"
+    ],
+    "translation": "For it seemed good to the Holy Spirit and to us to lay on you no further burden except these necessary things,"
+  },
+  {
+    "verse": "ACT 16:3",
+    "from": "ACT 16:3!1",
+    "to": "ACT 16:3!7",
+    "targets": [
+      "ACT 16:3!2"
+    ],
+    "translation": "Paul wanted this man to go out with him,"
+  },
+  {
+    "verse": "ACT 16:8",
+    "targets": [
+      "ACT 16:8!5"
+    ],
+    "translation": "and passing by Mysia, they went down to Troas."
+  },
+  {
+    "verse": "ACT 16:9",
+    "targets": [
+      "ACT 16:9!7"
+    ],
+    "translation": "And a vision appeared to Paul during the night: a certain man of Macedonia was standing and urging him and saying, “Cross over to Macedonia and help us.”",
+    "note": "Literally “was seen by Paul”."
+  },
+  {
+    "verse": "ACT 16:10",
+    "targets": [
+      "ACT 16:10!7"
+    ],
+    "translation": "And when he saw the vision, immediately we sought to go out to Macedonia, concluding that God had called us to proclaim the good news to them."
+  },
+  {
+    "verse": "ACT 16:23",
+    "targets": [
+      "ACT 16:23!6"
+    ],
+    "translation": "and after laying many blows on them, they threw them into prison, ordering the jailer to keep them securely;"
+  },
+  {
+    "verse": "ACT 16:24",
+    "targets": [
+      "ACT 16:24!5"
+    ],
+    "translation": "who, having received such an order, threw them into the inner prison and fastened their feet in the stocks."
+  },
+  {
+    "verse": "ACT 16:26",
+    "targets": [
+      "ACT 16:26!12"
+    ],
+    "translation": "and suddenly there was a great earthquake, so that the foundations of the prison were shaken, and immediately all the doors were opened, and everyone’s chains were unfastened."
+  },
+  {
+    "verse": "ACT 16:32",
+    "targets": [
+      "ACT 16:32!2"
+    ],
+    "translation": "And they spoke the word of the Lord to him, together with all who were in his house."
+  },
+  {
+    "verse": "ACT 16:37",
+    "from": "ACT 16:37!7",
+    "to": "ACT 16:37!16",
+    "targets": [
+      "ACT 16:37!14"
+    ],
+    "translation": "“After beating us publicly, uncondemned, men who are Romans, they threw us into prison;"
+  },
+  {
+    "verse": "ACT 16:40",
+    "targets": [
+      "ACT 16:40!16"
+    ],
+    "translation": "And when they had come out of the prison, they went in to Lydia, and after seeing the brothers they encouraged them and departed."
+  },
+  {
+    "verse": "ACT 17:11",
+    "from": "ACT 17:11!1",
+    "to": "ACT 17:11!14",
+    "targets": [
+      "ACT 17:11!9"
+    ],
+    "translation": "but these were more noble-minded than those in Thessalonica; they received the word with all eagerness,"
+  },
+  {
+    "verse": "ACT 18:2",
+    "targets": [
+      "ACT 18:2!30"
+    ],
+    "translation": "And finding a certain Jew named Aquila, a native of Pontus, who had recently come from Italy, and Priscilla his wife, because Claudius had ordered all the Jews to leave Rome, he went to them,"
+  },
+  {
+    "verse": "ACT 18:22",
+    "targets": [
+      "ACT 18:22!10"
+    ],
+    "translation": "and when he had landed at Caesarea, he went up and greeted the church and went down to Antioch,"
+  },
+  {
+    "verse": "ACT 18:27",
+    "from": "ACT 18:27!1",
+    "to": "ACT 18:27!15",
+    "targets": [
+      "ACT 18:27!11"
+    ],
+    "translation": "And when he wanted to cross over to Achaia, the brothers encouraged him and wrote to the disciples to welcome him;"
+  },
+  {
+    "verse": "ACT 19:21",
+    "from": "ACT 19:21!1",
+    "to": "ACT 19:21!18",
+    "targets": [
+      "ACT 19:21!3",
+      "ACT 19:21!5"
+    ],
+    "translation": "Now when these things were completed, Paul resolved in the spirit to go to Jerusalem after passing through Macedonia and Achaia,",
+    "note": "Literally “Paul set (it) in the spirit”."
+  },
+  {
+    "verse": "ACT 19:37",
+    "targets": [
+      "ACT 19:37!1"
+    ],
+    "translation": "For you brought these men, who are neither temple robbers nor blasphemers of our goddess."
+  },
+  {
+    "verse": "ACT 20:12",
+    "targets": [
+      "ACT 20:12!1"
+    ],
+    "translation": "And they brought the boy alive, and they were comforted not a little."
+  },
+  {
+    "verse": "ACT 20:14",
+    "targets": [
+      "ACT 20:14!10"
+    ],
+    "translation": "And when he met us at Assos, we took him on board and came to Mitylene,"
+  },
+  {
+    "verse": "ACT 20:28",
+    "from": "ACT 20:28!1",
+    "to": "ACT 20:28!15",
+    "targets": [
+      "ACT 20:28!14"
+    ],
+    "translation": "Pay attention to yourselves and to all the flock, in which the Holy Spirit placed you as overseers,"
+  },
+  {
+    "verse": "ACT 20:36",
+    "targets": [
+      "ACT 20:36!11"
+    ],
+    "translation": "And having said these things, he knelt down with them all and prayed."
+  },
+  {
+    "verse": "ACT 21:7",
+    "targets": [
+      "ACT 21:7!15"
+    ],
+    "translation": "And we, having completed the voyage from Tyre, arrived at Ptolemais, and after greeting the brothers we stayed one day with them."
+  },
+  {
+    "verse": "ACT 21:8",
+    "targets": [
+      "ACT 21:8!20"
+    ],
+    "translation": "And on the next day we departed and came to Caesarea, and entering the house of Philip the evangelist, who was one of the seven, we stayed with him."
+  },
+  {
+    "verse": "ACT 21:20",
+    "from": "ACT 21:20!1",
+    "to": "ACT 21:20!19",
+    "targets": [
+      "ACT 21:20!7"
+    ],
+    "translation": "And when they heard it, they were glorifying God, and they said to him, “You see, brother, how many tens of thousands there are among the Jews of those who have believed,"
+  },
+  {
+    "verse": "ACT 21:25",
+    "targets": [
+      "ACT 21:25!7"
+    ],
+    "translation": "But concerning the Gentiles who have believed, we sent (word), having decided that they should keep themselves from what is sacrificed to idols and from blood and from what is strangled and from sexual immorality."
+  },
+  {
+    "verse": "ACT 22:8",
+    "targets": [
+      "ACT 22:8!3",
+      "ACT 22:8!7"
+    ],
+    "translation": "And I answered, “Who are you, Lord?” And he said to me, “I am Jesus the Nazarene, whom you are persecuting.”"
+  },
+  {
+    "verse": "ACT 22:30",
+    "from": "ACT 22:30!1",
+    "to": "ACT 22:30!15",
+    "targets": [
+      "ACT 22:30!14"
+    ],
+    "translation": "But on the next day, wanting to know for certain what he was being accused of by the Jews, he released him,"
+  },
+  {
+    "verse": "ACT 23:9",
+    "from": "ACT 23:9!16",
+    "to": "ACT 23:9!29",
+    "targets": [
+      "ACT 23:9!26"
+    ],
+    "translation": "“We find nothing evil in this man; but if a spirit spoke to him, or an angel—”",
+    "note": "The sentence breaks off unfinished in the Greek."
+  },
+  {
+    "verse": "ACT 23:18",
+    "from": "ACT 23:18!1",
+    "to": "ACT 23:18!9",
+    "targets": [
+      "ACT 23:18!6"
+    ],
+    "translation": "So he took him along and brought him to the commander"
+  },
+  {
+    "verse": "ACT 23:29",
+    "targets": [
+      "ACT 23:29!2"
+    ],
+    "translation": "I found him accused concerning disputed points of their law, but with no charge against him deserving death or imprisonment."
+  },
+  {
+    "verse": "ACT 23:30",
+    "targets": [
+      "ACT 23:30!10"
+    ],
+    "translation": "And when it was disclosed to me that there would be a plot against the man, I sent him to you at once, also ordering his accusers to speak against him before you."
+  },
+  {
+    "verse": "ACT 23:31",
+    "targets": [
+      "ACT 23:31!12"
+    ],
+    "translation": "So the soldiers, in accordance with what had been ordered them, took Paul and brought him by night to Antipatris;"
+  },
+  {
+    "verse": "ACT 24:1",
+    "targets": [
+      "ACT 24:1!5"
+    ],
+    "translation": "And after five days the high priest Ananias came down with some elders and an advocate, a certain Tertullus, and they presented their case against Paul to the governor."
+  },
+  {
+    "verse": "ACT 24:10",
+    "from": "ACT 24:10!1",
+    "to": "ACT 24:10!9",
+    "targets": [
+      "ACT 24:10!1"
+    ],
+    "translation": "And Paul answered, when the governor nodded to him to speak:"
+  },
+  {
+    "verse": "ACT 24:11",
+    "targets": [
+      "ACT 24:11!13"
+    ],
+    "translation": "since you are able to find out that it is not more than twelve days since I went up to Jerusalem to worship,"
+  },
+  {
+    "verse": "ACT 24:12",
+    "targets": [
+      "ACT 24:12!6"
+    ],
+    "translation": "and neither in the temple did they find me disputing with anyone or stirring up a crowd, nor in the synagogues, nor throughout the city,"
+  },
+  {
+    "verse": "ACT 24:18",
+    "targets": [
+      "ACT 24:18!3"
+    ],
+    "translation": "during which they found me purified in the temple, not with a crowd and not with a disturbance,"
+  },
+  {
+    "verse": "ACT 25:16",
+    "from": "ACT 25:16!1",
+    "to": "ACT 25:16!11",
+    "targets": [
+      "ACT 25:16!3"
+    ],
+    "translation": "to them I answered that it is not the custom for Romans to hand over any person"
+  },
+  {
+    "verse": "ACT 25:23",
+    "from": "ACT 25:23!28",
+    "to": "ACT 25:23!34",
+    "targets": [
+      "ACT 25:23!32"
+    ],
+    "translation": "and when Festus gave the order, Paul was brought in."
+  },
+  {
+    "verse": "ACT 25:25",
+    "targets": [
+      "ACT 25:25!15"
+    ],
+    "translation": "But I found that he had done nothing deserving death, and when he himself appealed to the Emperor, I decided to send him."
+  },
+  {
+    "verse": "ACT 26:9",
+    "targets": [
+      "ACT 26:9!4"
+    ],
+    "translation": "So then, I myself thought that I had to do many things against the name of Jesus the Nazarene;"
+  },
+  {
+    "verse": "ACT 26:15",
+    "targets": [
+      "ACT 26:15!3"
+    ],
+    "translation": "And I said, “Who are you, Lord?” And the Lord said, “I am Jesus, whom you are persecuting;"
+  },
+  {
+    "verse": "ACT 27:12",
+    "from": "ACT 27:12!1",
+    "to": "ACT 27:12!13",
+    "targets": [
+      "ACT 27:12!10"
+    ],
+    "translation": "And since the harbor was unsuitable for wintering, the majority made a decision to put out to sea from there,",
+    "note": "Literally “set a plan”."
+  },
+  {
+    "verse": "ACT 27:14",
+    "targets": [
+      "ACT 27:14!5"
+    ],
+    "translation": "But not long afterward a violent wind, the one called the Northeaster, rushed down from it;",
+    "note": "Literally “threw (itself) down from it”, that is, from Crete."
+  },
+  {
+    "verse": "ACT 27:41",
+    "targets": [
+      "ACT 27:41!14"
+    ],
+    "translation": "But falling upon a place where two seas met, they ran the ship aground, and the bow stuck fast and remained immovable, while the stern was being broken up by the force."
+  },
+  {
+    "verse": "ACT 28:13",
+    "targets": [
+      "ACT 28:13!13"
+    ],
+    "translation": "from where we cast off and arrived at Rhegium. And after one day, when a south wind came up, we came on the second day to Puteoli,"
+  },
+  {
+    "verse": "ACT 28:14",
+    "targets": [
+      "ACT 28:14!15"
+    ],
+    "translation": "where we found brothers and were urged to stay with them seven days; and so we came to Rome."
+  },
+  {
+    "verse": "ACT 28:15",
+    "from": "ACT 28:15!18",
+    "to": "ACT 28:15!26",
+    "targets": [
+      "ACT 28:15!25"
+    ],
+    "translation": "when Paul saw them, he gave thanks to God and took courage."
+  },
+  {
+    "verse": "ACT 28:16",
+    "targets": [
+      "ACT 28:16!3"
+    ],
+    "translation": "And when we entered Rome, Paul was permitted to stay by himself with the soldier who was guarding him."
+  },
+  {
+    "verse": "ACT 28:17",
+    "from": "ACT 28:17!19",
+    "to": "ACT 28:17!40",
+    "targets": [
+      "ACT 28:17!35"
+    ],
+    "translation": "“I, brothers, though I had done nothing against the people or the customs of our fathers, was handed over as a prisoner from Jerusalem into the hands of the Romans,"
+  },
+  {
+    "verse": "ACT 28:21",
+    "from": "ACT 28:21!6",
+    "to": "ACT 28:21!26",
+    "targets": [
+      "ACT 28:21!11",
+      "ACT 28:21!22"
+    ],
+    "translation": "“We neither received letters about you from Judea, nor did any of the brothers come and report or speak anything evil about you.”"
+  },
+  {
+    "verse": "ROM 1:5",
+    "targets": [
+      "ROM 1:5!3"
+    ],
+    "translation": "through whom we received grace and apostleship for the obedience of faith among all the nations for the sake of his name,"
+  },
+  {
+    "verse": "ROM 1:21",
+    "targets": [
+      "ROM 1:21!8"
+    ],
+    "translation": "because, although they knew God, they did not glorify him as God or give thanks, but they became futile in their reasonings, and their senseless heart was darkened;"
+  },
+  {
+    "verse": "ROM 1:24",
+    "targets": [
+      "ROM 1:24!2"
+    ],
+    "translation": "Therefore God gave them over, in the desires of their hearts, to impurity, for their bodies to be dishonored among them,"
+  },
+  {
+    "verse": "ROM 3:2",
+    "targets": [
+      "ROM 3:2!9"
+    ],
+    "translation": "Much in every way. For first of all, they were entrusted with the oracles of God."
+  },
+  {
+    "verse": "ROM 4:3",
+    "targets": [
+      "ROM 4:3!6"
+    ],
+    "translation": "for what does the Scripture say? “And Abraham believed God, and it was credited to him as righteousness.”"
+  },
+  {
+    "verse": "ROM 4:7",
+    "targets": [
+      "ROM 4:7!3"
+    ],
+    "translation": "“Blessed are those whose lawless deeds were forgiven and whose sins were covered,"
+  },
+  {
+    "verse": "ROM 4:25",
+    "targets": [
+      "ROM 4:25!2",
+      "ROM 4:25!8"
+    ],
+    "translation": "who was handed over for our trespasses and was raised for our justification."
+  },
+  {
+    "verse": "ROM 6:2",
+    "targets": [
+      "ROM 6:2!4"
+    ],
+    "translation": "By no means! We who died to sin, how will we still live in it?"
+  },
+  {
+    "verse": "ROM 6:4",
+    "from": "ROM 6:4!10",
+    "to": "ROM 6:4!27",
+    "targets": [
+      "ROM 6:4!12"
+    ],
+    "translation": "so that, just as Christ was raised from the dead through the glory of the Father, so we too might walk in newness of life."
+  },
+  {
+    "verse": "ROM 6:8",
+    "targets": [
+      "ROM 6:8!3"
+    ],
+    "translation": "Now if we died with Christ, we believe that we will also live with him;"
+  },
+  {
+    "verse": "ROM 6:17",
+    "targets": [
+      "ROM 6:17!16"
+    ],
+    "translation": "But thanks be to God that you were slaves of sin but obeyed from the heart the pattern of teaching to which you were handed over,"
+  },
+  {
+    "verse": "ROM 7:7",
+    "from": "ROM 7:7!7",
+    "to": "ROM 7:7!17",
+    "targets": [
+      "ROM 7:7!13"
+    ],
+    "translation": "By no means! Rather, I did not know sin except through law,"
+  },
+  {
+    "verse": "ROM 7:10",
+    "targets": [
+      "ROM 7:10!3",
+      "ROM 7:10!5"
+    ],
+    "translation": "but I died, and the commandment that was for life, this very one was found for me (to be) for death;"
+  },
+  {
+    "verse": "ROM 8:30",
+    "targets": [
+      "ROM 8:30!6",
+      "ROM 8:30!18"
+    ],
+    "translation": "and those whom he predestined, these he also called; and those whom he called, these he also justified; and those whom he justified, these he also glorified."
+  },
+  {
+    "verse": "ROM 9:13",
+    "targets": [
+      "ROM 9:13!2",
+      "ROM 9:13!5"
+    ],
+    "translation": "just as it is written: “Jacob I loved, but Esau I hated.”"
+  },
+  {
+    "verse": "ROM 9:22",
+    "targets": [
+      "ROM 9:22!14"
+    ],
+    "translation": "But if God, wanting to show his wrath and to make known his power, bore with much patience vessels of wrath prepared for destruction,"
+  },
+  {
+    "verse": "ROM 9:24",
+    "targets": [
+      "ROM 9:24!3"
+    ],
+    "translation": "us whom he also called, not only from the Jews but also from the Gentiles"
+  },
+  {
+    "verse": "ROM 9:29",
+    "targets": [
+      "ROM 9:29!15"
+    ],
+    "translation": "And just as Isaiah has said beforehand: “If the Lord of hosts had not left us offspring, we would have become like Sodom and would have been made like Gomorrah.”",
+    "note": "With ἄν the aorist says what would have happened."
+  },
+  {
+    "verse": "ROM 10:20",
+    "targets": [
+      "ROM 10:20!6"
+    ],
+    "translation": "And Isaiah is very bold and says: “I was found among those who were not seeking me, I became visible to those who were not asking for me.”"
+  },
+  {
+    "verse": "ROM 11:8",
+    "targets": [
+      "ROM 11:8!3"
+    ],
+    "translation": "just as it is written: “God gave them a spirit of stupor, eyes so as not to see and ears so as not to hear, down to this very day.”"
+  },
+  {
+    "verse": "ROM 11:17",
+    "targets": [
+      "ROM 11:17!22"
+    ],
+    "translation": "But if some of the branches were broken off, and you, being a wild olive, were grafted in among them and became a fellow sharer in the root of the olive tree’s richness,"
+  },
+  {
+    "verse": "ROM 13:11",
+    "targets": [
+      "ROM 13:11!21"
+    ],
+    "translation": "And (do) this knowing the time, that it is already the hour for you to wake from sleep, for now our salvation is nearer than when we believed."
+  },
+  {
+    "verse": "ROM 15:4",
+    "targets": [
+      "ROM 15:4!8"
+    ],
+    "translation": "For whatever was written beforehand was written for our instruction, so that through endurance and through the encouragement of the Scriptures we might have hope."
+  },
+  {
+    "verse": "ROM 15:15",
+    "targets": [
+      "ROM 15:15!3"
+    ],
+    "translation": "But I wrote to you rather boldly in part, as one reminding you again, because of the grace that was given to me by God"
+  },
+  {
+    "verse": "1CO 1:9",
+    "targets": [
+      "1CO 1:9!6"
+    ],
+    "translation": "God is faithful, through whom you were called into the fellowship of his Son, Jesus Christ our Lord."
+  },
+  {
+    "verse": "1CO 1:17",
+    "targets": [
+      "1CO 1:17!3"
+    ],
+    "translation": "For Christ did not send me to baptize but to proclaim the good news, not with wisdom of speech, so that the cross of Christ might not be emptied."
+  },
+  {
+    "verse": "1CO 2:2",
+    "targets": [
+      "1CO 2:2!3"
+    ],
+    "translation": "For I decided to know nothing among you except Jesus Christ, and him crucified;"
+  },
+  {
+    "verse": "1CO 2:3",
+    "targets": [
+      "1CO 2:3!11"
+    ],
+    "translation": "and I was with you in weakness and in fear and in much trembling,",
+    "note": "Literally “I came to be with you”."
+  },
+  {
+    "verse": "1CO 2:9",
+    "from": "1CO 2:9!4",
+    "to": "1CO 2:9!17",
+    "targets": [
+      "1CO 2:9!7",
+      "1CO 2:9!17"
+    ],
+    "translation": "“What eye did not see and ear did not hear, and what did not come up into the heart of a human being,"
+  },
+  {
+    "verse": "1CO 3:1",
+    "targets": [
+      "1CO 3:1!4"
+    ],
+    "translation": "And I, brothers, was not able to speak to you as to spiritual people but as to people of flesh, as to infants in Christ."
+  },
+  {
+    "verse": "1CO 3:10",
+    "targets": [
+      "1CO 3:10!13"
+    ],
+    "translation": "According to the grace of God given to me, like a wise master builder I laid a foundation, and another is building on it. But let each one watch how he builds on it;"
+  },
+  {
+    "verse": "1CO 4:7",
+    "targets": [
+      "1CO 4:7!10"
+    ],
+    "translation": "For who sets you apart? And what do you have that you did not receive? And if you did in fact receive it, why do you boast as though you had not received it?"
+  },
+  {
+    "verse": "1CO 4:13",
+    "targets": [
+      "1CO 4:13!7"
+    ],
+    "translation": "when slandered, we entreat; we became like the filth of the world, the scum of all things, up to now."
+  },
+  {
+    "verse": "1CO 4:15",
+    "targets": [
+      "1CO 4:15!21"
+    ],
+    "translation": "for if you should have ten thousand guardians in Christ, yet (you do) not (have) many fathers, for in Christ Jesus through the gospel I fathered you."
+  },
+  {
+    "verse": "1CO 4:17",
+    "from": "1CO 4:17!1",
+    "to": "1CO 4:17!14",
+    "targets": [
+      "1CO 4:17!3"
+    ],
+    "translation": "For this reason I sent Timothy to you, who is my beloved and faithful child in the Lord,"
+  },
+  {
+    "verse": "1CO 5:9",
+    "targets": [
+      "1CO 5:9!1"
+    ],
+    "translation": "I wrote to you in the letter not to associate with sexually immoral people,"
+  },
+  {
+    "verse": "1CO 6:14",
+    "targets": [
+      "1CO 6:14!7"
+    ],
+    "translation": "and God both raised the Lord and will raise us up through his power."
+  },
+  {
+    "verse": "1CO 7:1",
+    "targets": [
+      "1CO 7:1!4"
+    ],
+    "translation": "Now concerning the things you wrote about, it is good for a man not to touch a woman;"
+  },
+  {
+    "verse": "1CO 7:18",
+    "targets": [
+      "1CO 7:18!3",
+      "1CO 7:18!8"
+    ],
+    "translation": "Was anyone called as a circumcised man? Let him not undo his circumcision; has anyone been called in uncircumcision? Let him not be circumcised."
+  },
+  {
+    "verse": "1CO 7:20",
+    "targets": [
+      "1CO 7:20!6"
+    ],
+    "translation": "Let each one remain in the calling in which he was called."
+  },
+  {
+    "verse": "1CO 7:24",
+    "targets": [
+      "1CO 7:24!4"
+    ],
+    "translation": "Each one, brothers, in whatever (state) he was called, let him remain in it with God."
+  },
+  {
+    "verse": "1CO 8:2",
+    "targets": [
+      "1CO 8:2!7"
+    ],
+    "translation": "If anyone thinks he has come to know something, he did not yet come to know as one ought to know;"
+  },
+  {
+    "verse": "1CO 8:11",
+    "targets": [
+      "1CO 8:11!14"
+    ],
+    "translation": "For the one who is weak is being destroyed by your knowledge, the brother for whom Christ died."
+  },
+  {
+    "verse": "1CO 9:10",
+    "from": "1CO 9:10!1",
+    "to": "1CO 9:10!9",
+    "targets": [
+      "1CO 9:10!9"
+    ],
+    "translation": "or does he say it entirely for our sake? For it was written for our sake,"
+  },
+  {
+    "verse": "1CO 9:22",
+    "targets": [
+      "1CO 9:22!1",
+      "1CO 9:22!11"
+    ],
+    "translation": "to the weak I became weak, so that I might win the weak; I have become all things to all people, so that I might by all means save some."
+  },
+  {
+    "verse": "1CO 10:3",
+    "targets": [
+      "1CO 10:3!7"
+    ],
+    "translation": "and all ate the same spiritual food"
+  },
+  {
+    "verse": "1CO 10:11",
+    "targets": [
+      "1CO 10:11!6"
+    ],
+    "translation": "Now these things were happening to them as examples, and they were written for our instruction, upon whom the ends of the ages have come.",
+    "note": "The subject is still the neuter plural ταῦτα, which takes a singular verb in Greek."
+  },
+  {
+    "verse": "1CO 11:2",
+    "targets": [
+      "1CO 11:2!10"
+    ],
+    "translation": "Now I praise you because you remember me in everything and hold fast the traditions just as I handed them on to you."
+  },
+  {
+    "verse": "1CO 11:23",
+    "targets": [
+      "1CO 11:23!9"
+    ],
+    "translation": "For I received from the Lord what I also handed on to you, that the Lord Jesus, on the night in which he was being handed over, took bread"
+  },
+  {
+    "verse": "1CO 12:18",
+    "targets": [
+      "1CO 12:18!5",
+      "1CO 12:18!15"
+    ],
+    "translation": "But as it is, God placed the members, each one of them, in the body just as he wanted."
+  },
+  {
+    "verse": "1CO 12:28",
+    "from": "1CO 12:28!1",
+    "to": "1CO 12:28!15",
+    "targets": [
+      "1CO 12:28!4"
+    ],
+    "translation": "And God placed some in the church: first apostles, second prophets, third teachers,"
+  },
+  {
+    "verse": "1CO 15:3",
+    "targets": [
+      "1CO 15:3!1"
+    ],
+    "translation": "For I handed on to you among the first things what I also received, that Christ died for our sins according to the Scriptures,"
+  },
+  {
+    "verse": "1CO 15:7",
+    "targets": [
+      "1CO 15:7!2"
+    ],
+    "translation": "then he appeared to James, then to all the apostles;",
+    "note": "Literally “he was seen by James”."
+  },
+  {
+    "verse": "1CO 15:8",
+    "targets": [
+      "1CO 15:8!7"
+    ],
+    "translation": "and last of all, as though to the one untimely born, he appeared to me also.",
+    "note": "Literally “he was seen by me also”."
+  },
+  {
+    "verse": "1CO 15:11",
+    "targets": [
+      "1CO 15:11!10"
+    ],
+    "translation": "So whether (it was) I or they, so we preach and so you believed."
+  },
+  {
+    "verse": "2CO 2:1",
+    "targets": [
+      "2CO 2:1!1"
+    ],
+    "translation": "For I decided this for myself, not to come to you again in sorrow;"
+  },
+  {
+    "verse": "2CO 2:9",
+    "targets": [
+      "2CO 2:9!5"
+    ],
+    "translation": "for this is also why I wrote, so that I might know your proven character, whether you are obedient in everything."
+  },
+  {
+    "verse": "2CO 7:14",
+    "from": "2CO 7:14!10",
+    "to": "2CO 7:14!26",
+    "targets": [
+      "2CO 7:14!15",
+      "2CO 7:14!26"
+    ],
+    "translation": "but just as we spoke everything to you in truth, so also our boasting before Titus turned out to be truth."
+  },
+  {
+    "verse": "2CO 7:15",
+    "targets": [
+      "2CO 7:15!19"
+    ],
+    "translation": "And his affection toward you is all the greater as he remembers the obedience of all of you, how with fear and trembling you received him."
+  },
+  {
+    "verse": "2CO 8:5",
+    "targets": [
+      "2CO 8:5!7"
+    ],
+    "translation": "and not as we hoped, but they gave themselves first to the Lord and to us by the will of God,"
+  },
+  {
+    "verse": "2CO 8:17",
+    "targets": [
+      "2CO 8:17!5",
+      "2CO 8:17!10"
+    ],
+    "translation": "because he accepted the appeal, but, being all the more eager, he went out to you of his own accord."
+  },
+  {
+    "verse": "2CO 11:4",
+    "from": "2CO 11:4!12",
+    "to": "2CO 11:4!24",
+    "targets": [
+      "2CO 11:4!18",
+      "2CO 11:4!24"
+    ],
+    "translation": "or you receive a different spirit, which you did not receive, or a different gospel, which you did not accept,"
+  },
+  {
+    "verse": "2CO 12:7",
+    "targets": [
+      "2CO 12:7!10"
+    ],
+    "translation": "and by the surpassing greatness of the revelations. Therefore, so that I might not exalt myself, a thorn in the flesh was given to me, a messenger of Satan, to beat me, so that I might not exalt myself."
+  },
+  {
+    "verse": "2CO 12:18",
+    "targets": [
+      "2CO 12:18!15"
+    ],
+    "translation": "I urged Titus and sent the brother with him; Titus did not take advantage of you, did he? Did we not walk in the same spirit? (Did we) not (walk) in the same footsteps?"
+  },
+  {
+    "verse": "GAL 1:12",
+    "targets": [
+      "GAL 1:12!9"
+    ],
+    "translation": "for I did not receive it from a human being, nor was I taught it, but (it came) through a revelation of Jesus Christ."
+  },
+  {
+    "verse": "GAL 1:21",
+    "targets": [
+      "GAL 1:21!2"
+    ],
+    "translation": "Then I went into the regions of Syria and of Cilicia."
+  },
+  {
+    "verse": "GAL 2:1",
+    "targets": [
+      "GAL 2:1!6"
+    ],
+    "translation": "Then after fourteen years I went up again to Jerusalem with Barnabas, taking Titus along also;"
+  },
+  {
+    "verse": "GAL 2:2",
+    "from": "GAL 2:2!1",
+    "to": "GAL 2:2!14",
+    "targets": [
+      "GAL 2:2!1"
+    ],
+    "translation": "and I went up in accordance with a revelation; and I laid before them the gospel that I preach among the Gentiles,"
+  },
+  {
+    "verse": "GAL 2:9",
+    "from": "GAL 2:9!8",
+    "to": "GAL 2:9!22",
+    "targets": [
+      "GAL 2:9!18"
+    ],
+    "translation": "James and Cephas and John, those reputed to be pillars, gave me and Barnabas the right hand of fellowship,"
+  },
+  {
+    "verse": "GAL 2:16",
+    "from": "GAL 2:16!16",
+    "to": "GAL 2:16!31",
+    "targets": [
+      "GAL 2:16!21"
+    ],
+    "translation": "we too believed in Christ Jesus, so that we might be justified by faith in Christ and not by works of the law,"
+  },
+  {
+    "verse": "GAL 2:17",
+    "targets": [
+      "GAL 2:17!7"
+    ],
+    "translation": "But if, while seeking to be justified in Christ, we ourselves also were found (to be) sinners, is Christ then a servant of sin? By no means!"
+  },
+  {
+    "verse": "GAL 2:19",
+    "targets": [
+      "GAL 2:19!6"
+    ],
+    "translation": "For through the law I died to the law, so that I might live to God; I have been crucified with Christ;"
+  },
+  {
+    "verse": "GAL 3:2",
+    "targets": [
+      "GAL 3:2!12"
+    ],
+    "translation": "This only I want to learn from you: did you receive the Spirit by works of the law or by the hearing of faith?"
+  },
+  {
+    "verse": "GAL 3:21",
+    "from": "GAL 3:21!9",
+    "to": "GAL 3:21!24",
+    "targets": [
+      "GAL 3:21!13"
+    ],
+    "translation": "By no means! For if a law had been given that was able to give life, righteousness would indeed have been by the law.",
+    "note": "In an unreal condition English says “had been given” for the Greek aorist."
+  },
+  {
+    "verse": "GAL 4:14",
+    "targets": [
+      "GAL 4:14!17"
+    ],
+    "translation": "and what was a trial to you in my flesh you did not despise or spurn, but you received me as an angel of God, as Christ Jesus."
+  },
+  {
+    "verse": "GAL 4:22",
+    "targets": [
+      "GAL 4:22!1",
+      "GAL 4:22!7"
+    ],
+    "translation": "For it is written that Abraham had two sons, one by the slave woman and one by the free woman;"
+  },
+  {
+    "verse": "GAL 5:13",
+    "targets": [
+      "GAL 5:13!5"
+    ],
+    "translation": "For you were called to freedom, brothers; only (do) not (turn) your freedom into an opportunity for the flesh, but through love serve one another;"
+  },
+  {
+    "verse": "GAL 6:11",
+    "targets": [
+      "GAL 6:11!5"
+    ],
+    "translation": "See with what large letters I wrote to you with my own hand."
+  },
+  {
+    "verse": "EPH 2:2",
+    "from": "EPH 2:2!1",
+    "to": "EPH 2:2!10",
+    "targets": [
+      "EPH 2:2!4"
+    ],
+    "translation": "in which you once walked according to the age of this world,"
+  },
+  {
+    "verse": "EPH 2:4",
+    "targets": [
+      "EPH 2:4!14"
+    ],
+    "translation": "but God, being rich in mercy, because of his great love with which he loved us,"
+  },
+  {
+    "verse": "EPH 2:13",
+    "targets": [
+      "EPH 2:13!11"
+    ],
+    "translation": "But now in Christ Jesus you who once were far off became near by the blood of Christ."
+  },
+  {
+    "verse": "EPH 3:7",
+    "targets": [
+      "EPH 3:7!2"
+    ],
+    "translation": "of which I became a servant according to the gift of God’s grace that was given to me according to the working of his power"
+  },
+  {
+    "verse": "EPH 3:8",
+    "targets": [
+      "EPH 3:8!6"
+    ],
+    "translation": "to me, the very least of all the saints, this grace was given, to proclaim to the Gentiles the unsearchable riches of Christ,"
+  },
+  {
+    "verse": "EPH 4:1",
+    "targets": [
+      "EPH 4:1!14"
+    ],
+    "translation": "Therefore I, the prisoner in the Lord, urge you to walk in a manner worthy of the calling with which you were called,"
+  },
+  {
+    "verse": "EPH 4:4",
+    "targets": [
+      "EPH 4:4!8"
+    ],
+    "translation": "one body and one Spirit, just as you also were called in one hope of your calling;"
+  },
+  {
+    "verse": "EPH 4:9",
+    "targets": [
+      "EPH 4:9!3",
+      "EPH 4:9!10"
+    ],
+    "translation": "Now this “He went up,” what does it mean except that he also went down into the lower parts of the earth?"
+  },
+  {
+    "verse": "EPH 4:19",
+    "targets": [
+      "EPH 4:19!4"
+    ],
+    "translation": "who, having become callous, gave themselves over to sensuality for the practice of every kind of impurity with greed."
+  },
+  {
+    "verse": "EPH 4:21",
+    "targets": [
+      "EPH 4:21!8"
+    ],
+    "translation": "if indeed you heard him and were taught in him, just as truth is in Jesus,"
+  },
+  {
+    "verse": "EPH 5:2",
+    "from": "EPH 5:2!1",
+    "to": "EPH 5:2!15",
+    "targets": [
+      "EPH 5:2!9",
+      "EPH 5:2!12"
+    ],
+    "translation": "and walk in love, just as Christ also loved us and gave himself up for us"
+  },
+  {
+    "verse": "EPH 5:25",
+    "targets": [
+      "EPH 5:25!10",
+      "EPH 5:25!15"
+    ],
+    "translation": "Husbands, love your wives, just as Christ also loved the church and gave himself up for her,"
+  },
+  {
+    "verse": "EPH 6:22",
+    "targets": [
+      "EPH 6:22!2"
+    ],
+    "translation": "whom I sent to you for this very purpose, that you may know how things are with us and that he may encourage your hearts."
+  },
+  {
+    "verse": "PHP 2:28",
+    "targets": [
+      "PHP 2:28!3"
+    ],
+    "translation": "So I sent him all the more eagerly, so that on seeing him again you may rejoice and I may be less sorrowful."
+  },
+  {
+    "verse": "PHP 3:12",
+    "targets": [
+      "PHP 3:12!4"
+    ],
+    "translation": "Not that I already obtained it or have already been made perfect, but I press on, if indeed I may take hold of that for which I was also taken hold of by Christ."
+  },
+  {
+    "verse": "PHP 4:14",
+    "targets": [
+      "PHP 4:14!3"
+    ],
+    "translation": "Nevertheless, you did well in sharing with me in my affliction."
+  },
+  {
+    "verse": "PHP 4:15",
+    "from": "PHP 4:15!6",
+    "to": "PHP 4:15!27",
+    "targets": [
+      "PHP 4:15!12"
+    ],
+    "translation": "that in the beginning of the gospel, when I went out from Macedonia, no church shared with me in the matter of giving and receiving except you alone,"
+  },
+  {
+    "verse": "PHP 4:16",
+    "targets": [
+      "PHP 4:16!13"
+    ],
+    "translation": "because even in Thessalonica you sent (help) for my need both once and again."
+  },
+  {
+    "verse": "COL 1:9",
+    "from": "COL 1:9!1",
+    "to": "COL 1:9!15",
+    "targets": [
+      "COL 1:9!8"
+    ],
+    "translation": "For this reason we also, from the day we heard, do not cease praying and asking on your behalf"
+  },
+  {
+    "verse": "COL 1:25",
+    "targets": [
+      "COL 1:25!2"
+    ],
+    "translation": "of which I became a minister according to the stewardship of God that was given to me for you, to fulfill the word of God,"
+  },
+  {
+    "verse": "COL 1:27",
+    "from": "COL 1:27!1",
+    "to": "COL 1:27!16",
+    "targets": [
+      "COL 1:27!2"
+    ],
+    "translation": "to whom God wanted to make known what is the wealth of the glory of this mystery among the Gentiles,"
+  },
+  {
+    "verse": "COL 2:7",
+    "targets": [
+      "COL 2:7!11"
+    ],
+    "translation": "rooted and being built up in him and being established in the faith just as you were taught, abounding in thanksgiving."
+  },
+  {
+    "verse": "COL 2:20",
+    "targets": [
+      "COL 2:20!2"
+    ],
+    "translation": "If you died with Christ from the elemental principles of the world, why, as though living in the world, do you submit to decrees:"
+  },
+  {
+    "verse": "COL 3:3",
+    "targets": [
+      "COL 3:3!1"
+    ],
+    "translation": "for you died, and your life has been hidden with Christ in God;"
+  },
+  {
+    "verse": "COL 3:7",
+    "targets": [
+      "COL 3:7!5"
+    ],
+    "translation": "in which you also once walked, when you were living in these things;"
+  },
+  {
+    "verse": "COL 3:15",
+    "targets": [
+      "COL 3:15!14"
+    ],
+    "translation": "And let the peace of Christ rule in your hearts, to which you were also called in one body; and be thankful."
+  },
+  {
+    "verse": "COL 4:8",
+    "targets": [
+      "COL 4:8!2"
+    ],
+    "translation": "whom I sent to you for this very purpose, that you may know the things concerning us and that he may encourage your hearts,"
+  },
+  {
+    "verse": "COL 4:11",
+    "targets": [
+      "COL 4:11!19"
+    ],
+    "translation": "and Jesus who is called Justus, who are from the circumcision; these alone are fellow workers for the kingdom of God, and they became a comfort to me."
+  },
+  {
+    "verse": "1TH 1:6",
+    "targets": [
+      "1TH 1:6!5"
+    ],
+    "translation": "and you became imitators of us and of the Lord, having received the word in much affliction with the joy of the Holy Spirit,"
+  },
+  {
+    "verse": "1TH 1:9",
+    "from": "1TH 1:9!1",
+    "to": "1TH 1:9!10",
+    "targets": [
+      "1TH 1:9!8"
+    ],
+    "translation": "for they themselves report about us what kind of entrance we had with you,"
+  },
+  {
+    "verse": "1TH 1:10",
+    "targets": [
+      "1TH 1:10!10"
+    ],
+    "translation": "and to wait for his Son from the heavens, whom he raised from the dead, Jesus, who rescues us from the coming wrath."
+  },
+  {
+    "verse": "1TH 2:5",
+    "targets": [
+      "1TH 2:5!7"
+    ],
+    "translation": "For we never came with a word of flattery, as you know, nor with a pretext for greed, God is witness,",
+    "note": "Literally “we never came to be in a word of flattery”."
+  },
+  {
+    "verse": "1TH 2:8",
+    "targets": [
+      "1TH 2:8!21"
+    ],
+    "translation": "so, longing for you, we were well pleased to share with you not only the gospel of God but also our own lives, because you became beloved to us."
+  },
+  {
+    "verse": "1TH 2:10",
+    "targets": [
+      "1TH 2:10!15"
+    ],
+    "translation": "You are witnesses, and so is God, how devoutly and righteously and blamelessly we behaved toward you who believe,"
+  },
+  {
+    "verse": "1TH 2:13",
+    "from": "1TH 2:13!10",
+    "to": "1TH 2:13!27",
+    "targets": [
+      "1TH 2:13!18"
+    ],
+    "translation": "that when you received the word of God that you heard from us, you accepted it not as a word of men but, as it truly is, as a word of God,"
+  },
+  {
+    "verse": "1TH 2:18",
+    "targets": [
+      "1TH 2:18!2"
+    ],
+    "translation": "For we wanted to come to you, I, Paul, both once and twice, and Satan hindered us."
+  },
+  {
+    "verse": "1TH 3:2",
+    "from": "1TH 3:2!1",
+    "to": "1TH 3:2!15",
+    "targets": [
+      "1TH 3:2!2"
+    ],
+    "translation": "and we sent Timothy, our brother and God’s fellow worker in the gospel of Christ,"
+  },
+  {
+    "verse": "1TH 3:5",
+    "from": "1TH 3:5!1",
+    "to": "1TH 3:5!12",
+    "targets": [
+      "1TH 3:5!6"
+    ],
+    "translation": "For this reason I also, no longer bearing it, sent to learn about your faith,"
+  },
+  {
+    "verse": "1TH 4:2",
+    "targets": [
+      "1TH 4:2!1",
+      "1TH 4:2!5"
+    ],
+    "translation": "For you know what instructions we gave you through the Lord Jesus."
+  },
+  {
+    "verse": "1TH 4:7",
+    "targets": [
+      "1TH 4:7!3"
+    ],
+    "translation": "For God did not call us for impurity but in sanctification."
+  },
+  {
+    "verse": "1TH 5:9",
+    "targets": [
+      "1TH 5:9!3"
+    ],
+    "translation": "because God did not appoint us for wrath but for obtaining salvation through our Lord Jesus Christ,"
+  },
+  {
+    "verse": "2TH 1:10",
+    "from": "2TH 1:10!14",
+    "to": "2TH 1:10!20",
+    "targets": [
+      "2TH 1:10!15"
+    ],
+    "translation": "because our testimony to you was believed,"
+  },
+  {
+    "verse": "2TH 2:10",
+    "targets": [
+      "2TH 2:10!15"
+    ],
+    "translation": "and with every deception of unrighteousness for those who are perishing, because they did not accept the love of the truth so as to be saved;"
+  },
+  {
+    "verse": "2TH 2:14",
+    "targets": [
+      "2TH 2:14!3"
+    ],
+    "translation": "to which he called you through our gospel, for obtaining the glory of our Lord Jesus Christ."
+  },
+  {
+    "verse": "2TH 2:15",
+    "targets": [
+      "2TH 2:15!10"
+    ],
+    "translation": "So then, brothers, stand firm, and hold on to the traditions that you were taught, whether by word or by our letter."
+  },
+  {
+    "verse": "2TH 3:8",
+    "targets": [
+      "2TH 3:8!4"
+    ],
+    "translation": "nor did we eat bread from anyone as a gift, but in labor and toil, working night and day so as not to burden any of you;"
+  },
+  {
+    "verse": "1TI 1:11",
+    "targets": [
+      "1TI 1:11!10"
+    ],
+    "translation": "according to the gospel of the glory of the blessed God, with which I was entrusted."
+  },
+  {
+    "verse": "1TI 1:20",
+    "targets": [
+      "1TI 1:20!7"
+    ],
+    "translation": "among whom are Hymenaeus and Alexander, whom I handed over to Satan so that they may be taught not to blaspheme."
+  },
+  {
+    "verse": "1TI 2:7",
+    "targets": [
+      "1TI 2:7!3"
+    ],
+    "translation": "for which I was appointed a herald and an apostle—I am telling the truth, I am not lying—a teacher of the Gentiles in faith and truth."
+  },
+  {
+    "verse": "1TI 3:16",
+    "from": "1TI 3:16!9",
+    "to": "1TI 3:16!26",
+    "targets": [
+      "1TI 3:16!16",
+      "1TI 3:16!21"
+    ],
+    "translation": "He who was revealed in flesh, was vindicated in spirit, was seen by angels, was proclaimed among nations, was believed in the world, was taken up in glory."
+  },
+  {
+    "verse": "1TI 4:14",
+    "targets": [
+      "1TI 4:14!8"
+    ],
+    "translation": "Do not neglect the gift that is in you, which was given to you through prophecy with the laying on of the hands of the council of elders."
+  },
+  {
+    "verse": "1TI 6:12",
+    "targets": [
+      "1TI 6:12!13"
+    ],
+    "translation": "Fight the good fight of the faith, take hold of the eternal life, to which you were called and confessed the good confession before many witnesses."
+  },
+  {
+    "verse": "2TI 1:11",
+    "targets": [
+      "2TI 1:11!3"
+    ],
+    "translation": "for which I was appointed a herald and an apostle and a teacher."
+  },
+  {
+    "verse": "2TI 1:13",
+    "targets": [
+      "2TI 1:13!8"
+    ],
+    "translation": "Hold to the pattern of sound words that you heard from me, in the faith and love that is in Christ Jesus;"
+  },
+  {
+    "verse": "2TI 1:17",
+    "targets": [
+      "2TI 1:17!6",
+      "2TI 1:17!9"
+    ],
+    "translation": "but when he came to be in Rome, he eagerly searched for me and found me"
+  },
+  {
+    "verse": "2TI 2:19",
+    "from": "2TI 2:19!1",
+    "to": "2TI 2:19!16",
+    "targets": [
+      "2TI 2:19!7",
+      "2TI 2:19!12"
+    ],
+    "translation": "Nevertheless, the firm foundation of God stands, having this seal: “The Lord knew those who are his,”"
+  },
+  {
+    "verse": "2TI 4:10",
+    "targets": [
+      "2TI 4:10!10"
+    ],
+    "translation": "For Demas deserted me, having loved the present age, and went to Thessalonica, Crescens to Galatia, Titus to Dalmatia;"
+  },
+  {
+    "verse": "2TI 4:12",
+    "targets": [
+      "2TI 4:12!3"
+    ],
+    "translation": "But Tychicus I sent to Ephesus."
+  },
+  {
+    "verse": "2TI 4:20",
+    "targets": [
+      "2TI 4:20!2"
+    ],
+    "translation": "Erastus stayed in Corinth, but Trophimus I left in Miletus, sick."
+  },
+  {
+    "verse": "TIT 1:3",
+    "targets": [
+      "TIT 1:3!11"
+    ],
+    "translation": "but at his own times he revealed his word in the proclamation with which I was entrusted according to the command of God our Savior,"
+  },
+  {
+    "verse": "TIT 3:5",
+    "from": "TIT 3:5!1",
+    "to": "TIT 3:5!16",
+    "targets": [
+      "TIT 3:5!8",
+      "TIT 3:5!15"
+    ],
+    "translation": "not because of works in righteousness that we ourselves did, but according to his own mercy he saved us"
+  },
+  {
+    "verse": "PHM 1:7",
+    "targets": [
+      "PHM 1:7!4"
+    ],
+    "translation": "for I had much joy and encouragement because of your love, because the hearts of the saints have been refreshed through you, brother."
+  },
+  {
+    "verse": "PHM 1:10",
+    "targets": [
+      "PHM 1:10!8"
+    ],
+    "translation": "I appeal to you concerning my child, whom I fathered in my chains, Onesimus,"
+  },
+  {
+    "verse": "PHM 1:14",
+    "targets": [
+      "PHM 1:14!7"
+    ],
+    "translation": "but without your consent I wanted to do nothing, so that your good deed might not be as if by compulsion but of your own free will;"
+  },
+  {
+    "verse": "PHM 1:19",
+    "targets": [
+      "PHM 1:19!3"
+    ],
+    "translation": "I, Paul, wrote this with my own hand, I will repay; not to mention to you that you also owe me your very self besides.",
+    "note": "Paul means the words he is writing now; a letter writer’s past tense."
+  },
+  {
+    "verse": "HEB 1:2",
+    "targets": [
+      "HEB 1:2!11"
+    ],
+    "translation": "at the end of these days he spoke to us by a Son, whom he appointed heir of all things, through whom he also made the ages;"
+  },
+  {
+    "verse": "HEB 1:9",
+    "targets": [
+      "HEB 1:9!1"
+    ],
+    "translation": "You loved righteousness and hated lawlessness; for this reason God, your God, anointed you with the oil of gladness beyond your companions”;"
+  },
+  {
+    "verse": "HEB 2:8",
+    "from": "HEB 2:8!7",
+    "to": "HEB 2:8!16",
+    "targets": [
+      "HEB 2:8!14"
+    ],
+    "translation": "for in subjecting all things, he left nothing that is not subject to him."
+  },
+  {
+    "verse": "HEB 3:10",
+    "targets": [
+      "HEB 3:10!9",
+      "HEB 3:10!17"
+    ],
+    "translation": "for forty years; therefore I was angry with this generation and said, ‘They always go astray in their heart; and they did not know my ways’;"
+  },
+  {
+    "verse": "HEB 4:6",
+    "targets": [
+      "HEB 4:6!13"
+    ],
+    "translation": "Since therefore it remains for some to enter it, and those who formerly had the good news preached to them did not enter because of disobedience,"
+  },
+  {
+    "verse": "HEB 5:5",
+    "targets": [
+      "HEB 5:5!7",
+      "HEB 5:5!21"
+    ],
+    "translation": "So also Christ did not glorify himself to become high priest, but the one who said to him, “You are my Son, today I have begotten you”;"
+  },
+  {
+    "verse": "HEB 10:5",
+    "targets": [
+      "HEB 10:5!11"
+    ],
+    "translation": "Therefore, coming into the world, he says, “Sacrifice and offering you did not want, but a body you prepared for me;"
+  },
+  {
+    "verse": "HEB 10:8",
+    "targets": [
+      "HEB 10:8!13"
+    ],
+    "translation": "Saying above, “Sacrifices and offerings and whole burnt offerings and sin offerings you did not want, nor were you pleased with them,” which are offered according to the law,"
+  },
+  {
+    "verse": "HEB 11:2",
+    "targets": [
+      "HEB 11:2!4"
+    ],
+    "translation": "for by this the elders were attested."
+  },
+  {
+    "verse": "HEB 11:4",
+    "from": "HEB 11:4!1",
+    "to": "HEB 11:4!14",
+    "targets": [
+      "HEB 11:4!12"
+    ],
+    "translation": "By faith Abel offered to God a greater sacrifice than Cain, through which he was attested to be righteous,"
+  },
+  {
+    "verse": "HEB 11:12",
+    "from": "HEB 11:12!1",
+    "to": "HEB 11:12!15",
+    "targets": [
+      "HEB 11:12!5"
+    ],
+    "translation": "therefore also from one man, and him as good as dead, were born (descendants) like the stars of heaven in number"
+  },
+  {
+    "verse": "HEB 11:13",
+    "from": "HEB 11:13!1",
+    "to": "HEB 11:13!9",
+    "targets": [
+      "HEB 11:13!3"
+    ],
+    "translation": "In faith all these died, not having received the promises,"
+  },
+  {
+    "verse": "HEB 11:21",
+    "targets": [
+      "HEB 11:21!10"
+    ],
+    "translation": "By faith Jacob, as he was dying, blessed each of the sons of Joseph, and worshiped (leaning) on the top of his staff."
+  },
+  {
+    "verse": "HEB 11:34",
+    "targets": [
+      "HEB 11:34!10"
+    ],
+    "translation": "quenched the power of fire, escaped the edges of the sword, were made strong out of weakness, became mighty in war, put foreign armies to flight;"
+  },
+  {
+    "verse": "HEB 11:36",
+    "targets": [
+      "HEB 11:36!7"
+    ],
+    "translation": "and others received a trial of mockings and floggings, and further of chains and prison;"
+  },
+  {
+    "verse": "HEB 11:37",
+    "targets": [
+      "HEB 11:37!6"
+    ],
+    "translation": "they were stoned, they were sawn in two, they died by slaughter of the sword, they went about in sheepskins, in goatskins, being destitute, afflicted, mistreated,"
+  },
+  {
+    "verse": "HEB 12:17",
+    "targets": [
+      "HEB 12:17!1",
+      "HEB 12:17!15"
+    ],
+    "translation": "For you know that afterward also, when he wanted to inherit the blessing, he was rejected, for he found no place for repentance, although he sought it with tears."
+  },
+  {
+    "verse": "HEB 13:7",
+    "targets": [
+      "HEB 13:7!6"
+    ],
+    "translation": "Remember your leaders, who spoke to you the word of God, and as you consider the outcome of their way of life, imitate their faith."
+  },
+  {
+    "verse": "JAS 2:4",
+    "targets": [
+      "JAS 2:4!6"
+    ],
+    "translation": "did you not make distinctions among yourselves and become judges with evil thoughts?"
+  },
+  {
+    "verse": "JAS 2:23",
+    "targets": [
+      "JAS 2:23!2",
+      "JAS 2:23!7",
+      "JAS 2:23!20"
+    ],
+    "translation": "and the scripture was fulfilled that says, “And Abraham believed God, and it was counted to him as righteousness,” and he was called a friend of God."
+  },
+  {
+    "verse": "JAS 5:10",
+    "targets": [
+      "JAS 5:10!12"
+    ],
+    "translation": "As an example of suffering and patience, brothers, take the prophets, who spoke in the name of the Lord."
+  },
+  {
+    "verse": "JAS 5:17",
+    "targets": [
+      "JAS 5:17!8"
+    ],
+    "translation": "Elijah was a man with a nature like ours, and he prayed earnestly that it would not rain, and it did not rain on the land for three years and six months;",
+    "note": "Literally “he prayed with prayer”."
+  },
+  {
+    "verse": "JAS 5:18",
+    "targets": [
+      "JAS 5:18!3"
+    ],
+    "translation": "and he prayed again, and the sky gave rain and the earth produced its fruit."
+  },
+  {
+    "verse": "1PE 2:7",
+    "targets": [
+      "1PE 2:7!15"
+    ],
+    "translation": "So the honor is for you who believe; but for those who do not believe, the stone that the builders rejected, this one became the head of the corner"
+  },
+  {
+    "verse": "1PE 2:8",
+    "targets": [
+      "1PE 2:8!15"
+    ],
+    "translation": "and a stone of stumbling and a rock of offense; they stumble, disobeying the word; to this they were also appointed."
+  },
+  {
+    "verse": "1PE 2:21",
+    "targets": [
+      "1PE 2:21!4"
+    ],
+    "translation": "For to this you were called, because Christ also suffered for you, leaving you an example so that you might follow in his footsteps;"
+  },
+  {
+    "verse": "1PE 2:22",
+    "targets": [
+      "1PE 2:22!4",
+      "1PE 2:22!6"
+    ],
+    "translation": "who committed no sin, nor was deceit found in his mouth;"
+  },
+  {
+    "verse": "1PE 3:6",
+    "targets": [
+      "1PE 3:6!10"
+    ],
+    "translation": "as Sarah obeyed Abraham, calling him lord; whose children you became, doing good and not fearing any intimidation."
+  },
+  {
+    "verse": "1PE 3:9",
+    "targets": [
+      "1PE 3:9!16"
+    ],
+    "translation": "not repaying evil for evil or insult for insult, but on the contrary blessing, because to this you were called, so that you might inherit a blessing."
+  },
+  {
+    "verse": "1PE 5:12",
+    "from": "1PE 5:12!1",
+    "to": "1PE 5:12!11",
+    "targets": [
+      "1PE 5:12!11"
+    ],
+    "translation": "Through Silvanus, the faithful brother, as I regard him, I wrote to you briefly,"
+  },
+  {
+    "verse": "2PE 1:18",
+    "targets": [
+      "2PE 1:18!6"
+    ],
+    "translation": "and we ourselves heard this voice brought from heaven, when we were with him on the holy mountain."
+  },
+  {
+    "verse": "2PE 1:21",
+    "targets": [
+      "2PE 1:21!5",
+      "2PE 1:21!13"
+    ],
+    "translation": "for no prophecy was ever brought by the will of man, but men, carried along by the Holy Spirit, spoke from God."
+  },
+  {
+    "verse": "2PE 2:1",
+    "from": "2PE 2:1!1",
+    "to": "2PE 2:1!13",
+    "targets": [
+      "2PE 2:1!1"
+    ],
+    "translation": "But false prophets also arose among the people, just as there will also be false teachers among you,"
+  },
+  {
+    "verse": "2PE 2:4",
+    "targets": [
+      "2PE 2:4!13"
+    ],
+    "translation": "For if God did not spare angels who sinned, but cast them into Tartarus and handed them over to chains of gloom, to be kept for judgment,"
+  },
+  {
+    "verse": "2PE 2:15",
+    "targets": [
+      "2PE 2:15!15"
+    ],
+    "translation": "leaving the straight way, they went astray, having followed the way of Balaam the son of Bosor, who loved the wages of unrighteousness"
+  },
+  {
+    "verse": "2PE 2:16",
+    "targets": [
+      "2PE 2:16!3"
+    ],
+    "translation": "but he received a rebuke for his own lawbreaking; a speechless beast of burden, speaking with a human voice, restrained the madness of the prophet.",
+    "note": "Literally “he had a rebuke”."
+  },
+  {
+    "verse": "2PE 3:15",
+    "targets": [
+      "2PE 3:15!21"
+    ],
+    "translation": "and consider the patience of our Lord as salvation, just as our beloved brother Paul also wrote to you according to the wisdom given to him,"
+  },
+  {
+    "verse": "1JN 2:6",
+    "targets": [
+      "1JN 2:6!9"
+    ],
+    "translation": "the one who says he remains in him ought himself also to walk just as that one walked."
+  },
+  {
+    "verse": "1JN 2:26",
+    "targets": [
+      "1JN 2:26!2"
+    ],
+    "translation": "I wrote these things to you about those who are leading you astray."
+  },
+  {
+    "verse": "1JN 2:27",
+    "targets": [
+      "1JN 2:27!6",
+      "1JN 2:27!38"
+    ],
+    "translation": "And as for you, the anointing that you received from him remains in you, and you have no need for anyone to teach you; but as his anointing teaches you about all things, and is true and is not a lie, and just as it taught you, remain in him."
+  },
+  {
+    "verse": "1JN 3:16",
+    "targets": [
+      "1JN 3:16!3",
+      "1JN 3:16!13"
+    ],
+    "translation": "By this we have come to know love, that he laid down his life for us; and we ought to lay down our lives for the brothers."
+  },
+  {
+    "verse": "1JN 4:11",
+    "targets": [
+      "1JN 4:11!6"
+    ],
+    "translation": "Beloved, if God loved us in this way, we also ought to love one another."
+  },
+  {
+    "verse": "1JN 5:13",
+    "targets": [
+      "1JN 5:13!2"
+    ],
+    "translation": "I wrote these things to you so that you may know that you have eternal life, you who believe in the name of the Son of God."
+  },
+  {
+    "verse": "2JN 1:4",
+    "targets": [
+      "2JN 1:4!4",
+      "2JN 1:4!14"
+    ],
+    "translation": "I rejoiced greatly that I have found some of your children walking in truth, just as we received a commandment from the Father."
+  },
+  {
+    "verse": "3JN 1:9",
+    "targets": [
+      "3JN 1:9!1"
+    ],
+    "translation": "I wrote something to the church; but Diotrephes, who loves to be first among them, does not accept us."
+  },
+  {
+    "verse": "JUD 1:3",
+    "from": "JUD 1:3!12",
+    "to": "JUD 1:3!23",
+    "targets": [
+      "JUD 1:3!13"
+    ],
+    "translation": "I had the need to write to you, urging you to contend for the faith that was handed down once for all to the saints."
+  },
+  {
+    "verse": "JUD 1:11",
+    "targets": [
+      "JUD 1:11!8"
+    ],
+    "translation": "Woe to them, because they went in the way of Cain, and abandoned themselves for pay to the error of Balaam, and perished in the rebellion of Korah."
+  },
+  {
+    "verse": "JUD 1:15",
+    "from": "JUD 1:15!18",
+    "to": "JUD 1:15!28",
+    "targets": [
+      "JUD 1:15!24"
+    ],
+    "translation": "and concerning all the harsh things that ungodly sinners spoke against him."
+  },
+  {
+    "verse": "REV 1:2",
+    "targets": [
+      "REV 1:2!2"
+    ],
+    "translation": "who testified to the word of God and to the testimony of Jesus Christ, to all that he saw."
+  },
+  {
+    "verse": "REV 1:17",
+    "from": "REV 1:17!12",
+    "to": "REV 1:17!28",
+    "targets": [
+      "REV 1:17!13"
+    ],
+    "translation": "and he placed his right hand on me, saying, “Do not be afraid; I am the first and the last,"
+  },
+  {
+    "verse": "REV 2:2",
+    "from": "REV 2:2!18",
+    "to": "REV 2:2!30",
+    "targets": [
+      "REV 2:2!28"
+    ],
+    "translation": "and you tested those who call themselves apostles, and are not, and you found them false;"
+  },
+  {
+    "verse": "REV 2:4",
+    "targets": [
+      "REV 2:4!11"
+    ],
+    "translation": "But I have (this) against you, that you left your first love."
+  },
+  {
+    "verse": "REV 2:24",
+    "from": "REV 2:24!9",
+    "to": "REV 2:24!23",
+    "targets": [
+      "REV 2:24!17"
+    ],
+    "translation": "all who do not hold this teaching, who did not come to know the deep things of Satan, as they say,"
+  },
+  {
+    "verse": "REV 3:8",
+    "from": "REV 3:8!16",
+    "to": "REV 3:8!30",
+    "targets": [
+      "REV 3:8!21"
+    ],
+    "translation": "because you have little power, and you kept my word, and did not deny my name."
+  },
+  {
+    "verse": "REV 5:4",
+    "targets": [
+      "REV 5:4!8"
+    ],
+    "translation": "And I was weeping much, because no one was found worthy to open the scroll or to look at it;"
+  },
+  {
+    "verse": "REV 5:14",
+    "targets": [
+      "REV 5:14!12"
+    ],
+    "translation": "And the four living creatures were saying, “Amen.” And the elders fell down and worshiped."
+  },
+  {
+    "verse": "REV 6:1",
+    "from": "REV 6:1!1",
+    "to": "REV 6:1!11",
+    "targets": [
+      "REV 6:1!4"
+    ],
+    "translation": "And I saw when the Lamb opened one of the seven seals,"
+  },
+  {
+    "verse": "REV 6:2",
+    "from": "REV 6:2!14",
+    "to": "REV 6:2!23",
+    "targets": [
+      "REV 6:2!15",
+      "REV 6:2!19"
+    ],
+    "translation": "and a crown was given to him, and he went out conquering and in order to conquer."
+  },
+  {
+    "verse": "REV 6:3",
+    "targets": [
+      "REV 6:3!3",
+      "REV 6:3!8"
+    ],
+    "translation": "And when he opened the second seal, I heard the second living creature saying, “Come.”"
+  },
+  {
+    "verse": "REV 6:5",
+    "from": "REV 6:5!1",
+    "to": "REV 6:5!13",
+    "targets": [
+      "REV 6:5!3"
+    ],
+    "translation": "And when he opened the third seal, I heard the third living creature saying, “Come.”"
+  },
+  {
+    "verse": "REV 6:7",
+    "targets": [
+      "REV 6:7!3"
+    ],
+    "translation": "And when he opened the fourth seal, I heard the voice of the fourth living creature saying, “Come.”"
+  },
+  {
+    "verse": "REV 6:8",
+    "from": "REV 6:8!22",
+    "to": "REV 6:8!30",
+    "targets": [
+      "REV 6:8!23"
+    ],
+    "translation": "and authority was given to them over a fourth of the earth,"
+  },
+  {
+    "verse": "REV 6:9",
+    "from": "REV 6:9!1",
+    "to": "REV 6:9!14",
+    "targets": [
+      "REV 6:9!3"
+    ],
+    "translation": "And when he opened the fifth seal, I saw under the altar the souls of those who had been slain"
+  },
+  {
+    "verse": "REV 6:12",
+    "from": "REV 6:12!1",
+    "to": "REV 6:12!12",
+    "targets": [
+      "REV 6:12!4"
+    ],
+    "translation": "And I saw when he opened the sixth seal, and a great earthquake occurred,"
+  },
+  {
+    "verse": "REV 7:11",
+    "from": "REV 7:11!16",
+    "to": "REV 7:11!28",
+    "targets": [
+      "REV 7:11!26"
+    ],
+    "translation": "and they fell before the throne on their faces and worshiped God,"
+  },
+  {
+    "verse": "REV 8:1",
+    "targets": [
+      "REV 8:1!3",
+      "REV 8:1!8"
+    ],
+    "translation": "And when he opened the seventh seal, there came a silence in heaven for about half an hour."
+  },
+  {
+    "verse": "REV 8:2",
+    "targets": [
+      "REV 8:2!10",
+      "REV 8:2!12"
+    ],
+    "translation": "And I saw the seven angels who stand before God, and seven trumpets were given to them."
+  },
+  {
+    "verse": "REV 8:3",
+    "from": "REV 8:3!1",
+    "to": "REV 8:3!12",
+    "targets": [
+      "REV 8:3!6"
+    ],
+    "translation": "And another angel came and stood at the altar, holding a golden censer,",
+    "note": "ἐστάθη is passive in form but means simply “stood”."
+  },
+  {
+    "verse": "REV 8:7",
+    "from": "REV 8:7!5",
+    "to": "REV 8:7!17",
+    "targets": [
+      "REV 8:7!14"
+    ],
+    "translation": "and there came hail and fire mixed with blood, and it was thrown to the earth;"
+  },
+  {
+    "verse": "REV 8:8",
+    "targets": [
+      "REV 8:8!12"
+    ],
+    "translation": "And the second angel blew his trumpet; and something like a great mountain burning with fire was thrown into the sea; and a third of the sea became blood,"
+  },
+  {
+    "verse": "REV 8:9",
+    "targets": [
+      "REV 8:9!2"
+    ],
+    "translation": "and a third of the creatures in the sea died, those that had life, and a third of the ships were destroyed."
+  },
+  {
+    "verse": "REV 8:11",
+    "from": "REV 8:11!17",
+    "to": "REV 8:11!26",
+    "targets": [
+      "REV 8:11!21"
+    ],
+    "translation": "and many of the people died from the waters, because they were made bitter."
+  },
+  {
+    "verse": "REV 9:2",
+    "from": "REV 9:2!1",
+    "to": "REV 9:2!16",
+    "targets": [
+      "REV 9:2!2"
+    ],
+    "translation": "and he opened the shaft of the abyss, and smoke went up from the shaft like the smoke of a great furnace,"
+  },
+  {
+    "verse": "REV 9:3",
+    "targets": [
+      "REV 9:3!5",
+      "REV 9:3!11"
+    ],
+    "translation": "And out of the smoke locusts came out onto the earth, and authority was given to them, as the scorpions of the earth have authority."
+  },
+  {
+    "verse": "REV 9:5",
+    "targets": [
+      "REV 9:5!2"
+    ],
+    "translation": "And it was given to them that they should not kill them, but that they should be tormented for five months; and their torment (was) like the torment of a scorpion, when it strikes a person."
+  },
+  {
+    "verse": "REV 9:15",
+    "targets": [
+      "REV 9:15!2"
+    ],
+    "translation": "And the four angels were released, who had been prepared for the hour and day and month and year, so that they might kill a third of humankind."
+  },
+  {
+    "verse": "REV 10:2",
+    "from": "REV 10:2!9",
+    "to": "REV 10:2!24",
+    "targets": [
+      "REV 10:2!10"
+    ],
+    "translation": "And he placed his right foot on the sea, and his left on the land,"
+  },
+  {
+    "verse": "REV 10:3",
+    "targets": [
+      "REV 10:3!11"
+    ],
+    "translation": "and he cried out with a loud voice, just as a lion roars. And when he cried out, the seven thunders spoke with their own voices."
+  },
+  {
+    "verse": "REV 10:9",
+    "from": "REV 10:9!1",
+    "to": "REV 10:9!11",
+    "targets": [
+      "REV 10:9!2"
+    ],
+    "translation": "And I went away to the angel, telling him to give me the little scroll."
+  },
+  {
+    "verse": "REV 10:10",
+    "targets": [
+      "REV 10:10!2",
+      "REV 10:10!24"
+    ],
+    "translation": "And I took the little scroll from the hand of the angel and ate it up, and in my mouth it was sweet like honey; and when I ate it, my stomach was made bitter."
+  },
+  {
+    "verse": "REV 11:1",
+    "targets": [
+      "REV 11:1!2"
+    ],
+    "translation": "And a reed like a staff was given to me, (with someone) saying, “Get up and measure the temple of God and the altar and those who worship in it."
+  },
+  {
+    "verse": "REV 11:11",
+    "from": "REV 11:11!16",
+    "to": "REV 11:11!29",
+    "targets": [
+      "REV 11:11!17"
+    ],
+    "translation": "and they stood on their feet, and great fear fell on those who were watching them;"
+  },
+  {
+    "verse": "REV 11:12",
+    "from": "REV 11:12!12",
+    "to": "REV 11:12!25",
+    "targets": [
+      "REV 11:12!13"
+    ],
+    "translation": "and they went up into heaven in the cloud, and their enemies watched them."
+  },
+  {
+    "verse": "REV 11:13",
+    "from": "REV 11:13!24",
+    "to": "REV 11:13!35",
+    "targets": [
+      "REV 11:13!30"
+    ],
+    "translation": "and the rest became terrified and gave glory to the God of heaven."
+  },
+  {
+    "verse": "REV 11:16",
+    "from": "REV 11:16!15",
+    "to": "REV 11:16!23",
+    "targets": [
+      "REV 11:16!21"
+    ],
+    "translation": "they fell on their faces and worshiped God,"
+  },
+  {
+    "verse": "REV 11:19",
+    "targets": [
+      "REV 11:19!2",
+      "REV 11:19!12",
+      "REV 11:19!23"
+    ],
+    "translation": "And the temple of God in heaven was opened, and the ark of his covenant was seen in his temple; and there came lightnings and voices and thunders and an earthquake and great hail."
+  },
+  {
+    "verse": "REV 12:1",
+    "from": "REV 12:1!1",
+    "to": "REV 12:1!11",
+    "targets": [
+      "REV 12:1!4"
+    ],
+    "translation": "And a great sign was seen in heaven, a woman clothed with the sun,"
+  },
+  {
+    "verse": "REV 12:3",
+    "from": "REV 12:3!1",
+    "to": "REV 12:3!12",
+    "targets": [
+      "REV 12:3!2"
+    ],
+    "translation": "And another sign was seen in heaven, and look, a great fiery-red dragon,"
+  },
+  {
+    "verse": "REV 12:8",
+    "targets": [
+      "REV 12:8!6"
+    ],
+    "translation": "and he did not prevail, nor was a place found for them any longer in heaven."
+  },
+  {
+    "verse": "REV 12:9",
+    "from": "REV 12:9!1",
+    "to": "REV 12:9!16",
+    "targets": [
+      "REV 12:9!2"
+    ],
+    "translation": "And the great dragon was thrown down, the ancient serpent, the one called Devil and Satan,"
+  },
+  {
+    "verse": "REV 12:10",
+    "from": "REV 12:10!28",
+    "to": "REV 12:10!44",
+    "targets": [
+      "REV 12:10!29"
+    ],
+    "translation": "because the accuser of our brothers was thrown down, the one who accuses them before our God day and night."
+  },
+  {
+    "verse": "REV 12:11",
+    "from": "REV 12:11!17",
+    "to": "REV 12:11!24",
+    "targets": [
+      "REV 12:11!19"
+    ],
+    "translation": "and they did not love their life, even to the point of death;"
+  },
+  {
+    "verse": "REV 12:12",
+    "from": "REV 12:12!11",
+    "to": "REV 12:12!22",
+    "targets": [
+      "REV 12:12!18"
+    ],
+    "translation": "Woe to the earth and the sea, because the devil came down to you,"
+  },
+  {
+    "verse": "REV 12:13",
+    "targets": [
+      "REV 12:13!7"
+    ],
+    "translation": "And when the dragon saw that he was thrown to the earth, he pursued the woman who gave birth to the male child."
+  },
+  {
+    "verse": "REV 12:14",
+    "from": "REV 12:14!1",
+    "to": "REV 12:14!11",
+    "targets": [
+      "REV 12:14!2"
+    ],
+    "translation": "And the two wings of the great eagle were given to the woman,"
+  },
+  {
+    "verse": "REV 12:16",
+    "from": "REV 12:16!7",
+    "to": "REV 12:16!25",
+    "targets": [
+      "REV 12:16!8",
+      "REV 12:16!19"
+    ],
+    "translation": "and the earth opened its mouth and swallowed the river that the dragon threw out of his mouth;"
+  },
+  {
+    "verse": "REV 12:18",
+    "targets": [
+      "REV 12:18!2"
+    ],
+    "translation": "and he stood on the sand of the sea.",
+    "note": "ἐστάθη is passive in form but means simply “stood”."
+  },
+  {
+    "verse": "REV 13:4",
+    "from": "REV 13:4!1",
+    "to": "REV 13:4!10",
+    "targets": [
+      "REV 13:4!2"
+    ],
+    "translation": "and they worshiped the dragon because he gave the authority to the beast,"
+  },
+  {
+    "verse": "REV 13:5",
+    "targets": [
+      "REV 13:5!2"
+    ],
+    "translation": "And a mouth was given to it, speaking great things and blasphemies, and authority was given to it to act for forty-two months."
+  },
+  {
+    "verse": "REV 13:6",
+    "from": "REV 13:6!1",
+    "to": "REV 13:6!18",
+    "targets": [
+      "REV 13:6!2"
+    ],
+    "translation": "And it opened its mouth in blasphemies against God, to blaspheme his name and his dwelling,"
+  },
+  {
+    "verse": "REV 14:5",
+    "targets": [
+      "REV 14:5!7"
+    ],
+    "translation": "and in their mouth no lie was found; they are blameless."
+  },
+  {
+    "verse": "REV 14:8",
+    "from": "REV 14:8!1",
+    "to": "REV 14:8!11",
+    "targets": [
+      "REV 14:8!5"
+    ],
+    "translation": "And another angel, a second, followed, saying, “She has fallen, Babylon the great has fallen,"
+  },
+  {
+    "verse": "REV 14:9",
+    "from": "REV 14:9!1",
+    "to": "REV 14:9!10",
+    "targets": [
+      "REV 14:9!5"
+    ],
+    "translation": "And another angel, a third, followed them, saying in a loud voice:"
+  },
+  {
+    "verse": "REV 14:13",
+    "from": "REV 14:13!1",
+    "to": "REV 14:13!17",
+    "targets": [
+      "REV 14:13!2"
+    ],
+    "translation": "And I heard a voice from heaven saying, “Write: ‘Blessed are the dead who die in the Lord from now on.’”"
+  },
+  {
+    "verse": "REV 14:16",
+    "targets": [
+      "REV 14:16!2"
+    ],
+    "translation": "And the one seated on the cloud threw his sickle onto the earth, and the earth was reaped."
+  },
+  {
+    "verse": "REV 15:5",
+    "targets": [
+      "REV 15:5!4",
+      "REV 15:5!6"
+    ],
+    "translation": "And after these things I saw, and the temple of the tent of testimony in heaven was opened,"
+  },
+  {
+    "verse": "REV 16:5",
+    "targets": [
+      "REV 16:5!19"
+    ],
+    "translation": "And I heard the angel of the waters saying, “You are just, the one who is and who was, the Holy One, because you judged these things,"
+  },
+  {
+    "verse": "REV 16:8",
+    "targets": [
+      "REV 16:8!12"
+    ],
+    "translation": "And the fourth poured out his bowl on the sun; and it was given to it to scorch people with fire."
+  },
+  {
+    "verse": "REV 16:20",
+    "targets": [
+      "REV 16:20!8"
+    ],
+    "translation": "and every island fled, and mountains were not found."
+  },
+  {
+    "verse": "REV 17:12",
+    "from": "REV 17:12!1",
+    "to": "REV 17:12!13",
+    "targets": [
+      "REV 17:12!6",
+      "REV 17:12!13"
+    ],
+    "translation": "And the ten horns that you saw are ten kings, who did not yet receive a kingdom,",
+    "note": "English would more naturally say “have not yet received”."
+  },
+  {
+    "verse": "REV 17:16",
+    "from": "REV 17:16!1",
+    "to": "REV 17:16!13",
+    "targets": [
+      "REV 17:16!6"
+    ],
+    "translation": "And the ten horns that you saw, and the beast, these will hate the prostitute,"
+  },
+  {
+    "verse": "REV 18:7",
+    "from": "REV 18:7!1",
+    "to": "REV 18:7!11",
+    "targets": [
+      "REV 18:7!2"
+    ],
+    "translation": "as much as she glorified herself and lived in luxury, give her that much torment and mourning."
+  },
+  {
+    "verse": "REV 18:14",
+    "from": "REV 18:14!1",
+    "to": "REV 18:14!11",
+    "targets": [
+      "REV 18:14!9"
+    ],
+    "translation": "And the fruit of your soul’s desire went away from you,"
+  },
+  {
+    "verse": "REV 18:17",
+    "from": "REV 18:17!8",
+    "to": "REV 18:17!26",
+    "targets": [
+      "REV 18:17!26"
+    ],
+    "translation": "And every helmsman and everyone who sails to any place, and sailors and all who work the sea, stood far off"
+  },
+  {
+    "verse": "REV 18:19",
+    "from": "REV 18:19!1",
+    "to": "REV 18:19!13",
+    "targets": [
+      "REV 18:19!2"
+    ],
+    "translation": "And they threw dust on their heads and cried out, weeping and mourning, saying:"
+  },
+  {
+    "verse": "REV 18:20",
+    "targets": [
+      "REV 18:20!15"
+    ],
+    "translation": "Rejoice over her, heaven, and you saints and apostles and prophets, because God judged your case against her.",
+    "note": "Literally “God judged your judgment from her”."
+  },
+  {
+    "verse": "REV 18:21",
+    "from": "REV 18:21!1",
+    "to": "REV 18:21!15",
+    "targets": [
+      "REV 18:21!11"
+    ],
+    "translation": "And one mighty angel picked up a stone like a great millstone, and threw it into the sea, saying:"
+  },
+  {
+    "verse": "REV 18:24",
+    "targets": [
+      "REV 18:24!8"
+    ],
+    "translation": "and in her the blood of prophets and saints was found, and of all who have been slain on the earth."
+  },
+  {
+    "verse": "REV 19:2",
+    "from": "REV 19:2!8",
+    "to": "REV 19:2!21",
+    "targets": [
+      "REV 19:2!9"
+    ],
+    "translation": "because he judged the great prostitute who was corrupting the earth with her sexual immorality,"
+  },
+  {
+    "verse": "REV 19:4",
+    "from": "REV 19:4!12",
+    "to": "REV 19:4!23",
+    "targets": [
+      "REV 19:4!13"
+    ],
+    "translation": "and they worshiped God, who sits on the throne, saying, “Amen, Hallelujah.”"
+  },
+  {
+    "verse": "REV 19:8",
+    "targets": [
+      "REV 19:8!2"
+    ],
+    "translation": "and it was given to her to clothe herself in fine linen, bright and clean, for the fine linen is the righteous deeds of the saints."
+  },
+  {
+    "verse": "REV 19:20",
+    "from": "REV 19:20!31",
+    "to": "REV 19:20!43",
+    "targets": [
+      "REV 19:20!32"
+    ],
+    "translation": "the two were thrown alive into the lake of fire that burns with sulfur."
+  },
+  {
+    "verse": "REV 20:4",
+    "from": "REV 20:4!27",
+    "to": "REV 20:4!36",
+    "targets": [
+      "REV 20:4!30"
+    ],
+    "translation": "and those who did not worship the beast or its image"
+  },
+  {
+    "verse": "REV 20:9",
+    "targets": [
+      "REV 20:9!2",
+      "REV 20:9!20"
+    ],
+    "translation": "And they went up over the breadth of the earth, and surrounded the camp of the saints and the beloved city. And fire came down from heaven and consumed them;"
+  },
+  {
+    "verse": "REV 20:10",
+    "from": "REV 20:10!1",
+    "to": "REV 20:10!14",
+    "targets": [
+      "REV 20:10!7"
+    ],
+    "translation": "and the devil who was deceiving them was thrown into the lake of fire and sulfur,"
+  },
+  {
+    "verse": "REV 20:11",
+    "from": "REV 20:11!11",
+    "to": "REV 20:11!25",
+    "targets": [
+      "REV 20:11!24"
+    ],
+    "translation": "from whose presence the earth and the heaven fled, and no place was found for them."
+  },
+  {
+    "verse": "REV 20:12",
+    "from": "REV 20:12!14",
+    "to": "REV 20:12!38",
+    "targets": [
+      "REV 20:12!16",
+      "REV 20:12!26"
+    ],
+    "translation": "and books were opened; and another book was opened, which is (the book) of life; and the dead were judged from the things written in the books, according to their works."
+  },
+  {
+    "verse": "REV 20:13",
+    "from": "REV 20:13!22",
+    "to": "REV 20:13!28",
+    "targets": [
+      "REV 20:13!23"
+    ],
+    "translation": "and they were judged, each one according to their works."
+  },
+  {
+    "verse": "REV 20:14",
+    "targets": [
+      "REV 20:14!7"
+    ],
+    "translation": "And death and Hades were thrown into the lake of fire. This is the second death, the lake of fire."
+  },
+  {
+    "verse": "REV 20:15",
+    "targets": [
+      "REV 20:15!5",
+      "REV 20:15!12"
+    ],
+    "translation": "And if anyone was not found written in the book of life, he was thrown into the lake of fire."
+  },
+  {
+    "verse": "REV 21:1",
+    "targets": [
+      "REV 21:1!16"
+    ],
+    "translation": "And I saw a new heaven and a new earth; for the first heaven and the first earth passed away, and the sea is no more."
+  },
+  {
+    "verse": "REV 21:4",
+    "from": "REV 21:4!9",
+    "to": "REV 21:4!26",
+    "targets": [
+      "REV 21:4!26"
+    ],
+    "translation": "and death will be no more; neither mourning nor crying nor pain will be anymore. The first things passed away.”"
+  },
+  {
+    "verse": "REV 22:8",
+    "from": "REV 22:8!8",
+    "to": "REV 22:8!23",
+    "targets": [
+      "REV 22:8!12"
+    ],
+    "translation": "And when I heard and saw, I fell down to worship before the feet of the angel who was showing me these things."
+  },
+  {
+    "verse": "REV 22:16",
+    "from": "REV 22:16!1",
+    "to": "REV 22:16!12",
+    "targets": [
+      "REV 22:16!3"
+    ],
+    "translation": "I, Jesus, sent my angel to testify these things to you for the churches."
+  }
+]
