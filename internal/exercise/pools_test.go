@@ -269,7 +269,7 @@ func TestVerseSelectionPrefersWhatWasNotSeenLately(t *testing.T) {
 		if !ok {
 			t.Fatal("no item")
 		}
-		rem, ok := eng.Remedial(missed, nil, full, nil, 3, []string{missed.Key}, list)
+		rem, ok := eng.Remedial(missed, nil, full, nil, exercise.Filter{}, 3, []string{missed.Key}, list)
 		if rp := b.Passage(rem.PassageID); !ok || rp == nil || !rp.SharesVerse(oldest) {
 			t.Fatalf("after everything else was met more recently, the retry shows %s, want the verse met longest ago (%s, %s)", rem.PassageID, oldest.ID, oldest.Verses[0])
 		}
@@ -415,7 +415,7 @@ func TestReviewDrawsVersesFromThePoolOfItsTarget(t *testing.T) {
 		exercise.TargetPN(mf.Features.PN()):     func(f *content.Form) bool { return f.Features.PN() == mf.Features.PN() },
 	} {
 		for seed := int64(1); seed <= 10; seed++ {
-			rem, ok := eng.Remedial(missed, []string{target}, full, nil, seed, []string{missed.Key}, nil)
+			rem, ok := eng.Remedial(missed, []string{target}, full, nil, exercise.Filter{}, seed, []string{missed.Key}, nil)
 			if !ok {
 				continue // a pool of one verse has no other verse to offer
 			}

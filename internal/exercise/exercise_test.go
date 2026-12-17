@@ -428,7 +428,7 @@ func TestReviewPlanTargetsDueItemsAndRespectsFilters(t *testing.T) {
 func TestRemedialIsAParallelItem(t *testing.T) {
 	sc := scopeAt(t, "s1-act-5")
 	missed := gen(t, sc, exercise.Request{Kind: exercise.KindE2G, FormID: "lyo.pres.act.3pl"})
-	rem, ok := eng.Remedial(missed, []string{"cell:pres.act.3pl"}, sc, nil, 99, []string{missed.Key}, nil)
+	rem, ok := eng.Remedial(missed, []string{"cell:pres.act.3pl"}, sc, nil, exercise.Filter{}, 99, []string{missed.Key}, nil)
 	if !ok {
 		t.Fatal("no remedial item")
 	}
@@ -441,6 +441,38 @@ func TestRemedialIsAParallelItem(t *testing.T) {
 	}
 	if !tested {
 		t.Fatalf("the remedial item does not test the missed target: %+v", rem.Evidence)
+	}
+}
+
+// A retry in a filtered review stays inside the filter, for a bare form and
+// for a verse alike. A missed person and number exists in every tense and on
+// every verb, so without the filter the retry is free to leave it.
+func TestARetryKeepsTheReviewFilter(t *testing.T) {
+	sc := fullScope(t)
+	ps := b.Passage("cap-s4-act-2")
+	verse := gen(t, sc, exercise.Request{Kind: exercise.KindNTParse, PassageID: ps.ID, TokenID: ps.TargetTokenIDs[0]})
+	vf := b.Form(verse.FormID)
+	bare := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: vf.ID})
+	for _, filter := range []exercise.Filter{{Tense: vf.Features.Tense}, {LexemeID: vf.LexemeID}, {Tense: vf.Features.Tense, LexemeID: vf.LexemeID}} {
+		for _, missed := range []*exercise.Item{bare, verse} {
+			left := 0
+			for seed := int64(1); seed <= 30; seed++ {
+				wrong := []string{exercise.TargetPN(vf.Features.PN())}
+				if rem, ok := eng.Remedial(missed, wrong, sc, nil, filter, seed, []string{missed.Key}, nil); ok {
+					if f := b.Form(rem.FormID); f == nil || (filter.Tense != "" && f.Features.Tense != filter.Tense) || (filter.LexemeID != "" && f.LexemeID != filter.LexemeID) {
+						t.Errorf("filter %+v: the retry of %s is %s", filter, missed.Key, rem.Key)
+					}
+				}
+				if rem, ok := eng.Remedial(missed, wrong, sc, nil, exercise.Filter{}, seed, []string{missed.Key}, nil); ok {
+					if f := b.Form(rem.FormID); f.Features.Tense != vf.Features.Tense || f.LexemeID != vf.LexemeID {
+						left++
+					}
+				}
+			}
+			if left == 0 {
+				t.Errorf("%s: unfiltered, no retry ever left %s %s, so the check above proves nothing", missed.Key, vf.Features.Tense, vf.LexemeID)
+			}
+		}
 	}
 }
 

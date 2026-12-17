@@ -1146,7 +1146,7 @@ func (v *validator) sessionScope(session *exercise.View, ref *content.LessonRef,
 		for _, ev := range pl.Item.Evidence {
 			wrong = append(wrong, ev.Target)
 		}
-		if rem, ok := v.eng.Remedial(pl.Item, wrong, in.Scope, ref, in.Seed+1, keys, nil); ok {
+		if rem, ok := v.eng.Remedial(pl.Item, wrong, in.Scope, ref, in.Filter, in.Seed+1, keys, nil); ok {
 			check(rem, "the retry of "+pl.Item.Key+",")
 		}
 	}

@@ -911,9 +911,11 @@ func (p *planner) review(eligible []*content.Form) ([]Planned, error) {
 //
 // lesson is the lesson the session belongs to, nil for a review: a retry is
 // drawn from the same grammatical scope as the session it is part of, never
-// from everything the learner knows (ADR 0013).
-func (e *Engine) Remedial(missed *Item, wrong []string, sc Scope, lesson *content.LessonRef, seed int64, usedKeys []string, seen []string) (*Item, bool) {
-	p := newPlanner(e, PlanInput{Scope: sc, Lesson: lesson, Seed: seed, Seen: seen}, seed)
+// from everything the learner knows (ADR 0013). filter is the review's
+// filter, empty for a lesson: a retry stays inside it like everything else
+// the session asks.
+func (e *Engine) Remedial(missed *Item, wrong []string, sc Scope, lesson *content.LessonRef, filter Filter, seed int64, usedKeys []string, seen []string) (*Item, bool) {
+	p := newPlanner(e, PlanInput{Scope: sc, Lesson: lesson, Filter: filter, Seed: seed, Seen: seen}, seed)
 	for _, k := range usedKeys {
 		p.used[k] = true
 		// The verses already in the session, by canonical reference.
