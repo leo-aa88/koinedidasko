@@ -1298,3 +1298,38 @@ func TestARevisitedLessonKeepsToItsScope(t *testing.T) {
 		t.Fatalf("review sessions cover %v; want present and imperfect", seen)
 	}
 }
+
+// The retry of a missed question in a filtered practice session stays inside
+// the filter the learner chose: the session stores it, and the retry is
+// planned with it.
+func TestARetryKeepsThePracticeFilter(t *testing.T) {
+	c, _ := signedIn(t)
+	passLesson(t, c, first())
+	for round := 0; round < 3; round++ {
+		s := decode[learning.SessionView](t, want(t, c.do("POST", "/api/v1/sessions", map[string]string{"kind": "practice", "verbId": "pisteuo"}), 200))
+		wrong := map[int]bool{}
+		for i := 0; i < 20; i++ {
+			wrong[i] = true
+		}
+		s = c.run(s, wrong)
+		var snaps []string
+		if err := env.db.Raw("SELECT snapshot::text FROM session_items WHERE session_id = ? AND remedial", s.ID).Scan(&snaps).Error; err != nil {
+			t.Fatal(err)
+		}
+		if len(snaps) == 0 {
+			t.Fatalf("round %d: no retry was added", round)
+		}
+		for _, raw := range snaps {
+			var it struct {
+				Key      string `json:"key"`
+				LexemeID string `json:"lexemeId"`
+			}
+			if err := json.Unmarshal([]byte(raw), &it); err != nil {
+				t.Fatal(err)
+			}
+			if it.LexemeID != "pisteuo" {
+				t.Errorf("round %d: a practice session filtered to πιστεύω retried with %s", round, it.Key)
+			}
+		}
+	}
+}

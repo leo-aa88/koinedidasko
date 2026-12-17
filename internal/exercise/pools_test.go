@@ -269,7 +269,7 @@ func TestVerseSelectionPrefersWhatWasNotSeenLately(t *testing.T) {
 		if !ok {
 			t.Fatal("no item")
 		}
-		rem, ok := eng.Remedial(missed, nil, full, nil, 3, []string{missed.Key}, list)
+		rem, ok := eng.Remedial(missed, nil, full, nil, exercise.Filter{}, 3, []string{missed.Key}, list)
 		if rp := b.Passage(rem.PassageID); !ok || rp == nil || !rp.SharesVerse(oldest) {
 			t.Fatalf("after everything else was met more recently, the retry shows %s, want the verse met longest ago (%s, %s)", rem.PassageID, oldest.ID, oldest.Verses[0])
 		}
@@ -345,15 +345,16 @@ func TestChallengesCloseOnAPooledVerse(t *testing.T) {
 
 func pl(plan []exercise.Planned) exercise.Planned { return plan[len(plan)-1] }
 
-// Review: a verse question appears only where it did (the contextual target,
-// and the retry of a missed verse question), drawn from the pool of the
-// target, inside what the learner has unlocked and the filter they chose,
-// never the same verse twice.
+// Review: verse questions are drawn from the pools inside what the learner
+// has unlocked and the filter they chose, never the same verse twice. They
+// ask about the form (ADR 0015) or, for the contextual target, its meaning
+// in a verse with a reading; the retry of a missed verse question comes from
+// the pool of what was missed.
 func TestReviewDrawsVersesFromThePoolOfItsTarget(t *testing.T) {
 	sc := scopeAt(t, "s5-mp-4")
 	due := []string{exercise.TargetContextVoice, "tense:impf", "voice:mp", "pn:3sg", "cell:perf.mp.3sg", "lex:grapho"}
 	for _, filter := range []exercise.Filter{{}, {Tense: "perf"}, {LexemeID: "poieo"}, {Tense: "aor"}} {
-		verseQuestions := 0
+		verseQuestions, contextual := 0, 0
 		for seed := int64(1); seed <= 25; seed++ {
 			plan, err := eng.Plan(exercise.PlanInput{Scope: sc, Seed: seed, Due: due, Filter: filter})
 			if err != nil {
@@ -371,10 +372,13 @@ func TestReviewDrawsVersesFromThePoolOfItsTarget(t *testing.T) {
 					continue
 				}
 				verseQuestions++
-				// The only verse question a review plans is the contextual one,
-				// for the contextual target, on a verse with a reading.
-				if !strings.HasPrefix(it.Key, "nt:use:") || ps.Reading == nil || it.Evidence[0].Target != exercise.TargetContextVoice {
+				// What a form means in its verse is asked only for the
+				// contextual target, on a verse with a reading.
+				if strings.HasPrefix(it.Key, "nt:use:") && (ps.Reading == nil || it.Evidence[0].Target != exercise.TargetContextVoice) {
 					t.Errorf("a review planned the verse question %s", it.Key)
+				}
+				if strings.HasPrefix(it.Key, "nt:use:") {
+					contextual++
 				}
 				for _, vref := range ps.Verses {
 					if seen[vref] {
@@ -384,9 +388,10 @@ func TestReviewDrawsVersesFromThePoolOfItsTarget(t *testing.T) {
 				}
 			}
 		}
-		// A reading exists for the perfect and for ποιέω, none for the aorist.
-		if (filter.Tense == "aor") != (verseQuestions == 0) {
-			t.Errorf("filter %+v: %d verse questions in 25 reviews", filter, verseQuestions)
+		// Every review reads verses. A reading exists for the perfect and
+		// for ποιέω, none for the aorist.
+		if verseQuestions < 25 || (filter.Tense == "aor") != (contextual == 0) {
+			t.Errorf("filter %+v: %d verse questions in 25 reviews, %d contextual", filter, verseQuestions, contextual)
 		}
 	}
 	// Before anything middle/passive is unlocked the contextual target has no verse, and gets none.
@@ -395,8 +400,8 @@ func TestReviewDrawsVersesFromThePoolOfItsTarget(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, pl := range early {
-		if pl.Item.PassageID != "" {
-			t.Errorf("a review before the middle/passive shows the verse %s", pl.Item.Key)
+		if strings.HasPrefix(pl.Item.Key, "nt:use:") {
+			t.Errorf("a review before the middle/passive asks %s", pl.Item.Key)
 		}
 	}
 	// The retry of a missed verse question comes from the pool of what was
@@ -415,7 +420,7 @@ func TestReviewDrawsVersesFromThePoolOfItsTarget(t *testing.T) {
 		exercise.TargetPN(mf.Features.PN()):     func(f *content.Form) bool { return f.Features.PN() == mf.Features.PN() },
 	} {
 		for seed := int64(1); seed <= 10; seed++ {
-			rem, ok := eng.Remedial(missed, []string{target}, full, nil, seed, []string{missed.Key}, nil)
+			rem, ok := eng.Remedial(missed, []string{target}, full, nil, exercise.Filter{}, seed, []string{missed.Key}, nil)
 			if !ok {
 				continue // a pool of one verse has no other verse to offer
 			}

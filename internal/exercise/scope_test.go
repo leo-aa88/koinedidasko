@@ -149,7 +149,7 @@ func TestNoQuestionLeavesTheSessionScope(t *testing.T) {
 						misses = append(misses, []string{tg})
 					}
 					for mi, wrong := range misses {
-						if rem, ok := eng.Remedial(pl.Item, wrong, full, ref, in.Seed+int64(mi)+1, keys, nil); ok {
+						if rem, ok := eng.Remedial(pl.Item, wrong, full, ref, exercise.Filter{}, in.Seed+int64(mi)+1, keys, nil); ok {
 							retries++
 							check(rem, "the retry of "+pl.Item.Key+",")
 						}

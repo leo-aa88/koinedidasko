@@ -23,8 +23,9 @@ var updateGolden = flag.Bool("update", false, "rewrite testdata/regular_plans.go
 // a lesson a grammatical scope of its own: warm-up and review questions from
 // other tenses left the lessons, by design, and the section challenges of
 // the imperfect, future, aorist and perfect were narrowed to their tense.
-// The review sessions in the file were not affected by that change and must
-// never be (they are compared before and after in the commit that made it).
+// The review sessions in the file were not affected by that change (they
+// were compared before and after in the commit that made it); ADR 0015
+// changed them, and only them.
 // For a section challenge everything but its last question, the New
 // Testament parse, is pinned; that one is drawn from the pools.
 //
@@ -62,8 +63,10 @@ func TestRegularLessonsPlanAsBefore(t *testing.T) {
 		got[l.ID] = hex.EncodeToString(h.Sum(nil))
 	}
 	// Review and practice sessions range over everything the learner has
-	// acquired and are not narrowed by any lesson: pinned from the planner as
-	// it stood before sessions had a grammatical scope (2026-12-10).
+	// acquired and are not narrowed by any lesson. Pinned from the planner as
+	// it stood before sessions had a grammatical scope (2026-12-10), and
+	// rewritten on 2026-12-17 for ADR 0015, which asks about a quarter of a
+	// review in New Testament verses; no lesson's digest changed then.
 	for i, at := range []string{"s1-mp-3", "s3-challenge", "s6-challenge"} {
 		ref := b.Lesson(at)
 		lex, con := b.TaughtThrough(ref.Index)

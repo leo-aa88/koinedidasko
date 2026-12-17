@@ -606,7 +606,14 @@ func (s *Service) addRemedial(tx *gorm.DB, sess *store.LearningSession, row *sto
 	if sess.LessonID != nil {
 		lesson = s.B.Lesson(*sess.LessonID)
 	}
-	rem, ok := s.Eng.Remedial(it, wrong, sc, lesson, sess.Seed+int64(row.Position)+1, keys, seen)
+	// A review's retry stays inside the filter the learner chose for it.
+	var filter exercise.Filter
+	if len(sess.Filters) > 0 {
+		if err := json.Unmarshal(sess.Filters, &filter); err != nil {
+			return false, err
+		}
+	}
+	rem, ok := s.Eng.Remedial(it, wrong, sc, lesson, filter, sess.Seed+int64(row.Position)+1, keys, seen)
 	if !ok {
 		return false, nil
 	}
