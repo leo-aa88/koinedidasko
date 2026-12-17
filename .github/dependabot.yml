@@ -43,6 +43,10 @@ updates:
       # Pinned to what `gombit client generate` writes; they move with Gombit.
       - dependency-name: "openapi-fetch"
       - dependency-name: "openapi-typescript"
+      # typescript-eslint supports TypeScript below 6.1 only (8.76: peer
+      # ">=4.8.4 <6.1.0"). Lift this when a release accepts TypeScript 7.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
 
   - package-ecosystem: npm
     directory: /e2e
