@@ -128,6 +128,11 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   twice in one, and compare verses by canonical reference (`ROM 1:9`).
   Regular lessons are pinned by `TestRegularLessonsPlanAsBefore`; do not
   change how they are planned.
+- About a quarter of a review is asked in verses (ADR 0015), as a goal: the
+  review is planned as before and questions are then swapped for verse
+  questions only where the verse shows every due target the question alone
+  showed. Never trade a due target, the session's length or its filter for
+  a verse, and never let a parse's verb field stand for a verb's meaning.
 - What the learner has acquired and what a session is about are two things
   (ADR 0013). A lesson's session is generated from `Engine.SessionView`:
   only forms of the lesson's own grammatical scope, cut off at its place in

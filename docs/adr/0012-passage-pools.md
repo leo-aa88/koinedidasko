@@ -75,7 +75,8 @@ gives the same session.
   paradigm is only part of its scope, none elsewhere. It does not depend on
   the size of the pools.
 - **Review** plans a verse question only where it did: for the contextual
-  target, and as the retry of a missed verse question. The retry comes from
+  target, and as the retry of a missed verse question. *(Amended by ADR
+  0015: about a quarter of a review is now asked in verses from the pools.)* The retry comes from
   the pool of what was missed (tense, voice, person, verb), inside what the
   learner has unlocked and the filter they chose.
 - **Section challenges**, the last included, keep exactly one verse question,

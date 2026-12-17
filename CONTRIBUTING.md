@@ -82,6 +82,8 @@ agents. The ones that matter most:
 - One gate on progression: 70% or more right without a hint passes a lesson.
   No extra pass conditions, session kinds or separate learning paths.
 - One idea per screen.
+- About a quarter of a review is read in New Testament verses (ADR 0015), as
+  a goal that never costs a due target, the session's length or its filter.
 - The table under the explanation of a pattern is derived from the validated
   forms (ADR 0014). Do not type Greek into the frontend or into a table.
 
