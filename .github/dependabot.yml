@@ -33,6 +33,10 @@ updates:
     commit-message:
       prefix: "deps(frontend)"
     groups:
+      # @vitejs/plugin-react pins the vite major it supports, so the two
+      # only move together: alone, either bump fails `npm ci`.
+      vite:
+        patterns: ["vite", "@vitejs/*"]
       frontend-minor-and-patch:
         update-types: ["minor", "patch"]
     ignore:
