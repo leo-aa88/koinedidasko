@@ -356,12 +356,26 @@ func subjectOf(f *content.Form) string {
 
 // voices are the voice names a learner has been taught for a tense. Names
 // come from everything taught, not from the session's scope: a lesson on the
-// imperfect active may still ask "active or middle/passive?".
+// imperfect active may still ask "active or middle/passive?". A paradigm of
+// mixed voice has choices of its own (mixedVoice) and lends none to the
+// tense: ἤμην does not make "middle" a voice of ἐποίουν.
 func (g *gen) voices(tense string) []string {
-	seen := map[string]bool{}
+	byParadigm := map[string]map[string]bool{}
 	for _, f := range g.known {
 		if f.Features.Tense == tense && g.voiceTaught(f) {
-			seen[f.Features.Voice] = true
+			if byParadigm[f.ParadigmID] == nil {
+				byParadigm[f.ParadigmID] = map[string]bool{}
+			}
+			byParadigm[f.ParadigmID][f.Features.Voice] = true
+		}
+	}
+	seen := map[string]bool{}
+	for _, vs := range byParadigm {
+		if len(vs) > 1 && !vs[content.VoiceMP] {
+			continue // mixed voice
+		}
+		for v := range vs {
+			seen[v] = true
 		}
 	}
 	var out []string
@@ -416,6 +430,9 @@ func (g *gen) grammar(f *content.Form, variant string) *Item {
 		}
 		it.Prompt.Instruction = "Which voice is this form?"
 		values, own = g.voices(f.Features.Tense), f.Features.Voice
+		if g.mixedVoice(f) {
+			values = separateVoices
+		}
 		name = func(v string) string { return content.VoiceNames[v] }
 		it.Evidence = []Evidence{{Target: TargetVoice(f.Features.Voice)}}
 	default:
@@ -774,7 +791,40 @@ func (g *gen) conjugate(f *content.Form) *Item {
 
 var personNames = map[string]string{"1": "1st", "2": "2nd", "3": "3rd"}
 
-func (g *gen) parseFields(correctLexeme string) ([]Field, map[string]map[string]string) {
+// parseVoices are the voice choices of a parse of f. The names come from
+// everything taught, with two exceptions. A paradigm of mixed voice is told
+// apart as active, middle and passive (mixedVoice). And a bare form of a
+// tense whose middle and passive are one set of forms is named only by the
+// shared label: with no verse there is nothing to tell a middle from a
+// passive, so neither is offered on its own (owner's decision, 2026-12-18).
+// A verse parse still offers both (ADR 0011). The choices are the same for
+// every form of such a tense, active or middle/passive, so they do not give
+// the voice away.
+func (g *gen) parseVoices(f *content.Form, inVerse bool) []string {
+	if g.mixedVoice(f) {
+		return separateVoices
+	}
+	shared := !inVerse && g.shared[f.Features.Tense]
+	for _, h := range g.e.B.Homographs(f.Surface) {
+		shared = shared && g.shared[h.Features.Tense]
+	}
+	seen := map[string]bool{content.VoiceActive: true}
+	for _, k := range g.known { // names: everything taught
+		if g.voiceTaught(k) {
+			seen[k.Features.Voice] = true
+		}
+	}
+	var out []string
+	for _, v := range []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive, content.VoiceMP} {
+		if seen[v] && !(shared && (v == content.VoiceMiddle || v == content.VoicePassive)) {
+			out = append(out, v)
+		}
+	}
+	return out
+}
+
+func (g *gen) parseFields(f *content.Form, inVerse bool) ([]Field, map[string]map[string]string) {
+	correctLexeme := f.LexemeID
 	ids := map[string]map[string]string{"lemma": {}, "tense": {}, "voice": {}, "person": {}, "number": {}}
 	mk := func(field, value, text, lang string) Option {
 		o := Option{ID: g.id(), Text: text, Lang: lang}
@@ -803,16 +853,8 @@ func (g *gen) parseFields(correctLexeme string) ([]Field, map[string]map[string]
 		tense.Options = append(tense.Options, mk("tense", t, content.TenseNames[t], ""))
 	}
 	voice := Field{Name: "voice", Label: "Voice"}
-	seen := map[string]bool{}
-	for _, f := range g.known { // names: everything taught
-		if g.voiceTaught(f) {
-			seen[f.Features.Voice] = true
-		}
-	}
-	for _, v := range []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive, content.VoiceMP} {
-		if seen[v] || v == content.VoiceActive {
-			voice.Options = append(voice.Options, mk("voice", v, content.VoiceNames[v], ""))
-		}
+	for _, v := range g.parseVoices(f, inVerse) {
+		voice.Options = append(voice.Options, mk("voice", v, content.VoiceNames[v], ""))
 	}
 	person := Field{Name: "person", Label: "Person"}
 	for _, p := range []string{"1", "2", "3"} {
@@ -879,7 +921,7 @@ func (g *gen) parse(f *content.Form) *Item {
 	if !g.voiceTaught(f) {
 		return nil // a parse asks the voice
 	}
-	fields, ids := g.parseFields(f.LexemeID)
+	fields, ids := g.parseFields(f, false)
 	var readings [][5]string
 	// Only spellings with the same accents are the same word.
 	for _, h := range g.e.B.Homographs(f.Surface) {
@@ -997,7 +1039,7 @@ func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
 	if f == nil || !g.voiceTaught(f) {
 		return nil
 	}
-	fields, ids := g.parseFields(f.LexemeID)
+	fields, ids := g.parseFields(f, true)
 	// A parse names the form. For a shared middle/passive form the label
 	// and both readings are right, whatever the verse: what the form means
 	// here is another question (ntUse) and is not graded in the parse. The

@@ -25,7 +25,14 @@ var updateGolden = flag.Bool("update", false, "rewrite testdata/regular_plans.go
 // the imperfect, future, aorist and perfect were narrowed to their tense.
 // The review sessions in the file were not affected by that change (they
 // were compared before and after in the commit that made it); ADR 0015
-// changed them, and only them.
+// changed them, and only them. On 2026-12-18 the voice choices of the
+// imperfect of εἰμί became active, middle and passive (ADR 0010); that
+// changed s2-mp-eimi and s2-challenge, the two lessons that ask them, and
+// no other question in any lesson or review. The same day a bare parse in
+// the present, imperfect, perfect and pluperfect came to offer active and
+// middle/passive only (ADR 0011), and "which voice?" in the imperfect
+// stopped borrowing εἰμί's "middle": that changed 37 lessons from s2-mp-eimi
+// on and the reviews at s3-challenge, and no lesson before s2-mp-eimi.
 // For a section challenge everything but its last question, the New
 // Testament parse, is pinned; that one is drawn from the pools.
 //

@@ -62,6 +62,19 @@ excludes a passive reading on the strength of a tag.
   highlighted word." For a shared form the label middle/passive and both
   readings are right in every verse, as for a bare form; each credits
   `voice:mp` and the cell.
+
+  *Amended 2026-12-18 (owner's decision).* A bare form has no verse, so
+  nothing tells a middle from a passive. A parse of a bare form in a tense
+  whose middle and passive are one set of forms (present, imperfect,
+  perfect, pluperfect) offers **active** and **middle/passive** only, for its
+  active and its middle/passive forms alike, so the choices do not give the
+  voice away. "Middle" and "passive" are no longer offered there on their
+  own, even once they have been taught (by εἰμί's ἤμην, by the future and
+  the aorist). The voice question of such a tense likewise no longer offers
+  "middle" because ἤμην has taught it. A verse parse still offers all three
+  and accepts them as above. The future and the aorist, whose middle and
+  passive are separate forms, and the imperfect of εἰμί (ADR 0010) keep
+  their own choices (`gen.parseVoices`).
 - **What the form means in a verse** is a separate question ("In this verse,
   is its meaning middle or passive?", the `use` variant of the verse
   question). Its evidence is one target of its own, `ctx:voice`, in the one

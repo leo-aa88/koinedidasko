@@ -217,6 +217,9 @@ type View struct {
 	byLexeme map[string][]*content.Form
 	byCell   map[string][]*content.Form
 	tenses   []string // tenses taught, in course order (labels)
+	// shared marks the tenses whose middle and passive are one set of forms
+	// in the whole inventory (present, imperfect, perfect, pluperfect).
+	shared map[string]bool
 }
 
 // View indexes everything a learner has been taught: the scope of a review.
@@ -225,10 +228,13 @@ func (e *Engine) View(sc Scope) *View { return e.ViewWithin(sc, nil) }
 // ViewWithin indexes a session: of what the learner has been taught, the
 // forms that allow admits. allow == nil admits everything.
 func (e *Engine) ViewWithin(sc Scope, allow func(*content.Form) bool) *View {
-	v := &View{e: e, sc: sc, in: map[string]bool{}, byLexeme: map[string][]*content.Form{}, byCell: map[string][]*content.Form{}}
+	v := &View{e: e, sc: sc, in: map[string]bool{}, byLexeme: map[string][]*content.Form{}, byCell: map[string][]*content.Form{}, shared: map[string]bool{}}
 	seen := map[string]bool{}
 	for i := range e.B.Forms {
 		f := &e.B.Forms[i]
+		if f.Features.Voice == content.VoiceMP {
+			v.shared[f.Features.Tense] = true
+		}
 		if !sc.Eligible(f) {
 			continue
 		}
@@ -445,6 +451,26 @@ func TargetVoice(v string) string { return "voice:" + v }
 // teaches it.
 func (g *gen) voiceTaught(f *content.Form) bool {
 	return f.VoiceConceptID == "" || g.sc.Concepts[f.VoiceConceptID]
+}
+
+// separateVoices are the voice names of a paradigm of mixed voice.
+var separateVoices = []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive}
+
+// mixedVoice reports whether f belongs to a paradigm whose forms the learner
+// has been taught to tell apart by voice: the imperfect of εἰμί once ἤμην
+// and ἤμεθα are taught as middle (ADR 0010). Every voice question on such a
+// form, a parse included, offers active, middle and passive: the shared label
+// middle/passive would overlap the middle, and passive is the voice εἰμί does
+// not have. The choices are the same for every form of the paradigm, so they
+// say nothing about which one is asked.
+func (g *gen) mixedVoice(f *content.Form) bool {
+	voices := map[string]bool{}
+	for _, k := range g.known {
+		if k.ParadigmID == f.ParadigmID && g.voiceTaught(k) {
+			voices[k.Features.Voice] = true
+		}
+	}
+	return len(voices) > 1 && !voices[content.VoiceMP]
 }
 
 // describe names a form's grammar for a prompt, leaving out a voice the

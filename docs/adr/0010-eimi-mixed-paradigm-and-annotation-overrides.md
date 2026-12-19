@@ -65,6 +65,18 @@ imperfect middle/passive subsection had nothing on εἰμί. The same switch le
    the meaning, so ἦμεν and ἤμεθα are never turned into each other, and two
    choices that say the same thing are never offered side by side.
 
+   *Amended 2026-12-18 (owner's decision).* A parse used to offer every voice
+   name taught so far, so ἤμην was parsed against "active, middle,
+   middle/passive": the shared label overlapped the right answer. Once the
+   voice of ἤμην is taught, every voice choice on a form of a paradigm of
+   mixed voice (only the imperfect of εἰμί has one) is **active, middle,
+   passive**, in a parse, a verse parse and a "which voice?" question alike.
+   Passive is the voice εἰμί does not have, which is what the lesson teaches.
+   The choices are the same for ἦν as for ἤμην, so they do not hint which
+   is asked. Before that lesson the active forms are parsed against the
+   names taught then (active, middle/passive), as before. Every other verb
+   is unchanged (`gen.mixedVoice`).
+
 6. **A lesson added in front of one already opened.** `statusOf` keeps a
    lesson open once the learner has a progress row for it. Rows are created
    only for lessons that were unlocked at the time, so this cannot open

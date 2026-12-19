@@ -218,8 +218,11 @@ func voiceOptions(it *exercise.Item) (texts []string, id map[string]string) {
 }
 
 // Once taught, ἤμην and ἤμεθα parse as middle and only as middle: not
-// active, not passive, and not the shared label middle/passive. Voice
-// questions never offer a label that overlaps the right one.
+// active and not passive. The imperfect of εἰμί is a paradigm of mixed voice,
+// so every voice question on any of its forms, a parse included, offers
+// active, middle and passive: never the shared label middle/passive, which
+// would overlap the middle (owner's decision, 2026-12-18; ADR 0010). The
+// choices are the same for each form, so they do not tell ἦν from ἤμην.
 func TestEimiMiddleFormsParseAsMiddleNeverPassive(t *testing.T) {
 	sc := scopeAt(t, "s2-mp-eimi")
 	for _, id := range []string{"eimi.impf.mid.1sg", "eimi.impf.mid.1pl"} {
@@ -228,13 +231,13 @@ func TestEimiMiddleFormsParseAsMiddleNeverPassive(t *testing.T) {
 			t.Fatalf("no parse for %s after its lesson", id)
 		}
 		texts, voiceID := voiceOptions(it)
-		if voiceID["middle"] == "" || voiceID["active"] == "" || voiceID["middle/passive"] == "" {
-			t.Fatalf("%s: voice options %v", id, texts)
+		if strings.Join(texts, "|") != "active|middle|passive" {
+			t.Fatalf("%s: voice options %v, want active, middle, passive", id, texts)
 		}
 		if len(it.Answer.Analyses) != 1 {
 			t.Fatalf("%s: %d accepted analyses, want exactly one", id, len(it.Answer.Analyses))
 		}
-		for voice, want := range map[string]bool{"middle": true, "active": false, "middle/passive": false} {
+		for voice, want := range map[string]bool{"middle": true, "active": false, "passive": false} {
 			resp := map[string]string{}
 			for k, v := range it.Answer.Analyses[0] {
 				resp[k] = v
@@ -245,10 +248,7 @@ func TestEimiMiddleFormsParseAsMiddleNeverPassive(t *testing.T) {
 				t.Errorf("%s parsed as %s: correct=%v fields=%v", id, voice, res.Correct, res.Fields)
 			}
 		}
-		if voiceID["passive"] != "" {
-			t.Errorf("%s: “passive” is on offer in the imperfect", id)
-		}
-		// The voice question: active or middle, nothing overlapping.
+		// The voice question: the same three, nothing overlapping.
 		vq, ok := eng.Generate(exercise.Request{Kind: exercise.KindGrammar, Variant: "voice", FormID: id}, sc, rand.New(rand.NewSource(3)))
 		if !ok {
 			t.Fatalf("no voice question for %s", id)
@@ -257,22 +257,53 @@ func TestEimiMiddleFormsParseAsMiddleNeverPassive(t *testing.T) {
 		for _, o := range vq.Prompt.Options {
 			opts = append(opts, o.Text)
 		}
-		sort.Strings(opts)
-		if strings.Join(opts, "|") != "active|middle" || vq.Feedback.Correct != "middle" {
+		if strings.Join(opts, "|") != "active|middle|passive" || vq.Feedback.Correct != "middle" {
 			t.Errorf("%s voice question: options %v, answer %q", id, opts, vq.Feedback.Correct)
 		}
 	}
-	// And the reverse: a shared middle/passive form is never set against “middle”.
+	// The active forms of the paradigm offer the same three, from this lesson
+	// on, and also once passive forms of other verbs have been taught.
+	for _, at := range []string{"s2-mp-eimi", "s6-challenge"} {
+		sc := scopeAt(t, at)
+		for _, f := range b.FormsOf("eimi") {
+			if f.Features.Tense != content.TenseImperfect {
+				continue
+			}
+			for _, req := range []exercise.Request{{Kind: exercise.KindParse}, {Kind: exercise.KindGrammar, Variant: "voice"}} {
+				req.FormID = f.ID
+				it := gen(t, sc, req)
+				var opts []string
+				if req.Kind == exercise.KindParse {
+					opts, _ = voiceOptions(it)
+				} else {
+					for _, o := range it.Prompt.Options {
+						opts = append(opts, o.Text)
+					}
+				}
+				if strings.Join(opts, "|") != "active|middle|passive" {
+					t.Errorf("%s at %s, %s: voice options %v", f.Surface, at, req.Kind, opts)
+				}
+			}
+		}
+	}
+	// And the reverse: a shared middle/passive form is never set against
+	// “middle”, and its parse offers the shared label, not εἰμί's three.
 	vq := gen(t, sc, exercise.Request{Kind: exercise.KindGrammar, Variant: "voice", FormID: "lyo.impf.mp.3sg"})
 	for _, o := range vq.Prompt.Options {
 		if o.Text == "middle" || o.Text == "passive" {
 			t.Errorf("the voice question on a middle/passive form offers %q as a wrong answer", o.Text)
 		}
 	}
-	// The verse: parsed as middle, as the corpus has it.
+	if texts, _ := voiceOptions(gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "lyo.impf.mp.3sg"})); strings.Join(texts, "|") != "active|middle/passive" {
+		t.Errorf("parsing ἐλύετο offers %v", texts)
+	}
+	// The verse: parsed as middle, as the corpus has it, with the same three.
 	p := b.Passage("cap-s2-mp-eimi-1")
 	nt := gen(t, sc, exercise.Request{Kind: exercise.KindNTParse, PassageID: p.ID, TokenID: p.TargetTokenIDs[0]})
-	_, voiceID := voiceOptions(nt)
+	texts, voiceID := voiceOptions(nt)
+	if strings.Join(texts, "|") != "active|middle|passive" {
+		t.Errorf("the verse with ἤμην: voice options %v", texts)
+	}
 	for _, a := range nt.Answer.Analyses {
 		if a["voice"] != voiceID["middle"] {
 			t.Errorf("the verse with ἤμην accepts a voice other than middle")

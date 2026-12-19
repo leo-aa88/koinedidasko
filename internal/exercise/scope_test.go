@@ -283,8 +283,9 @@ func TestTaughtLabelsStayAvailable(t *testing.T) {
 				t.Errorf("tense names in a parse: %v", names)
 			}
 		case "voice":
-			// (εἰμί's ἤμην has taught "middle" by then as well.)
-			if got := " " + strings.Join(names, " ") + " "; !strings.Contains(got, " active ") || !strings.Contains(got, " middle/passive ") || strings.Contains(got, " passive ") {
+			// εἰμί's ἤμην has taught "middle" by then, but a bare imperfect
+			// is named by the shared label alone.
+			if strings.Join(names, " ") != "active middle/passive" {
 				t.Errorf("voice names in a parse: %v", names)
 			}
 		}
@@ -339,7 +340,9 @@ func TestAmbiguousFormsKeepEveryAnalysisInANarrowSession(t *testing.T) {
 	}
 	a, _ := json.Marshal(parse.Answer.Analyses)
 	o, _ := json.Marshal(open.Answer.Analyses)
-	if string(a) != string(o) || len(parse.Answer.Analyses) < 4 {
+	// "He fathers", and "you are being born" by the shared label: a bare
+	// form offers no separate middle or passive (ADR 0011).
+	if string(a) != string(o) || len(parse.Answer.Analyses) != 2 {
 		t.Fatalf("the narrow session accepts %d analyses of γεννᾷ, the open one %d", len(parse.Answer.Analyses), len(open.Answer.Analyses))
 	}
 	// One-feature questions that the spelling cannot settle are left out.

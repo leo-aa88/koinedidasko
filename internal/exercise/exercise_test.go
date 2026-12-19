@@ -205,6 +205,10 @@ func TestParseScoresEachFieldSeparately(t *testing.T) {
 	}
 }
 
+// A shared middle/passive form accepts every voice it can be. A bare form
+// has no verse to tell a middle from a passive, so its parse offers the
+// shared label alone, and the label is right; a verse parse offers and
+// accepts all three (TestAVerseParseNamesTheFormWhateverTheVerseMeans).
 func TestSharedMiddlePassiveAcceptsEveryDefensibleVoice(t *testing.T) {
 	sc := scopeAt(t, "s4-pas-1") // by now middle and passive exist as separate labels
 	it := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "pisteuo.pres.mp.3sg"})
@@ -223,13 +227,46 @@ func TestSharedMiddlePassiveAcceptsEveryDefensibleVoice(t *testing.T) {
 		resp["voice"] = o.ID
 		accepted[o.Text] = exercise.Grade(it, exercise.Response{Fields: resp}).Correct
 	}
-	if !accepted["middle/passive"] || !accepted["middle"] || !accepted["passive"] || accepted["active"] {
-		t.Fatalf("voice acceptance for a shared form: %v", accepted)
+	if len(accepted) != 2 || !accepted["middle/passive"] || accepted["active"] {
+		t.Fatalf("voice acceptance for a bare shared form: %v", accepted)
 	}
 	// A truly distinct form does not get the same latitude.
 	aor := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "lyo.aor.pas.3sg"})
 	if len(aor.Answer.Analyses) != 1 {
 		t.Fatalf("ἐλύθη has %d accepted analyses, want 1", len(aor.Answer.Analyses))
+	}
+}
+
+// With no verse there is nothing to tell a middle from a passive. A bare
+// parse in a tense whose middle and passive share their forms offers active
+// and middle/passive only, the same two for its active and its
+// middle/passive forms, so the choices do not give the voice away. The
+// voice question of such a tense does not borrow εἰμί's "middle" either.
+// A tense with a separate middle and passive keeps its names.
+func TestABareSharedFormIsParsedByTheSharedLabel(t *testing.T) {
+	for _, at := range []string{"s2-mp-eimi", "s6-challenge"} {
+		sc := scopeAt(t, at)
+		ids := []string{"poieo.impf.mp.1pl", "poieo.impf.act.1pl", "pisteuo.pres.mp.3sg", "lyo.pres.act.1sg"}
+		if at == "s6-challenge" {
+			ids = append(ids, "lyo.perf.mp.3sg")
+		}
+		for _, id := range ids {
+			got, _ := voiceOptions(gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: id}))
+			if strings.Join(got, "|") != "active|middle/passive" {
+				t.Errorf("at %s, parsing %s offers %v", at, b.Form(id).Surface, got)
+			}
+		}
+		vq := gen(t, sc, exercise.Request{Kind: exercise.KindGrammar, Variant: "voice", FormID: "poieo.impf.act.3sg"})
+		if got := strings.Join(texts(vq), "|"); got != "active|middle/passive" {
+			t.Errorf("at %s, which voice is ἐποίει? offers %s", at, got)
+		}
+	}
+	sc := scopeAt(t, "s6-challenge")
+	for _, id := range []string{"lyo.aor.pas.3sg", "lyo.fut.pas.3sg"} {
+		got, _ := voiceOptions(gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: id}))
+		if g := "|" + strings.Join(got, "|") + "|"; !strings.Contains(g, "|middle|") || !strings.Contains(g, "|passive|") {
+			t.Errorf("parsing %s offers %v", b.Form(id).Surface, got)
+		}
 	}
 }
 
