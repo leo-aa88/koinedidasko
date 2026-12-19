@@ -218,6 +218,11 @@ func TestSharedMiddlePassiveAcceptsEveryDefensibleVoice(t *testing.T) {
 			voice = f
 		}
 	}
+	if got := strings.Join(voicesFor(it, "πιστεύω", "present"), "|"); got != "active|middle/passive" {
+		t.Fatalf("with the present chosen, πιστεύεται offers %s", got)
+	}
+	// Every voice in the field, graded with the right verb and tense: only the
+	// shared label is right, as only it is on offer with the present.
 	accepted := map[string]bool{}
 	for _, o := range voice.Options {
 		resp := map[string]string{}
@@ -227,7 +232,7 @@ func TestSharedMiddlePassiveAcceptsEveryDefensibleVoice(t *testing.T) {
 		resp["voice"] = o.ID
 		accepted[o.Text] = exercise.Grade(it, exercise.Response{Fields: resp}).Correct
 	}
-	if len(accepted) != 2 || !accepted["middle/passive"] || accepted["active"] {
+	if !accepted["middle/passive"] || accepted["active"] || accepted["middle"] || accepted["passive"] {
 		t.Fatalf("voice acceptance for a bare shared form: %v", accepted)
 	}
 	// A truly distinct form does not get the same latitude.
@@ -237,23 +242,50 @@ func TestSharedMiddlePassiveAcceptsEveryDefensibleVoice(t *testing.T) {
 	}
 }
 
-// With no verse there is nothing to tell a middle from a passive. A bare
-// parse in a tense whose middle and passive share their forms offers active
-// and middle/passive only, the same two for its active and its
-// middle/passive forms, so the choices do not give the voice away. The
-// voice question of such a tense does not borrow εἰμί's "middle" either.
-// A tense with a separate middle and passive keeps its names.
-func TestABareSharedFormIsParsedByTheSharedLabel(t *testing.T) {
-	for _, at := range []string{"s2-mp-eimi", "s6-challenge"} {
+// The voices a parse offers follow the tense the learner chooses, never the
+// right answer (ADR 0016). With a tense whose middle and passive share their
+// forms, a bare form offers active and middle/passive only: with no verse
+// there is nothing to tell a middle from a passive. With the future or the
+// aorist, whose middle and passive are separate forms, it offers active,
+// middle and passive, never the shared label. Every parse in a scope
+// carries the same choices per tense, whatever form it asks about, and the
+// "which voice?" question of the imperfect does not borrow εἰμί's "middle".
+func TestParseVoicesFollowTheChosenTense(t *testing.T) {
+	choices := func(it *exercise.Item) string {
+		tenses := map[string]string{}
+		for _, f := range it.Prompt.Fields {
+			if f.Name == "tense" {
+				for _, o := range f.Options {
+					tenses[o.ID] = o.Text
+				}
+			}
+		}
+		var out []string
+		for _, c := range it.Prompt.VoiceChoices {
+			if c.Lemma == "" {
+				out = append(out, tenses[c.Tense]+": "+strings.Join(voicesFor(it, "", tenses[c.Tense]), "|"))
+			}
+		}
+		return strings.Join(out, "; ")
+	}
+	for at, want := range map[string]string{
+		"s2-mp-eimi":   "present: active|middle/passive; imperfect: active|middle/passive",
+		"s6-challenge": "present: active|middle/passive; imperfect: active|middle/passive; future: active|middle|passive; aorist: active|middle|passive; perfect: active|middle/passive; pluperfect: active|middle/passive",
+	} {
 		sc := scopeAt(t, at)
-		ids := []string{"poieo.impf.mp.1pl", "poieo.impf.act.1pl", "pisteuo.pres.mp.3sg", "lyo.pres.act.1sg"}
+		ids := []string{"poieo.impf.mp.1pl", "poieo.impf.act.1pl", "pisteuo.pres.mp.3sg", "lyo.pres.act.1sg", "eimi.impf.mid.1sg"}
 		if at == "s6-challenge" {
-			ids = append(ids, "lyo.perf.mp.3sg")
+			ids = append(ids, "lyo.perf.mp.3sg", "lyo.aor.pas.3sg", "lyo.aor.act.1sg", "lyo.fut.pas.3sg")
 		}
 		for _, id := range ids {
-			got, _ := voiceOptions(gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: id}))
-			if strings.Join(got, "|") != "active|middle/passive" {
-				t.Errorf("at %s, parsing %s offers %v", at, b.Form(id).Surface, got)
+			it := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: id})
+			if got := choices(it); got != want {
+				t.Errorf("at %s, parsing %s offers %s", at, b.Form(id).Surface, got)
+			}
+			// The right answer is among what its own verb and tense offer.
+			f := b.Form(id)
+			if v := strings.Join(voicesFor(it, b.Lexeme(f.LexemeID).Lemma, content.TenseNames[f.Features.Tense]), "|"); !strings.Contains("|"+v+"|", "|"+content.VoiceNames[f.Features.Voice]+"|") {
+				t.Errorf("at %s, %s is %s but its verb and tense offer %s", at, f.Surface, content.VoiceNames[f.Features.Voice], v)
 			}
 		}
 		vq := gen(t, sc, exercise.Request{Kind: exercise.KindGrammar, Variant: "voice", FormID: "poieo.impf.act.3sg"})
@@ -261,12 +293,51 @@ func TestABareSharedFormIsParsedByTheSharedLabel(t *testing.T) {
 			t.Errorf("at %s, which voice is ἐποίει? offers %s", at, got)
 		}
 	}
-	sc := scopeAt(t, "s6-challenge")
-	for _, id := range []string{"lyo.aor.pas.3sg", "lyo.fut.pas.3sg"} {
-		got, _ := voiceOptions(gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: id}))
-		if g := "|" + strings.Join(got, "|") + "|"; !strings.Contains(g, "|middle|") || !strings.Contains(g, "|passive|") {
-			t.Errorf("parsing %s offers %v", b.Form(id).Surface, got)
+}
+
+// The imperfect of εἰμί has voices of its own (ADR 0010). In a parse they
+// go with the verb and the tense the learner chooses: an entry for εἰμί with
+// the imperfect is sent whenever εἰμί is one of the verbs on offer, whatever
+// the right answer, so it gives away neither the verb nor the tense.
+func TestTheVoicesOfEimiFollowTheChosenVerb(t *testing.T) {
+	sc := scopeAt(t, "s2-mp-eimi")
+	withEimi, without := 0, 0
+	for seed := int64(1); seed <= 40; seed++ {
+		for _, id := range []string{"poieo.impf.mp.1pl", "eimi.impf.act.3sg", "lyo.pres.act.1sg"} {
+			it, ok := eng.Generate(exercise.Request{Kind: exercise.KindParse, FormID: id}, sc, rand.New(rand.NewSource(seed)))
+			if !ok {
+				t.Fatalf("no parse of %s", id)
+			}
+			offered := false
+			for _, f := range it.Prompt.Fields {
+				for _, o := range f.Options {
+					offered = offered || (f.Name == "lemma" && o.Text == "εἰμί")
+				}
+			}
+			entries := 0
+			for _, c := range it.Prompt.VoiceChoices {
+				if c.Lemma != "" {
+					entries++
+				}
+			}
+			if offered != (entries == 1) || entries > 1 {
+				t.Fatalf("%s (seed %d): εἰμί on offer %v, %d entries of a verb's own", id, seed, offered, entries)
+			}
+			if offered {
+				withEimi++
+				if got := strings.Join(voicesFor(it, "εἰμί", "imperfect"), "|"); got != "active|middle|passive" {
+					t.Errorf("%s: εἰμί with the imperfect offers %s", id, got)
+				}
+				if got := strings.Join(voicesFor(it, "εἰμί", "present"), "|"); got != "active|middle/passive" {
+					t.Errorf("%s: εἰμί with the present offers %s", id, got)
+				}
+			} else {
+				without++
+			}
 		}
+	}
+	if withEimi == 0 || without == 0 {
+		t.Fatalf("εἰμί was on offer in %d parses and absent from %d; want both", withEimi, without)
 	}
 }
 

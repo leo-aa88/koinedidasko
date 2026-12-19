@@ -73,9 +73,9 @@ imperfect middle/passive subsection had nothing on εἰμί. The same switch le
    passive**, in a parse, a verse parse and a "which voice?" question alike.
    Passive is the voice εἰμί does not have, which is what the lesson teaches.
    The choices are the same for ἦν as for ἤμην, so they do not hint which
-   is asked. Before that lesson the active forms are parsed against the
-   names taught then (active, middle/passive), as before. Every other verb
-   is unchanged (`gen.mixedVoice`).
+   is asked. In a parse they go with εἰμί and the imperfect as the learner
+   chooses them (ADR 0016). Before that lesson the active forms are parsed
+   against what any imperfect offers (`gen.mixedVoice`, `gen.parseFields`).
 
 6. **A lesson added in front of one already opened.** `statusOf` keeps a
    lesson open once the learner has a progress row for it. Rows are created

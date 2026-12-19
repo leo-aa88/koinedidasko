@@ -111,9 +111,11 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   not show. Do not add a second mastery system, a gate or a session kind.
 - Parsing and reading in context are two competences (ADR 0011). A parse
   names the form and accepts the shared label and both readings of a
-  middle/passive form in any verse. A bare form has no verse: its parse
-  offers active and middle/passive only, in the tenses where the two share
-  their forms. What the form means in a verse is asked only where
+  middle/passive form in any verse. A parse's voices follow the tense the
+  learner chooses, never the right answer (ADR 0016): a bare form offers
+  active and middle/passive only in the tenses where the two share their
+  forms, and the future and aorist never offer middle/passive. What the
+  form means in a verse is asked only where
   `passages.json` has an explicit editorial `reading` with its reason, and
   is evidence about `ctx:voice` alone. Never derive a reading, a
   gloss or a question from a corpus tag, and never record a disputed verse as

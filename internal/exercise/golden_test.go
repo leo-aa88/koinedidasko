@@ -32,7 +32,10 @@ var updateGolden = flag.Bool("update", false, "rewrite testdata/regular_plans.go
 // the present, imperfect, perfect and pluperfect came to offer active and
 // middle/passive only (ADR 0011), and "which voice?" in the imperfect
 // stopped borrowing εἰμί's "middle": that changed 37 lessons from s2-mp-eimi
-// on and the reviews at s3-challenge, and no lesson before s2-mp-eimi.
+// on and the reviews at s3-challenge, and no lesson before s2-mp-eimi. Then
+// a parse came to carry its voice choices per tense (ADR 0016): every
+// digest changed, the lessons before s2-mp-eimi by that field alone (their
+// plans are otherwise identical), the later ones by the voices on offer.
 // For a section challenge everything but its last question, the New
 // Testament parse, is pinned; that one is drawn from the pools.
 //

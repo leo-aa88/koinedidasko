@@ -794,6 +794,11 @@ a.lesson-node:hover {
   gap: 0.45rem;
 }
 
+.parse__wait {
+  margin: 0;
+  padding: 0.35rem 0;
+}
+
 .parse__mood {
   margin: 0;
   padding: 0.5rem 0.75rem;

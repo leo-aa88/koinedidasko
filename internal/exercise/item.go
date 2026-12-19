@@ -47,6 +47,18 @@ type Field struct {
 	Options []Option `json:"options"`
 }
 
+// VoiceChoice names the voice options a parse shows once the learner has
+// chosen a tense (Tense, an option id of the tense field) and, where Lemma
+// is set, that verb as well (an option id of the lemma field). The page
+// shows the entry for the chosen verb and tense if there is one, else the
+// entry for the tense. What is on offer follows the learner's choices and
+// says nothing about the right answer (ADR 0016).
+type VoiceChoice struct {
+	Tense   string   `json:"tense"`
+	Lemma   string   `json:"lemma,omitempty"`
+	Options []string `json:"options"`
+}
+
 // PromptToken is one passage word as shown to the learner.
 type PromptToken struct {
 	Surface string `json:"surface"`
@@ -72,19 +84,21 @@ type PromptBlock struct {
 // Prompt is everything the client may see before answering. It contains no
 // answer key, no diagnostics and no accepted set.
 type Prompt struct {
-	Kind        string         `json:"kind"`
-	Instruction string         `json:"instruction"`
-	Greek       string         `json:"greek,omitempty"`
-	English     string         `json:"english,omitempty"`
-	Cue         string         `json:"cue,omitempty"`
-	Options     []Option       `json:"options,omitempty"`
-	Pieces      []Option       `json:"pieces,omitempty"`
-	Blocks      []PromptBlock  `json:"blocks,omitempty"`
-	Fields      []Field        `json:"fields,omitempty"`
-	Mood        string         `json:"mood,omitempty"`
-	Passage     *PromptPassage `json:"passage,omitempty"`
-	TypedInput  bool           `json:"typedInput,omitempty"`
-	MaxLength   int            `json:"maxLength,omitempty"`
+	Kind        string        `json:"kind"`
+	Instruction string        `json:"instruction"`
+	Greek       string        `json:"greek,omitempty"`
+	English     string        `json:"english,omitempty"`
+	Cue         string        `json:"cue,omitempty"`
+	Options     []Option      `json:"options,omitempty"`
+	Pieces      []Option      `json:"pieces,omitempty"`
+	Blocks      []PromptBlock `json:"blocks,omitempty"`
+	Fields      []Field       `json:"fields,omitempty"`
+	// VoiceChoices, on a parse, filter the voice field by the tense chosen.
+	VoiceChoices []VoiceChoice  `json:"voiceChoices,omitempty"`
+	Mood         string         `json:"mood,omitempty"`
+	Passage      *PromptPassage `json:"passage,omitempty"`
+	TypedInput   bool           `json:"typedInput,omitempty"`
+	MaxLength    int            `json:"maxLength,omitempty"`
 }
 
 // Answer is the server-only key.

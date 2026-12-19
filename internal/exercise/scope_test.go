@@ -284,9 +284,9 @@ func TestTaughtLabelsStayAvailable(t *testing.T) {
 			}
 		case "voice":
 			// εἰμί's ἤμην has taught "middle" by then, but a bare imperfect
-			// is named by the shared label alone.
-			if strings.Join(names, " ") != "active middle/passive" {
-				t.Errorf("voice names in a parse: %v", names)
+			// of λύω is named by the shared label alone.
+			if got := strings.Join(voicesFor(parse, "λύω", "imperfect"), " "); got != "active middle/passive" {
+				t.Errorf("voice names in a parse of the imperfect: %v", got)
 			}
 		}
 	}

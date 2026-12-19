@@ -6,6 +6,7 @@ import { Greek, OptionText } from "../../components/Greek";
 import { GreekKeyboard } from "../../components/GreekKeyboard";
 import { ArrowLeftIcon, ArrowRightIcon, CrossIcon } from "../../components/Icons";
 import type { Edit } from "../../lib/greekInput";
+import { settleParse, voiceOptionIds } from "./draft";
 
 /**
  * The colour of a piece from the name printed under it. The name is already
@@ -310,33 +311,46 @@ export function ParseInput({
   onChange: (fields: Record<string, string>) => void;
 }) {
   const fields = prompt.fields ?? [];
+  // The voices on offer follow the verb and tense the learner has chosen.
+  const voices = voiceOptionIds(prompt, value);
   return (
     <div className="parse">
-      {fields.map((field) => (
-        <fieldset key={field.name} className="parse__field" disabled={disabled}>
-          <legend className="parse__legend">{field.label}</legend>
-          <div className="parse__options">
-            {(field.options ?? []).map((option) => (
-              <label key={option.id} className="pill">
-                <input
-                  className="pill__input"
-                  type="radio"
-                  name={`${name}-${field.name}`}
-                  value={option.id}
-                  checked={value[field.name] === option.id}
-                  onChange={() => onChange({ ...value, [field.name]: option.id })}
-                  data-testid="field-option"
-                  data-field={field.name}
-                  data-option-id={option.id}
-                />
-                <span className="pill__text">
-                  <OptionText text={option.text} lang={option.lang} />
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      ))}
+      {fields.map((field) => {
+        const shown =
+          field.name === "voice" && voices !== null
+            ? (field.options ?? []).filter((option) => voices.includes(option.id))
+            : (field.options ?? []);
+        return (
+          <fieldset key={field.name} className="parse__field" disabled={disabled}>
+            <legend className="parse__legend">{field.label}</legend>
+            <div className="parse__options">
+              {field.name === "voice" && voices !== null && voices.length === 0 ? (
+                <p className="parse__wait muted" data-testid="voice-wait">
+                  Choose the tense first.
+                </p>
+              ) : null}
+              {shown.map((option) => (
+                <label key={option.id} className="pill">
+                  <input
+                    className="pill__input"
+                    type="radio"
+                    name={`${name}-${field.name}`}
+                    value={option.id}
+                    checked={value[field.name] === option.id}
+                    onChange={() => onChange(settleParse(prompt, { ...value, [field.name]: option.id }))}
+                    data-testid="field-option"
+                    data-field={field.name}
+                    data-option-id={option.id}
+                  />
+                  <span className="pill__text">
+                    <OptionText text={option.text} lang={option.lang} />
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        );
+      })}
       {prompt.mood ? (
         <p className="parse__mood">
           Mood: <strong>{prompt.mood}</strong> <span className="muted">(every form in this course)</span>

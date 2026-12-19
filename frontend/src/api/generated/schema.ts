@@ -730,6 +730,7 @@ export interface components {
             passage?: components["schemas"]["PromptPassage"];
             pieces?: components["schemas"]["Option"][] | null;
             typedInput?: boolean;
+            voiceChoices?: components["schemas"]["VoiceChoice"][] | null;
         };
         PromptBlock: {
             highlight?: boolean;
@@ -968,6 +969,11 @@ export interface components {
             nt: number;
             /** Format: int64 */
             section: number;
+        };
+        VoiceChoice: {
+            lemma?: string;
+            options: string[] | null;
+            tense: string;
         };
         WorkedView: {
             attested: boolean;

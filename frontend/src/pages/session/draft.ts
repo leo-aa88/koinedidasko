@@ -36,7 +36,47 @@ export function initialDraft(prompt: Prompt): Draft {
       fields[field.name] = options[0].id;
     }
   }
-  return { optionId: null, pieceIds: [], text: "", fields };
+  return { optionId: null, pieceIds: [], text: "", fields: settleParse(prompt, fields) };
+}
+
+/**
+ * The voice options a parse offers for the verb and tense chosen so far:
+ * null when the prompt does not filter them, empty until a tense is chosen.
+ * The server sends the choices for every tense and verb on offer, so what is
+ * shown follows the learner's choices, never the right answer.
+ */
+export function voiceOptionIds(prompt: Prompt, fields: Record<string, string>): string[] | null {
+  const choices = prompt.voiceChoices ?? [];
+  if (choices.length === 0) {
+    return null;
+  }
+  const tense = fields.tense;
+  if (!tense) {
+    return [];
+  }
+  const entry =
+    choices.find((choice) => choice.tense === tense && choice.lemma === fields.lemma) ??
+    choices.find((choice) => choice.tense === tense && !choice.lemma);
+  return entry?.options ?? [];
+}
+
+/**
+ * Keeps a parse draft consistent with what is on offer: a voice the chosen
+ * verb and tense do not offer is cleared, and a single voice is filled in.
+ */
+export function settleParse(prompt: Prompt, fields: Record<string, string>): Record<string, string> {
+  const allowed = voiceOptionIds(prompt, fields);
+  if (allowed === null) {
+    return fields;
+  }
+  const next = { ...fields };
+  if (next.voice && !allowed.includes(next.voice)) {
+    delete next.voice;
+  }
+  if (!next.voice && allowed.length === 1) {
+    next.voice = allowed[0];
+  }
+  return next;
 }
 
 /** The request body for the answer, or null while the draft is incomplete. */

@@ -217,12 +217,43 @@ func voiceOptions(it *exercise.Item) (texts []string, id map[string]string) {
 	return texts, id
 }
 
+// voicesFor is what the page shows in a parse's voice field once the verb
+// and the tense named lemma and tense are chosen: the entry for that verb
+// and tense, else the entry for the tense (frontend draft.voiceOptionIds).
+func voicesFor(it *exercise.Item, lemma, tense string) []string {
+	id, text := map[string]string{}, map[string]string{}
+	for _, f := range it.Prompt.Fields {
+		for _, o := range f.Options {
+			id[f.Name+"|"+o.Text] = o.ID
+			text[o.ID] = o.Text
+		}
+	}
+	l, t := id["lemma|"+lemma], id["tense|"+tense]
+	var pick []string
+	for _, c := range it.Prompt.VoiceChoices {
+		if c.Tense == t && c.Lemma == "" && pick == nil {
+			pick = c.Options
+		}
+	}
+	for _, c := range it.Prompt.VoiceChoices {
+		if c.Tense == t && l != "" && c.Lemma == l {
+			pick = c.Options
+		}
+	}
+	var out []string
+	for _, o := range pick {
+		out = append(out, text[o])
+	}
+	return out
+}
+
 // Once taught, ἤμην and ἤμεθα parse as middle and only as middle: not
 // active and not passive. The imperfect of εἰμί is a paradigm of mixed voice,
 // so every voice question on any of its forms, a parse included, offers
 // active, middle and passive: never the shared label middle/passive, which
-// would overlap the middle (owner's decision, 2026-12-18; ADR 0010). The
-// choices are the same for each form, so they do not tell ἦν from ἤμην.
+// would overlap the middle (owner's decision, 2026-12-18; ADR 0010, ADR
+// 0016). In a parse those three go with the verb εἰμί and the imperfect as
+// the learner chooses them, so they tell neither ἦν from ἤμην nor the verb.
 func TestEimiMiddleFormsParseAsMiddleNeverPassive(t *testing.T) {
 	sc := scopeAt(t, "s2-mp-eimi")
 	for _, id := range []string{"eimi.impf.mid.1sg", "eimi.impf.mid.1pl"} {
@@ -230,8 +261,8 @@ func TestEimiMiddleFormsParseAsMiddleNeverPassive(t *testing.T) {
 		if !ok {
 			t.Fatalf("no parse for %s after its lesson", id)
 		}
-		texts, voiceID := voiceOptions(it)
-		if strings.Join(texts, "|") != "active|middle|passive" {
+		_, voiceID := voiceOptions(it)
+		if texts := voicesFor(it, "εἰμί", "imperfect"); strings.Join(texts, "|") != "active|middle|passive" {
 			t.Fatalf("%s: voice options %v, want active, middle, passive", id, texts)
 		}
 		if len(it.Answer.Analyses) != 1 {
@@ -274,7 +305,7 @@ func TestEimiMiddleFormsParseAsMiddleNeverPassive(t *testing.T) {
 				it := gen(t, sc, req)
 				var opts []string
 				if req.Kind == exercise.KindParse {
-					opts, _ = voiceOptions(it)
+					opts = voicesFor(it, "εἰμί", "imperfect")
 				} else {
 					for _, o := range it.Prompt.Options {
 						opts = append(opts, o.Text)
@@ -287,21 +318,23 @@ func TestEimiMiddleFormsParseAsMiddleNeverPassive(t *testing.T) {
 		}
 	}
 	// And the reverse: a shared middle/passive form is never set against
-	// “middle”, and its parse offers the shared label, not εἰμί's three.
+	// “middle”, and its parse offers the shared label, not εἰμί's three,
+	// unless the learner chooses εἰμί as the verb.
 	vq := gen(t, sc, exercise.Request{Kind: exercise.KindGrammar, Variant: "voice", FormID: "lyo.impf.mp.3sg"})
 	for _, o := range vq.Prompt.Options {
 		if o.Text == "middle" || o.Text == "passive" {
 			t.Errorf("the voice question on a middle/passive form offers %q as a wrong answer", o.Text)
 		}
 	}
-	if texts, _ := voiceOptions(gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "lyo.impf.mp.3sg"})); strings.Join(texts, "|") != "active|middle/passive" {
+	elueto := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "lyo.impf.mp.3sg"})
+	if texts := voicesFor(elueto, "λύω", "imperfect"); strings.Join(texts, "|") != "active|middle/passive" {
 		t.Errorf("parsing ἐλύετο offers %v", texts)
 	}
 	// The verse: parsed as middle, as the corpus has it, with the same three.
 	p := b.Passage("cap-s2-mp-eimi-1")
 	nt := gen(t, sc, exercise.Request{Kind: exercise.KindNTParse, PassageID: p.ID, TokenID: p.TargetTokenIDs[0]})
-	texts, voiceID := voiceOptions(nt)
-	if strings.Join(texts, "|") != "active|middle|passive" {
+	_, voiceID := voiceOptions(nt)
+	if texts := voicesFor(nt, "εἰμί", "imperfect"); strings.Join(texts, "|") != "active|middle|passive" {
 		t.Errorf("the verse with ἤμην: voice options %v", texts)
 	}
 	for _, a := range nt.Answer.Analyses {
