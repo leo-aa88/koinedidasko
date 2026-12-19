@@ -365,9 +365,8 @@ func TestTheCellNeedsTenseVoicePersonAndNumber(t *testing.T) {
 	}
 
 	// A shared middle/passive form: the shared label is the right voice and
-	// credits the cell. A bare form offers that label alone, there being no
-	// verse to tell a middle from a passive (ADR 0011); in a verse either
-	// reading credits the cell too (TestAVerseParseNamesTheFormWhateverTheVerseMeans).
+	// credits the cell. A parse offers that label alone, on its own or in a
+	// verse (ADR 0016, TestAVerseParseNamesTheFormWhateverTheVerseMeans).
 	mp := gen(t, scopeAt(t, "s6-challenge"), exercise.Request{Kind: exercise.KindParse, FormID: "lyo.pres.mp.3sg"})
 	if len(mp.Answer.Analyses) != 1 {
 		t.Fatalf("λύεται has %d accepted analyses, want 1", len(mp.Answer.Analyses))

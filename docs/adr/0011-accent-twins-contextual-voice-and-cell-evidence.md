@@ -63,12 +63,13 @@ excludes a passive reading on the strength of a tag.
   readings are right in every verse, as for a bare form; each credits
   `voice:mp` and the cell.
 
-  *Amended 2026-12-18 (owner's decision, ADR 0016).* A bare form has no
-  verse, so nothing tells a middle from a passive: with the present,
-  imperfect, perfect or pluperfect chosen, a bare parse offers active and
-  middle/passive only. A verse parse still offers all three and accepts them
-  as above. The voices on offer follow the tense the learner chooses, not
-  the form's, so they do not hint at the answer.
+  *Amended 2026-12-18 and 2026-12-19 (owner's decisions, ADR 0016).* A
+  parse names the form, so with the present, imperfect, perfect or
+  pluperfect chosen it offers active and middle/passive only, bare or in a
+  verse; the middle and passive readings are no longer offered or accepted
+  in a parse. What the form means in a verse is the question below. The
+  voices on offer follow the tense the learner chooses, not the form's, so
+  they do not hint at the answer.
 
 - **What the form means in a verse** is a separate question ("In this verse,
   is its meaning middle or passive?", the `use` variant of the verse

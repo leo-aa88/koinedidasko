@@ -7,6 +7,7 @@ package exercise
 import (
 	"fmt"
 	"math/rand"
+	"slices"
 	"sort"
 	"strings"
 
@@ -234,6 +235,9 @@ type View struct {
 	// shared marks the tenses whose middle and passive are one set of forms
 	// in the whole inventory (present, imperfect, perfect, pluperfect).
 	shared map[string]bool
+	// voiceNames are the voices the learner has been taught to name: the
+	// voices of the forms known whose voice is taught.
+	voiceNames map[string]bool
 }
 
 // View indexes everything a learner has been taught: the scope of a review.
@@ -265,6 +269,12 @@ func (e *Engine) ViewWithin(sc Scope, allow func(*content.Form) bool) *View {
 	for _, t := range content.Tenses {
 		if seen[t] {
 			v.tenses = append(v.tenses, t)
+		}
+	}
+	v.voiceNames = map[string]bool{}
+	for _, f := range v.known {
+		if f.VoiceConceptID == "" || sc.Concepts[f.VoiceConceptID] {
+			v.voiceNames[f.Features.Voice] = true
 		}
 	}
 	return v
@@ -467,6 +477,29 @@ func (g *gen) voiceTaught(f *content.Form) bool {
 	return f.VoiceConceptID == "" || g.sc.Concepts[f.VoiceConceptID]
 }
 
+// voiceOnOffer reports whether the voice chosen in a parse is among those
+// offered with the verb and the tense chosen: the entry for that verb and
+// tense, else the entry for the tense (as the page shows them). A prompt
+// without voice choices, stored before they existed, offers every voice.
+func voiceOnOffer(p Prompt, fields map[string]string) bool {
+	if len(p.VoiceChoices) == 0 {
+		return true
+	}
+	var offered []string
+	found := false
+	for _, c := range p.VoiceChoices {
+		if c.Tense == fields["tense"] && c.Lemma != "" && c.Lemma == fields["lemma"] {
+			offered, found = c.Options, true
+		}
+	}
+	for _, c := range p.VoiceChoices {
+		if !found && c.Tense == fields["tense"] && c.Lemma == "" {
+			offered, found = c.Options, true
+		}
+	}
+	return slices.Contains(offered, fields["voice"])
+}
+
 // separateVoices are the voice names of a paradigm of mixed voice.
 var separateVoices = []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive}
 
@@ -487,10 +520,28 @@ func (g *gen) mixedVoice(f *content.Form) bool {
 	return len(voices) > 1 && !voices[content.VoiceMP]
 }
 
-// describe names a form's grammar for a prompt, leaving out a voice the
-// learner has not been taught yet.
+// voiceNamed reports whether a form's voice may be named to the learner: the
+// form's voice is taught, and so is the name. A form the learner has not met
+// (a wrong choice, a spelling typed by mistake) may have a voice whose name
+// is not taught yet: ἤμεθα or ἔσομαι, middle, before the lesson that teaches
+// ἤμην as middle (ADR 0010).
+func (g *gen) voiceNamed(f *content.Form) bool {
+	return g.voiceTaught(f) && g.voiceNames[f.Features.Voice]
+}
+
+// tenseVoice names a form's tense and, once the learner has been taught it,
+// its voice: "imperfect" for ἤμην before its lesson, "imperfect middle" after.
+func (g *gen) tenseVoice(f *content.Form) string {
+	if g.voiceNamed(f) {
+		return content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[f.Features.Voice]
+	}
+	return content.TenseNames[f.Features.Tense]
+}
+
+// describe names a form's grammar for a prompt or feedback, leaving out a
+// voice the learner has not been taught yet.
 func (g *gen) describe(f *content.Form) string {
-	if g.voiceTaught(f) {
+	if g.voiceNamed(f) {
 		return Describe(f)
 	}
 	return content.TenseNames[f.Features.Tense] + ", " + content.PersonNumberNames[f.Features.PN()]
@@ -601,8 +652,8 @@ func (g *gen) neighbours(f *content.Form) []*content.Form {
 	return out
 }
 
-func contrast(f, d *content.Form) string {
-	return fmt.Sprintf("%s is %s: “%s”.", d.Surface, Describe(d), d.English[0])
+func (g *gen) contrast(f, d *content.Form) string {
+	return fmt.Sprintf("%s is %s: “%s”.", d.Surface, g.describe(d), d.English[0])
 }
 
 func (g *gen) lexeme(f *content.Form) *content.Lexeme { return g.e.B.Lexeme(f.LexemeID) }
@@ -623,8 +674,10 @@ func kindsLine(f *content.Form) string {
 	return strings.Join(parts, " + ")
 }
 
-func explain(f *content.Form) string {
-	s := fmt.Sprintf("%s = %s: “%s”.", f.Surface, Describe(f), f.English[0])
+// explain is the feedback line for a form, naming its voice only once the
+// learner has been taught it (ADR 0010).
+func (g *gen) explain(f *content.Form) string {
+	s := fmt.Sprintf("%s = %s: “%s”.", f.Surface, g.describe(f), f.English[0])
 	if f.Applicability == "deponent" {
 		s += " The form is " + content.VoiceNames[f.Features.Voice] + ", but this verb uses it with an active meaning."
 	}

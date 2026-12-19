@@ -204,6 +204,49 @@ func TestEimiMiddleVoiceWaitsForItsLesson(t *testing.T) {
 	}
 }
 
+// Nor is ἤμην's voice named anywhere a learner reads before its lesson: not
+// in a hint, a feedback line, or the explanation of a wrong choice, in any
+// session of the lessons that come before it (ADR 0010).
+func TestEimiMiddleIsNotNamedBeforeItsLesson(t *testing.T) {
+	load(t)
+	names := func(text string) bool {
+		return strings.Contains(strings.ReplaceAll(text, "middle/passive", ""), "middle")
+	}
+	checked := 0
+	for _, id := range []string{"s2-act-9", "s2-act-10", "s2-mp-1", "s2-mp-2"} {
+		ref := b.Lesson(id)
+		lex, con := b.TaughtThrough(ref.Index)
+		for seed := int64(1); seed <= 12; seed++ {
+			plan, err := eng.Plan(exercise.PlanInput{Lesson: ref, Scope: exercise.Scope{Lexemes: lex, Concepts: con}, Seed: seed})
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, pl := range plan {
+				it := pl.Item
+				about := strings.HasPrefix(it.FormID, "eimi.impf.mid")
+				texts := []string{it.Hint, it.Feedback.Correct, it.Feedback.Explanation, it.Prompt.Cue, it.Prompt.Instruction}
+				for _, d := range it.Answer.Diagnostics {
+					texts = append(texts, d)
+				}
+				for _, d := range it.Answer.Other {
+					texts = append(texts, d)
+				}
+				for _, text := range texts {
+					if (about || strings.Contains(text, "ἤμην") || strings.Contains(text, "ἤμεθα")) && names(text) {
+						t.Errorf("%s (seed %d), %s: %q", id, seed, it.Key, text)
+					}
+				}
+				if about {
+					checked++
+				}
+			}
+		}
+	}
+	if checked == 0 {
+		t.Fatal("no question about ἤμην in the lessons before its voice is taught")
+	}
+}
+
 func voiceOptions(it *exercise.Item) (texts []string, id map[string]string) {
 	id = map[string]string{}
 	for _, f := range it.Prompt.Fields {

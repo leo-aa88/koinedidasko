@@ -201,7 +201,7 @@ func (g *gen) g2e(f *content.Form) *Item {
 	it := &Item{Kind: KindG2E, Key: "g2e:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
 		Prompt:   Prompt{Instruction: "What does this form mean?", Greek: f.Surface},
 		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}, Blame: map[string][]string{}},
-		Feedback: Feedback{Correct: f.English[0], Explanation: explain(f), FormID: f.ID},
+		Feedback: Feedback{Correct: f.English[0], Explanation: g.explain(f), FormID: f.ID},
 		Hint:     hintPieces(f)}
 	opts := []Option{correct}
 	used := map[string]bool{f.English[0]: true}
@@ -215,7 +215,7 @@ func (g *gen) g2e(f *content.Form) *Item {
 		}
 		used[en] = true
 		op := Option{ID: g.id(), Text: en}
-		it.Answer.Diagnostics[op.ID] = fmt.Sprintf("“%s” would be %s (%s).", en, d.Surface, Describe(d))
+		it.Answer.Diagnostics[op.ID] = fmt.Sprintf("“%s” would be %s (%s).", en, d.Surface, g.describe(d))
 		it.Answer.Blame[op.ID] = blame(f, d)
 		opts = append(opts, op)
 	}
@@ -234,8 +234,8 @@ func (g *gen) e2g(f *content.Form) *Item {
 	it := &Item{Kind: KindE2G, Key: "e2g:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
 		Prompt:   Prompt{Instruction: "Which Greek form says this?", English: f.English[0], Cue: lx.Lemma + " · " + aspectCue[f.Features.Tense]},
 		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}, Blame: map[string][]string{}},
-		Feedback: Feedback{Correct: f.Surface, Explanation: explain(f), FormID: f.ID},
-		Hint:     fmt.Sprintf("You need the %s of the %s: %s.", content.PersonNumberNames[f.Features.PN()], content.TenseNames[f.Features.Tense]+" "+content.VoiceNames[f.Features.Voice], kindsLine(f))}
+		Feedback: Feedback{Correct: f.Surface, Explanation: g.explain(f), FormID: f.ID},
+		Hint:     fmt.Sprintf("You need the %s of the %s: %s.", content.PersonNumberNames[f.Features.PN()], g.tenseVoice(f), kindsLine(f))}
 	opts := []Option{correct}
 	shown := []*content.Form{f}
 next:
@@ -258,7 +258,7 @@ next:
 		}
 		shown = append(shown, d)
 		op := Option{ID: g.id(), Text: d.Surface, Lang: "grc"}
-		it.Answer.Diagnostics[op.ID] = contrast(f, d)
+		it.Answer.Diagnostics[op.ID] = g.contrast(f, d)
 		it.Answer.Blame[op.ID] = blame(f, d)
 		opts = append(opts, op)
 	}
@@ -323,7 +323,7 @@ func (g *gen) ending(f *content.Form) *Item {
 		Prompt: Prompt{Instruction: "Which ending builds this form?", English: f.English[0],
 			Cue: lx.Lemma + " · " + content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[f.Features.Voice]},
 		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}, Blame: map[string][]string{}},
-		Feedback: Feedback{Correct: "-" + endingOf(f) + " → " + f.Surface, Explanation: explain(f), FormID: f.ID},
+		Feedback: Feedback{Correct: "-" + endingOf(f) + " → " + f.Surface, Explanation: g.explain(f), FormID: f.ID},
 		Hint:     "It is the ending for “" + subjectOf(f) + "”."}
 	opts := []Option{correct}
 	seen := map[string]bool{endingOf(f): true}
@@ -392,7 +392,7 @@ func (g *gen) grammar(f *content.Form, variant string) *Item {
 	it := &Item{Kind: KindGrammar, Key: "grammar:" + variant + ":" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
 		Prompt:   Prompt{Greek: f.Surface},
 		Answer:   Answer{Diagnostics: map[string]string{}},
-		Feedback: Feedback{Explanation: explain(f), FormID: f.ID}, Hint: hintPieces(f)}
+		Feedback: Feedback{Explanation: g.explain(f), FormID: f.ID}, Hint: hintPieces(f)}
 	// A feature may be asked only when every analysis of this spelling,
 	// taught or not, agrees on it.
 	valid := map[string]bool{}
@@ -506,7 +506,7 @@ func (g *gen) decompose(f *content.Form, want string) *Item {
 	it := &Item{Kind: KindDecompose, Key: fmt.Sprintf("decompose:%s:%d", f.ID, pick), Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
 		Prompt:   Prompt{Instruction: "What is the highlighted piece of this form?", Greek: f.Surface},
 		Answer:   Answer{Diagnostics: map[string]string{}},
-		Feedback: Feedback{Correct: target.Text + " is the " + target.Label, Explanation: explain(f) + " " + f.Surface + " = " + blocksLine(f) + ".", FormID: f.ID},
+		Feedback: Feedback{Correct: target.Text + " is the " + target.Label, Explanation: g.explain(f) + " " + f.Surface + " = " + blocksLine(f) + ".", FormID: f.ID},
 		Hint:     "Count the pieces from the left: this is piece " + fmt.Sprint(pick+1) + " of " + fmt.Sprint(len(d.Blocks)) + "."}
 	for i, b := range d.Blocks {
 		it.Prompt.Blocks = append(it.Prompt.Blocks, PromptBlock{Text: b.Text, Highlight: i == pick})
@@ -563,7 +563,7 @@ func (g *gen) stem(f *content.Form) *Item {
 		Prompt:   Prompt{Instruction: "Which stem is this form built on?", Greek: f.Surface},
 		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}, Blame: map[string][]string{}},
 		Evidence: []Evidence{{Target: TargetPiece(content.BlockStem)}},
-		Feedback: Feedback{Correct: st + "- (" + g.lexeme(f).Lemma + ")", Explanation: explain(f) + " " + f.Surface + " = " + blocksLine(f) + ".", FormID: f.ID},
+		Feedback: Feedback{Correct: st + "- (" + g.lexeme(f).Lemma + ")", Explanation: g.explain(f) + " " + f.Surface + " = " + blocksLine(f) + ".", FormID: f.ID},
 		Hint:     "Take away the " + strings.ReplaceAll(kindsLine(f), "stem + ", "") + "."}
 	// A verb-specific stem (λαβ- of λαμβάνω) is tested directly here.
 	for _, ev := range g.ruleTargets(f) {
@@ -615,7 +615,7 @@ func (g *gen) assemble(f *content.Form) *Item {
 		Prompt: Prompt{Instruction: "Build the form from its pieces, in order.", English: f.English[0],
 			Cue: lx.Lemma + " · " + content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[f.Features.Voice] + " · " + aspectCue[f.Features.Tense]},
 		Answer:   Answer{Diagnostics: map[string]string{}},
-		Feedback: Feedback{Correct: blocksLine(f) + " → " + f.Surface, Explanation: explain(f), FormID: f.ID},
+		Feedback: Feedback{Correct: blocksLine(f) + " → " + f.Surface, Explanation: g.explain(f), FormID: f.ID},
 		Hint:     "Order: " + kindsLine(f) + "."}
 	type key struct{ kind, text string }
 	seen := map[key]bool{}
@@ -661,7 +661,7 @@ func (g *gen) assemble(f *content.Form) *Item {
 			}
 			seen[key{b.Kind, b.Text}] = true
 			op := Option{ID: g.id(), Text: b.Text, Lang: "grc", Label: b.Label}
-			it.Answer.Diagnostics[op.ID] = fmt.Sprintf("%s (%s) belongs to %s, %s.", b.Text, b.Label, n.Surface, Describe(n))
+			it.Answer.Diagnostics[op.ID] = fmt.Sprintf("%s (%s) belongs to %s, %s.", b.Text, b.Label, n.Surface, g.describe(n))
 			tray = append(tray, op)
 		}
 	}
@@ -701,16 +701,16 @@ func (g *gen) transform(f *content.Form) *Item {
 	case t.Features.Tense != f.Features.Tense:
 		feature = "tense"
 	}
-	change := "Change only the " + feature + ": make it " + Describe(t) + "."
+	change := "Change only the " + feature + ": make it " + g.describe(t) + "."
 	hint := "Order of the pieces: " + kindsLine(t) + "."
 	if t.Decomposition.WholeForm {
 		hint = "The answer is an irregular form, learned as a whole word."
 	}
 	correct := Option{ID: g.id(), Text: t.Surface, Lang: "grc"}
 	it := &Item{Kind: KindTransform, Key: "transform:" + f.ID + ">" + t.ID, Mode: ModeRecognition, FormID: t.ID, LexemeID: t.LexemeID, ConceptIDs: t.ConceptIDs,
-		Prompt:   Prompt{Instruction: change, Greek: f.Surface, Cue: Describe(f) + " · “" + f.English[0] + "”"},
+		Prompt:   Prompt{Instruction: change, Greek: f.Surface, Cue: g.describe(f) + " · “" + f.English[0] + "”"},
 		Answer:   Answer{Options: []string{correct.ID}, Diagnostics: map[string]string{}, Blame: map[string][]string{}},
-		Feedback: Feedback{Correct: f.Surface + " → " + t.Surface, Explanation: explain(t), FormID: t.ID},
+		Feedback: Feedback{Correct: f.Surface + " → " + t.Surface, Explanation: g.explain(t), FormID: t.ID},
 		Hint:     hint}
 	opts := []Option{correct}
 	shown := []*content.Form{t, f}
@@ -734,7 +734,7 @@ next:
 		}
 		shown = append(shown, d)
 		op := Option{ID: g.id(), Text: d.Surface, Lang: "grc"}
-		it.Answer.Diagnostics[op.ID] = contrast(t, d)
+		it.Answer.Diagnostics[op.ID] = g.contrast(t, d)
 		it.Answer.Blame[op.ID] = blame(t, d)
 		opts = append(opts, op)
 	}
@@ -763,7 +763,7 @@ func (g *gen) conjugate(f *content.Form) *Item {
 		Evidence: append([]Evidence{{Target: TargetCell(f)}, {Target: TargetLex(f.LexemeID), Field: OnPositive},
 			{Target: TargetTense(f.Features.Tense), Field: OnBlame}, {Target: TargetVoice(f.Features.Voice), Field: OnBlame},
 			{Target: TargetPN(f.Features.PN()), Field: OnBlame}}, g.ruleTargets(f)...),
-		Feedback: Feedback{Correct: f.Citation, Explanation: explain(f), FormID: f.ID},
+		Feedback: Feedback{Correct: f.Citation, Explanation: g.explain(f), FormID: f.ID},
 		Hint:     "Order: " + kindsLine(f) + "."}
 	if f.Decomposition.WholeForm {
 		it.Hint = "This is an irregular form learned as a whole word."
@@ -781,7 +781,7 @@ func (g *gen) conjugate(f *content.Form) *Item {
 			if f.Spelled(sp) {
 				continue
 			}
-			it.Answer.Other[greek.AccentKey(sp)] = fmt.Sprintf("%s is %s: “%s”.", sp, Describe(o), o.English[0])
+			it.Answer.Other[greek.AccentKey(sp)] = fmt.Sprintf("%s is %s: “%s”.", sp, g.describe(o), o.English[0])
 			it.Answer.Blame[greek.AccentKey(sp)] = blame(f, o)
 		}
 	}
@@ -819,19 +819,16 @@ func (p *parseForm) allows(r [5]string) bool {
 }
 
 // tenseVoices are the voices a parse offers once a tense is chosen, of the
-// names the learner has been taught (ADR 0016). Where middle and passive
-// are one set of forms (present, imperfect, perfect, pluperfect) a bare form
-// is named by the shared label alone, there being no verse to tell the two
-// apart; a verse parse offers both readings as well (ADR 0011). Where they
-// are separate forms (future, aorist) the shared label is never right and
-// is not offered.
-func (g *gen) tenseVoices(tense string, inVerse bool, taught map[string]bool) []string {
+// names the learner has been taught (ADR 0016). A parse names the form, in
+// a verse as on its own: where middle and passive are one set of forms
+// (present, imperfect, perfect, pluperfect) the form is named by the shared
+// label alone, and what it means in a verse is a question of its own
+// (ntUse, ADR 0011). Where they are separate forms (future, aorist) the
+// shared label is never right and is not offered.
+func (g *gen) tenseVoices(tense string, taught map[string]bool) []string {
 	want := separateVoices
 	if g.shared[tense] {
 		want = []string{content.VoiceActive, content.VoiceMP}
-		if inVerse {
-			want = []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive, content.VoiceMP}
-		}
 	}
 	var out []string
 	for _, v := range want {
@@ -842,7 +839,7 @@ func (g *gen) tenseVoices(tense string, inVerse bool, taught map[string]bool) []
 	return out
 }
 
-func (g *gen) parseFields(correctLexeme string, inVerse bool) *parseForm {
+func (g *gen) parseFields(correctLexeme string) *parseForm {
 	ids := map[string]map[string]string{"lemma": {}, "tense": {}, "voice": {}, "person": {}, "number": {}}
 	mk := func(field, value, text, lang string) Option {
 		o := Option{ID: g.id(), Text: text, Lang: lang}
@@ -895,7 +892,7 @@ func (g *gen) parseFields(correctLexeme string, inVerse bool) *parseForm {
 	}
 	voices := map[string][]string{}
 	for _, t := range g.tenses {
-		voices["|"+t] = g.tenseVoices(t, inVerse, taught)
+		voices["|"+t] = g.tenseVoices(t, taught)
 		for _, l := range lex {
 			if mixed[l.ID+"|"+t] {
 				voices[l.ID+"|"+t] = separateVoices
@@ -993,7 +990,7 @@ func (g *gen) parse(f *content.Form) *Item {
 	if !g.voiceTaught(f) {
 		return nil // a parse asks the voice
 	}
-	pf := g.parseFields(f.LexemeID, false)
+	pf := g.parseFields(f.LexemeID)
 	var readings [][5]string
 	// Only spellings with the same accents are the same word.
 	for _, h := range g.e.B.Homographs(f.Surface) {
@@ -1003,7 +1000,7 @@ func (g *gen) parse(f *content.Form) *Item {
 		Prompt:   Prompt{Instruction: "Parse this form.", Greek: f.Surface, Fields: pf.fields, VoiceChoices: pf.choices, Mood: content.MoodIndicative},
 		Answer:   Answer{Analyses: analyses(pf, readings)},
 		Evidence: parseEvidence(f),
-		Feedback: Feedback{Correct: g.lexeme(f).Lemma + " — " + Describe(f) + " indicative", Explanation: explain(f), FormID: f.ID},
+		Feedback: Feedback{Correct: g.lexeme(f).Lemma + " — " + g.describe(f) + " indicative", Explanation: g.explain(f), FormID: f.ID},
 		Hint:     hintPieces(f)}
 	if len(it.Answer.Analyses) == 0 {
 		return nil
@@ -1111,11 +1108,11 @@ func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
 	if f == nil || !g.voiceTaught(f) {
 		return nil
 	}
-	pf := g.parseFields(f.LexemeID, true)
-	// A parse names the form. For a shared middle/passive form the label
-	// and both readings are right, whatever the verse: what the form means
-	// here is another question (ntUse) and is not graded in the parse. The
-	// corpus's analysis of this exact token is accepted too.
+	pf := g.parseFields(f.LexemeID)
+	// A parse names the form. A shared middle/passive form is named by the
+	// shared label, whatever the verse: what the form means here is another
+	// question (ntUse) and is not graded in the parse (ADR 0016). The
+	// corpus's analysis of this exact token is accepted where it is on offer.
 	a := tok.Analysis
 	readings := readingsOf(f)
 	readings = append(readings, [5]string{f.LexemeID, a.Tense, a.Voice, fmt.Sprint(a.Person), a.Number})
@@ -1137,7 +1134,7 @@ func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
 			Mood: content.MoodIndicative, Passage: view},
 		Answer:   Answer{Analyses: analyses(pf, readings)},
 		Evidence: parseEvidence(f),
-		Feedback: Feedback{Correct: g.lexeme(f).Lemma + " — " + Describe(f) + " indicative", Explanation: explain(f) + ctx, FormID: f.ID,
+		Feedback: Feedback{Correct: g.lexeme(f).Lemma + " — " + g.describe(f) + " indicative", Explanation: g.explain(f) + ctx, FormID: f.ID,
 			Translation: p.Translation, Note: p.TranslationNote},
 		Hint: hintPieces(f)}
 	if len(it.Answer.Analyses) == 0 {

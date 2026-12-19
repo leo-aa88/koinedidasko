@@ -136,9 +136,10 @@ func TestAContextualMistakeDoesNotTouchMorphology(t *testing.T) {
 }
 
 // A parse names the form. In a verse where the meaning is plainly passive
-// ("it is written") the label and both readings are still right as a parse,
-// each credits the voice and the cell, and the parse gives no evidence about
-// interpretation at all.
+// ("it is written") the form is still named by the shared label, the only
+// voice besides active on offer with its tense (ADR 0016): it credits the
+// voice and the cell, and the parse gives no evidence about interpretation
+// at all. What the form means in the verse is the question of its own.
 func TestAVerseParseNamesTheFormWhateverTheVerseMeans(t *testing.T) {
 	sc := scopeAt(t, "s6-challenge")
 	for _, id := range []string{"cap-s5-mp-1", "cap-s2-mp-4"} {
@@ -153,35 +154,29 @@ func TestAVerseParseNamesTheFormWhateverTheVerseMeans(t *testing.T) {
 				t.Errorf("%s: a parse gives evidence about interpretation", id)
 			}
 		}
-		var voice exercise.Field
-		for _, fl := range it.Prompt.Fields {
-			if fl.Name == "voice" {
-				voice = fl
-			}
+		offered := voicesFor(it, b.Lexeme(f.LexemeID).Lemma, content.TenseNames[f.Features.Tense])
+		if strings.Join(offered, "|") != "active|middle/passive" {
+			t.Errorf("%s: with its tense chosen the verse parse offers %v", id, offered)
 		}
-		accepted := 0
-		for _, o := range voice.Options {
+		_, voiceID := voiceOptions(it)
+		for _, voice := range []string{"active", "middle", "passive", "middle/passive"} {
 			resp := map[string]string{}
 			for k, v := range it.Answer.Analyses[0] {
 				resp[k] = v
 			}
-			resp["voice"] = o.ID
+			resp["voice"] = voiceID[voice]
 			res := exercise.Grade(it, exercise.Response{Fields: resp})
 			right, wrong := outcomes(res)
-			switch o.Text {
-			case "middle", "passive", "middle/passive":
-				accepted++
+			switch voice {
+			case "middle/passive":
 				if !res.Correct || wrong != "" || !strings.Contains(right, exercise.TargetVoice(content.VoiceMP)) || !strings.Contains(right, exercise.TargetCell(f)) {
-					t.Errorf("%s parsed as %s: correct=%v right=%q wrong=%q", id, o.Text, res.Correct, right, wrong)
+					t.Errorf("%s parsed as %s: correct=%v right=%q wrong=%q", id, voice, res.Correct, right, wrong)
 				}
-			default: // active
-				if res.Correct || !strings.Contains(wrong, exercise.TargetVoice(content.VoiceMP)) {
-					t.Errorf("%s parsed as %s: correct=%v wrong=%q", id, o.Text, res.Correct, wrong)
+			default: // not on offer with this tense, or active
+				if res.Correct {
+					t.Errorf("%s parsed as %s is accepted", id, voice)
 				}
 			}
-		}
-		if accepted != 3 {
-			t.Errorf("%s: %d of the three labels were on offer", id, accepted)
 		}
 		// The feedback keeps the two apart and gives the verse's reading.
 		if ex := it.Feedback.Explanation; !strings.Contains(ex, "as a form this is middle/passive") || !strings.Contains(ex, p.Reading.Reason) {

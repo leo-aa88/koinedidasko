@@ -77,6 +77,14 @@ imperfect middle/passive subsection had nothing on εἰμί. The same switch le
    chooses them (ADR 0016). Before that lesson the active forms are parsed
    against what any imperfect offers (`gen.mixedVoice`, `gen.parseFields`).
 
+   *Amended 2026-12-19.* Point 3 was not kept everywhere: before its lesson
+   the hint of "Which Greek form says this?" asked for "the imperfect
+   middle", and the feedback and the explanation of a wrong or mistyped
+   choice called ἤμην, ἤμεθα and εἰμί's future forms middle. Every text a
+   learner reads now names a form's voice only once that voice and its
+   name are taught (`gen.voiceNamed`); before, it gives the tense, person
+   and number. Test: `TestEimiMiddleIsNotNamedBeforeItsLesson`.
+
 6. **A lesson added in front of one already opened.** `statusOf` keeps a
    lesson open once the learner has a progress row for it. Rows are created
    only for lessons that were unlocked at the time, so this cannot open

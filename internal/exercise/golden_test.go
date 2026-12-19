@@ -36,6 +36,11 @@ var updateGolden = flag.Bool("update", false, "rewrite testdata/regular_plans.go
 // a parse came to carry its voice choices per tense (ADR 0016): every
 // digest changed, the lessons before s2-mp-eimi by that field alone (their
 // plans are otherwise identical), the later ones by the voices on offer.
+// On 2026-12-19 verse parses came to offer what bare parses do (ADR 0016):
+// that changed s2-mp-eimi and the reviews at s3-challenge and s6-challenge,
+// the pinned sessions with a verse parse, and nothing else. Then hints and
+// feedback came to name a voice only once its name is taught (ADR 0010):
+// that changed the wording of questions in the lessons before s3-pas-1.
 // For a section challenge everything but its last question, the New
 // Testament parse, is pinned; that one is drawn from the pools.
 //

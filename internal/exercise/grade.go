@@ -153,6 +153,12 @@ func Grade(it *Item, r Response) Result {
 		}
 		res.Fields = best
 		res.Correct = bestN == len(parseFieldNames)
+		// The server, not the page, decides what may be chosen: a voice that
+		// is not on offer with the verb and tense chosen is wrong (ADR 0016).
+		if !voiceOnOffer(it.Prompt, r.Fields) {
+			res.Fields["voice"] = false
+			res.Correct = false
+		}
 	default:
 		for _, id := range it.Answer.Options {
 			res.Correct = res.Correct || id == r.OptionID

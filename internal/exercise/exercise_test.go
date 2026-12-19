@@ -205,10 +205,10 @@ func TestParseScoresEachFieldSeparately(t *testing.T) {
 	}
 }
 
-// A shared middle/passive form accepts every voice it can be. A bare form
-// has no verse to tell a middle from a passive, so its parse offers the
-// shared label alone, and the label is right; a verse parse offers and
-// accepts all three (TestAVerseParseNamesTheFormWhateverTheVerseMeans).
+// A shared middle/passive form is named by the shared label. A parse
+// offers that label alone, on its own or in a verse, and the label is
+// right; what the form means in a verse is a question of its own (ADR 0016,
+// TestAVerseParseNamesTheFormWhateverTheVerseMeans).
 func TestSharedMiddlePassiveAcceptsEveryDefensibleVoice(t *testing.T) {
 	sc := scopeAt(t, "s4-pas-1") // by now middle and passive exist as separate labels
 	it := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: "pisteuo.pres.mp.3sg"})
@@ -291,6 +291,63 @@ func TestParseVoicesFollowTheChosenTense(t *testing.T) {
 		vq := gen(t, sc, exercise.Request{Kind: exercise.KindGrammar, Variant: "voice", FormID: "poieo.impf.act.3sg"})
 		if got := strings.Join(texts(vq), "|"); got != "active|middle/passive" {
 			t.Errorf("at %s, which voice is ἐποίει? offers %s", at, got)
+		}
+	}
+}
+
+// The server decides what may be chosen: a voice that is not on offer with
+// the verb and the tense chosen is wrong, though the page could never send
+// it, and is not credited field by field. An item stored before voice
+// choices existed offers every voice, as it did then.
+func TestAVoiceNotOnOfferWithTheChosenTenseIsWrong(t *testing.T) {
+	sc := scopeAt(t, "s6-challenge")
+	option := func(it *exercise.Item, field, text string) string {
+		for _, f := range it.Prompt.Fields {
+			for _, o := range f.Options {
+				// "another verb" is any verb on offer but εἰμί.
+				if f.Name == field && (o.Text == text || (text == "another verb" && o.Text != "εἰμί")) {
+					return o.ID
+				}
+			}
+		}
+		t.Fatalf("%s: no %s option %q", it.Key, field, text)
+		return ""
+	}
+	answer := func(it *exercise.Item, changes map[string]string) exercise.Result {
+		resp := map[string]string{}
+		for k, v := range it.Answer.Analyses[0] {
+			resp[k] = v
+		}
+		for field, text := range changes {
+			resp[field] = option(it, field, text)
+		}
+		if err := exercise.Validate(it, exercise.Response{Fields: resp}); err != nil {
+			t.Fatalf("%s: %v", it.Key, err)
+		}
+		return exercise.Grade(it, exercise.Response{Fields: resp})
+	}
+	for _, c := range []struct {
+		form    string
+		changes map[string]string
+	}{
+		{"lyo.pres.mp.3sg", map[string]string{"tense": "aorist"}},         // middle/passive with the aorist
+		{"ginomai.aor.mid.3sg", map[string]string{"tense": "present"}},    // middle with the present
+		{"lyo.aor.pas.3sg", map[string]string{"tense": "imperfect"}},      // passive with the imperfect
+		{"eimi.impf.mid.1sg", map[string]string{"lemma": "another verb"}}, // middle with another verb and the imperfect
+	} {
+		it := gen(t, sc, exercise.Request{Kind: exercise.KindParse, FormID: c.form})
+		if res := answer(it, nil); !res.Correct {
+			t.Fatalf("%s: the right answer is not accepted: %v", c.form, res.Fields)
+		}
+		res := answer(it, c.changes)
+		if res.Correct || res.Fields["voice"] {
+			t.Errorf("%s with %v: correct=%v, voice credited=%v", c.form, c.changes, res.Correct, res.Fields["voice"])
+		}
+		// Stored before voice choices existed: graded field by field, as then.
+		old := *it
+		old.Prompt.VoiceChoices = nil
+		if res := answer(&old, c.changes); !res.Fields["voice"] {
+			t.Errorf("%s with %v, an item without choices: voice not credited", c.form, c.changes)
 		}
 	}
 }
