@@ -24,6 +24,7 @@ import (
 	"github.com/leo-aa88/koinedidasko/internal/content"
 	"github.com/leo-aa88/koinedidasko/internal/exercise"
 	"github.com/leo-aa88/koinedidasko/internal/learning"
+	"github.com/leo-aa88/koinedidasko/internal/seo"
 	"github.com/leo-aa88/koinedidasko/internal/web"
 )
 
@@ -96,11 +97,14 @@ func Build(cfg config.Config, appCfg appconfig.Config, db *database.DB, bundle *
 	out.Learn = &learning.Service{DB: fw.DB(), B: bundle, Eng: &exercise.Engine{B: bundle}, Now: clock.Now, Limit: out.Auth.Allow, Seed: randomSeed}
 
 	// Global middleware for everything registered from here on: privacy
-	// headers, a strict Origin check, and the framework's signed
-	// double-submit CSRF token on every state-changing request.
+	// headers, what search engines may index, a strict Origin check, and the
+	// framework's signed double-submit CSRF token on every state-changing
+	// request.
+	site := seo.New(seo.Config{Origin: appCfg.Origin, ExtraOrigins: appCfg.ExtraOrigins, APIPrefix: cfg.API.Prefix, Production: appCfg.Production})
 	router := fw.Router()
-	router.Use(api.PrivacyHeaders(cfg.API.Prefix), api.OriginGuard(appCfg.AllowedOrigins(cfg.HTTP.Addr)), gauth.CSRFMiddleware(csrfCfg))
+	router.Use(api.PrivacyHeaders(cfg.API.Prefix), site.Middleware(), api.OriginGuard(appCfg.AllowedOrigins(cfg.HTTP.Addr)), gauth.CSRFMiddleware(csrfCfg))
 	router.GET("/healthz", func(c *gin.Context) { c.JSON(http.StatusOK, gin.H{"data": gin.H{"status": "ok"}}) })
+	site.Register(router)
 
 	out.API = &api.API{Cfg: appCfg, Auth: out.Auth, Learn: out.Learn, Bundle: bundle, Clock: clock, Log: logger, DevMail: out.DevMail, Prefix: cfg.API.Prefix, HTTPAddr: cfg.HTTP.Addr}
 	humaAPI := fw.API()

@@ -54,6 +54,7 @@ internal/mastery      review scheduler · internal/gamify  XP, streaks
 internal/learning     sessions, checkpoints, progress (transactions)
 internal/authn        magic-link sign-in, sessions, rate limits, mail
 internal/api          HTTP routes (Huma handlers on Gombit)
+internal/seo          sitemap, robots.txt, noindex, 404s, per-page head tags
 internal/store        GORM models · database/migrations  versioned SQL
 frontend/             React app; frontend/src/api/generated is generated
 e2e/                  Playwright suite
@@ -174,6 +175,17 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   that answers 401 (e2e "a signed-out first visit makes no failed request").
 - Every control and its test: [`docs/SECURITY.md`](docs/SECURITY.md). How to
   report a vulnerability: [`.github/SECURITY.md`](.github/SECURITY.md).
+
+### Search engines
+
+- The public pages are the list in `internal/seo/pages.go`: it is the sitemap,
+  and it gives each page its title, description and canonical address. Every
+  other page is served with `noindex`. A new client route goes in that file
+  too (`Pages` if anyone may open it, otherwise `appRoutes`), or the server
+  answers it with 404; `TestRoutesMatchTheRouter` fails on a difference.
+- Do not disallow `/api/` in `robots.txt`: a crawler renders `/sources`
+  through it. API answers carry `X-Robots-Tag: noindex` instead.
+- Only production may be indexed, preview mode included.
 
 ### API and database
 

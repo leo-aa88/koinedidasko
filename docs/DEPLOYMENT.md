@@ -132,7 +132,7 @@ The repository is public under the GNU AGPL v3, with a
 contributing guide, code of conduct, security policy, issue and pull-request
 forms and Dependabot. The git history was scanned on 2026-12-09, before publishing: no keys,
 tokens or database URLs in any commit. Private vulnerability reporting, secret
-scanning and push protection are switched on. Two things only you can do are
+scanning and push protection are switched on. Three things only you can do are
 still open:
 
 ### 1. Make `contact@koinedidasko.com` receive mail
@@ -151,7 +151,31 @@ are lost.
    the two into one record instead of keeping both.
 4. Send a test message to `contact@koinedidasko.com` from another account.
 
-### 2. Protect `main`
+### 2. Get the site into search engines
+
+The app serves <https://koinedidasko.com/sitemap.xml> and `/robots.txt` by
+itself. Search engines find a new site much sooner when its owner tells them:
+
+1. [Google Search Console](https://search.google.com/search-console) → **Add
+   property** → **Domain** → `koinedidasko.com`. Copy the `TXT` record it shows.
+2. **Cloudflare → koinedidasko.com → DNS → Records**: add it as type `TXT`, name
+   `@`. Back in Search Console, press **Verify**. (No code or tracking script is
+   added to the site.)
+3. Search Console → **Sitemaps** → enter
+   `https://koinedidasko.com/sitemap.xml` → **Submit**.
+4. [Bing Webmaster Tools](https://www.bing.com/webmasters) → **Import from
+   Google Search Console**. DuckDuckGo uses Bing's results.
+5. Optional: make `www.koinedidasko.com` work. In Cloudflare DNS add `CNAME`
+   `www` → `koinedidasko.com`, **Proxied** (orange cloud), then **Rules →
+   Redirect Rules**: hostname `www.koinedidasko.com` → dynamic redirect to
+   `concat("https://koinedidasko.com", http.request.uri.path)`, status 301,
+   preserve the query string. The bare domain's own records stay *DNS only*.
+
+Only `/`, `/sources`, `/privacy` and `/terms` are offered to search engines. The
+site is indexed in preview mode too; the review status stays on *Sources*. The
+`fly.dev` address redirects to the domain, except for the health checks.
+
+### 3. Protect `main`
 
 `main` has no ruleset yet. In **Settings → Rules → Rulesets**, require a pull
 request and the *CI and deploy* checks before merging. Merging to `main`

@@ -34,6 +34,11 @@ configuration refuses that (`appconfig`, tested).
   `X-Content-Type-Options: nosniff`, HSTS in production; HTML gets a `script-src 'self'` policy and `X-Frame-Options: DENY`.
   This app adds `Cache-Control: no-store` to all API and auth responses and
   `Referrer-Policy: no-referrer` to `/auth/*`.
+- Learner pages, `/auth/*` and API answers carry `X-Robots-Tag: noindex`, and
+  outside production everything does (`internal/seo`, `TestIndexingRules`). In
+  production a page asked for on another host (the `fly.dev` address) is
+  redirected to the configured `APP_ORIGIN`; the target is never taken from the
+  request's host. `TestOtherHostsLeadToTheOneAddress`.
 - No third-party scripts, analytics or fonts are loaded. The typeface is self-hosted.
 - Greek and translations are rendered as text by React; there is no HTML sink.
 

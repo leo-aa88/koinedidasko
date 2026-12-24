@@ -168,6 +168,7 @@ internal/exercise the 12 exercise kinds, grading, session planner
 internal/mastery  review scheduler · internal/gamify  XP, streaks, achievements
 internal/learning sessions, checkpoints, progress (PostgreSQL transactions)
 internal/authn    magic-link sign-in, sessions, rate limits, mail adapters
+internal/seo      sitemap, robots.txt, indexing rules, per-page head tags
 internal/api      HTTP routes · internal/app  wiring · internal/appconfig  fail-closed settings
 frontend/         React + TypeScript single-page app (client generated from openapi.json)
 e2e/              Playwright suite
