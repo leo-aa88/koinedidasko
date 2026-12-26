@@ -39,11 +39,7 @@ func runValidate(release bool, report string) error {
 		logf("warning [%s] %s: %s", p.Code, p.Subject, p.Message)
 	}
 	for _, p := range rep.ReleaseBlockers {
-		msg := p.Message
-		if len(msg) > 220 {
-			msg = msg[:220] + "…"
-		}
-		logf("RELEASE BLOCKER [%s] %s: %s", p.Code, p.Subject, msg)
+		logf("RELEASE BLOCKER [%s] %s: %s", p.Code, p.Subject, shortenBlockerMessage(p.Message))
 	}
 	logf("content %s (%s…): %d errors, %d warnings, %d release blockers; %d items and %d session plans checked",
 		rep.ContentVersion, rep.Hash[:12], len(rep.Errors), len(rep.Warnings), len(rep.ReleaseBlockers), rep.Stats["items.checked"], rep.Stats["plans.checked"])
@@ -54,4 +50,17 @@ func runValidate(release bool, report string) error {
 		return fmt.Errorf("the bundle is a valid candidate but is NOT release-ready: %d release blocker(s)", len(rep.ReleaseBlockers))
 	}
 	return nil
+}
+
+// shortenBlockerMessage limits the preview to 220 Unicode code points.
+func shortenBlockerMessage(message string) string {
+	const maxRunes = 220
+	remaining := maxRunes
+	for offset := range message {
+		if remaining == 0 {
+			return message[:offset] + "…"
+		}
+		remaining--
+	}
+	return message
 }
