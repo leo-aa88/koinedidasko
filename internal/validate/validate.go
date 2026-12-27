@@ -893,6 +893,20 @@ func (v *validator) checkItem(it *exercise.Item, where string) {
 	}
 }
 
+// A passage can cover several canonical verses or display a reference as an excerpt.
+func (v *validator) checkReadingVerse(lessonID string, it *exercise.Item, ps *content.Passage, versesUsed map[string]bool) {
+	if it.Prompt.Passage == nil || ps == nil {
+		v.err("plan", lessonID, "item %s of a New Testament reading lesson shows no verse", it.Key)
+		return
+	}
+	for _, verse := range ps.Verses {
+		if versesUsed[verse] {
+			v.err("plan", lessonID, "the verse %s appears twice in one reading session", verse)
+		}
+		versesUsed[verse] = true
+	}
+}
+
 var allRequests = []exercise.Request{
 	{Kind: exercise.KindG2E}, {Kind: exercise.KindE2G}, {Kind: exercise.KindEnding}, {Kind: exercise.KindAssemble},
 	{Kind: exercise.KindDecompose}, {Kind: exercise.KindStem}, {Kind: exercise.KindTransform}, {Kind: exercise.KindConjugate},
@@ -985,15 +999,7 @@ func (v *validator) items() {
 				it := pl.Item
 				v.checkItem(it, l.ID)
 				if reading {
-					ps := b.Passage(it.PassageID)
-					switch {
-					case it.Prompt.Passage == nil || ps == nil:
-						v.err("plan", l.ID, "item %s of a New Testament reading lesson shows no verse", it.Key)
-					case versesUsed[ps.Reference]:
-						v.err("plan", l.ID, "the verse %s appears twice in one reading session", ps.Reference)
-					default:
-						versesUsed[ps.Reference] = true
-					}
+					v.checkReadingVerse(l.ID, it, b.Passage(it.PassageID), versesUsed)
 				}
 				if keys[it.Key] {
 					v.err("plan", l.ID, "repeats item %s within one session", it.Key)
