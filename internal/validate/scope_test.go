@@ -73,6 +73,18 @@ func TestFocusDefinitionsKeepToTheirTense(t *testing.T) {
 		p := practice(b, "s2-act-2")
 		p.CompareParadigms = append(p.CompareParadigms, "impf.act")
 	}, "compares impf.act")
+	// What a lesson teaches, its focus names: a taught stem brings no
+	// paradigm into the practice by itself (ADR 0017).
+	refused("a lesson teaching a stem whose paradigm its focus does not name", func(b *content.Bundle) {
+		p := practice(b, "s5-act-6")
+		var kept []string
+		for _, k := range p.FocusParadigms {
+			if k != "aor.mid" {
+				kept = append(kept, k)
+			}
+		}
+		p.FocusParadigms = kept
+	}, "s5-act-6: teaches stem:tithemi.mid, and none of its 6 forms")
 	// A lesson that introduces verbs covers them in the tenses it lists: allowed.
 	if l := b.Lesson("s2-act-5").Lesson; len(l.IntroLexemeIDs) == 0 || len(l.Practice.CompareParadigms) != 0 || strings.Join(l.Practice.FocusParadigms, " ") != "pres.act impf.act" {
 		t.Errorf("s2-act-5: %v %v %v", l.IntroLexemeIDs, l.Practice.FocusParadigms, l.Practice.CompareParadigms)

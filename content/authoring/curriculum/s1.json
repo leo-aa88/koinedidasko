@@ -21,7 +21,7 @@
          "lexemes": ["akouo", "grapho"], "worked": ["akouo.pres.act.3pl"], "focus": ["pres.act"], "items": 10},
         {"id": "s1-act-4", "title": "Seeing and sending", "summary": "βλέπω and πέμπω join your vocabulary.",
          "lexemes": ["blepo", "pempo"], "worked": ["blepo.pres.act.2sg"], "focus": ["pres.act"], "items": 10},
-        {"id": "s1-act-5", "title": "Remaining: all six persons together", "summary": "Learn μένω and mix every person and number across seven verbs.",
+        {"id": "s1-act-5", "title": "Remaining: all six persons together", "summary": "Learn μένω and practise it in all six persons.",
          "lexemes": ["meno"], "worked": ["meno.pres.act.3sg"], "focus": ["pres.act"], "items": 12},
         {"id": "s1-act-6", "title": "When vowels meet: λαλέω", "summary": "A stem ending in ε contracts with the ending. Learn to see the familiar endings underneath.",
          "lexemes": ["laleo"], "teaches": ["rule:contract-e"], "worked": ["laleo.pres.act.1sg", "laleo.pres.act.1pl"], "focus": ["pres.act"], "items": 10,

@@ -41,6 +41,13 @@ var updateGolden = flag.Bool("update", false, "rewrite testdata/regular_plans.go
 // the pinned sessions with a verse parse, and nothing else. Then hints and
 // feedback came to name a voice only once its name is taught (ADR 0010):
 // that changed the wording of questions in the lessons before s3-pas-1.
+// On 2026-12-28 a lesson that introduces verbs came to ask about those verbs
+// only, and a taught stem stopped bringing in paradigms outside the lesson's
+// focus (ADR 0017): that changed 32 lessons (27 that introduce verbs, the
+// three on forms of εἰμί, the one on four perfect stems, and s4-pas-1, which
+// asked the future passive of βάλλω) and no review, no challenge and no
+// other lesson about a mechanism. s5-act-7 changed once more when its focus
+// came to list the imperfect middle/passive its rule teaches.
 // For a section challenge everything but its last question, the New
 // Testament parse, is pinned; that one is drawn from the pools.
 //

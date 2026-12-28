@@ -521,9 +521,12 @@ func keys(plan []exercise.Planned) []string {
 }
 
 func TestPlansAreDeterministicAndVaried(t *testing.T) {
-	sc := scopeAt(t, "s2-act-5")
-	ref := b.Lesson("s2-act-5")
-	in := exercise.PlanInput{Lesson: ref, Scope: sc, Seed: 42, Due: []string{"lex:pisteuo", "cell:pres.act.3pl"}}
+	// A lesson about a mechanism (the temporal augment): it has a warm-up on
+	// the verbs taught before it. A lesson that introduces verbs has none
+	// (ADR 0017).
+	sc := scopeAt(t, "s2-act-3")
+	ref := b.Lesson("s2-act-3")
+	in := exercise.PlanInput{Lesson: ref, Scope: sc, Seed: 42, Due: []string{"lex:pisteuo", "cell:impf.act.3pl"}}
 	a, err := eng.Plan(in)
 	if err != nil {
 		t.Fatal(err)

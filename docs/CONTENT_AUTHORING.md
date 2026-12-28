@@ -87,23 +87,43 @@ Read the error list; it names the verse of every mismatch.
 
 ## A lesson's grammatical scope
 
-`focus` lists the paradigms a lesson practises, and it keeps to the section's
-tense. A paradigm of another tense is in a lesson's practice in three cases
-only (ADR 0013):
+`focus` lists the paradigms a lesson practises, and it is the only place
+that does: a form is asked in a lesson only if its paradigm is in the
+lesson's `focus` (ADR 0013, ADR 0017). Inside those paradigms, what is asked
+depends on what the lesson is about.
 
-- the lesson **introduces verbs** (`lexemes`): those verbs are practised in
-  every paradigm the focus lists, because a verb met in the aorist section is
-  new in the present too. No other verb is asked about in those paradigms.
+- A lesson **about particular verbs** introduces verbs (`lexemes`), or
+  teaches nothing but stems of particular verbs. It asks about the verbs it
+  introduces, in every paradigm the focus lists (a verb met in the aorist
+  section is new in the present too), and about the forms that carry a
+  concept it teaches. No form of another verb is asked about, offered as a
+  wrong choice or used for a retry. (The headwords offered in a parse's
+  verb field are the verbs taught so far.)
+- A lesson **about a mechanism** teaches a pattern, a rule, a tense or a
+  voice and introduces no verb. It asks about every verb taught so far, in
+  the paradigms of the section's tense.
+
+The focus keeps to the section's tense. A paradigm of another tense is in
+it in two cases only:
+
+- the lesson **introduces verbs**: those verbs are practised in every
+  paradigm the focus lists;
 - the lesson **explicitly compares** the two (its concept text or summary
-  says so): list the paradigm in `focus` and again in `compare`. Every taught
-  verb may then be asked about in it.
-- a form **carries a concept the lesson teaches**.
+  says so): list the paradigm in `focus` and again in `compare`. A lesson
+  about a mechanism then asks every taught verb in it; a lesson about verbs
+  asks its own verbs.
 
 The build refuses a focus that reaches into another tense otherwise. A
 reading lesson or a challenge introduces no verbs, so every other tense in
 its focus is declared in `compare`; the section challenges declare none.
-Do not widen a focus to make a session longer: places that the scope cannot
-fill go to in-scope material.
+
+A concept in `teaches` brings no paradigm with it. A stem serves several
+tenses, and teaching it does not put all of them into the lesson: only the
+paradigms in the focus. So **list in `focus` every paradigm the lesson
+teaches**. The validator refuses a lesson that teaches a concept none of
+whose forms is in its focus. Add a paradigm because the lesson teaches it
+(an explanation step is about it), never to make a session longer or the
+validator quiet: places that the scope cannot fill go to in-scope material.
 
 ## The table of a pattern
 

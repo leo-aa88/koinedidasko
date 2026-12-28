@@ -1171,6 +1171,7 @@ func (v *validator) sessionScope(session *exercise.View, ref *content.LessonRef,
 // focus holds every lesson's focus to its own tense (ADR 0013): a paradigm
 // of another tense is declared as an explicit comparison, or belongs to a
 // lesson that introduces verbs, which it then covers in every tense listed.
+// And the focus names every paradigm the lesson teaches (ADR 0017).
 func (v *validator) focus() {
 	for _, ref := range v.b.Lessons() {
 		l := ref.Lesson
@@ -1201,6 +1202,32 @@ func (v *validator) focus() {
 		last := v.b.Lessons()[len(v.b.Lessons())-1].Lesson.ID
 		if l.Kind == content.LessonChallenge && l.ID != last && len(compare) > 0 {
 			v.err("scope", l.ID, "a section challenge keeps to its own tense; only the course challenge is cumulative")
+		}
+		// Whatever a lesson teaches it can practise (ADR 0017). A concept
+		// brings no paradigm into a lesson that the focus does not declare,
+		// so a concept whose forms all lie outside the focus would be taught
+		// and never asked: the focus has to name the paradigm.
+		lex, con := v.b.TaughtThrough(ref.Index)
+		at := exercise.Scope{Lexemes: lex, Concepts: con}
+		session := v.eng.SessionView(at, ref)
+		for _, c := range l.TeachesConceptIDs {
+			taught, in := 0, 0
+			for i := range v.b.Forms {
+				f := &v.b.Forms[i]
+				has := f.VoiceConceptID == c
+				for _, fc := range f.ConceptIDs {
+					has = has || fc == c
+				}
+				if has && at.Eligible(f) {
+					taught++
+					if session.Has(f) {
+						in++
+					}
+				}
+			}
+			if taught > 0 && in == 0 {
+				v.err("scope", l.ID, "teaches %s, and none of its %d forms is in a paradigm of the lesson's focus", c, taught)
+			}
 		}
 	}
 }

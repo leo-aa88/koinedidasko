@@ -38,7 +38,7 @@ func masteryStates(tense string) [][2][]string {
 }
 
 // scopeRule is the rule restated from the curriculum alone, independently of
-// the engine: which forms a lesson may show.
+// the engine: which forms a lesson may show (ADR 0013 as amended by ADR 0017).
 func scopeRule(ref *content.LessonRef) func(f *content.Form) (bool, string) {
 	l := ref.Lesson
 	set := func(list []string) map[string]bool {
@@ -51,6 +51,29 @@ func scopeRule(ref *content.LessonRef) func(f *content.Form) (bool, string) {
 	focus, compare, intro, teaches := set(l.Practice.FocusParadigms), set(l.Practice.CompareParadigms), set(l.IntroLexemeIDs), set(l.TeachesConceptIDs)
 	lex, con := b.TaughtThrough(ref.Index)
 	at := exercise.Scope{Lexemes: lex, Concepts: con}
+	carries := func(f *content.Form) bool {
+		for _, c := range append(append([]string{}, f.ConceptIDs...), f.VoiceConceptID) {
+			if teaches[c] {
+				return true
+			}
+		}
+		return false
+	}
+	// A lesson is about particular verbs when it introduces some, or teaches
+	// nothing but the stems of particular verbs.
+	onlyStems := len(l.TeachesConceptIDs) > 0
+	for _, id := range l.TeachesConceptIDs {
+		onlyStems = onlyStems && b.Concept(id).Type == "stem"
+	}
+	aboutVerbs := len(l.IntroLexemeIDs) > 0 || onlyStems
+	// Its verbs, and the paradigms of mixed voice it teaches a form of.
+	verbs, mixed := set(l.IntroLexemeIDs), map[string]bool{}
+	for i := range b.Forms {
+		if f := &b.Forms[i]; carries(f) {
+			verbs[f.LexemeID] = true
+			mixed[f.ParadigmID] = mixed[f.ParadigmID] || f.OwnVoice()
+		}
+	}
 	return func(f *content.Form) (bool, string) {
 		if !at.Eligible(f) {
 			return false, "taught after this lesson"
@@ -59,15 +82,22 @@ func scopeRule(ref *content.LessonRef) func(f *content.Form) (bool, string) {
 		if l.Kind != content.LessonOrdinary {
 			return focus[key], "outside the focus"
 		}
-		if focus[key] && f.Features.Tense == ref.Section.Tense || compare[key] || focus[key] && intro[f.LexemeID] {
-			return true, ""
+		if !focus[key] && !compare[key] {
+			return false, "a paradigm the lesson does not declare"
 		}
-		for _, c := range append(append([]string{}, f.ConceptIDs...), f.VoiceConceptID) {
-			if teaches[c] {
+		if !aboutVerbs {
+			if f.Features.Tense == ref.Section.Tense || compare[key] || carries(f) {
 				return true, ""
 			}
+			return false, "another tense, not compared, not a concept of the lesson"
 		}
-		return false, "another tense, not compared, not a new verb, not a concept of the lesson"
+		if compare[key] {
+			return verbs[f.LexemeID], "compared, but not one of the lesson's verbs"
+		}
+		if intro[f.LexemeID] || carries(f) || mixed[f.ParadigmID] {
+			return true, ""
+		}
+		return false, "a verb the lesson neither introduces nor teaches a concept of"
 	}
 }
 

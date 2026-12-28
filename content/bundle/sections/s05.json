@@ -748,7 +748,9 @@
               "perf.act",
               "aor.act",
               "pres.act",
-              "fut.act"
+              "fut.act",
+              "impf.act",
+              "aor.mid"
             ]
           }
         },
@@ -859,7 +861,8 @@
               "perf.act",
               "impf.act",
               "aor.act",
-              "pres.act"
+              "pres.act",
+              "impf.mp"
             ]
           }
         },
@@ -1012,7 +1015,9 @@
               "aor.act",
               "fut.act",
               "fut.pas",
-              "impf.act"
+              "impf.act",
+              "aor.pas",
+              "perf.act"
             ]
           }
         },
