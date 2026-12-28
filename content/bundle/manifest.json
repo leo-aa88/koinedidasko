@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "0.1.0-candidate",
   "releaseStatus": "candidate",
-  "hash": "437b8a12a5fe9263cc0d0947a6c130f38c34c1da6200ec91754e834b4941e7c9",
+  "hash": "912a5143f46b675053156f0085f7d191b4c8bf0e195bc0702034066a8ccdf9f4",
   "files": {
     "build-audit.json": "8689684bfc90bcf80aafddd0b71d4b91f0a944420133d99eb2b5f3fc13c5446c",
     "concepts.json": "22dd586858738e3cd6e5ef412d4f363c8fbd2274bb6406837a3a5f1c37f76745",
@@ -12,11 +12,11 @@
     "passages.json": "0d7a232d00cecdab2ec1ba726fd89a5e7e32ff2a20ca0de2acd1bcaf40fe056e",
     "pools.json": "a5e879d33e79995d63f661723dd3934531f3bae3d9bdfa0c4c1344a56f249733",
     "pronouns.json": "a4cf23ab9ff1f00643c33139e8dc95e9c040f1dd95e6b4bd3e99337f45e53969",
-    "sections/s01.json": "af626d01388279fd6bb2c90ea45002f53e0dcbc3d5658be4fd9b27f7b9431869",
+    "sections/s01.json": "4fdb8f214b43e42e82966ff9c20d265066b34c8c51334a677399278175c60aae",
     "sections/s02.json": "7998ccd61e24ea5c46da66f4586d6cab5cd40ae87316aa8e33654cff15ae15e1",
     "sections/s03.json": "76445f25d4fabf1e2638cc478845dc3edd960f1fa05eda9e6a2d4a9b4087c251",
     "sections/s04.json": "5e829abc9f74c08eee1aa851e3475b67748b04dc51684fb07a6fc3114975cdfe",
-    "sections/s05.json": "80a00f835e0abe22975d0f837869ccf68089fc8d325768235714aaf0df6c7c0e",
+    "sections/s05.json": "6c5c2769e2445a45b74fbf915d65f608b3399c819bcf9179efa37511dcb9d6df",
     "sections/s06.json": "6fe7cb0994cdc7a1ba4bda25819fbdf671cf4b0f5ffd72eb897d920f4e531bec",
     "templates.json": "a155c66231145582b79a2e1914358b7da93038e19fecd5f64dbf4ca483b05640"
   },

@@ -1,6 +1,8 @@
 # ADR 0013 — A session has a grammatical scope of its own
 
-**Status:** accepted · 2026-12-11 · decided by the owner
+**Status:** accepted · 2026-12-11 · decided by the owner · the scope of a
+regular lesson amended by ADR 0017 (a lesson on new verbs keeps to them; a
+taught concept brings in no paradigm outside the focus)
 
 ## Context
 
