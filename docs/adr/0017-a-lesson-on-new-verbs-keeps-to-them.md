@@ -51,7 +51,8 @@ verb. Its scope is
 - the rest of a paradigm of mixed voice of which it teaches a form (εἰμί:
   ἤμην and ἤμεθα among the active forms).
 
-No other verb is asked about, shown as a wrong choice, or used for a retry.
+No form of another verb is asked about, shown as a wrong choice, or used
+for a retry.
 
 Any other regular lesson is **about a mechanism**: a pattern, a rule, a
 tense, a voice. Verbs taught earlier are the examples the mechanism is
@@ -61,6 +62,19 @@ taught so far. The lesson on the temporal augment still sets ἤκουον besid
 ἐπίστευον, and the lesson on the plural endings still asks the singular.
 
 Reading lessons, challenges and Review are unchanged.
+
+### Headwords are not forms
+
+The scope is about the form a question tests and the forms it shows. Two
+questions also offer dictionary forms as choices: a parse asks which verb
+the form belongs to, and "which Greek verb has this meaning?" offers
+headwords. Those choices are the verbs taught by the lesson's place, the
+lesson's own and earlier ones alike, as they were before this decision.
+Offering the lesson's verbs alone would make the verb of a parse no
+question at all in a lesson on one verb. The same holds for the English
+meanings offered as wrong choices of "what does this verb mean?". No Greek
+headword taught after the lesson is ever offered, and the form parsed and
+the verb whose meaning is asked are always the lesson's.
 
 ### The planner is unchanged
 
@@ -87,15 +101,19 @@ focus: it would be taught and never asked.
   perfect of ἀνοίγω the same way (ἠνοίγη, ἀνέῳγεν); its focus now lists
   `aor.pas` and `perf.act`. In both lessons the added paradigms admit only
   the forms those steps teach: ἵστημι and δοκέω have no forms in them.
+- `s5-act-7` teaches the contraction of -όω with two imperfect
+  middle/passive examples in its rule (ἐπληροῦτο, ἐπληροῦντο); its focus now
+  lists `impf.mp`. μαρτυρέω, which the lesson also introduces, is practised
+  in that paradigm too.
 - The summary of `s1-act-5`, which introduces μένω, no longer promises
   practice "across seven verbs".
 - Forms that are no longer asked in the lesson that introduces their verb,
   because the focus does not list their paradigm, are met in Review, in
   reading lessons and in challenges: the future passive of γινώσκω,
   εὑρίσκω, ἀφίημι and βάλλω; the aorist passive, future middle and future
-  passive of ἵστημι and the aorist passive of τίθημι; the imperfect
-  middle/passive of πληρόω. Whether any of these belongs in its lesson's
-  focus is an editorial question, not the generator's.
+  passive of ἵστημι and the aorist passive of τίθημι. Whether any of these
+  belongs in its lesson's focus is an editorial question, not the
+  generator's.
 
 ## Consequences
 
@@ -109,14 +127,16 @@ focus: it would be taught and never asked.
   A form is drilled at most twice, each time by a different kind of
   question (meaning, ending, pieces, construction, person and number,
   parse), and every such lesson still reaches its length.
-- The rule explanation of `s5-act-7` gives ἐπληροῦτο as an example, and the
-  lesson's focus has no `impf.mp`: the lesson asks the active imperfect of
-  πληρόω only. Left as it is for the editor.
+- A session's questions are stored when it starts. A lesson session left
+  unfinished before this change keeps the questions it was planned with;
+  its retries follow the new scope. No migration: a new session of the
+  lesson is planned by the new rule.
 
 ## Tests
 
 `internal/exercise/lesson_verbs_test.go` (first practice and practising
 again, unrelated targets due, retries, a lesson about a mechanism, a shared
-stem, review); `scope_test.go` restates the rule over every lesson;
+stem, the headwords on offer, review); `scope_test.go` restates the rule
+over every lesson;
 `golden_test.go`; `internal/validate` `TestFocusDefinitionsKeepToTheirTense`
 and the validator's `scope` checks.

@@ -96,8 +96,9 @@ depends on what the lesson is about.
   teaches nothing but stems of particular verbs. It asks about the verbs it
   introduces, in every paradigm the focus lists (a verb met in the aorist
   section is new in the present too), and about the forms that carry a
-  concept it teaches. No other verb is asked about, offered as a wrong
-  choice or used for a retry.
+  concept it teaches. No form of another verb is asked about, offered as a
+  wrong choice or used for a retry. (The headwords offered in a parse's
+  verb field are the verbs taught so far.)
 - A lesson **about a mechanism** teaches a pattern, a rule, a tense or a
   voice and introduces no verb. It asks about every verb taught so far, in
   the paradigms of the section's tense.

@@ -151,8 +151,10 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   introduces. Section challenges are about their own tense; only "The whole
   indicative" is cumulative.
 - A lesson that introduces verbs is about those verbs (ADR 0017): it asks
-  about them and about forms that carry a concept it teaches, never about
-  another verb, in a question, a wrong choice or a retry. Only a lesson about
+  about them and about forms that carry a concept it teaches, never about a
+  form of another verb, in a question, a wrong choice or a retry. (Headwords
+  offered as choices, in a parse's verb field or a meaning question, are
+  the verbs taught by the lesson's place.) Only a lesson about
   a mechanism (a pattern, a rule, a tense, a voice, and no new verb) ranges
   over the verbs taught before it. The focus is the only declaration of
   paradigms: a taught stem never brings in a paradigm the focus does not

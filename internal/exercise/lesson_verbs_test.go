@@ -2,6 +2,7 @@ package exercise_test
 
 import (
 	"fmt"
+	"math/rand"
 	"sort"
 	"strings"
 	"testing"
@@ -329,5 +330,93 @@ func TestReviewIsNotNarrowedToALessonsVerbs(t *testing.T) {
 	sort.Strings(list)
 	if len(list) < 15 || !asked["pisteuo"] || !asked["lego"] {
 		t.Fatalf("review at s3-act-6 asked about %d verbs: %s", len(list), fmt.Sprint(list))
+	}
+}
+
+// Headwords are not forms. A question keeps to the lesson in the form it
+// tests; the dictionary forms it offers as choices (the verb field of a
+// parse, the verbs of "which Greek verb has this meaning?") are the verbs
+// taught by the lesson's place, the lesson's own and earlier ones alike.
+// With the lesson's verbs alone, naming the verb of a form in a lesson on
+// one verb would be no question at all. Nothing taught after the lesson is
+// ever offered (ADR 0017).
+func TestHeadwordChoicesAreTheVerbsTaughtSoFar(t *testing.T) {
+	full := fullScope(t)
+	byLemma := map[string]string{}
+	for i := range b.Lexemes {
+		byLemma[b.Lexemes[i].Lemma] = b.Lexemes[i].ID
+	}
+	parses, meanings, earlier := 0, 0, 0
+	for _, ref := range b.Lessons() {
+		l := ref.Lesson
+		if l.Kind != content.LessonOrdinary || len(l.IntroLexemeIDs) == 0 {
+			continue
+		}
+		taught, _ := b.TaughtThrough(ref.Index)
+		own := map[string]bool{}
+		for _, id := range l.IntroLexemeIDs {
+			own[id] = true
+		}
+		// headwords checks the dictionary forms a question offers: each a
+		// verb taught by now, the right one among them, and never alone.
+		headwords := func(it *exercise.Item, opts []exercise.Option, right string) {
+			t.Helper()
+			seen := map[string]bool{}
+			for _, o := range opts {
+				id, ok := byLemma[o.Text]
+				if !ok {
+					t.Errorf("%s: %s offers %s, which is no headword", l.ID, it.Key, o.Text)
+					continue
+				}
+				seen[id] = true
+				if !taught[id] {
+					t.Errorf("%s: %s offers %s, a verb taught after the lesson", l.ID, it.Key, o.Text)
+				}
+				if !own[id] {
+					earlier++
+				}
+			}
+			if !seen[right] || (len(taught) > 1 && len(seen) < 2) {
+				t.Errorf("%s: %s offers %d verbs; the right one among them: %v", l.ID, it.Key, len(seen), seen[right])
+			}
+		}
+		for seed := int64(1); seed <= 4; seed++ {
+			plan, err := eng.Plan(exercise.PlanInput{Lesson: ref, Scope: full, Seed: seed})
+			if err != nil {
+				t.Fatalf("%s: %v", l.ID, err)
+			}
+			for _, pl := range plan {
+				it := pl.Item
+				if it.Kind != exercise.KindParse {
+					continue
+				}
+				f := b.Form(it.FormID)
+				if f == nil {
+					t.Fatalf("%s: %s parses no form", l.ID, it.Key)
+				}
+				for _, fd := range it.Prompt.Fields {
+					if fd.Name == "lemma" {
+						parses++
+						headwords(it, fd.Options, f.LexemeID)
+					}
+				}
+			}
+		}
+		// "Which Greek verb has this meaning?", asked of each new verb.
+		view := eng.SessionView(full, ref)
+		for i, id := range l.IntroLexemeIDs {
+			it, ok := view.Generate(exercise.Request{Kind: exercise.KindLexical, LexemeID: id, Variant: "e2g"}, rand.New(rand.NewSource(int64(i)+1)))
+			if !ok {
+				continue // fewer than three other verbs taught yet
+			}
+			meanings++
+			if it.LexemeID != id {
+				t.Errorf("%s: %s is about %s", l.ID, it.Key, it.LexemeID)
+			}
+			headwords(it, it.Prompt.Options, id)
+		}
+	}
+	if parses < 100 || meanings < 30 || earlier < 300 {
+		t.Fatalf("checked %d parses and %d meaning questions; %d headwords of earlier verbs on offer", parses, meanings, earlier)
 	}
 }

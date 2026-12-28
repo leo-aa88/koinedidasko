@@ -46,7 +46,8 @@ var updateGolden = flag.Bool("update", false, "rewrite testdata/regular_plans.go
 // focus (ADR 0017): that changed 32 lessons (27 that introduce verbs, the
 // three on forms of εἰμί, the one on four perfect stems, and s4-pas-1, which
 // asked the future passive of βάλλω) and no review, no challenge and no
-// other lesson about a mechanism.
+// other lesson about a mechanism. s5-act-7 changed once more when its focus
+// came to list the imperfect middle/passive its rule teaches.
 // For a section challenge everything but its last question, the New
 // Testament parse, is pinned; that one is drawn from the pools.
 //
