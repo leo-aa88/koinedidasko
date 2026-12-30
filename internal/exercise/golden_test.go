@@ -7,6 +7,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 	"testing"
 
@@ -14,7 +15,10 @@ import (
 	"github.com/leo-aa88/koinedidasko/internal/exercise"
 )
 
-var updateGolden = flag.Bool("update", false, "rewrite testdata/regular_plans.golden.json from the current planner")
+var (
+	updateGolden  = flag.Bool("update", false, "rewrite testdata/regular_plans.golden.json from the current planner; needs -changed")
+	goldenChanged = flag.String("changed", "", "with -update: the ids, comma-separated, whose sessions are meant to change; any other difference is refused")
+)
 
 // Sessions are pinned: the same questions in the same order for the same
 // seed. The golden file was first written from the planner as it stood
@@ -51,8 +55,15 @@ var updateGolden = flag.Bool("update", false, "rewrite testdata/regular_plans.go
 // For a section challenge everything but its last question, the New
 // Testament parse, is pinned; that one is drawn from the pools.
 //
+// On 2026-12-29 the curriculum came to declare which verbs a lesson practises
+// (ADR 0018): that changed s1-act-5, which ranges over every verb taught
+// again and has the digest it had before ADR 0017, and s3-act-1 and s3-act-2,
+// between which the rule of ψ and ξ moved; and nothing else.
+//
 // A change to the forms or lessons of the course legitimately changes these
-// sessions: rerun with -update and say why in the commit.
+// sessions. Name them: -update -changed s1-act-5,s3-act-1 rewrites the file
+// only if exactly those sessions differ, so that a session nobody meant to
+// change cannot slip into a regenerated file. Say why in the commit.
 func TestRegularLessonsPlanAsBefore(t *testing.T) {
 	load(t)
 	got := map[string]string{}
@@ -109,14 +120,6 @@ func TestRegularLessonsPlanAsBefore(t *testing.T) {
 		}
 	}
 	const path = "testdata/regular_plans.golden.json"
-	if *updateGolden {
-		raw, _ := json.MarshalIndent(got, "", "  ")
-		if err := os.WriteFile(path, append(raw, '\n'), 0o644); err != nil {
-			t.Fatal(err)
-		}
-		t.Logf("wrote %d lesson digests", len(got))
-		return
-	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
@@ -131,7 +134,26 @@ func TestRegularLessonsPlanAsBefore(t *testing.T) {
 			changed = append(changed, id)
 		}
 	}
-	if len(got) != len(want) || len(changed) > 0 {
-		t.Fatalf("%d of %d regular lessons no longer plan as before: %s", len(changed), len(want), strings.Join(changed, " "))
+	for id := range got {
+		if _, ok := want[id]; !ok {
+			changed = append(changed, id)
+		}
+	}
+	sort.Strings(changed)
+	if *updateGolden {
+		meant := strings.FieldsFunc(*goldenChanged, func(r rune) bool { return r == ',' || r == ' ' })
+		sort.Strings(meant)
+		if strings.Join(meant, " ") != strings.Join(changed, " ") {
+			t.Fatalf("golden file not rewritten: -changed names [%s], the sessions that differ are [%s]", strings.Join(meant, " "), strings.Join(changed, " "))
+		}
+		raw, _ := json.MarshalIndent(got, "", "  ")
+		if err := os.WriteFile(path, append(raw, '\n'), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		t.Logf("wrote %d lesson digests", len(got))
+		return
+	}
+	if len(changed) > 0 {
+		t.Fatalf("%d of %d pinned sessions no longer plan as before: %s", len(changed), len(want), strings.Join(changed, " "))
 	}
 }

@@ -82,8 +82,9 @@ agents. The ones that matter most:
 - One gate on progression: 70% or more right without a hint passes a lesson.
   No extra pass conditions, session kinds or separate learning paths.
 - One idea per screen.
-- A lesson that introduces verbs asks about those verbs only; a lesson about
-  a pattern or a rule uses the verbs taught before it as examples (ADR 0017).
+- Every regular lesson declares whether it practises its own verbs
+  (`"verbs": "own"`) or every verb taught so far (`"taught"`). The engine
+  never guesses (ADR 0017, ADR 0018).
   A lesson's `focus` lists every paradigm it teaches and no other.
 - About a quarter of a review is read in New Testament verses (ADR 0015), as
   a goal that never costs a due target, the session's length or its filter.

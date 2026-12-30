@@ -134,6 +134,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:aor1.act:sg"
             ],
@@ -231,6 +232,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:aor1.act:pl"
             ],
@@ -346,6 +348,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "rule:liquid-aorist",
               "pat:aor.liq.act:sg",
@@ -441,6 +444,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:aor.k.act:sg",
               "pat:aor.k.act:pl"
@@ -590,6 +594,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:aor2.act:sg",
               "pat:aor2.act:pl"
@@ -704,6 +709,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "rule:aor2-alpha"
             ],
@@ -830,6 +836,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "requiredConceptIds": [
               "pat:aor.root.act:sg",
               "pat:aor.root.act:pl"
@@ -972,6 +979,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "requiredConceptIds": [
               "pat:fut.liq.mid:sg",
               "pat:fut.liq.mid:pl"
@@ -1093,6 +1101,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "aor.act",
@@ -1209,6 +1218,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "aor.act",
@@ -1293,6 +1303,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "aor.act",
@@ -1490,6 +1501,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "requiredConceptIds": [
               "pat:aor2.mid:sg",
               "pat:aor2.mid:pl",
@@ -1670,6 +1682,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:aor.pas:sg",
               "pat:aor.pas:pl"
@@ -1784,6 +1797,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:aor2.pas:sg",
               "pat:aor2.pas:pl"

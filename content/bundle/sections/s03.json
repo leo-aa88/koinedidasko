@@ -27,10 +27,11 @@
           "position": 1,
           "kind": "lesson",
           "title": "One small σ: I will, you will, he will",
-          "summary": "The future is the present with σ in front of the ending: πιστεύω → πιστεύσω.",
+          "summary": "The future is the present with σ in front of the ending: πιστεύω → πιστεύσω. After a consonant the σ fuses or the consonant drops: γράψω, δοξάσω.",
           "teachesConceptIds": [
             "tense:fut",
-            "pat:fut.act:sg"
+            "pat:fut.act:sg",
+            "rule:stop-sigma"
           ],
           "steps": [
             {
@@ -53,6 +54,19 @@
                 "The only difference from the present is the σ: πιστεύω / πιστεύσω, πιστεύεις / πιστεύσεις, πιστεύει / πιστεύσει."
               ],
               "conceptId": "pat:fut.act:sg"
+            },
+            {
+              "id": "s3-act-1:concept:rule:stop-sigma",
+              "kind": "explain",
+              "title": "When σ meets a consonant: ψ, ξ and a vanishing dental",
+              "body": [
+                "A stem that ends in a stop consonant reacts with the σ of the tense marker.",
+                "Lips (π, β, φ) + σ → ψ: γραφ-σ-ω → γράψω, “I will write”; πεμπ-σ-ω → πέμψω.",
+                "Throat (κ, γ, χ) + σ → ξ: ἀγ-σ-ω → ἄξω, “I will lead”.",
+                "Teeth (τ, δ, θ, and ζ) simply drop out before σ: δοξαζ-σ-ω → δοξάσω, “I will glorify”.",
+                "So when a form has ψ or ξ just before the ending, undo the fusion in your head: ψ = π/β/φ + σ, ξ = κ/γ/χ + σ."
+              ],
+              "conceptId": "rule:stop-sigma"
             },
             {
               "id": "s3-act-1:worked:0",
@@ -105,6 +119,15 @@
               }
             },
             {
+              "id": "s3-act-1:worked:2",
+              "kind": "worked",
+              "title": "Worked example: γράψω",
+              "body": [
+                "γράψω — “I will write”"
+              ],
+              "formId": "grapho.fut.act.1sg"
+            },
+            {
               "id": "s3-act-1:guided:0",
               "kind": "guided",
               "title": "Try it",
@@ -117,12 +140,29 @@
                 "answer": 1,
                 "why": "The σ before the ending marks the future: πιστεύσει, “he will believe”."
               }
+            },
+            {
+              "id": "s3-act-1:guided:1",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "πέμψω hides which two letters in its ψ?",
+                "options": [
+                  "π + σ",
+                  "κ + σ",
+                  "τ + σ"
+                ],
+                "answer": 0,
+                "why": "A lip consonant (π, β, φ) + σ is written ψ: πεμπ-σ-ω → πέμψω."
+              }
             }
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
-              "pat:fut.act:sg"
+              "pat:fut.act:sg",
+              "rule:stop-sigma"
             ],
             "focusParadigms": [
               "fut.act"
@@ -133,11 +173,10 @@
           "id": "s3-act-2",
           "position": 2,
           "kind": "lesson",
-          "title": "We will, you will, they will; and when σ meets a consonant",
-          "summary": "The plural, and the fusions ψ and ξ: γράψω, διδάξω, ἕξω.",
+          "title": "We will, you will, they will",
+          "summary": "The three plural endings, and two futures with ξ: διδάξω and ἕξω.",
           "teachesConceptIds": [
             "pat:fut.act:pl",
-            "rule:stop-sigma",
             "stem:didasko.didak",
             "stem:echo.fut"
           ],
@@ -150,19 +189,6 @@
                 "Plural: πιστεύσομεν, “we will believe”; πιστεύσετε, “you (all) will believe”; πιστεύσουσι(ν), “they will believe”."
               ],
               "conceptId": "pat:fut.act:pl"
-            },
-            {
-              "id": "s3-act-2:concept:rule:stop-sigma",
-              "kind": "explain",
-              "title": "When σ meets a consonant: ψ, ξ and a vanishing dental",
-              "body": [
-                "A stem that ends in a stop consonant reacts with the σ of the tense marker.",
-                "Lips (π, β, φ) + σ → ψ: γραφ-σ-ω → γράψω, “I will write”; πεμπ-σ-ω → πέμψω.",
-                "Throat (κ, γ, χ) + σ → ξ: ἀγ-σ-ω → ἄξω, “I will lead”.",
-                "Teeth (τ, δ, θ, and ζ) simply drop out before σ: δοξαζ-σ-ω → δοξάσω, “I will glorify”.",
-                "So when a form has ψ or ξ just before the ending, undo the fusion in your head: ψ = π/β/φ + σ, ξ = κ/γ/χ + σ."
-              ],
-              "conceptId": "rule:stop-sigma"
             },
             {
               "id": "s3-act-2:concept:stem:didasko.didak",
@@ -185,31 +211,6 @@
             {
               "id": "s3-act-2:worked:0",
               "kind": "worked",
-              "title": "Worked example: γράψω",
-              "body": [
-                "γράψω — “I will write”"
-              ],
-              "formId": "grapho.fut.act.1sg"
-            },
-            {
-              "id": "s3-act-2:guided:auto0",
-              "kind": "guided",
-              "title": "Try it",
-              "formId": "grapho.fut.act.1sg",
-              "guided": {
-                "prompt": "In γράψω, which piece is the ending?",
-                "options": [
-                  "γραφ",
-                  "σ",
-                  "ω"
-                ],
-                "answer": 2,
-                "why": "ω is the ending; with it the form means “I will write”."
-              }
-            },
-            {
-              "id": "s3-act-2:worked:1",
-              "kind": "worked",
               "title": "Worked example: δοξάσει",
               "body": [
                 "δοξάσει — “he/she/it will glorify”"
@@ -217,7 +218,7 @@
               "formId": "doxazo.fut.act.3sg"
             },
             {
-              "id": "s3-act-2:guided:auto1",
+              "id": "s3-act-2:guided:auto0",
               "kind": "guided",
               "title": "Try it",
               "formId": "doxazo.fut.act.3sg",
@@ -233,7 +234,7 @@
               }
             },
             {
-              "id": "s3-act-2:worked:2",
+              "id": "s3-act-2:worked:1",
               "kind": "worked",
               "title": "Worked example: ἕξει",
               "body": [
@@ -242,26 +243,27 @@
               "formId": "echo.fut.act.3sg"
             },
             {
-              "id": "s3-act-2:guided:0",
+              "id": "s3-act-2:guided:auto1",
               "kind": "guided",
               "title": "Try it",
+              "formId": "echo.fut.act.3sg",
               "guided": {
-                "prompt": "πέμψω hides which two letters in its ψ?",
+                "prompt": "In ἕξει, which piece is the ending?",
                 "options": [
-                  "π + σ",
-                  "κ + σ",
-                  "τ + σ"
+                  "ἑχ",
+                  "σ",
+                  "ει"
                 ],
-                "answer": 0,
-                "why": "A lip consonant (π, β, φ) + σ is written ψ: πεμπ-σ-ω → πέμψω."
+                "answer": 2,
+                "why": "ει is the ending; with it the form means “he/she/it will have”."
               }
             }
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
-              "pat:fut.act:pl",
-              "rule:stop-sigma"
+              "pat:fut.act:pl"
             ],
             "focusParadigms": [
               "fut.act"
@@ -362,6 +364,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "rule:contract-lengthening"
             ],
@@ -421,6 +424,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "impf.act",
@@ -583,6 +587,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "requiredConceptIds": [
               "rule:liquid-future",
               "pat:fut.liq.act:sg",
@@ -696,6 +701,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "fut.act"
@@ -822,6 +828,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "requiredConceptIds": [
               "pat:pres.mi.act:sg",
               "pat:pres.mi.act:pl"
@@ -876,6 +883,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "fut.act"
@@ -1053,6 +1061,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "requiredConceptIds": [
               "pat:pres.mi.mp:sg",
               "pat:pres.mi.mp:pl"
@@ -1213,6 +1222,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:fut.mid:sg",
               "pat:fut.mid:pl"
@@ -1263,6 +1273,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "focusParadigms": [
               "fut.mid"
             ]
@@ -1461,6 +1472,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:fut.pas:sg",
               "pat:fut.pas:pl",

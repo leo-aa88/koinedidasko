@@ -483,9 +483,23 @@ type Guided struct {
 	Why     string   `json:"why"`
 }
 
+// Which verbs a regular lesson practises. The curriculum declares it for
+// every regular lesson; nothing infers it (ADR 0018).
+const (
+	// VerbsOwn: the verbs the lesson introduces, and the forms that carry a
+	// concept it teaches. No other verb is asked about.
+	VerbsOwn = "own"
+	// VerbsTaught: every verb taught by the lesson's place, the lesson's own
+	// included, in the paradigms it declares.
+	VerbsTaught = "taught"
+)
+
 // Practice configures the scored session of a lesson.
 type Practice struct {
 	Items int `json:"items"`
+	// Verbs is VerbsOwn or VerbsTaught for a regular lesson, and empty for a
+	// reading lesson or a challenge, whose scope is its focus.
+	Verbs string `json:"verbs,omitempty"`
 	// RequiredConceptIDs each need one independent success to pass.
 	RequiredConceptIDs []string `json:"requiredConceptIds,omitempty"`
 	// FocusParadigms are the "tense.voice" patterns this lesson drills.

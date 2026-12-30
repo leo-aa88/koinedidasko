@@ -2,7 +2,9 @@
 
 **Status:** accepted · 2026-12-28 · decided by the owner · amends ADR 0013
 (what a regular lesson's scope is) and TDD §3.3 and §7.2 (the warm-up of
-a lesson)
+a lesson) · amended by ADR 0018 (the curriculum declares which of the two
+kinds a lesson is, it is not inferred; `s1-act-5` ranges over seven verbs
+again)
 
 ## Context
 

@@ -15,6 +15,7 @@ import (
 	"github.com/leo-aa88/koinedidasko/internal/content"
 	"github.com/leo-aa88/koinedidasko/internal/exercise"
 	"github.com/leo-aa88/koinedidasko/internal/learning"
+	"github.com/leo-aa88/koinedidasko/internal/store"
 )
 
 type answerBody struct {
@@ -1331,5 +1332,73 @@ func TestARetryKeepsThePracticeFilter(t *testing.T) {
 				t.Errorf("round %d: a practice session filtered to πιστεύω retried with %s", round, it.Key)
 			}
 		}
+	}
+}
+
+// A content update may also move a concept into a lesson the learner has
+// already passed (ADR 0018: the rule of ψ and ξ went from s3-act-2 to
+// s3-act-1). Nobody is left without it: a learner who had passed the first
+// lesson and not reached the rule is shown its step at the head of the next
+// lesson, and only then asked γράψομεν.
+func TestAConceptMovedIntoAPassedLessonIsStillTaught(t *testing.T) {
+	const passed, next, rule = "s3-act-1", "s3-act-2", "rule:stop-sigma"
+	step := passed + ":concept:" + rule
+	// reached puts a learner after s3-act-1, with or without the rule.
+	reached := func(withRule bool) (*client, string) {
+		c, email := signedIn(t)
+		uid := userID(t, email)
+		id, now := uuid.MustParse(uid), env.app.Clock.Now()
+		lex, con := bundle.TaughtThrough(bundle.Lesson(passed).Index)
+		if !withRule {
+			delete(con, rule)
+		}
+		var rows []any
+		for _, ref := range bundle.Lessons()[:bundle.Lesson(next).Index] {
+			rows = append(rows, &store.LessonProgress{UserID: id, LessonID: ref.Lesson.ID, ContentVersion: "earlier", Status: learning.LessonCompleted, SeenSteps: []string{}, StartedAt: now, CompletedAt: &now})
+		}
+		for v := range lex {
+			rows = append(rows, &store.UserLexeme{UserID: id, LexemeID: v, IntroducedAt: now, ContentVersion: "earlier"})
+		}
+		for v := range con {
+			rows = append(rows, &store.UserConcept{UserID: id, ConceptID: v, IntroducedAt: now, ContentVersion: "earlier"})
+		}
+		for _, row := range rows {
+			if err := env.db.Create(row).Error; err != nil {
+				t.Fatal(err)
+			}
+		}
+		return c, uid
+	}
+	lesson := func(c *client) learning.LessonView {
+		return decode[learning.LessonView](t, want(t, c.do("GET", "/api/v1/lessons/"+next, nil), 200))
+	}
+	own := len(bundle.Lesson(next).Lesson.Steps)
+
+	c, uid := reached(false)
+	l := lesson(c)
+	if len(l.Steps) != own+1 || l.Steps[0].ID != step || l.Steps[0].Seen || l.PracticeReady {
+		t.Fatalf("%s opens with %s (seen %v), %d steps for %d of its own", next, l.Steps[0].ID, l.Steps[0].Seen, len(l.Steps), own)
+	}
+	// It is a step like any other: it comes first, and practice waits for it.
+	want(t, c.do("POST", "/api/v1/lessons/"+next+"/steps/"+url.PathEscape(l.Steps[1].ID)+"/complete", nil), 409)
+	want(t, c.do("POST", "/api/v1/sessions", map[string]string{"kind": "lesson", "lessonId": next}), 403)
+	for i, st := range l.Steps {
+		after := decode[learning.LessonView](t, want(t, c.do("POST", "/api/v1/lessons/"+next+"/steps/"+url.PathEscape(st.ID)+"/complete", nil), 200))
+		if len(after.Steps) != own+1 || !after.Steps[i].Seen {
+			t.Fatalf("after step %s the lesson has %d steps", st.ID, len(after.Steps))
+		}
+	}
+	if n := count(t, "SELECT count(*) FROM user_concepts WHERE user_id = ? AND concept_id = ?", uid, rule); n != 1 {
+		t.Fatal("the rule was shown and not recorded as taught")
+	}
+	s := c.start("lesson", next)
+	if n := count(t, "SELECT count(*) FROM session_items WHERE session_id = ? AND snapshot->>'formId' ~ '^(grapho|blepo|pempo|doxazo|didasko|echo)[.]'", s.ID); n == 0 {
+		t.Error("the practice still leaves out every verb that needs the rule")
+	}
+
+	// A learner who was taught it sees the lesson as it is written.
+	c, _ = reached(true)
+	if l := lesson(c); len(l.Steps) != own || l.Steps[0].ID == step {
+		t.Fatalf("a learner who knows the rule is shown it again: %d steps for %d", len(l.Steps), own)
 	}
 }

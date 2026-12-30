@@ -155,7 +155,11 @@ func (s *Service) Start(ctx context.Context, userID uuid.UUID, in StartInput) (*
 			for _, st := range prog[ref.Lesson.ID].SeenSteps {
 				seen[st] = true
 			}
-			for _, st := range ref.Lesson.Steps {
+			steps, err := s.stepsFor(tx, userID, ref, prog)
+			if err != nil {
+				return err
+			}
+			for _, st := range steps {
 				if !seen[st.ID] && prog[ref.Lesson.ID].Status != LessonCompleted {
 					return fail(CodeForbidden, "Work through the lesson’s steps before practising.")
 				}

@@ -11,7 +11,8 @@ import (
 	"github.com/leo-aa88/koinedidasko/internal/exercise"
 )
 
-// A lesson that introduces verbs is about those verbs (ADR 0017). These
+// A lesson that practises its own verbs is about those verbs (ADR 0017), and
+// the curriculum declares which lessons do (ADR 0018). These
 // tests name the cases one by one; TestNoQuestionLeavesTheSessionScope checks
 // the rule itself over every lesson.
 
@@ -117,14 +118,14 @@ func TestALessonOnNewVerbsAsksOnlyAboutThem(t *testing.T) {
 	}
 }
 
-// The same holds for every lesson that introduces verbs and teaches no
-// concept: nothing but its new verbs, whatever is due.
+// The same holds for every lesson that introduces verbs, teaches no concept
+// and practises its own verbs: nothing but its new verbs, whatever is due.
 func TestLessonsThatOnlyIntroduceVerbsKeepToThem(t *testing.T) {
 	full := fullScope(t)
 	lessons := 0
 	for _, ref := range b.Lessons() {
 		l := ref.Lesson
-		if l.Kind != content.LessonOrdinary || len(l.IntroLexemeIDs) == 0 || len(l.TeachesConceptIDs) > 0 {
+		if l.Practice.Verbs != content.VerbsOwn || len(l.IntroLexemeIDs) == 0 || len(l.TeachesConceptIDs) > 0 {
 			continue
 		}
 		lessons++

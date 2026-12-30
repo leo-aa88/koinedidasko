@@ -1168,10 +1168,15 @@ func (v *validator) sessionScope(session *exercise.View, ref *content.LessonRef,
 	}
 }
 
+// minTaughtVerbs is the least number of verbs a lesson that practises every
+// verb taught so far should have to ask about, when more are known.
+const minTaughtVerbs = 4
+
 // focus holds every lesson's focus to its own tense (ADR 0013): a paradigm
 // of another tense is declared as an explicit comparison, or belongs to a
 // lesson that introduces verbs, which it then covers in every tense listed.
-// And the focus names every paradigm the lesson teaches (ADR 0017).
+// And the focus names every paradigm the lesson teaches (ADR 0017). A regular
+// lesson declares which verbs it practises (ADR 0018).
 func (v *validator) focus() {
 	for _, ref := range v.b.Lessons() {
 		l := ref.Lesson
@@ -1210,6 +1215,23 @@ func (v *validator) focus() {
 		lex, con := v.b.TaughtThrough(ref.Index)
 		at := exercise.Scope{Lexemes: lex, Concepts: con}
 		session := v.eng.SessionView(at, ref)
+		switch verbs := l.Practice.Verbs; {
+		case l.Kind != content.LessonOrdinary:
+			if verbs != "" {
+				v.err("scope", l.ID, "declares verbs %q; only a regular lesson does", verbs)
+			}
+		case verbs != content.VerbsOwn && verbs != content.VerbsTaught:
+			v.err("scope", l.ID, "does not declare which verbs it practises: verbs is %q, not %q or %q", verbs, content.VerbsOwn, content.VerbsTaught)
+			continue // nothing is in its scope
+		case verbs == content.VerbsTaught:
+			asked := map[string]bool{}
+			for _, f := range session.Forms() {
+				asked[f.LexemeID] = true
+			}
+			if len(asked) < minTaughtVerbs && len(asked) < len(lex) {
+				v.warn("variety", l.ID, "practises every verb taught so far, and only %d of the %d have a form it can ask; what it teaches may hold the others back", len(asked), len(lex))
+			}
+		}
 		for _, c := range l.TeachesConceptIDs {
 			taught, in := 0, 0
 			for i := range v.b.Forms {

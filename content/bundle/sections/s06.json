@@ -142,6 +142,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:plup.act:sg",
               "pat:plup.act:pl"
@@ -266,6 +267,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:plup2.act:sg",
               "pat:plup2.act:pl"
@@ -379,6 +381,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "impf.act",
@@ -466,6 +469,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "focusParadigms": [
               "pres.mp",
               "aor.act",
@@ -555,6 +559,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "focusParadigms": [
               "aor.act",
               "fut.mid",
@@ -637,6 +642,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "impf.act",
@@ -789,6 +795,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:plup.mp:sg",
               "pat:plup.mp:pl"
@@ -890,6 +897,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "focusParadigms": [
               "pres.mp",
               "impf.mp",
@@ -1008,6 +1016,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "requiredConceptIds": [
               "pat:impf.mi.mp:sg",
               "pat:impf.mi.mp:pl"

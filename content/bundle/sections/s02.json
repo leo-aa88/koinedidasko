@@ -136,6 +136,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "rule:augment-syllabic",
               "pat:impf.act:sg"
@@ -236,6 +237,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:impf.act:pl"
             ],
@@ -323,6 +325,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "rule:augment-temporal"
             ],
@@ -429,6 +432,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "impf.act"
@@ -486,6 +490,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "impf.act"
@@ -543,6 +548,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "impf.act"
@@ -600,6 +606,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "impf.act"
@@ -687,6 +694,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "requiredConceptIds": [
               "rule:compound-augment"
             ],
@@ -739,6 +747,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "focusParadigms": [
               "impf.act"
             ]
@@ -873,6 +882,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:impf.mp:sg"
             ],
@@ -930,6 +940,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:impf.mp:pl"
             ],
@@ -1009,6 +1020,7 @@
           ],
           "practice": {
             "items": 8,
+            "verbs": "own",
             "focusParadigms": [
               "impf.act",
               "impf.mp"
