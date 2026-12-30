@@ -29,7 +29,7 @@ bug reports and pull requests are welcome: see [Contributing](#contributing).
 | Curriculum | 6 sections (present, imperfect, future, aorist, perfect, pluperfect indicative), 10 new verbs each, 89 lessons, each voice subsection ending in a New Testament parsing capstone |
 | Content | 60 lexical cards with computed NT and LXX lemma counts, 2,194 verb forms with brick decompositions, 146 concept explanations, 3,136 NT passages with original teaching translations, in pools by verb, tense and voice (up to twenty verses a pool) |
 | Practice | 12 exercise kinds, server-graded, with diagnostic feedback and parallel remedial items |
-| Review | due/weak targets on a six-step ladder (same day, 1, 3, 7, 14, 30 days), filters by tense, voice and verb |
+| Review | due/weak targets on a six-step ladder (same day, 1, 3, 7, 14, 30 days), filters by tense and verb |
 | Account | passwordless email sign-in, settings (time zone, daily goal), account deletion; a privacy notice and terms |
 | Stack | Go modular monolith on Gombit, PostgreSQL, React + TypeScript, one static binary |
 
@@ -43,8 +43,8 @@ bug reports and pull requests are welcome: see [Contributing](#contributing).
 | Atlas Community (migrations) | v1.3.0, by SHA-256 | `Dockerfile`, CI |
 | PostgreSQL | 16 | `compose.yaml`, CI |
 | Node | 24.13.1 | `Dockerfile`, CI |
-| React / react-router / Vite | 19 / 7 / 6 | `frontend/package-lock.json` |
-| Playwright | 1.57.0 | `e2e/package-lock.json` |
+| React / react-router / Vite | see the lock file | `frontend/package-lock.json` |
+| Playwright | see the lock file | `e2e/package-lock.json` |
 
 Gombit API actually used: Huma-typed handlers registered on `app.API()`, the
 `{"data": …}` / `{"error": {code, message, fields?, request_id}}` envelope from
