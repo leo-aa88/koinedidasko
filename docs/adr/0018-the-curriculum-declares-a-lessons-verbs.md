@@ -69,6 +69,13 @@ passed lesson teaches now and the learner was never shown
 (`Service.stepsFor`). It is a step like any other: practice waits for it.
 Nothing is granted without being shown, and no migration is needed.
 
+The same holds for a lesson already passed, `s3-act-1` itself included.
+Passing a lesson counts as having seen its steps, except the explanation of a
+concept the learner was never taught: that step was added since. It is shown
+before the lesson is practised again, or the practice would still be about
+the two verbs that need no rule. The lesson stays completed and nothing after
+it is locked.
+
 ### Too few verbs is reported
 
 The validator warns (`variety`) when a `taught` lesson has forms of fewer

@@ -572,35 +572,51 @@ func (s *Service) lessonForUser(db *gorm.DB, userID uuid.UUID, lessonID string) 
 	return ref, prog, status, nil
 }
 
-// stepsFor returns the teaching steps of a lesson for one learner: the
-// lesson's own, after the explanation of any concept that an earlier lesson
-// teaches now but did not when the learner passed it. The curriculum may move
-// a concept to an earlier lesson (ADR 0018); a learner between the two would
-// otherwise never be taught it, and no form that needs it would ever be asked.
-// A step caught up this way stays in the lesson once seen.
-func (s *Service) stepsFor(db *gorm.DB, userID uuid.UUID, ref *content.LessonRef, prog map[string]store.LessonProgress) ([]content.LessonStep, error) {
+// learnerStep is a teaching step of a lesson as one learner stands to it.
+type learnerStep struct {
+	content.LessonStep
+	Seen bool
+}
+
+// stepsFor returns the teaching steps of a lesson for one learner, and which
+// of them the learner has seen: the lesson's own, after the explanation of any
+// concept that an earlier, passed lesson teaches now and the learner was never
+// shown. The curriculum may move a concept to an earlier lesson (ADR 0018); a
+// learner past that place would otherwise never be taught it, and no form that
+// needs it would ever be asked.
+//
+// Passing a lesson counts as having seen its steps, except the explanation of
+// a concept the learner has not been taught: that one was added since. The
+// lesson stays completed, and its practice waits for the step.
+func (s *Service) stepsFor(db *gorm.DB, userID uuid.UUID, ref *content.LessonRef, prog map[string]store.LessonProgress) ([]learnerStep, error) {
 	own := prog[ref.Lesson.ID]
-	seen := map[string]bool{}
+	recorded := map[string]bool{}
 	for _, id := range own.SeenSteps {
-		seen[id] = true
+		recorded[id] = true
 	}
 	sc, err := s.scope(db, userID)
 	if err != nil {
 		return nil, err
 	}
-	var steps []content.LessonStep
+	untaught := func(st content.LessonStep) bool {
+		return st.Kind == content.StepExplain && !sc.Concepts[st.ConceptID]
+	}
+	var steps []learnerStep
 	for _, earlier := range s.B.Lessons()[:ref.Index] {
 		if prog[earlier.Lesson.ID].Status != LessonCompleted {
 			continue
 		}
 		for _, st := range earlier.Lesson.Steps {
-			missed := st.Kind == content.StepExplain && !sc.Concepts[st.ConceptID] && own.Status != LessonCompleted
-			if missed || seen[st.ID] {
-				steps = append(steps, st)
+			// A step caught up in this lesson stays in it once seen.
+			if recorded[st.ID] || untaught(st) {
+				steps = append(steps, learnerStep{st, recorded[st.ID]})
 			}
 		}
 	}
-	return append(steps, ref.Lesson.Steps...), nil
+	for _, st := range ref.Lesson.Steps {
+		steps = append(steps, learnerStep{st, recorded[st.ID] || (own.Status == LessonCompleted && !untaught(st))})
+	}
+	return steps, nil
 }
 
 // Lesson returns an unlocked lesson with its teaching steps.
@@ -611,10 +627,6 @@ func (s *Service) Lesson(ctx context.Context, userID uuid.UUID, lessonID string)
 		return nil, err
 	}
 	l := ref.Lesson
-	seen := map[string]bool{}
-	for _, id := range prog[l.ID].SeenSteps {
-		seen[id] = true
-	}
 	steps, err := s.stepsFor(db, userID, ref, prog)
 	if err != nil {
 		return nil, err
@@ -623,7 +635,7 @@ func (s *Service) Lesson(ctx context.Context, userID uuid.UUID, lessonID string)
 		SubsectionTitle: ref.Subsection.Title, SharedNote: ref.Subsection.SharedNote, PracticeItems: l.Practice.Items, HasCapstone: len(l.Practice.Capstones) > 0, PassScore: PassScore,
 		PracticeReady: true, Steps: []StepView{}}
 	for _, st := range steps {
-		sv := StepView{ID: st.ID, Kind: st.Kind, Title: st.Title, Body: st.Body, Seen: seen[st.ID] || status == LessonCompleted}
+		sv := StepView{ID: st.ID, Kind: st.Kind, Title: st.Title, Body: st.Body, Seen: st.Seen}
 		if sv.Body == nil {
 			sv.Body = []string{}
 		}
@@ -661,21 +673,17 @@ func (s *Service) CompleteStep(ctx context.Context, userID uuid.UUID, lessonID, 
 			return err
 		}
 		l := ref.Lesson
-		seen := map[string]bool{}
-		for _, id := range prog[l.ID].SeenSteps {
-			seen[id] = true
-		}
 		steps, err := s.stepsFor(tx, userID, ref, prog)
 		if err != nil {
 			return err
 		}
-		var step *content.LessonStep
+		var step *learnerStep
 		for i := range steps {
 			if steps[i].ID == stepID {
 				step = &steps[i]
 				break
 			}
-			if !seen[steps[i].ID] {
+			if !steps[i].Seen {
 				return fail(CodeConflict, "Finish the earlier steps of this lesson first.")
 			}
 		}
@@ -690,12 +698,10 @@ func (s *Service) CompleteStep(ctx context.Context, userID uuid.UUID, lessonID, 
 		} else if err != nil {
 			return err
 		}
-		if !seen[stepID] {
-			seen[stepID] = true
-		}
+		step.Seen = true
 		row.SeenSteps = row.SeenSteps[:0]
 		for _, st := range steps {
-			if seen[st.ID] {
+			if st.Seen {
 				row.SeenSteps = append(row.SeenSteps, st.ID)
 			}
 		}

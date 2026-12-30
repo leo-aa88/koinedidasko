@@ -160,8 +160,9 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   place. (Headwords offered as choices, in a parse's verb field or a meaning
   question, are the verbs taught by the lesson's place in both.)
 - A concept moved to an earlier lesson is still shown to a learner who had
-  passed that lesson, at the head of their next one (`Service.stepsFor`).
-  Never record a concept as taught without showing it.
+  passed that lesson: at the head of their next one, and in the passed lesson
+  before it is practised again (`Service.stepsFor`). The lesson stays
+  completed. Never record a concept as taught without showing it.
 - The focus is the only declaration of paradigms (ADR 0017): a taught stem
   never brings in a paradigm the focus does not list, and a lesson's focus
   lists every paradigm the lesson teaches. Do not widen a focus to make
