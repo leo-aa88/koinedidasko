@@ -144,6 +144,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "rule:reduplication",
               "pat:perf.act:sg"
@@ -247,6 +248,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:perf.act:pl",
               "rule:reduplication-vocalic"
@@ -372,6 +374,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "perf.act"
             ]
@@ -509,6 +512,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:perf2.act:sg",
               "pat:perf2.act:pl"
@@ -582,6 +586,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "focusParadigms": [
               "perf.act"
             ]
@@ -744,6 +749,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "focusParadigms": [
               "perf.act",
               "aor.act",
@@ -854,6 +860,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "requiredConceptIds": [
               "rule:contract-o"
             ],
@@ -1006,6 +1013,7 @@
           ],
           "practice": {
             "items": 14,
+            "verbs": "own",
             "requiredConceptIds": [
               "pat:fut2.pas:sg",
               "pat:fut2.pas:pl"
@@ -1100,6 +1108,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act",
               "aor.act",
@@ -1273,6 +1282,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:perf.mp:sg",
               "pat:perf.mp:pl"
@@ -1387,6 +1397,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "requiredConceptIds": [
               "rule:stop-assimilation"
             ],
@@ -1489,6 +1500,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "own",
             "requiredConceptIds": [
               "pat:aor1.mid:sg",
               "pat:aor1.mid:pl"

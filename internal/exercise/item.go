@@ -296,16 +296,19 @@ func (v *View) Has(f *content.Form) bool { return f != nil && v.in[f.ID] }
 //
 //   - for a reading lesson or a challenge, nothing more: the paradigm is in
 //     the focus;
-//   - for a regular lesson about particular verbs (it introduces verbs, or
-//     everything it teaches is the stem of one verb), it is a form of a verb
-//     the lesson introduces (a new verb is taught in every tense met so
-//     far), or it carries a concept the lesson teaches, or it is a form of
-//     one of those verbs in a paradigm the lesson compares. No other verb is
-//     asked about (ADR 0017);
-//   - for any other regular lesson, which is about a mechanism (a pattern, a
-//     rule, a tense, a voice), it is a paradigm of the section's own tense,
-//     or a paradigm the lesson compares, on any verb taught so far: earlier
-//     verbs are the examples the mechanism is shown on.
+//   - for a regular lesson that practises its own verbs (Practice.Verbs is
+//     content.VerbsOwn), it is a form of a verb the lesson introduces (a new
+//     verb is taught in every tense met so far), or it carries a concept the
+//     lesson teaches, or it is a form of one of those verbs in a paradigm the
+//     lesson compares. No other verb is asked about (ADR 0017);
+//   - for a regular lesson that practises every verb taught so far
+//     (content.VerbsTaught), it is a paradigm of the section's own tense, or
+//     a paradigm the lesson compares, on any of them; or, in another tense
+//     of the focus, a form of a verb the lesson introduces or one that
+//     carries a concept it teaches.
+//
+// Which of the two a lesson is, the curriculum declares (ADR 0018). It is
+// never worked out here from what the lesson introduces or teaches.
 //
 // A stem the lesson teaches does not bring in a paradigm the lesson does not
 // declare (γνω- in the lesson on ἔγνων does not make it ask γνωσθήσονται).
@@ -352,25 +355,13 @@ func (e *Engine) LessonScope(sc Scope, ref *content.LessonRef) LessonScope {
 		}
 		return false
 	}
-	// A lesson is about particular verbs when it introduces verbs, or when
-	// everything it teaches is the stem (or irregular paradigm) of one verb.
-	// Any other lesson is about a mechanism, shown on every verb taught.
-	aboutVerbs := len(intro) > 0
-	if !aboutVerbs && len(teaches) > 0 {
-		aboutVerbs = true
-		for id := range teaches {
-			if c := e.B.Concept(id); c == nil || c.Type != "stem" {
-				aboutVerbs = false
-			}
-		}
-	}
 	// The lesson's verbs: the ones it introduces and the ones a concept it
 	// teaches is carried by. mixed are the paradigms of mixed voice whose
 	// own-voice forms the lesson teaches (εἰμί: ἤμην and ἤμεθα among active
 	// forms): the lesson is about the contrast inside that paradigm, so the
 	// whole paradigm is its material.
 	verbs, mixed := map[string]bool{}, map[string]bool{}
-	if aboutVerbs {
+	if l.Practice.Verbs == content.VerbsOwn {
 		for id := range intro {
 			verbs[id] = true
 		}
@@ -388,15 +379,19 @@ func (e *Engine) LessonScope(sc Scope, ref *content.LessonRef) LessonScope {
 		if l.Kind != content.LessonOrdinary {
 			return focus[key]
 		}
-		switch {
-		case !focus[key] && !compare[key]:
+		if !focus[key] && !compare[key] {
 			return false // a paradigm the lesson does not declare
-		case !aboutVerbs:
-			return f.Features.Tense == tense || compare[key] || carries(f)
-		case compare[key]:
-			return verbs[f.LexemeID]
 		}
-		return intro[f.LexemeID] || carries(f) || mixed[f.ParadigmID]
+		switch l.Practice.Verbs {
+		case content.VerbsTaught:
+			return f.Features.Tense == tense || compare[key] || intro[f.LexemeID] || carries(f)
+		case content.VerbsOwn:
+			if compare[key] {
+				return verbs[f.LexemeID]
+			}
+			return intro[f.LexemeID] || carries(f) || mixed[f.ParadigmID]
+		}
+		return false // undeclared: the build and the validator refuse it
 	}
 	return LessonScope{Known: known, allow: allow}
 }

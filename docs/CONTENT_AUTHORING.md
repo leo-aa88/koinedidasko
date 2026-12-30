@@ -90,18 +90,31 @@ Read the error list; it names the verse of every mismatch.
 `focus` lists the paradigms a lesson practises, and it is the only place
 that does: a form is asked in a lesson only if its paradigm is in the
 lesson's `focus` (ADR 0013, ADR 0017). Inside those paradigms, what is asked
-depends on what the lesson is about.
+depends on `verbs`, which every regular lesson declares (ADR 0018). There is
+no default: the build and the validator refuse a lesson without it. Reading
+lessons and challenges do not take it; their scope is the focus.
 
-- A lesson **about particular verbs** introduces verbs (`lexemes`), or
-  teaches nothing but stems of particular verbs. It asks about the verbs it
+- `"verbs": "own"` is for a lesson **about particular verbs**: it introduces
+  them (`lexemes`), or teaches their stems. It asks about the verbs it
   introduces, in every paradigm the focus lists (a verb met in the aorist
   section is new in the present too), and about the forms that carry a
   concept it teaches. No form of another verb is asked about, offered as a
   wrong choice or used for a retry. (The headwords offered in a parse's
   verb field are the verbs taught so far.)
-- A lesson **about a mechanism** teaches a pattern, a rule, a tense or a
-  voice and introduces no verb. It asks about every verb taught so far, in
-  the paradigms of the section's tense.
+- `"verbs": "taught"` is for a lesson **about a mechanism** (a pattern, a
+  rule, a tense, a voice), or one that mixes a new verb with the earlier
+  ones, as `s1-act-5` does. It asks about every verb taught so far, its own
+  included, in the paradigms of the section's tense.
+
+Declare what the lesson is for, and leave its text alone: if the practice
+does not match the summary, the declaration is what is wrong.
+
+A verb is asked only in forms whose every rule and stem has been taught, so a
+`taught` lesson can still be short of verbs. The validator warns (`variety`)
+when one has fewer than four and more are known: teach the rule that holds
+the others back there, or earlier. Moving a concept to an earlier lesson is
+safe for learners who have passed it: they are shown it at the head of their
+next lesson.
 
 The focus keeps to the section's tense. A paradigm of another tense is in
 it in two cases only:
@@ -110,8 +123,8 @@ it in two cases only:
   paradigm the focus lists;
 - the lesson **explicitly compares** the two (its concept text or summary
   says so): list the paradigm in `focus` and again in `compare`. A lesson
-  about a mechanism then asks every taught verb in it; a lesson about verbs
-  asks its own verbs.
+  with `taught` then asks every taught verb in it; one with `own` asks its
+  own verbs.
 
 The build refuses a focus that reaches into another tense otherwise. A
 reading lesson or a challenge introduces no verbs, so every other tense in
@@ -222,7 +235,8 @@ course's reading of it in that verse:
 ```json
 {"id": "s4-act-5", "title": "…", "summary": "…",
  "lexemes": ["…"], "teaches": ["pat:aor2.act:sg", "stem:lambano.aor"],
- "worked": ["lambano.aor.act.1sg"], "focus": ["aor.act", "impf.act"], "items": 14,
+ "worked": ["lambano.aor.act.1sg"], "verbs": "own", "focus": ["aor.act", "impf.act"],
+ "items": 14,
  "guided": [{"prompt": "…", "options": ["…"], "answer": 1, "why": "…"}],
  "capstones": [{"passage": "cap-s4-act-1"}]}
 ```

@@ -161,6 +161,7 @@
           ],
           "practice": {
             "items": 8,
+            "verbs": "own",
             "requiredConceptIds": [
               "pat:pres.act:sg"
             ],
@@ -257,6 +258,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:pres.act:pl"
             ],
@@ -315,6 +317,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act"
             ]
@@ -370,6 +373,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act"
             ]
@@ -380,7 +384,7 @@
           "position": 5,
           "kind": "lesson",
           "title": "Remaining: all six persons together",
-          "summary": "Learn μένω and practise it in all six persons.",
+          "summary": "Learn μένω and mix every person and number across seven verbs.",
           "introLexemeIds": [
             "meno"
           ],
@@ -418,6 +422,7 @@
           ],
           "practice": {
             "items": 12,
+            "verbs": "taught",
             "focusParadigms": [
               "pres.act"
             ]
@@ -521,6 +526,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "requiredConceptIds": [
               "rule:contract-e"
             ],
@@ -625,6 +631,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "requiredConceptIds": [
               "rule:contract-a"
             ],
@@ -684,6 +691,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "own",
             "focusParadigms": [
               "pres.act"
             ]
@@ -837,6 +845,7 @@
           ],
           "practice": {
             "items": 8,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:pres.mp:sg"
             ],
@@ -918,6 +927,7 @@
           ],
           "practice": {
             "items": 10,
+            "verbs": "taught",
             "requiredConceptIds": [
               "pat:pres.mp:pl"
             ],

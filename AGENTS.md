@@ -133,7 +133,8 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   twice in one, and compare verses by canonical reference (`ROM 1:9`).
   Regular lessons are pinned by `TestRegularLessonsPlanAsBefore`; do not
   change how they are planned. (A decision of the owner's that does, as
-  ADR 0017 did, rewrites the golden file and says why.)
+  ADR 0017 did, rewrites the golden file with `-update -changed <ids>`,
+  which refuses any difference not named, and says why.)
 - About a quarter of a review is asked in verses (ADR 0015), as a goal: the
   review is planned as before and questions are then swapped for verse
   questions only where the verse shows every due target the question alone
@@ -150,17 +151,22 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   `compare` (the lesson explicitly compares it) or verbs the lesson
   introduces. Section challenges are about their own tense; only "The whole
   indicative" is cumulative.
-- A lesson that introduces verbs is about those verbs (ADR 0017): it asks
-  about them and about forms that carry a concept it teaches, never about a
-  form of another verb, in a question, a wrong choice or a retry. (Headwords
-  offered as choices, in a parse's verb field or a meaning question, are
-  the verbs taught by the lesson's place.) Only a lesson about
-  a mechanism (a pattern, a rule, a tense, a voice, and no new verb) ranges
-  over the verbs taught before it. The focus is the only declaration of
-  paradigms: a taught stem never brings in a paradigm the focus does not
-  list, and a lesson's focus lists every paradigm the lesson teaches. Do not
-  widen a focus to make validation pass; add a paradigm only if the lesson
-  teaches it.
+- Every regular lesson declares which verbs it practises (`verbs`, ADR
+  0018), and the engine does what it says. Never infer it from what the
+  lesson introduces or teaches, never give it a default, and never reword a
+  lesson to fit the engine. `"own"`: the verbs it introduces and forms that
+  carry a concept it teaches, never a form of another verb, in a question, a
+  wrong choice or a retry (ADR 0017). `"taught"`: every verb taught by its
+  place. (Headwords offered as choices, in a parse's verb field or a meaning
+  question, are the verbs taught by the lesson's place in both.)
+- A concept moved to an earlier lesson is still shown to a learner who had
+  passed that lesson: at the head of their next one, and in the passed lesson
+  before it is practised again (`Service.stepsFor`). The lesson stays
+  completed. Never record a concept as taught without showing it.
+- The focus is the only declaration of paradigms (ADR 0017): a taught stem
+  never brings in a paradigm the focus does not list, and a lesson's focus
+  lists every paradigm the lesson teaches. Do not widen a focus to make
+  validation pass; add a paradigm only if the lesson teaches it.
 - Grading, evidence, XP and progress for one answer happen in one database
   transaction and are idempotent. Keep it that way.
 - One gate on progression: 70% or more right without a hint passes a lesson

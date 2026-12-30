@@ -220,7 +220,10 @@ type LessonSpec struct {
 	Focus   []string     `json:"focus,omitempty"`
 	// Compare lists the paradigms of Focus that belong to another tense and
 	// that the lesson explicitly compares with its own.
-	Compare   []string       `json:"compare,omitempty"`
+	Compare []string `json:"compare,omitempty"`
+	// Verbs declares which verbs a regular lesson practises: "own" or
+	// "taught" (ADR 0018). Required there, refused on any other lesson.
+	Verbs     string         `json:"verbs,omitempty"`
 	Items     int            `json:"items,omitempty"`
 	Capstones []CapstoneSpec `json:"capstones,omitempty"`
 }

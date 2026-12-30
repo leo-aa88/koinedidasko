@@ -944,7 +944,16 @@ func (b *builder) contextReading(p *content.Passage, rs *ReadingSpec) {
 // explicit comparison, or if the lesson introduces verbs, whose forms it then
 // covers in every tense listed. A reading lesson or a challenge has no verbs
 // of its own, so every other tense it reaches into is declared.
+//
+// It also requires a regular lesson to declare which verbs it practises
+// (ADR 0018). There is no default.
 func (b *builder) checkScope(tense string, l *content.Lesson) {
+	switch v := l.Practice.Verbs; {
+	case l.Kind != content.LessonOrdinary && v != "":
+		b.errf("lesson %s: \"verbs\" is for regular lessons; the scope of a reading lesson or a challenge is its focus", l.ID)
+	case l.Kind == content.LessonOrdinary && v != content.VerbsOwn && v != content.VerbsTaught:
+		b.errf("lesson %s: \"verbs\" is %q; declare %q (the lesson's own verbs) or %q (every verb taught so far)", l.ID, v, content.VerbsOwn, content.VerbsTaught)
+	}
 	focus, compare := map[string]bool{}, map[string]bool{}
 	for _, k := range l.Practice.FocusParadigms {
 		focus[k] = true
@@ -1166,6 +1175,7 @@ func (b *builder) buildSections() {
 				}
 				l.Practice.FocusParadigms = ls.Focus
 				l.Practice.CompareParadigms = ls.Compare
+				l.Practice.Verbs = ls.Verbs
 				b.checkScope(sec.Tense, &l)
 				for _, c := range ls.Capstones {
 					p := b.passByID[c.Passage]

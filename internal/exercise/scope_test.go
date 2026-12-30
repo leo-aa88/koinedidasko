@@ -38,7 +38,8 @@ func masteryStates(tense string) [][2][]string {
 }
 
 // scopeRule is the rule restated from the curriculum alone, independently of
-// the engine: which forms a lesson may show (ADR 0013 as amended by ADR 0017).
+// the engine: which forms a lesson may show (ADR 0013 as amended by ADR 0017
+// and ADR 0018).
 func scopeRule(ref *content.LessonRef) func(f *content.Form) (bool, string) {
 	l := ref.Lesson
 	set := func(list []string) map[string]bool {
@@ -59,14 +60,7 @@ func scopeRule(ref *content.LessonRef) func(f *content.Form) (bool, string) {
 		}
 		return false
 	}
-	// A lesson is about particular verbs when it introduces some, or teaches
-	// nothing but the stems of particular verbs.
-	onlyStems := len(l.TeachesConceptIDs) > 0
-	for _, id := range l.TeachesConceptIDs {
-		onlyStems = onlyStems && b.Concept(id).Type == "stem"
-	}
-	aboutVerbs := len(l.IntroLexemeIDs) > 0 || onlyStems
-	// Its verbs, and the paradigms of mixed voice it teaches a form of.
+	// The lesson's own verbs, and the paradigms of mixed voice it teaches a form of.
 	verbs, mixed := set(l.IntroLexemeIDs), map[string]bool{}
 	for i := range b.Forms {
 		if f := &b.Forms[i]; carries(f) {
@@ -85,8 +79,8 @@ func scopeRule(ref *content.LessonRef) func(f *content.Form) (bool, string) {
 		if !focus[key] && !compare[key] {
 			return false, "a paradigm the lesson does not declare"
 		}
-		if !aboutVerbs {
-			if f.Features.Tense == ref.Section.Tense || compare[key] || carries(f) {
+		if l.Practice.Verbs == "taught" {
+			if f.Features.Tense == ref.Section.Tense || compare[key] || intro[f.LexemeID] || carries(f) {
 				return true, ""
 			}
 			return false, "another tense, not compared, not a concept of the lesson"
