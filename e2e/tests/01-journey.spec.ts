@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { advanceClock, answerInUI, apiGet, curriculum, keyOf, newEmail, nextStep, playSession, readLessonAndStart, sessionIdOf, signIn } from "./helpers";
+import { advanceClock, answerInUI, apiGet, curriculum, keyOf, newEmail, nextStep, passLessonViaAPI, playSession, readLessonAndStart, sessionIdOf, signIn } from "./helpers";
 
 // One learner, start to finish, through the real pages (TDD §14 E2E).
 test("sign in → card → LEGO example → practice → fail → retry → unlock → resume → review → logout", async ({ page }) => {
@@ -234,4 +234,22 @@ test("sign in → card → LEGO example → practice → fail → retry → unlo
     await page.goto("/learn");
     await expect(page).toHaveURL(/\/$/);
   });
+});
+
+test("a poor repeat keeps the lesson completed and the next lesson open", async ({ page }) => {
+  await signIn(page, newEmail("repeat"));
+  await passLessonViaAPI(page, "s1-act-1");
+  await readLessonAndStart(page, "s1-act-1");
+  // Miss every scored question, including any extra construction question.
+  const { total } = await apiGet<{ total: number }>(page, `/sessions/${sessionIdOf(page)}`);
+  const res = await playSession(page, new Set(Array.from({ length: total }, (_, i) => i)));
+  expect(res.passed).toBe("false");
+  await expect(page.locator("#summary-title")).toHaveText("Needs reinforcement");
+  const summary = page.getByTestId("summary");
+  await expect(summary).toContainText("0% right without help. This lesson stays completed.");
+  await expect(summary).not.toContainText("opens the next lesson");
+  await expect(page.getByTestId("summary-retry")).toBeVisible();
+  await page.getByTestId("summary-next").click();
+  await expect(page).toHaveURL(/\/learn\/lesson\/s1-act-2$/);
+  await expect(page.getByTestId("step-next")).toBeVisible();
 });

@@ -75,9 +75,12 @@ export function SummaryPanel({ session, summary }: { session: SessionView; summa
           {checkpoint.passed ? <CheckIcon /> : <InfoIcon />}
           <div>
             <p className="notice__title">
+              {percent(checkpoint.score)} right without help.{" "}
               {checkpoint.passed
-                ? `${percent(checkpoint.score)} right without help. The lesson is complete.`
-                : `${percent(checkpoint.score)} right without help. ${percent(checkpoint.requiredScore)} or more opens the next lesson.`}
+                ? "The lesson is complete."
+                : summary.lessonCompleted
+                  ? "This lesson stays completed."
+                  : `${percent(checkpoint.requiredScore)} or more opens the next lesson.`}
             </p>
             {summary.accuracyBonus > 0 ? <p>Your accuracy earned {summary.accuracyBonus} bonus XP.</p> : null}
             {gaps.length > 0 ? (

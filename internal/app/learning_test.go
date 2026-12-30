@@ -362,6 +362,9 @@ func TestFailedCheckpointDoesNotUnlockAndAllowsFreshRetry(t *testing.T) {
 	if cp == nil || cp.Passed || len(cp.Reasons) == 0 || len(cp.Recommendations) == 0 || failed.Summary.LessonCompleted {
 		t.Fatalf("four misses should fail the checkpoint with reasons: %+v", failed.Summary)
 	}
+	if failed.Summary.NextLessonID != "" {
+		t.Fatalf("the summary offered a locked lesson: %s", failed.Summary.NextLessonID)
+	}
 	if st := lessonStatus(t, c); st[first()] == "completed" || st[second()] != "locked" {
 		t.Fatalf("a failed checkpoint changed progression: %v %v", st[first()], st[second()])
 	}
@@ -746,11 +749,25 @@ func TestSeventyPercentIsTheOnlyGateAndIsNeverRevoked(t *testing.T) {
 	if again.Summary.Checkpoint.Passed || again.Summary.Checkpoint.Outcome != learning.OutcomeReinforcement {
 		t.Fatalf("6 of 10 missed should need reinforcement: %+v", again.Summary.Checkpoint)
 	}
+	if !again.Summary.LessonCompleted || again.Summary.NextLessonID != third {
+		t.Fatalf("the repeat's summary lost the completed lesson or its next lesson: %+v", again.Summary)
+	}
+	if cp := again.Summary.Checkpoint; len(cp.Reasons) != 0 || len(cp.Recommendations) == 0 {
+		t.Fatalf("a poor repeat should keep the advice and drop the unlock requirement: %+v", cp)
+	}
 	env.app.Clock.Advance(60 * 24 * time.Hour)
 	c2 := newClient(t)
 	c2.signIn(email)
 	if st := lessonStatus(t, c2); st[first()] != "completed" || st[second()] != "completed" || st[third] == "locked" {
 		t.Fatalf("progress was revoked: %v %v %v", st[first()], st[second()], st[third])
+	}
+}
+
+func TestRepeatSummaryKeepsAPassFromAnEarlierContentVersion(t *testing.T) {
+	c, _ := learnerAfter(t, first(), "")
+	s := c.run(c.start("lesson", first()), map[int]bool{0: true, 1: true, 2: true, 3: true})
+	if s.Summary.Checkpoint.Passed || !s.Summary.LessonCompleted || s.Summary.NextLessonID != second() {
+		t.Fatalf("the repeat's summary lost the earlier pass: %+v", s.Summary)
 	}
 }
 
