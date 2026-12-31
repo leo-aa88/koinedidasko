@@ -184,7 +184,7 @@ jobs:
               echo "The site can run in preview mode only. See docs/RELEASE_CHECKLIST.md."
               echo
               echo '```'
-              grep 'RELEASE BLOCKER' gate.log | cut -c1-240
+              grep 'RELEASE BLOCKER' gate.log
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           fi
