@@ -1336,7 +1336,7 @@ func TestARetryKeepsThePracticeFilter(t *testing.T) {
 }
 
 // learnerAfter signs in a learner who passed every lesson through the given
-// one under an earlier content version, and was never shown one concept
+// one under an earlier content version, and was never shown one verb or concept
 // (none, if missing is empty).
 func learnerAfter(t *testing.T, passed, missing string) (*client, string) {
 	t.Helper()
@@ -1344,6 +1344,7 @@ func learnerAfter(t *testing.T, passed, missing string) (*client, string) {
 	uid := userID(t, email)
 	id, now := uuid.MustParse(uid), env.app.Clock.Now()
 	lex, con := bundle.TaughtThrough(bundle.Lesson(passed).Index)
+	delete(lex, missing)
 	delete(con, missing)
 	var rows []any
 	for _, ref := range bundle.Lessons()[:bundle.Lesson(passed).Index+1] {
@@ -1377,6 +1378,43 @@ func unseenSteps(l learning.LessonView) []string {
 		}
 	}
 	return out
+}
+
+func TestAVerbAddedToAPassedLessonIsStillTaught(t *testing.T) {
+	var verb content.LessonStep
+	for _, step := range bundle.Lesson(first()).Lesson.Steps {
+		if step.Kind == content.StepLexeme {
+			verb = step
+			break
+		}
+	}
+	if verb.LexemeID == "" {
+		t.Fatal("the first lesson needs a verb for this test")
+	}
+	c, uid := learnerAfter(t, first(), verb.LexemeID)
+	path := "/api/v1/verbs/" + url.PathEscape(verb.LexemeID)
+	want(t, c.do("GET", path, nil), 404)
+	l := getLesson(t, c, first())
+	if u := unseenSteps(l); l.Status != learning.LessonCompleted || l.PracticeReady || len(u) != 1 || u[0] != verb.ID {
+		t.Fatalf("passed lesson: status %s, practice ready %v, still to read %v", l.Status, l.PracticeReady, u)
+	}
+	next := getLesson(t, c, second())
+	if next.Status != learning.LessonAvailable || len(next.Steps) == 0 || next.Steps[0].ID != verb.ID || next.Steps[0].Seen {
+		t.Fatal("the next lesson should stay open and start with the missing verb")
+	}
+	complete := "/api/v1/lessons/" + first() + "/steps/" + url.PathEscape(verb.ID) + "/complete"
+	want(t, c.do("POST", complete, nil), 200)
+	want(t, c.do("POST", complete, nil), 200)
+	want(t, c.do("GET", path, nil), 200)
+	if n := count(t, "SELECT count(*) FROM user_lexemes WHERE user_id = ? AND lexeme_id = ?", uid, verb.LexemeID); n != 1 {
+		t.Fatalf("verb recorded %d times", n)
+	}
+	if l := getLesson(t, c, first()); l.Status != learning.LessonCompleted || !l.PracticeReady {
+		t.Fatal("the lesson should still be completed and ready for practice")
+	}
+	if next := getLesson(t, c, second()); len(next.Steps) != len(bundle.Lesson(second()).Lesson.Steps) {
+		t.Fatal("the verb should not be taught twice")
+	}
 }
 
 // A content update may also move a concept into a lesson the learner has
