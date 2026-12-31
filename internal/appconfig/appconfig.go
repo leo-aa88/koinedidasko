@@ -37,27 +37,45 @@ type Config struct {
 	ExtraOrigins        []string
 }
 
-func envBool(name string) bool {
-	v, _ := strconv.ParseBool(os.Getenv(name))
+// envBool reads an on/off setting; empty or missing means false. A value it
+// cannot read is added to errs.
+func envBool(name string, errs *[]string) bool {
+	s := os.Getenv(name)
+	if s == "" {
+		return false
+	}
+	v, err := strconv.ParseBool(s)
+	if err != nil {
+		*errs = append(*errs, name+" must be true or false")
+	}
 	return v
 }
 
-func envInt(name string, def int) int {
-	if v, err := strconv.Atoi(os.Getenv(name)); err == nil && v > 0 {
-		return v
+// envInt reads a positive whole number; empty or missing means def. A value it
+// cannot use is added to errs.
+func envInt(name string, def int, errs *[]string) int {
+	s := os.Getenv(name)
+	if s == "" {
+		return def
 	}
-	return def
+	v, err := strconv.Atoi(s)
+	if err != nil || v <= 0 {
+		*errs = append(*errs, name+" must be a whole number above 0")
+		return def
+	}
+	return v
 }
 
 // Load reads and validates the environment. production comes from the
 // framework's environment setting.
 func Load(production, cookieSecure bool) (Config, error) {
+	var errs []string
 	c := Config{
 		Production: production, Origin: strings.TrimRight(os.Getenv("APP_ORIGIN"), "/"), Secret: os.Getenv("APP_SECRET"),
 		MailDriver: os.Getenv("MAIL_DRIVER"), ResendAPIKey: os.Getenv("RESEND_API_KEY"), MailFrom: os.Getenv("MAIL_FROM"),
-		SecureCookies: cookieSecure, TrustFlyClientIP: envBool("TRUST_FLY_CLIENT_IP"), TestHooks: envBool("KOINE_TEST_HOOKS"),
-		Staging: envBool("KOINE_STAGING"), ExpectedContentHash: os.Getenv("CONTENT_EXPECTED_HASH"),
-		EmailLimit: envInt("AUTH_EMAIL_LIMIT", 3), IPLimit: envInt("AUTH_IP_LIMIT", 10),
+		SecureCookies: cookieSecure, TrustFlyClientIP: envBool("TRUST_FLY_CLIENT_IP", &errs), TestHooks: envBool("KOINE_TEST_HOOKS", &errs),
+		Staging: envBool("KOINE_STAGING", &errs), ExpectedContentHash: os.Getenv("CONTENT_EXPECTED_HASH"),
+		EmailLimit: envInt("AUTH_EMAIL_LIMIT", 3, &errs), IPLimit: envInt("AUTH_IP_LIMIT", 10, &errs),
 	}
 	if c.MailDriver == "" {
 		c.MailDriver = "resend"
@@ -70,7 +88,6 @@ func Load(production, cookieSecure bool) (Config, error) {
 			c.ExtraOrigins = append(c.ExtraOrigins, o)
 		}
 	}
-	var errs []string
 	u, err := url.Parse(c.Origin)
 	if c.Origin == "" || err != nil || u.Host == "" || (u.Scheme != "https" && u.Scheme != "http") || u.Path != "" {
 		errs = append(errs, "APP_ORIGIN must be the public origin, e.g. https://koinedidasko.com (no path)")

@@ -7,7 +7,7 @@ import (
 
 func set(t *testing.T, kv map[string]string) {
 	t.Helper()
-	for _, k := range []string{"APP_ORIGIN", "APP_SECRET", "MAIL_DRIVER", "RESEND_API_KEY", "MAIL_FROM", "KOINE_TEST_HOOKS", "KOINE_STAGING", "TRUST_FLY_CLIENT_IP", "APP_EXTRA_ORIGINS", "CONTENT_EXPECTED_HASH"} {
+	for _, k := range []string{"APP_ORIGIN", "APP_SECRET", "MAIL_DRIVER", "RESEND_API_KEY", "MAIL_FROM", "KOINE_TEST_HOOKS", "KOINE_STAGING", "TRUST_FLY_CLIENT_IP", "APP_EXTRA_ORIGINS", "CONTENT_EXPECTED_HASH", "AUTH_EMAIL_LIMIT", "AUTH_IP_LIMIT"} {
 		t.Setenv(k, kv[k])
 	}
 }
@@ -47,6 +47,41 @@ func TestProductionFailsClosed(t *testing.T) {
 	set(t, good)
 	if _, err := Load(true, false); err == nil {
 		t.Error("insecure cookies accepted in production")
+	}
+}
+
+func TestUnreadableSettingsAreRefused(t *testing.T) {
+	load := func(name, value string) (Config, error) {
+		m := map[string]string{"APP_ORIGIN": "http://127.0.0.1:5173", "APP_SECRET": strings.Repeat("d", 40)}
+		if name != "" {
+			m[name] = value
+		}
+		set(t, m)
+		return Load(false, false)
+	}
+	for name, values := range map[string][]string{
+		"TRUST_FLY_CLIENT_IP": {"yes"},
+		"KOINE_TEST_HOOKS":    {"on"},
+		"KOINE_STAGING":       {"2"},
+		"AUTH_EMAIL_LIMIT":    {"five", "0"},
+		"AUTH_IP_LIMIT":       {"-1", "1.5"},
+	} {
+		for _, v := range values {
+			if _, err := load(name, v); err == nil || !strings.Contains(err.Error(), name) {
+				t.Errorf("%s=%s: the error should name the setting, got %v", name, v, err)
+			}
+		}
+	}
+
+	c, err := load("", "")
+	if err != nil || c.TrustFlyClientIP || c.TestHooks || c.Staging || c.EmailLimit != 3 || c.IPLimit != 10 {
+		t.Errorf("empty settings should keep their defaults: %v %+v", err, c)
+	}
+	if c, err = load("TRUST_FLY_CLIENT_IP", "true"); err != nil || !c.TrustFlyClientIP {
+		t.Errorf("TRUST_FLY_CLIENT_IP=true: %v %+v", err, c)
+	}
+	if c, err = load("AUTH_IP_LIMIT", "25"); err != nil || c.IPLimit != 25 {
+		t.Errorf("AUTH_IP_LIMIT=25: %v %+v", err, c)
 	}
 }
 
