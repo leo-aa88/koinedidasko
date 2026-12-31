@@ -579,15 +579,13 @@ type learnerStep struct {
 }
 
 // stepsFor returns the teaching steps of a lesson for one learner, and which
-// of them the learner has seen: the lesson's own, after the explanation of any
-// concept that an earlier, passed lesson teaches now and the learner was never
-// shown. The curriculum may move a concept to an earlier lesson (ADR 0018); a
-// learner past that place would otherwise never be taught it, and no form that
-// needs it would ever be asked.
+// of them the learner has seen. The lesson's own steps follow any verb or
+// concept an earlier, passed lesson now teaches that the learner missed.
+// A content update can add a verb or move a concept earlier (ADR 0018).
 //
-// Passing a lesson counts as having seen its steps, except the explanation of
-// a concept the learner has not been taught: that one was added since. The
-// lesson stays completed, and its practice waits for the step.
+// Passing a lesson counts as having seen its steps, except those introducing
+// an untaught verb or concept. The lesson stays completed, and its practice
+// waits for the new step.
 func (s *Service) stepsFor(db *gorm.DB, userID uuid.UUID, ref *content.LessonRef, prog map[string]store.LessonProgress) ([]learnerStep, error) {
 	own := prog[ref.Lesson.ID]
 	recorded := map[string]bool{}
@@ -599,7 +597,8 @@ func (s *Service) stepsFor(db *gorm.DB, userID uuid.UUID, ref *content.LessonRef
 		return nil, err
 	}
 	untaught := func(st content.LessonStep) bool {
-		return st.Kind == content.StepExplain && !sc.Concepts[st.ConceptID]
+		return (st.Kind == content.StepExplain && !sc.Concepts[st.ConceptID]) ||
+			(st.Kind == content.StepLexeme && !sc.Lexemes[st.LexemeID])
 	}
 	var steps []learnerStep
 	for _, earlier := range s.B.Lessons()[:ref.Index] {
