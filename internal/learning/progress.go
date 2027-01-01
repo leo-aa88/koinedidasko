@@ -442,24 +442,50 @@ func (s *Service) Verbs(ctx context.Context, userID uuid.UUID, query string, pag
 		if !sc.Lexemes[lx.ID] {
 			continue
 		}
-		match := q == "" || strings.Contains(greek.LetterKey(lx.Lemma), qg)
-		for _, g := range lx.Glosses {
-			match = match || strings.Contains(strings.ToLower(g), q)
-		}
-		if match {
+		if verbMatches(lx.Lemma, lx.Glosses, q, qg) {
 			all = append(all, VerbSummary{ID: lx.ID, Lemma: lx.Lemma, Gloss: lx.Glosses[0], Section: lx.Section, NT: lx.Frequency.NT.Count})
 		}
 	}
 	sort.SliceStable(all, func(i, j int) bool { return all[i].Section < all[j].Section })
 	out := &VerbList{Total: len(all), Verbs: []VerbSummary{}}
-	if start := (page - 1) * perPage; start < len(all) {
-		end := start + perPage
-		if end > len(all) {
-			end = len(all)
-		}
+	if start, end, ok := verbPageBounds(len(all), page, perPage); ok {
 		out.Verbs = all[start:end]
 	}
 	return out, nil
+}
+
+// verbMatches reports whether a verb matches the lowered query q and its Greek
+// comparison key qg. An empty q matches every verb. A non-empty q with an
+// empty qg (only punctuation) must not compare the lemma against an empty
+// key, or it would match every lemma.
+func verbMatches(lemma string, glosses []string, q, qg string) bool {
+	if q == "" {
+		return true
+	}
+	if qg != "" && strings.Contains(greek.LetterKey(lemma), qg) {
+		return true
+	}
+	for _, g := range glosses {
+		if strings.Contains(strings.ToLower(g), q) {
+			return true
+		}
+	}
+	return false
+}
+
+// verbPageBounds returns the half-open range of all that page selects. It
+// checks the page limit without multiplying first, so a very large page
+// number cannot overflow int and wrap around to a negative slice index.
+func verbPageBounds(total, page, perPage int) (start, end int, ok bool) {
+	if page < 1 || perPage < 1 || total == 0 || page-1 > (total-1)/perPage {
+		return 0, 0, false
+	}
+	start = (page - 1) * perPage
+	end = start + perPage
+	if end > total {
+		end = total
+	}
+	return start, end, true
 }
 
 // Verb returns one unlocked verb with its learned forms. A verb that has

@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"unicode/utf8"
 
 	"github.com/leo-aa88/koinedidasko/internal/authoring"
 	"github.com/leo-aa88/koinedidasko/internal/content"
@@ -39,11 +40,7 @@ func runValidate(release bool, report string) error {
 		logf("warning [%s] %s: %s", p.Code, p.Subject, p.Message)
 	}
 	for _, p := range rep.ReleaseBlockers {
-		msg := p.Message
-		if len(msg) > 220 {
-			msg = msg[:220] + "…"
-		}
-		logf("RELEASE BLOCKER [%s] %s: %s", p.Code, p.Subject, msg)
+		logf("RELEASE BLOCKER [%s] %s: %s", p.Code, p.Subject, truncateRunes(p.Message, 220))
 	}
 	logf("content %s (%s…): %d errors, %d warnings, %d release blockers; %d items and %d session plans checked",
 		rep.ContentVersion, rep.Hash[:12], len(rep.Errors), len(rep.Warnings), len(rep.ReleaseBlockers), rep.Stats["items.checked"], rep.Stats["plans.checked"])
@@ -54,4 +51,13 @@ func runValidate(release bool, report string) error {
 		return fmt.Errorf("the bundle is a valid candidate but is NOT release-ready: %d release blocker(s)", len(rep.ReleaseBlockers))
 	}
 	return nil
+}
+
+// truncateRunes shortens s to at most max runes and marks the cut with an
+// ellipsis. It never splits a UTF-8 sequence, unlike a byte slice.
+func truncateRunes(s string, max int) string {
+	if utf8.RuneCountInString(s) <= max {
+		return s
+	}
+	return string([]rune(s)[:max]) + "…"
 }
