@@ -461,6 +461,88 @@ func TestAssembleNeedsTheRightPiecesInOrder(t *testing.T) {
 	}
 }
 
+func TestOtherSpellingIsTheSameWordCutElsewhere(t *testing.T) {
+	ending, marker := "personal ending", "tense marker"
+	for _, c := range []struct {
+		name   string
+		answer []exercise.Option
+		extra  []exercise.Option
+		want   string
+	}{
+		{"one piece split in two", []exercise.Option{{Text: "σ", Label: marker}, {Text: "αμεν", Label: ending}},
+			[]exercise.Option{{Text: "μεν", Label: ending}, {Text: "α", Label: ending}}, "σ+α+μεν"},
+		{"the cut moved", []exercise.Option{{Text: "θη", Label: marker}, {Text: "σαν", Label: ending}},
+			[]exercise.Option{{Text: "αν", Label: ending}, {Text: "σ", Label: marker}}, "θη+σ+αν"},
+		{"two pieces in one", []exercise.Option{{Text: "α", Label: ending}, {Text: "μεν", Label: ending}},
+			[]exercise.Option{{Text: "αμεν", Label: ending}}, "αμεν"},
+		{"a final sigma", []exercise.Option{{Text: "κ", Label: marker}, {Text: "εις", Label: ending}},
+			[]exercise.Option{{Text: "ει", Label: ending}, {Text: "ς", Label: ending}}, "κ+ει+ς"},
+		{"half of a second cut", []exercise.Option{{Text: "σ", Label: marker}, {Text: "αμεν", Label: ending}},
+			[]exercise.Option{{Text: "α", Label: ending}, {Text: "ατε", Label: ending}}, ""},
+		{"the same cut under another label", []exercise.Option{{Text: "ἐ", Label: "augment"}, {Text: "στη", Label: "stem"}},
+			[]exercise.Option{{Text: "ἐ", Label: "reduplication"}}, ""},
+		{"the answer's own pieces in another order", []exercise.Option{{Text: "σω", Label: "stem"}, {Text: "σ", Label: marker}, {Text: "ω", Label: ending}},
+			[]exercise.Option{{Text: "ομεν", Label: ending}}, ""},
+	} {
+		var tray []exercise.Option
+		var seq []string
+		for i, p := range append(append([]exercise.Option{}, c.answer...), c.extra...) {
+			p.ID = string(rune('a' + i))
+			if i < len(c.answer) {
+				seq = append(seq, p.ID)
+			}
+			tray = append(tray, p)
+		}
+		var got []string
+		for _, p := range exercise.OtherSpelling(tray, seq) {
+			got = append(got, p.Text)
+		}
+		if s := strings.Join(got, "+"); s != c.want {
+			t.Errorf("%s: got %q, want %q", c.name, s, c.want)
+		}
+	}
+}
+
+// No extra piece lets a learner build the form with other cuts: ἠγαπήσαμεν
+// asks for ἐ + ἀγαπη + σ + αμεν, so the tray may hold α or μεν, never both.
+func TestNoTrayBuildsTheFormASecondWay(t *testing.T) {
+	sc := fullScope(t)
+	check := func(formID string, seed int64) bool {
+		it, ok := eng.Generate(exercise.Request{Kind: exercise.KindAssemble, FormID: formID}, sc, rand.New(rand.NewSource(seed)))
+		if !ok {
+			return false
+		}
+		if len(it.Prompt.Pieces) != len(it.Answer.Sequence)+4 {
+			t.Errorf("%s: %d extra pieces, want 4", formID, len(it.Prompt.Pieces)-len(it.Answer.Sequence))
+		}
+		if other := exercise.OtherSpelling(it.Prompt.Pieces, it.Answer.Sequence); other != nil {
+			var pieces []string
+			for _, p := range other {
+				pieces = append(pieces, p.Text+" ("+p.Label+")")
+			}
+			t.Errorf("%s: %s also builds the form", formID, strings.Join(pieces, " + "))
+		}
+		return true
+	}
+	// σώσω is also σ + ω + σω, its own pieces out of order: still a question.
+	for seed := int64(1); seed <= 8; seed++ {
+		for _, id := range []string{"agapao.aor.act.1pl", "sozo.fut.act.1sg"} {
+			if !check(id, seed) {
+				t.Fatalf("no question for %s", id)
+			}
+		}
+	}
+	n := 0
+	for _, f := range b.Forms {
+		if check(f.ID, 1) {
+			n++
+		}
+	}
+	if n == 0 {
+		t.Fatal("no form was asked for from its pieces")
+	}
+}
+
 func TestPromptNeverCarriesTheKey(t *testing.T) {
 	sc := scopeAt(t, "s3-challenge")
 	for _, req := range []exercise.Request{
