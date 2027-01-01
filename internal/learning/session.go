@@ -795,7 +795,6 @@ func (s *Service) finalize(tx *gorm.DB, sess *store.LearningSession) error {
 				row.BestScore = sum.Score
 			}
 			if cp.Passed {
-				sum.LessonCompleted = true
 				if row.Status != LessonCompleted {
 					row.Status, row.CompletedAt = LessonCompleted, &now
 				}
@@ -816,19 +815,25 @@ func (s *Service) finalize(tx *gorm.DB, sess *store.LearningSession) error {
 						xpKeys = append(xpKeys, bonus)
 					}
 				}
-				if ref.Index+1 < len(s.B.Lessons()) {
-					sum.NextLessonID = s.B.Lessons()[ref.Index+1].Lesson.ID
-				}
 			}
 			if err := tx.Omit("User").Save(&row).Error; err != nil {
 				return err
 			}
+			// The checkpoint describes this attempt. Like the path, the summary
+			// keeps a pass from any attempt, even under an earlier content version.
+			prog, err := s.progressMap(tx, sess.UserID)
+			if err != nil {
+				return err
+			}
+			if prog[ref.Lesson.ID].Status == LessonCompleted {
+				sum.LessonCompleted = true
+				cp.Reasons = []string{}
+				if ref.Index+1 < len(s.B.Lessons()) {
+					sum.NextLessonID = s.B.Lessons()[ref.Index+1].Lesson.ID
+				}
+			}
 			if cp.Passed {
 				if err := grant(gamify.AchFirstLesson); err != nil {
-					return err
-				}
-				prog, err := s.progressMap(tx, sess.UserID)
-				if err != nil {
 					return err
 				}
 				all := true
