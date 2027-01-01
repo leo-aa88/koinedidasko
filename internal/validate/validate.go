@@ -829,6 +829,13 @@ func (v *validator) checkItem(it *exercise.Item, where string) {
 		if len(it.Prompt.Pieces) <= len(it.Answer.Sequence) {
 			bad("tray has no distractor pieces")
 		}
+		if other := exercise.OtherSpelling(it.Prompt.Pieces, it.Answer.Sequence); other != nil {
+			var pieces []string
+			for _, p := range other {
+				pieces = append(pieces, p.Text+" ("+p.Label+")")
+			}
+			bad("%s also builds the form", strings.Join(pieces, " + "))
+		}
 	case exercise.KindConjugate:
 		if len(it.Answer.Texts) == 0 || !it.Prompt.TypedInput {
 			bad("typed item without accepted spellings")

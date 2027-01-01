@@ -60,6 +60,11 @@ var (
 // again and has the digest it had before ADR 0017, and s3-act-1 and s3-act-2,
 // between which the rule of ψ and ξ moved; and nothing else.
 //
+// On 2027-01-01 a tray of pieces stopped offering extra pieces that build the
+// form a second way (α and μεν beside αμεν): that changed extra pieces in one
+// question of s4-act-9 and one of the unfiltered review at s6-challenge, and
+// nothing else.
+//
 // A change to the forms or lessons of the course legitimately changes these
 // sessions. Name them: -update -changed s1-act-5,s3-act-1 rewrites the file
 // only if exactly those sessions differ, so that a session nobody meant to

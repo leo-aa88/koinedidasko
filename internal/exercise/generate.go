@@ -650,7 +650,8 @@ func (g *gen) assemble(f *content.Form) *Item {
 		}
 		it.Evidence = append(it.Evidence, ev)
 	}
-	// Distractor bricks from the nearest real forms of the same verb.
+	// Distractor bricks from the nearest real forms of the same verb, leaving
+	// out any that would let the learner build the form a second way.
 	for _, n := range g.neighbours(f) {
 		if n.LexemeID != f.LexemeID || n.Decomposition.WholeForm {
 			continue
@@ -660,7 +661,11 @@ func (g *gen) assemble(f *content.Form) *Item {
 				continue
 			}
 			seen[key{b.Kind, b.Text}] = true
-			op := Option{ID: g.id(), Text: b.Text, Lang: "grc", Label: b.Label}
+			op := Option{Text: b.Text, Lang: "grc", Label: b.Label}
+			if OtherSpelling(append(tray, op), it.Answer.Sequence) != nil {
+				continue
+			}
+			op.ID = g.id()
 			it.Answer.Diagnostics[op.ID] = fmt.Sprintf("%s (%s) belongs to %s, %s.", b.Text, b.Label, n.Surface, g.describe(n))
 			tray = append(tray, op)
 		}
@@ -671,6 +676,50 @@ func (g *gen) assemble(f *content.Form) *Item {
 	g.shuffle(tray)
 	it.Prompt.Pieces = tray
 	return it
+}
+
+// OtherSpelling returns pieces of a tray that spell the same word as the
+// answer with the cuts in other places (α + μεν for αμεν), or nil if there are
+// none: nothing in the question says which cut is wanted. It must take an
+// extra piece; the answer's own pieces in another order are a wrong answer.
+// The same cuts under other labels do not count either, because the labels
+// tell those pieces apart (ἐ augment, ἐ reduplication).
+func OtherSpelling(tray []Option, sequence []string) []Option {
+	keys := make([]string, len(tray))
+	byID := map[string]string{}
+	for i, p := range tray {
+		keys[i] = greek.AccentKey(p.Text)
+		byID[p.ID] = keys[i]
+	}
+	word, own, cuts := "", map[string]bool{}, map[int]bool{}
+	for _, id := range sequence {
+		word += byID[id]
+		own[id], cuts[len(word)] = true, true
+	}
+	used := make([]bool, len(tray))
+	var built []Option
+	var place func(done string, extra, recut bool) bool
+	place = func(done string, extra, recut bool) bool {
+		if done == word {
+			return extra && (recut || len(built) != len(sequence))
+		}
+		for i, p := range tray {
+			next := done + keys[i]
+			if used[i] || !strings.HasPrefix(word, next) {
+				continue
+			}
+			used[i], built = true, append(built, p)
+			if place(next, extra || !own[p.ID], recut || !cuts[len(next)]) {
+				return true
+			}
+			used[i], built = false, built[:len(built)-1]
+		}
+		return false
+	}
+	if !place("", false, false) {
+		return nil
+	}
+	return built
 }
 
 func (g *gen) transform(f *content.Form) *Item {
