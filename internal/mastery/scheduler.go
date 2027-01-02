@@ -15,7 +15,7 @@ const (
 	RetainedStage = 3
 )
 
-// Results recorded as the last outcome of a target.
+// Results used by the scheduler. A hint does not clear an outstanding miss.
 const (
 	ResultCorrect = "correct"
 	ResultHinted  = "hinted"
@@ -85,7 +85,10 @@ func Apply(s State, ev Event, now time.Time) (State, bool) {
 	case !ev.Correct:
 		return demote(s, ev.Independent, now), false
 	case !ev.Independent:
-		s.LastReviewAt, s.LastResult = &t, ResultHinted
+		s.LastReviewAt = &t
+		if s.LastResult != ResultWrong {
+			s.LastResult = ResultHinted
+		}
 		if s.Stage == 0 {
 			s.DueAt = now
 		}

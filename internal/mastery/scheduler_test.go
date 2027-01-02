@@ -70,10 +70,28 @@ func TestHintedCorrectNeverPromotes(t *testing.T) {
 	if promoted || zero.Stage != 0 || !zero.DueAt.Equal(t0.Add(time.Hour)) || zero.IndependentCorrect != 0 || zero.LastResult != ResultHinted {
 		t.Fatalf("hinted at stage 0 stays due now: %+v", zero)
 	}
-	s := State{Stage: 2, DueAt: days(1)}
+	s := State{Stage: 2, DueAt: days(1), LastResult: ResultCorrect}
 	kept, promoted := Apply(s, Event{Correct: true, Independent: false}, days(1))
-	if promoted || kept.Stage != 2 || !kept.DueAt.Equal(days(1)) {
+	if promoted || kept.Stage != 2 || !kept.DueAt.Equal(days(1)) || kept.LastResult != ResultHinted || kept.Weak() {
 		t.Fatalf("hinted at stage 2 keeps its due time: %+v", kept)
+	}
+}
+
+func TestHintedCorrectDoesNotRepairAMiss(t *testing.T) {
+	s, _ := Apply(State{Stage: 4, DueAt: t0}, Event{Independent: true}, t0)
+	for _, now := range []time.Time{days(1), days(2)} {
+		next, promoted := Apply(s, Event{Correct: true}, now)
+		if promoted || next.Stage != 3 || !next.DueAt.Equal(t0) || !next.Weak() || next.LastResult != ResultWrong {
+			t.Fatalf("a hinted answer must leave the miss due and weak: %+v", next)
+		}
+		if next.LastReviewAt == nil || !next.LastReviewAt.Equal(now) || next.IndependentCorrect != 0 || next.IndependentWrong != 1 || next.LapseCount != 1 {
+			t.Fatalf("only the review time should change: %+v", next)
+		}
+		s = next
+	}
+	repaired, promoted := Apply(s, Event{Correct: true, Independent: true}, days(3))
+	if !promoted || repaired.Stage != 4 || repaired.Weak() || repaired.LastResult != ResultCorrect {
+		t.Fatalf("independent recall should repair the miss: %+v", repaired)
 	}
 }
 
