@@ -68,7 +68,8 @@ configuration refuses that (`appconfig`, tested).
   history. Deleting the account deletes all of it in one transaction. Database
   backups retain deleted data until they expire (see the runbook).
 - Development-only endpoints (`/api/v1/dev/*`) exist only with the dev mail
-  sink or `KOINE_TEST_HOOKS=1`; both are refused when `APP_ENV=production`.
+  sink or `KOINE_TEST_HOOKS=1`; both are refused when `APP_ENV=production`. So is
+  `KOINE_SHOW_DRAFTS=1`, which serves sections that are still being written.
 
 ## Known limitations
 

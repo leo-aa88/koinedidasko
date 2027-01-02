@@ -59,6 +59,9 @@ func Build(cfg config.Config, appCfg appconfig.Config, db *database.DB, bundle *
 	if err := CheckContent(bundle, appCfg); err != nil {
 		return nil, err
 	}
+	if !appCfg.ShowDrafts {
+		bundle = bundle.WithoutDrafts()
+	}
 	// The framework's password/JWT auth is not used (docs/adr/0002): with no
 	// JWT secret it mounts no auth routes. Its CSRF middleware is reused below,
 	// keyed with the application secret.
@@ -121,7 +124,7 @@ func Build(cfg config.Config, appCfg appconfig.Config, db *database.DB, bundle *
 	stop := make(chan struct{})
 	fw.OnStart(func(ctx context.Context) error {
 		logger.Info("content loaded", zap.String("version", bundle.Manifest.ContentVersion), zap.String("status", bundle.Manifest.ReleaseStatus),
-			zap.String("hash", bundle.Manifest.Hash[:12]), zap.Int("lessons", len(bundle.Lessons())), zap.Int("forms", len(bundle.Forms)))
+			zap.String("hash", bundle.Manifest.Hash[:12]), zap.Int("lessons", len(bundle.Lessons())), zap.Bool("drafts", appCfg.ShowDrafts), zap.Int("forms", len(bundle.Forms)))
 		go func() {
 			t := time.NewTicker(30 * time.Minute)
 			defer t.Stop()

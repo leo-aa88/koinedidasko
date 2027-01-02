@@ -41,6 +41,8 @@ export default defineConfig({
       MAIL_DRIVER: "dev",
       MAIL_FROM: "Koine Didasko <login@localhost>",
       KOINE_TEST_HOOKS: "1",
+      // Draft sections are tested while they are written; learners do not get them.
+      KOINE_SHOW_DRAFTS: "1",
       GOMBIT_COOKIE_SECURE: "false",
       GOMBIT_DOCS_ENABLED: "false",
       GOMBIT_LOG_LEVEL: "warn",

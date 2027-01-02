@@ -23,10 +23,13 @@ export function PiecesKey({ introducing = [] }: { introducing?: string[] }) {
   const me = useMe();
   const known = new Set<string>(["stem", "ending", ...(me.stats.pieceKinds ?? []), ...introducing]);
   const shown = PIECES.filter((piece) => known.has(piece.kind));
+  // The pieces of a participle are promised only to a learner who has met one.
+  const nominal = (kind: string) => kind === "participle" || kind === "case";
+  const complete = PIECES.every((piece) => known.has(piece.kind) || (nominal(piece.kind) && !shown.some((one) => nominal(one.kind))));
   return (
     <section className="aside-block" aria-labelledby="pieces-key-title">
       <h2 id="pieces-key-title" className="aside-block__title">
-        {shown.length === PIECES.length ? "The pieces of a verb" : "The pieces so far"}
+        {complete ? "The pieces of a verb" : "The pieces so far"}
       </h2>
       <ul className="pieces-key">
         {shown.map((piece) => (
@@ -38,7 +41,7 @@ export function PiecesKey({ introducing = [] }: { introducing?: string[] }) {
           </li>
         ))}
       </ul>
-      {shown.length < PIECES.length ? (
+      {!complete ? (
         <p className="pieces-key__more">More pieces join the set as you meet them.</p>
       ) : null}
     </section>

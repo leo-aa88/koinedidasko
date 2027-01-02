@@ -26,7 +26,7 @@ bug reports and pull requests are welcome: see [Contributing](#contributing).
 
 | | |
 | --- | --- |
-| Curriculum | 6 sections (present, imperfect, future, aorist, perfect, pluperfect indicative), 10 new verbs each, 89 lessons, each voice subsection ending in a New Testament parsing capstone. Section 7, present participles, is a draft: 7 lessons on gender, case and number ([ADR 0019](docs/adr/0019-participles.md)) |
+| Curriculum | 6 sections (present, imperfect, future, aorist, perfect, pluperfect indicative), 10 new verbs each, 89 lessons, each voice subsection ending in a New Testament parsing capstone. Section 7, present participles, is a draft that learners are not shown yet: 7 lessons on gender, case and number ([ADR 0019](docs/adr/0019-participles.md)) |
 | Content | 60 lexical cards with computed NT and LXX lemma counts, 2,194 verb forms with brick decompositions, 146 concept explanations, 3,136 NT passages with original teaching translations, in pools by verb, tense and voice (up to twenty verses a pool) |
 | Practice | 12 exercise kinds, server-graded, with diagnostic feedback and parallel remedial items |
 | Review | due/weak targets on a six-step ladder (same day, 1, 3, 7, 14, 30 days), filters by tense, voice and verb |

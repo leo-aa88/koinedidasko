@@ -120,8 +120,15 @@ not known is marked missing.
 
 A section may be marked `draft`. It is then exempt from the counts a finished
 section must meet (ten verbs, a challenge) and **the release gate refuses
-it**. Preview mode does not: merging a draft section to `main` shows it to
-learners of the preview site.
+it**.
+
+Learners are not served it (decided by the owner, 2027-01-02). The server
+leaves a draft section out when it starts (`Bundle.WithoutDrafts`), together
+with the verbs, concepts and forms that only the draft teaches, so that no
+lesson, count, filter or verb page mentions it. The course is then what it
+would be had the draft not been merged. `KOINE_SHOW_DRAFTS=1` shows drafts for
+working on them and in the tests; production refuses to start with it.
+Removing `draft` from a finished section is what publishes it.
 
 ### Display
 

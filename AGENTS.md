@@ -98,8 +98,10 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   model verb. The other cells a spelling can be (`alsoCells`) are derived,
   never typed. Use `Features.Cell()`, `content.SplitKey` and
   `Section.Owns`, not string surgery on keys.
-- `"draft": true` on a section blocks the release. Do not remove it to make
-  the gate pass.
+- `"draft": true` on a section blocks the release, and keeps the section from
+  learners: the server leaves it out (`Bundle.WithoutDrafts`) unless
+  `KOINE_SHOW_DRAFTS=1`, which production refuses. Do not remove it to make
+  the gate pass; removing it publishes the section.
 - Edit only `content/authoring/`. After any change run `make content-build
   content-validate` and commit the regenerated `content/bundle/` with it; CI
   fails if the committed bundle differs from a rebuild.

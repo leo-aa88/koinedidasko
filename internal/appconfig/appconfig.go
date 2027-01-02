@@ -31,6 +31,9 @@ type Config struct {
 	// Staging allows a production-mode server to run unreviewed candidate
 	// content for a staging smoke test. Never set it on the public app.
 	Staging bool
+	// ShowDrafts serves the sections marked as drafts, for working on them.
+	// Learners never see one: refused in production.
+	ShowDrafts bool
 	// ExpectedContentHash, when set, must equal the embedded bundle's hash.
 	ExpectedContentHash string
 	EmailLimit, IPLimit int
@@ -56,7 +59,7 @@ func Load(production, cookieSecure bool) (Config, error) {
 		Production: production, Origin: strings.TrimRight(os.Getenv("APP_ORIGIN"), "/"), Secret: os.Getenv("APP_SECRET"),
 		MailDriver: os.Getenv("MAIL_DRIVER"), ResendAPIKey: os.Getenv("RESEND_API_KEY"), MailFrom: os.Getenv("MAIL_FROM"),
 		SecureCookies: cookieSecure, TrustFlyClientIP: envBool("TRUST_FLY_CLIENT_IP"), TestHooks: envBool("KOINE_TEST_HOOKS"),
-		Staging: envBool("KOINE_STAGING"), ExpectedContentHash: os.Getenv("CONTENT_EXPECTED_HASH"),
+		Staging: envBool("KOINE_STAGING"), ShowDrafts: envBool("KOINE_SHOW_DRAFTS"), ExpectedContentHash: os.Getenv("CONTENT_EXPECTED_HASH"),
 		EmailLimit: envInt("AUTH_EMAIL_LIMIT", 3), IPLimit: envInt("AUTH_IP_LIMIT", 10),
 	}
 	if c.MailDriver == "" {
@@ -96,6 +99,9 @@ func Load(production, cookieSecure bool) (Config, error) {
 		}
 		if c.TestHooks {
 			errs = append(errs, "KOINE_TEST_HOOKS is not allowed in production")
+		}
+		if c.ShowDrafts {
+			errs = append(errs, "KOINE_SHOW_DRAFTS is not allowed in production")
 		}
 		if !c.SecureCookies {
 			errs = append(errs, "GOMBIT_COOKIE_SECURE must be true in production")

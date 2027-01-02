@@ -56,7 +56,8 @@ has all 24 cells, the unattested ones marked as regular forms.
   pool file is `pools/ptcp.pres.json`.
 - A section with `"mood": "participle"` teaches participles. `"draft": true`
   exempts it from the ten verbs and the challenge, and keeps the bundle from
-  being released.
+  being released. Learners are not served a draft; set `KOINE_SHOW_DRAFTS=1`
+  in `.env` to see it locally.
 - The article table comes from the corpus (`content/corpus/article.json`).
 
 ## Adding or changing a verb paradigm

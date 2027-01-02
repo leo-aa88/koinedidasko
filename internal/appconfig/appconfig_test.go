@@ -7,7 +7,7 @@ import (
 
 func set(t *testing.T, kv map[string]string) {
 	t.Helper()
-	for _, k := range []string{"APP_ORIGIN", "APP_SECRET", "MAIL_DRIVER", "RESEND_API_KEY", "MAIL_FROM", "KOINE_TEST_HOOKS", "KOINE_STAGING", "TRUST_FLY_CLIENT_IP", "APP_EXTRA_ORIGINS", "CONTENT_EXPECTED_HASH"} {
+	for _, k := range []string{"APP_ORIGIN", "APP_SECRET", "MAIL_DRIVER", "RESEND_API_KEY", "MAIL_FROM", "KOINE_TEST_HOOKS", "KOINE_STAGING", "KOINE_SHOW_DRAFTS", "TRUST_FLY_CLIENT_IP", "APP_EXTRA_ORIGINS", "CONTENT_EXPECTED_HASH"} {
 		t.Setenv(k, kv[k])
 	}
 }
@@ -32,6 +32,7 @@ func TestProductionFailsClosed(t *testing.T) {
 		"resend without key":    func(m map[string]string) { m["RESEND_API_KEY"] = "" },
 		"resend without sender": func(m map[string]string) { m["MAIL_FROM"] = "" },
 		"test hooks":            func(m map[string]string) { m["KOINE_TEST_HOOKS"] = "1" },
+		"draft sections":        func(m map[string]string) { m["KOINE_SHOW_DRAFTS"] = "1" },
 		"unknown mail driver":   func(m map[string]string) { m["MAIL_DRIVER"] = "smtp" },
 	} {
 		m := map[string]string{}
@@ -53,7 +54,7 @@ func TestProductionFailsClosed(t *testing.T) {
 func TestDevelopmentDefaults(t *testing.T) {
 	set(t, map[string]string{"APP_ORIGIN": "http://127.0.0.1:5173", "APP_SECRET": strings.Repeat("d", 40)})
 	c, err := Load(false, false)
-	if err != nil || c.MailDriver != "dev" {
+	if err != nil || c.MailDriver != "dev" || c.ShowDrafts {
 		t.Fatalf("development: %v %+v", err, c)
 	}
 	origins := strings.Join(c.AllowedOrigins(":8080"), " ")

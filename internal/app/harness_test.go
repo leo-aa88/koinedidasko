@@ -33,8 +33,11 @@ import (
 const testOrigin = "https://koine.test"
 
 var (
-	env    *testEnv
-	bundle *content.Bundle
+	env *testEnv
+	// asServed is the app as a learner gets it, without draft sections. env
+	// shows them, so that they are tested while they are written.
+	asServed *testEnv
+	bundle   *content.Bundle
 )
 
 type testEnv struct {
@@ -96,13 +99,17 @@ func runMain(m *testing.M, dsn string) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	e, err := newEnv(cfg, db, appconfig.Config{Origin: testOrigin, Secret: strings.Repeat("s", 40), MailDriver: "dev", TestHooks: true,
-		TrustFlyClientIP: true, EmailLimit: 3, IPLimit: 10})
-	if err != nil {
+	ac := appconfig.Config{Origin: testOrigin, Secret: strings.Repeat("s", 40), MailDriver: "dev", TestHooks: true,
+		TrustFlyClientIP: true, EmailLimit: 3, IPLimit: 10}
+	if asServed, err = newEnv(cfg, db, ac); err != nil {
 		return 0, err
 	}
-	env = e
-	defer e.srv.Close()
+	defer asServed.srv.Close()
+	ac.ShowDrafts = true
+	if env, err = newEnv(cfg, db, ac); err != nil {
+		return 0, err
+	}
+	defer env.srv.Close()
 	return m.Run(), nil
 }
 
