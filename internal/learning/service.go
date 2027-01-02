@@ -188,9 +188,7 @@ type SectionView struct {
 	Title string `json:"title"`
 	Tense string `json:"tense"`
 	// Mood is empty for a section on the indicative.
-	Mood string `json:"mood,omitempty" enum:"participle"`
-	// Draft marks a section that is still being written.
-	Draft            bool             `json:"draft,omitempty"`
+	Mood             string           `json:"mood,omitempty" enum:"participle"`
 	Summary          string           `json:"summary"`
 	Status           string           `json:"status" enum:"locked,available,completed"`
 	LessonsCompleted int              `json:"lessonsCompleted"`
@@ -237,7 +235,7 @@ func (s *Service) Curriculum(ctx context.Context, userID uuid.UUID) (*Curriculum
 	}
 	for si := range s.B.Sections {
 		sec := &s.B.Sections[si]
-		sv := SectionView{ID: sec.ID, Order: sec.Order, Title: sec.Title, Tense: sec.Tense, Mood: sec.Mood, Draft: sec.Draft, Summary: sec.Summary, VerbsTotal: len(sec.IntroLexemeIDs), Status: LessonLocked}
+		sv := SectionView{ID: sec.ID, Order: sec.Order, Title: sec.Title, Tense: sec.Tense, Mood: sec.Mood, Summary: sec.Summary, VerbsTotal: len(sec.IntroLexemeIDs), Status: LessonLocked}
 		for _, id := range sec.IntroLexemeIDs {
 			if sc.Lexemes[id] {
 				sv.VerbsIntroduced++

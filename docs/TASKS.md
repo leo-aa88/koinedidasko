@@ -54,7 +54,7 @@ the rest. Requirement-level traceability is in
 
 - [x] Model, corpus import, build, validator, engine, service and interface for
       participles, proved on the present active.
-- [x] Section 7 foundations, draft: 7 lessons, 26 familiar verbs, 132 forms,
+- [x] Section 7 foundations: 7 lessons, 26 familiar verbs, 132 forms,
       a pool of 60 verses for the present participle.
 - [ ] Corpus audit and the choice of the forty new verbs.
 - [ ] Section 7: contract verbs, εἰμί and the μι-verbs, middle/passive, the ten

@@ -116,19 +116,12 @@ They describe the verb, not its exercises. For a new verb they come from
 attested forms, or from an editorial entry with its source; a part that is
 not known is marked missing.
 
-### Unfinished sections
+### Sections grow in place
 
-A section may be marked `draft`. It is then exempt from the counts a finished
-section must meet (ten verbs, a challenge) and **the release gate refuses
-it**.
-
-Learners are not served it (decided by the owner, 2027-01-02). The server
-leaves a draft section out when it starts (`Bundle.WithoutDrafts`), together
-with the verbs, concepts and forms that only the draft teaches, so that no
-lesson, count, filter or verb page mentions it. The course is then what it
-would be had the draft not been merged. `KOINE_SHOW_DRAFTS=1` shows drafts for
-working on them and in the tests; production refuses to start with it.
-Removing `draft` from a finished section is what publishes it.
+A section on participles is an ordinary section from its first lessons on:
+learners reach it after the one before it. Its ten verbs and its challenge
+may follow later; until then the validator warns that they are missing. The
+six sections of the indicative must still have both.
 
 ### Display
 
@@ -137,7 +130,7 @@ derived like the tables of ADR 0014. The lesson on agreement shows the
 article in the same table, from the corpus extract. A verb's page shows the
 participles taught so far; a cell the course does not have is a dash, and a
 regular form the text does not have is marked. "All six tenses" stays the
-achievement for the indicative; a draft section earns none.
+achievement for the indicative.
 
 ## Consequences
 

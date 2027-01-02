@@ -852,8 +852,7 @@ func (s *Service) finalize(tx *gorm.DB, sess *store.LearningSession) error {
 						all = all && secDone
 						tenses++
 					}
-					// A section still being written cannot be completed.
-					if secDone && sec.ID == ref.Section.ID && !sec.Draft {
+					if secDone && sec.ID == ref.Section.ID {
 						if err := grant(gamify.AchSection(sec.Order)); err != nil {
 							return err
 						}

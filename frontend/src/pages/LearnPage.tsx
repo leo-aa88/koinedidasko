@@ -103,7 +103,6 @@ function Section({ section }: { section: SectionView }) {
       <header className="path-section__head">
         <p className="path-section__eyebrow">
           Section {section.order}
-          {section.draft ? <span className="status status--locked">Draft</span> : null}
           {section.status === "locked" ? (
             <span className="status status--locked">
               <LockIcon size={14} /> Locked

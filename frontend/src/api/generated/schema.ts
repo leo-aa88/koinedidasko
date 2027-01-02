@@ -820,7 +820,6 @@ export interface components {
             weak: number;
         };
         SectionView: {
-            draft?: boolean;
             id: string;
             /** Format: int64 */
             lessonsCompleted: number;

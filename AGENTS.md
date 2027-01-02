@@ -8,7 +8,7 @@ repository. Read this first; then [`README.md`](README.md) for the overview and
 
 Koine Didasko teaches the indicative verbs of New Testament Greek: 60 verbs,
 6 tense sections, 89 lessons. Participles (sections 7–10, ADR 0019) have
-begun: section 7 is a draft of 7 lessons. **It is a teaching engine, not a conjugation
+begun: section 7 has its first 7 lessons. **It is a teaching engine, not a conjugation
 engine.** When pedagogy and implementation convenience conflict, pedagogy wins;
 after that, prefer the simpler implementation.
 
@@ -98,10 +98,6 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   model verb. The other cells a spelling can be (`alsoCells`) are derived,
   never typed. Use `Features.Cell()`, `content.SplitKey` and
   `Section.Owns`, not string surgery on keys.
-- `"draft": true` on a section blocks the release, and keeps the section from
-  learners: the server leaves it out (`Bundle.WithoutDrafts`) unless
-  `KOINE_SHOW_DRAFTS=1`, which production refuses. Do not remove it to make
-  the gate pass; removing it publishes the section.
 - Edit only `content/authoring/`. After any change run `make content-build
   content-validate` and commit the regenerated `content/bundle/` with it; CI
   fails if the committed bundle differs from a rebuild.

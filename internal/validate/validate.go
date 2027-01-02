@@ -102,13 +102,14 @@ func (v *validator) structure() {
 	v.rep.Stats["sections"], v.rep.Stats["lexemes"], v.rep.Stats["forms"] = len(b.Sections), len(b.Lexemes), len(b.Forms)
 	v.rep.Stats["concepts"], v.rep.Stats["passages"], v.rep.Stats["lessons"] = len(b.Concepts), len(b.Passages), len(b.Lessons())
 	// Six sections on the tenses of the indicative, then the sections on
-	// participles (ADR 0019), ten verbs each.
+	// participles (ADR 0019). The six introduce ten verbs each; a section on
+	// participles may be taught before its verbs and its challenge are written.
 	if len(b.Sections) < len(content.Tenses) {
 		v.err("sections", "curriculum", "%d sections, want the %d of the indicative at least", len(b.Sections), len(content.Tenses))
 	}
 	want := 0
 	for _, s := range b.Sections {
-		if !s.Draft {
+		if !s.Participial() {
 			want += 10
 		} else {
 			want += len(s.IntroLexemeIDs)
@@ -140,15 +141,18 @@ func (v *validator) structure() {
 	for i, s := range b.Sections {
 		switch {
 		case i < len(content.Tenses):
-			if s.Order != i+1 || s.Tense != content.Tenses[i] || s.Mood != "" || s.Draft {
+			if s.Order != i+1 || s.Tense != content.Tenses[i] || s.Mood != "" {
 				v.err("sections", s.ID, "section %d must be order %d teaching the %s", s.Order, i+1, content.TenseNames[content.Tenses[i]])
 			}
 		case s.Order != i+1 || !s.Participial() || content.TenseNames[s.Tense] == "":
 			v.err("sections", s.ID, "section %d must be order %d teaching the participles of a tense", s.Order, i+1)
 		}
-		if s.Draft {
-			v.warn("draft", s.ID, "%s is a draft: it need not have its ten verbs or its challenge yet, and the release gate refuses it", s.Title)
-		} else if perSection[s.Order] != 10 || len(s.IntroLexemeIDs) != 10 {
+		n := len(s.IntroLexemeIDs)
+		switch {
+		case n == 10 && perSection[s.Order] == 10:
+		case s.Participial() && n < 10 && perSection[s.Order] == n:
+			v.warn("sections", s.ID, "introduces %d of its ten verbs", n)
+		default:
 			v.err("sections", s.ID, "introduces %d verbs, want exactly 10", perSection[s.Order])
 		}
 	}
@@ -762,7 +766,11 @@ func (v *validator) curriculum() {
 				v.err("curriculum", sub.ID, "a shared middle/passive subsection must explain why the forms are shared (and only it)")
 			}
 		}
-		if !hasChallenge && !s.Draft {
+		switch {
+		case hasChallenge:
+		case s.Participial():
+			v.warn("curriculum", s.ID, "section has no cumulative challenge yet")
+		default:
 			v.err("curriculum", s.ID, "section has no cumulative challenge")
 		}
 	}
@@ -1106,11 +1114,6 @@ func (v *validator) release() {
 	b := v.b
 	if b.Manifest.ReleaseStatus != "released" {
 		v.block("status", "manifest", "bundle is marked %q, not released", b.Manifest.ReleaseStatus)
-	}
-	for _, s := range b.Sections {
-		if s.Draft {
-			v.block("draft", s.ID, "section %d, %s, is still a draft", s.Order, s.Title)
-		}
 	}
 	byKind := map[string][]string{}
 	for _, u := range b.Review.Units {

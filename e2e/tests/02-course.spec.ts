@@ -56,7 +56,7 @@ async function participlePages(page: Page) {
   await expect(page.getByText("Something went wrong")).toHaveCount(0);
 }
 
-// The whole bundle, the six sections on the indicative and the draft
+// The whole bundle, the six sections on the indicative and the
 // foundations of section 7, as one learner. In every section the first lesson, the capstone lesson of each voice subsection
 // and the section challenge are done in the browser; the lessons in between
 // are passed through the API so the run stays a few minutes long.

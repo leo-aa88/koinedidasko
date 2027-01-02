@@ -438,10 +438,7 @@ type Section struct {
 	Order int    `json:"order"`
 	Tense string `json:"tense"`
 	// Mood is empty for the indicative.
-	Mood string `json:"mood,omitempty"`
-	// Draft marks a section still being written. It need not yet have its
-	// ten verbs or its challenge, and the bundle cannot be released.
-	Draft          bool         `json:"draft,omitempty"`
+	Mood           string       `json:"mood,omitempty"`
 	Title          string       `json:"title"`
 	Summary        string       `json:"summary"`
 	IntroLexemeIDs []string     `json:"introLexemeIds"`

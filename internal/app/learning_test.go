@@ -642,7 +642,7 @@ func TestWholeCourse(t *testing.T) {
 	}
 	cur := decode[learning.CurriculumView](t, c.do("GET", "/api/v1/curriculum", nil))
 	for _, s := range cur.Sections {
-		if s.Status != "completed" || s.VerbsIntroduced != s.VerbsTotal || (s.VerbsTotal != 10 && !s.Draft) {
+		if s.Status != "completed" || s.VerbsIntroduced != s.VerbsTotal || (s.VerbsTotal != 10 && s.Mood == "") {
 			t.Errorf("section %s: status %s, %d verbs", s.ID, s.Status, s.VerbsIntroduced)
 		}
 	}

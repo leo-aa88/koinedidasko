@@ -1122,10 +1122,10 @@ func (b *builder) buildSections() {
 			b.errf("%v", err)
 			continue
 		}
-		sec := content.Section{ID: ss.ID, Order: n, Tense: ss.Tense, Mood: ss.Mood, Draft: ss.Draft, Title: ss.Title, Summary: ss.Summary}
+		sec := content.Section{ID: ss.ID, Order: n, Tense: ss.Tense, Mood: ss.Mood, Title: ss.Title, Summary: ss.Summary}
 		switch {
-		case n <= len(content.Tenses) && (ss.Tense != "" || ss.Mood != "" || ss.Draft):
-			b.errf("section %d: tense, mood and draft are for the sections after the six of the indicative", n)
+		case n <= len(content.Tenses) && (ss.Tense != "" || ss.Mood != ""):
+			b.errf("section %d: tense and mood are for the sections after the six of the indicative", n)
 		case n <= len(content.Tenses):
 			sec.Tense = content.Tenses[n-1]
 		case ss.Mood != content.MoodParticiple || content.TenseNames[ss.Tense] == "":

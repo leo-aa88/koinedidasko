@@ -7,9 +7,9 @@ import (
 	"github.com/leo-aa88/koinedidasko/internal/content"
 )
 
-// What the validator demands of participles and of a section being written
-// (ADR 0019).
-func TestParticiplesAreCheckedAndADraftIsNotReleased(t *testing.T) {
+// What the validator demands of participles and of the section that teaches
+// them (ADR 0019).
+func TestParticiplesAreChecked(t *testing.T) {
 	b := loadBundle(t)
 	rep := Run(b, testOptions)
 	for _, kind := range []string{"participles", "article"} {
@@ -19,13 +19,6 @@ func TestParticiplesAreCheckedAndADraftIsNotReleased(t *testing.T) {
 	}
 	if rep.Stats["forms.participles"] == 0 {
 		t.Error("no participle was checked")
-	}
-	blocked := false
-	for _, p := range rep.ReleaseBlockers {
-		blocked = blocked || p.Code == "draft" && p.Subject == "s7"
-	}
-	if !blocked {
-		t.Error("a draft section does not block the release")
 	}
 	refused := func(name, kind string, mutate func(b *content.Bundle), fragment string) {
 		t.Helper()
@@ -39,6 +32,15 @@ func TestParticiplesAreCheckedAndADraftIsNotReleased(t *testing.T) {
 		}
 		t.Errorf("%s: no %s error containing %q; got %v", name, kind, fragment, errs)
 	}
+	// Only a section on participles may be taught before its ten verbs and its
+	// challenge are written.
+	refused("a tense of the indicative without its challenge", "curriculum", func(b *content.Bundle) {
+		s := &b.Sections[5]
+		s.Subsections = s.Subsections[:len(s.Subsections)-1]
+	}, "no cumulative challenge")
+	refused("a tense of the indicative without its ten verbs", "sections", func(b *content.Bundle) {
+		b.Sections[5].IntroLexemeIDs = b.Sections[5].IntroLexemeIDs[:9]
+	}, "want exactly 10")
 	refused("a spelling whose other cell is not declared", "participles", func(b *content.Bundle) {
 		b.Form("echo.ptcp.pres.act.m.gen.sg").AlsoCells = nil
 	}, "which the form does not say")

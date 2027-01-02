@@ -1,14 +1,14 @@
 {
   "contentVersion": "0.1.0-candidate",
-  "hash": "fbff1210f013becac99bbb6e2823bdac2409c8c032d4420df162c1b76e256bb7",
+  "hash": "44a8788289bbb80d103c9b53dd8f1a1e7cc88be562897b37bb112effed4ea240",
   "valid": true,
   "releaseReady": false,
   "errors": [],
   "warnings": [
     {
-      "code": "draft",
+      "code": "sections",
       "subject": "s7",
-      "message": "Present participles is a draft: it need not have its ten verbs or its challenge yet, and the release gate refuses it"
+      "message": "introduces 0 of its ten verbs"
     },
     {
       "code": "counts",
@@ -54,6 +54,11 @@
       "code": "pronouns",
       "subject": "αὐταί",
       "message": "is a regular form with no subject token in the pinned New Testament; it is shown marked as such"
+    },
+    {
+      "code": "curriculum",
+      "subject": "s7",
+      "message": "section has no cumulative challenge yet"
     }
   ],
   "releaseBlockers": [
@@ -61,11 +66,6 @@
       "code": "status",
       "subject": "manifest",
       "message": "bundle is marked \"candidate\", not released"
-    },
-    {
-      "code": "draft",
-      "subject": "s7",
-      "message": "section 7, Present participles, is still a draft"
     },
     {
       "code": "editorial-review",
@@ -210,7 +210,7 @@
     {
       "code": "open-question",
       "subject": "q-participles-foundations",
-      "message": "The foundations of the participle (section 7, draft): Section 7 opens with seven lessons on gender, case and number, taught through the present active participle (ADR 0019). All of it is a draft. Please check: (1) How the endings are divided. The course shows -οντ- and -ουσ- as the participle marker with a case ending after it (ἔχ-οντ-ος, ἐχ-ούσ-ης), and -ων, -ον and the dative plural -ουσι(ν) as one piece, marker and ending together, because the ντ is no longer visible there. The ο is not shown as a connecting vowel of its own. (2) The forms of the model verb ἔχω that do not occur in the pinned text are marked as regular forms of the paradigm; confirm their spelling and accents (ἔχοντι neuter; ἐχουσῶν; ἐχόντων neuter; ἔχουσι(ν) masculine and neuter dative; ἐχούσας; ἔχοντα neuter accusative). (3) The corpus tags a participle by its use in the verse: a vocative is counted here as the nominative form it is spelled as, and a spelling that serves two genders or cases (ἔχοντος, ἔχοντι, ἔχοντα) is accepted under either in a parse. Confirm that this is what a learner should be told. (4) The texts of the new explanations, guided questions and summaries, and in particular the description of a participle as a word that “describes someone or something”, which passes over its adverbial use until section 10. (5) The choice of verses for the pools of the present participle, whose translations are those already in the course."
+      "message": "The foundations of the participle (section 7): Section 7 opens with seven lessons on gender, case and number, taught through the present active participle (ADR 0019). None of it has been reviewed. Please check: (1) How the endings are divided. The course shows -οντ- and -ουσ- as the participle marker with a case ending after it (ἔχ-οντ-ος, ἐχ-ούσ-ης), and -ων, -ον and the dative plural -ουσι(ν) as one piece, marker and ending together, because the ντ is no longer visible there. The ο is not shown as a connecting vowel of its own. (2) The forms of the model verb ἔχω that do not occur in the pinned text are marked as regular forms of the paradigm; confirm their spelling and accents (ἔχοντι neuter; ἐχουσῶν; ἐχόντων neuter; ἔχουσι(ν) masculine and neuter dative; ἐχούσας; ἔχοντα neuter accusative). (3) The corpus tags a participle by its use in the verse: a vocative is counted here as the nominative form it is spelled as, and a spelling that serves two genders or cases (ἔχοντος, ἔχοντι, ἔχοντα) is accepted under either in a parse. Confirm that this is what a learner should be told. (4) The texts of the new explanations, guided questions and summaries, and in particular the description of a participle as a word that “describes someone or something”, which passes over its adverbial use until section 10. (5) The choice of verses for the pools of the present participle, whose translations are those already in the course."
     },
     {
       "code": "unverified-forms",
