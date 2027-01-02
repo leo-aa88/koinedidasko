@@ -1,9 +1,10 @@
 import { Fragment, type ReactNode } from "react";
 
-import type { FormationTable as FormationTableData, FormRow } from "../api/types";
+import type { BlockView, FormationTable as FormationTableData, FormRow, NominalCell, NominalTable as NominalTableData } from "../api/types";
+import { KNOWN_KINDS } from "./Brick";
 import { Greek, RichText } from "./Greek";
 
-const KNOWN_KINDS = new Set(["preverb", "augment", "reduplication", "stem", "tense", "vowel", "ending", "whole"]);
+
 
 /**
  * The frame of every conjugation table: a caption, a row of column heads and
@@ -71,6 +72,21 @@ export function PronounCell({ pronouns }: { pronouns: FormRow["pronouns"] }) {
   );
 }
 
+/** Pieces of a form in their colours, each with its name for a screen reader and on hover. */
+function Pieces({ pieces }: { pieces: BlockView[] | null }) {
+  return (pieces ?? []).map((piece, index) => (
+    <span
+      key={index}
+      className={`formation__piece brick--${KNOWN_KINDS.has(piece.kind) ? piece.kind : "plain"}`}
+      title={piece.label}
+      data-kind={piece.kind}
+    >
+      <Greek>{piece.text}</Greek>
+      <span className="sr-only"> ({piece.label})</span>
+    </span>
+  ));
+}
+
 /**
  * The model paradigm of a lesson step (ADR 0014). Every Greek string in it
  * comes from the server, which takes it from the validated forms of the
@@ -109,17 +125,7 @@ export function FormationTable({ table }: { table: FormationTableData }) {
               <PronounCell pronouns={row.pronouns} />
               {table.column ? (
                 <td className="formation__pieces">
-                  {(row.pieces ?? []).map((piece, index) => (
-                    <span
-                      key={index}
-                      className={`formation__piece brick--${KNOWN_KINDS.has(piece.kind) ? piece.kind : "plain"}`}
-                      title={piece.label}
-                      data-kind={piece.kind}
-                    >
-                      <Greek>{piece.text}</Greek>
-                      <span className="sr-only"> ({piece.label})</span>
-                    </span>
-                  ))}
+                  <Pieces pieces={row.pieces} />
                 </td>
               ) : null}
               <td className="formation__form">
@@ -134,6 +140,110 @@ export function FormationTable({ table }: { table: FormationTableData }) {
         })}
       </ParadigmTable>
       {mixed ? <figcaption className="formation__note">The rows marked “new” are the forms this step adds.</figcaption> : null}
+    </figure>
+  );
+}
+
+/**
+ * A table of gender, case and number: a participle's forms or the article
+ * (ADR 0019). As above, every Greek string comes from the server. A form not
+ * yet taught, or that the course does not have, is a dash.
+ */
+export function NominalTable({
+  table,
+  renderForm,
+}: {
+  table: NominalTableData;
+  /** How a form is shown; the verb page makes it a button. */
+  renderForm?: (cell: NominalCell) => ReactNode;
+}) {
+  const groups = table.groups ?? [];
+  const genders = table.genders ?? [];
+  const forms = groups.flatMap((group) => (group.rows ?? []).flatMap((row) => row.cells ?? [])).filter((cell) => cell.surface);
+  const fresh = forms.filter((cell) => cell.new).length;
+  const mixed = fresh > 0 && fresh < forms.length;
+  const unattested = forms.some((cell) => !cell.attested);
+  return (
+    <figure className="formation nominal">
+      <div
+        className="table-scroll"
+        tabIndex={0}
+        role="group"
+        aria-label={`${table.title}: the forms (scrolls sideways on small screens)`}
+        data-testid="nominal-table"
+      >
+        <table className="paradigm__table formation__table nominal__table">
+          <caption>
+            <RichText text={table.title} />
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Case</th>
+              {genders.map((gender) => (
+                <th key={gender} scope="col" className="nominal__gender">
+                  {gender}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {groups.map((group) => (
+            <tbody key={group.number} data-number={group.number}>
+              <tr>
+                <th scope="rowgroup" colSpan={genders.length + 1} className="nominal__number">
+                  {group.number}
+                </th>
+              </tr>
+              {(group.rows ?? []).map((row) => (
+                <tr key={row.case}>
+                  <th scope="row">{row.case}</th>
+                  {(row.cells ?? []).map((cell) => {
+                    const marked = mixed && cell.new;
+                    return (
+                      <td
+                        key={cell.gender}
+                        className={marked ? "nominal__cell nominal__cell--new" : "nominal__cell"}
+                        data-form-id={cell.formId}
+                        data-new={cell.new ? "true" : "false"}
+                      >
+                        {cell.surface ? (
+                          <>
+                            <span className="nominal__form">
+                              {renderForm ? renderForm(cell) : <Greek>{cell.surface}</Greek>}
+                              {cell.attested ? null : (
+                                <>
+                                  <sup aria-hidden="true">*</sup>
+                                  <span className="sr-only"> (regular form, not in the New Testament)</span>
+                                </>
+                              )}
+                            </span>
+                            {!renderForm && (cell.pieces ?? []).length > 0 ? (
+                              <span className="nominal__pieces">
+                                <Pieces pieces={cell.pieces} />
+                              </span>
+                            ) : null}
+                            {marked ? <span className="formation__new nominal__new">new</span> : null}
+                          </>
+                        ) : (
+                          <>
+                            <span aria-hidden="true">–</span>
+                            <span className="sr-only">not shown</span>
+                          </>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      {mixed || unattested ? (
+        <figcaption className="formation__note">
+          {mixed ? "The forms marked “new” are the ones this step adds. " : null}
+          {unattested ? "* A regular form that does not itself occur in the New Testament." : null}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }

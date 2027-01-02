@@ -1,7 +1,8 @@
 # Contributing to Koine Didasko
 
 Thank you for your interest. Koine Didasko teaches the indicative verbs of New
-Testament Greek, and it is **a teaching engine, not a conjugation engine**:
+Testament Greek, with participles being added ([ADR
+0019](docs/adr/0019-participles.md)), and it is **a teaching engine, not a conjugation engine**:
 when pedagogy and implementation convenience conflict, pedagogy wins; after
 that, the simpler implementation.
 

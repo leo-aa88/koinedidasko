@@ -60,6 +60,10 @@ var (
 // again and has the digest it had before ADR 0017, and s3-act-1 and s3-act-2,
 // between which the rule of ψ and ξ moved; and nothing else.
 //
+// On 2027-01-01 section 7 opened with the foundations of the participle
+// (ADR 0019): s7-nom-1 to s7-nom-6 were added, and every session pinned
+// before them kept its digest.
+//
 // A change to the forms or lessons of the course legitimately changes these
 // sessions. Name them: -update -changed s1-act-5,s3-act-1 rewrites the file
 // only if exactly those sessions differ, so that a session nobody meant to

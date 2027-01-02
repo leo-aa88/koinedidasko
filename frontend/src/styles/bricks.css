@@ -68,6 +68,16 @@
   --brick-bg: var(--c-rose-tint);
 }
 
+.brick--participle {
+  --brick: var(--c-clay);
+  --brick-bg: var(--c-clay-tint);
+}
+
+.brick--case {
+  --brick: var(--c-fern);
+  --brick-bg: var(--c-fern-tint);
+}
+
 .brick--vowel {
   --brick: var(--c-gold);
   --brick-bg: var(--c-gold-tint);

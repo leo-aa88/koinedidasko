@@ -173,7 +173,7 @@ func (s *Service) Start(ctx context.Context, userID uuid.UUID, in StartInput) (*
 			}
 			sess.LessonID = &ref.Lesson.ID
 		case store.SessionReview, store.SessionPractice:
-			if in.Filter.Tense != "" && content.TenseNames[in.Filter.Tense] == "" {
+			if in.Filter.Tense != "" && !content.KnownPoolTense(in.Filter.Tense) {
 				return fail(CodeInvalid, "Unknown tense filter.")
 			}
 			if in.Filter.LexemeID != "" && !sc.Lexemes[in.Filter.LexemeID] {
@@ -230,7 +230,8 @@ func (s *Service) Start(ctx context.Context, userID uuid.UUID, in StartInput) (*
 }
 
 // strugglingTargets returns the dimensions the learner is having trouble
-// with: a kind of piece, a person and number, a tense or a voice whose last
+// with: a kind of piece, a person and number, a tense, a voice, or a
+// participle's gender, case or number (ADR 0019), whose last
 // unaided answer was a miss, or that has lapsed repeatedly and is still at
 // the bottom of the ladder. These span verbs, so the planner can practise
 // each on several verbs; a verb or a single ending cell is not a dimension.
@@ -238,7 +239,8 @@ func (s *Service) strugglingTargets(db *gorm.DB, userID uuid.UUID) ([]string, er
 	var ids []string
 	err := db.Model(&store.ReviewTarget{}).
 		Where("user_id = ?", userID).
-		Where("target_id LIKE 'piece:%' OR target_id LIKE 'pn:%' OR target_id LIKE 'tense:%' OR target_id LIKE 'voice:%'").
+		Where("target_id LIKE 'piece:%' OR target_id LIKE 'pn:%' OR target_id LIKE 'tense:%' OR target_id LIKE 'voice:%' "+
+			"OR target_id LIKE 'mood:%' OR target_id LIKE 'gender:%' OR target_id LIKE 'case:%' OR target_id LIKE 'num:%'").
 		Where("last_result = ? OR (lapse_count >= 2 AND stage <= 1)", mastery.ResultWrong).
 		Order("lapse_count DESC, due_at, target_id").Limit(3).Pluck("target_id", &ids).Error
 	return ids, err
@@ -261,6 +263,11 @@ func (s *Service) filterTargets(targets []string, f exercise.Filter) []string {
 			if f.Tense != "" && strings.HasPrefix(rest, f.Tense) {
 				out = append(out, t)
 			} else if f.Tense == "" {
+				out = append(out, t)
+			}
+		case "mood", "gender", "case", "num", "pn":
+			// A dimension of one kind of form only.
+			if f.Tense == "" || strings.HasPrefix(f.Tense, content.PtcpPrefix) == (kind != "pn" && rest != content.MoodIndicative) {
 				out = append(out, t)
 			}
 		default:
@@ -831,7 +838,9 @@ func (s *Service) finalize(tx *gorm.DB, sess *store.LearningSession) error {
 				if err != nil {
 					return err
 				}
-				all := true
+				// “All six tenses” is the indicative; the participles that
+				// follow do not put it off.
+				all, tenses := true, 0
 				for _, sec := range s.B.Sections {
 					secDone := true
 					for _, sub := range sec.Subsections {
@@ -839,14 +848,18 @@ func (s *Service) finalize(tx *gorm.DB, sess *store.LearningSession) error {
 							secDone = secDone && prog[l.ID].Status == LessonCompleted
 						}
 					}
-					all = all && secDone
-					if secDone && sec.ID == ref.Section.ID {
+					if !sec.Participial() {
+						all = all && secDone
+						tenses++
+					}
+					// A section still being written cannot be completed.
+					if secDone && sec.ID == ref.Section.ID && !sec.Draft {
 						if err := grant(gamify.AchSection(sec.Order)); err != nil {
 							return err
 						}
 					}
 				}
-				if all && len(s.B.Sections) == 6 {
+				if all && tenses == len(content.Tenses) {
 					if err := grant(gamify.AchAllSections); err != nil {
 						return err
 					}

@@ -21,13 +21,13 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
   | Kind | Units | What the reviewer checks |
   | --- | --- | --- |
   | Verb card (`lexeme:*`) | 60 | headword, glosses, first-person gloss, notes, the count wording |
-  | Paradigm (`paradigm:*`) | 369 | every spelling and accent, every brick boundary and label, every named sound change, the English rendering |
-  | Passage (`passage:*`) | 3,136 | excerpt bounds, the highlighted token and its parse, the teaching translation, any closest-form justification, and the contextual reading and its reason where there is one (16 today) |
-  | Concept (`concept:*`) | 146 | the explanation text and its examples |
-  | Lesson (`lesson:*`) | 89 | order, pacing, that each step is needed and sufficient for the practice that follows |
+  | Paradigm (`paradigm:*`) | 395 | every spelling and accent, every brick boundary and label, every named sound change, the English rendering |
+  | Passage (`passage:*`) | 3,200 | excerpt bounds, the highlighted token and its parse, the teaching translation, any closest-form justification, and the contextual reading and its reason where there is one (16 today) |
+  | Concept (`concept:*`) | 156 | the explanation text and its examples |
+  | Lesson (`lesson:*`) | 96 | order, pacing, that each step is needed and sufficient for the practice that follows |
 
 - [ ] Every open linguistic question is resolved (answer recorded, content
-      changed if needed, entry removed from `openQuestions`). Open today: **23**.
+      changed if needed, entry removed from `openQuestions`). Open today: **24**.
 
   | Id | Question |
   | --- | --- |
@@ -47,6 +47,7 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
   | `q-katabaino-katabibazo` | καταβιβασθήσῃ filed under καταβαίνω; counted, not taught |
   | `q-histemi-john-8-44` | ἔστηκεν (John 8:44) and ἱστάνομεν (Romans 3:31) filed under ἵστημι; not taught |
   | `q-lyo-gloss` | λύω is glossed and drilled as "release" (owner's choice) instead of the traditional "loose" |
+  | `q-participles-foundations` | Section 7, draft: how participle endings are divided, the unattested forms of ἔχω, spellings that serve two genders or cases, the new lesson texts |
   | `q-exerchomai-voice-tag` | Two ἐξήρχοντο tokens tagged with different voices; treated as one form |
 
 - [ ] Corrections from the review are applied in `content/authoring/`, the
@@ -60,8 +61,9 @@ pinned corpora. It cannot prove that an explanation is good Greek pedagogy.
 make content-release-gate
 ```
 
-Today this prints 30 release blockers (the status line, five review-unit groups,
-twenty-three questions, and the six unanchored λύω forms) and exits 1.
+Today this prints 32 release blockers (the status line, the draft section 7,
+five review-unit groups, twenty-four questions, and the six unanchored λύω
+forms) and exits 1.
 
 ## 2. Software (done locally; re-verify on the release commit)
 

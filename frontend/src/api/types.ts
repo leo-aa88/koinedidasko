@@ -40,5 +40,7 @@ export type ParadigmView = S["ParadigmView"];
 export type FormRow = S["FormRow"];
 export type FormationTable = S["FormationTable"];
 export type FormationRow = S["FormationRow"];
+export type NominalTable = S["NominalTable"];
+export type NominalCell = S["NominalCellView"];
 export type SourcesView = S["SourcesView"];
 export type SourceView = S["SourceView"];

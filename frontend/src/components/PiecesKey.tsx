@@ -10,6 +10,8 @@ const PIECES: { kind: string; sample: string; name: string }[] = [
   { kind: "tense", sample: "σ", name: "Tense marker" },
   { kind: "vowel", sample: "ο", name: "Connecting vowel" },
   { kind: "ending", sample: "μεν", name: "Personal ending" },
+  { kind: "participle", sample: "οντ", name: "Participle marker" },
+  { kind: "case", sample: "ες", name: "Case ending" },
 ];
 
 /**

@@ -1,0 +1,56 @@
+{
+  "id": "s7",
+  "mood": "participle",
+  "tense": "pres",
+  "draft": true,
+  "title": "Present participles",
+  "summary": "Verb forms that describe someone or something. Learn what a participle is, and how gender, case and number tell you whom it describes.",
+  "subsections": [
+    {
+      "id": "s7-nom", "title": "Foundations: gender, case and number", "voice": "foundations",
+      "lessons": [
+        {"id": "s7-nom-1", "title": "Finite verbs and participles", "summary": "πιστεύει says that someone believes. πιστεύων describes someone who does. Learn to tell the two kinds of form apart.",
+         "teaches": ["mood:participle", "pat:ptcp.pres.act:m"], "worked": ["lego.ptcp.pres.act.m.nom.sg", "echo.ptcp.pres.act.m.nom.sg"],
+         "verbs": "taught", "focus": ["ptcp.pres.act", "pres.act"], "compare": ["pres.act"], "items": 8,
+         "guided": [
+           {"prompt": "Which of these is a participle?", "options": ["λέγει", "λέγων", "λέγουσιν"], "answer": 1, "why": "λέγων, “saying”, describes someone. λέγει, “he says”, and λέγουσιν, “they say”, are finite verbs: their endings tell you who is speaking."}
+         ]},
+        {"id": "s7-nom-2", "title": "Masculine, feminine and neuter", "summary": "A participle has three genders. Learn the three forms of the nominative singular: -ων, -ουσα, -ον.",
+         "teaches": ["gram:gender", "pat:ptcp.pres.act:fn"], "worked": ["lego.ptcp.pres.act.f.nom.sg", "echo.ptcp.pres.act.n.nom.sg"],
+         "verbs": "taught", "focus": ["ptcp.pres.act"], "items": 8,
+         "guided": [
+           {"prompt": "In Matthew 26:7 a woman comes to Jesus “having” a jar of perfume. Which form describes her?", "options": ["ἔχων", "ἔχουσα", "ἔχον"], "answer": 1, "why": "γυνή, “woman”, is feminine, so the participle is feminine too: γυνὴ ἔχουσα."}
+         ]},
+        {"id": "s7-nom-3", "title": "Singular and plural", "summary": "One person believing, or several? Add the nominative plural: -οντες, -ουσαι, -οντα.",
+         "teaches": ["pat:ptcp.pres.act:pl"], "worked": ["lego.ptcp.pres.act.m.nom.pl", "echo.ptcp.pres.act.f.nom.pl"],
+         "verbs": "taught", "focus": ["ptcp.pres.act"], "items": 10,
+         "guided": [
+           {"prompt": "πιστεύοντες describes…", "options": ["one person", "several people"], "answer": 1, "why": "-οντες is the masculine nominative plural. One person believing is πιστεύων."}
+         ]},
+        {"id": "s7-nom-4", "title": "Nominative and accusative", "summary": "Case shows the part a word plays in its sentence. Meet the accusative beside the nominative you know.",
+         "teaches": ["gram:case", "pat:ptcp.pres.act:acc"], "worked": ["echo.ptcp.pres.act.m.acc.sg", "lego.ptcp.pres.act.m.acc.pl"],
+         "verbs": "taught", "focus": ["ptcp.pres.act"], "items": 10,
+         "guided": [
+           {"prompt": "βλέποντας is accusative plural. Which form is the nominative plural?", "options": ["βλέποντα", "βλέποντες", "βλέπων"], "answer": 1, "why": "-οντες is nominative plural, -οντας accusative plural. One letter tells them apart."}
+         ]},
+        {"id": "s7-nom-5", "title": "Genitive and dative", "summary": "The last two cases complete the paradigm: -οντος and -οντι, -ουσης and -ουσῃ, and their plurals.",
+         "teaches": ["gram:gen-dat", "pat:ptcp.pres.act:gendat"], "worked": ["echo.ptcp.pres.act.m.gen.sg", "pisteuo.ptcp.pres.act.m.dat.pl"],
+         "verbs": "taught", "focus": ["ptcp.pres.act"], "items": 12,
+         "guided": [
+           {"prompt": "πιστεύουσιν can be “they believe”. What else can it be?", "options": ["Nothing else", "A participle, dative plural", "A participle, nominative plural"], "answer": 1, "why": "The dative plural participle is spelled like the “they” form: τοῖς πιστεύουσιν, “to those who believe”. The words around it decide."}
+         ]},
+        {"id": "s7-nom-6", "title": "The article and the participle", "summary": "A participle agrees with the word it describes. The article in front of it is often your best clue.",
+         "teaches": ["gram:agreement"], "worked": ["pisteuo.ptcp.pres.act.m.nom.sg", "echo.ptcp.pres.act.m.dat.sg"],
+         "verbs": "taught", "focus": ["ptcp.pres.act"], "items": 12,
+         "guided": [
+           {"prompt": "τῷ ἔχοντι (Matthew 25:29): what does the article τῷ tell you about ἔχοντι?", "options": ["It is nominative singular", "It is dative singular", "It is accusative plural"], "answer": 1, "why": "τῷ is the article of the dative singular, and the participle agrees with it: “to the one who has”."},
+           {"prompt": "τὸ πνεῦμα καταβαῖνον (John 1:32). Which word does the participle describe?", "options": ["The Spirit, τὸ πνεῦμα", "John, who is speaking"], "answer": 0, "why": "καταβαῖνον is neuter singular, like τὸ πνεῦμα: “the Spirit coming down”. John is masculine, so it cannot describe him."}
+         ],
+         "capstones": [{"passage": "nt-1th-2-10-14"}, {"passage": "nt-mat-25-29-3"}, {"passage": "nt-rev-3-7-21"}, {"passage": "nt-act-12-10-14"}, {"passage": "nt-1ti-4-16-16"}]},
+        {"id": "s7-nom-7", "title": "Reading participles in the New Testament", "summary": "Mixed practice on everything in this part: every question shows a real verse.",
+         "focus": ["ptcp.pres.act"], "items": 12,
+         "capstones": [{"passage": "nt-jhn-6-56-7"}, {"passage": "nt-mat-26-7-4"}, {"passage": "nt-jhn-1-32-9"}, {"passage": "nt-mat-25-29-3"}, {"passage": "nt-1th-2-10-14"}]}
+      ]
+    }
+  ]
+}

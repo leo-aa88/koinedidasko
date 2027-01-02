@@ -23,9 +23,10 @@
         "fut.act",
         "fut.pas",
         "aor.act",
-        "aor.pas"
+        "aor.pas",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 14,
+      "attestedForms": 15,
       "paradigmForms": 28
     },
     "akoloutheo": {
@@ -51,9 +52,10 @@
         "fut.pas",
         "aor.act",
         "aor.pas",
-        "perf.act"
+        "perf.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 27,
+      "attestedForms": 36,
       "paradigmForms": 27
     },
     "anabaino": {
@@ -63,9 +65,10 @@
         "impf.act",
         "fut.mid",
         "aor.act",
-        "perf.act"
+        "perf.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 12,
+      "attestedForms": 20,
       "paradigmForms": 18
     },
     "anoigo": {
@@ -76,9 +79,10 @@
         "fut.pas",
         "aor.act",
         "aor.pas",
-        "perf.act"
+        "perf.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 7,
+      "attestedForms": 8,
       "paradigmForms": 20,
       "gaps": {
         "aor.pas.1pl": "unattested: with several competing formations, only the attested forms are taught",
@@ -158,9 +162,10 @@
         "pres.act",
         "impf.act",
         "fut.mid",
-        "aor.act"
+        "aor.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 12,
+      "attestedForms": 14,
       "paradigmForms": 12
     },
     "ballo": {
@@ -174,9 +179,10 @@
         "aor.act",
         "aor.pas",
         "perf.mp",
-        "plup.mp"
+        "plup.mp",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 16,
+      "attestedForms": 20,
       "paradigmForms": 38
     },
     "blepo": {
@@ -185,9 +191,10 @@
         "pres.act",
         "impf.act",
         "fut.act",
-        "aor.act"
+        "aor.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 10,
+      "attestedForms": 15,
       "paradigmForms": 14
     },
     "dechomai": {
@@ -210,9 +217,10 @@
         "impf.act",
         "fut.act",
         "aor.act",
-        "aor.pas"
+        "aor.pas",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 13,
+      "attestedForms": 17,
       "paradigmForms": 17
     },
     "didomi": {
@@ -251,9 +259,10 @@
         "fut.act",
         "aor.act",
         "aor.pas",
-        "perf.mp"
+        "perf.mp",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 12,
+      "attestedForms": 14,
       "paradigmForms": 29,
       "gaps": {
         "perf.mp.3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"
@@ -277,10 +286,11 @@
         "impf.act",
         "fut.act",
         "aor.act",
-        "perf.act"
+        "perf.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 24,
-      "paradigmForms": 6
+      "attestedForms": 41,
+      "paradigmForms": 13
     },
     "egeiro": {
       "lemma": "ἐγείρω",
@@ -291,9 +301,10 @@
         "fut.pas",
         "aor.act",
         "aor.pas",
-        "perf.mp"
+        "perf.mp",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 15,
+      "attestedForms": 16,
       "paradigmForms": 25,
       "gaps": {
         "perf.mp.2pl": "unattested: after the liquid stem the σ of -σθε is lost (ἐγήγερθε); not taught",
@@ -340,9 +351,10 @@
         "pres.act",
         "impf.act",
         "fut.mid",
-        "aor.act"
+        "aor.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 12,
+      "attestedForms": 17,
       "paradigmForms": 12
     },
     "exerchomai": {
@@ -398,9 +410,10 @@
         "aor.pas",
         "perf.act",
         "perf.mp",
-        "plup.act"
+        "plup.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 29,
+      "attestedForms": 32,
       "paradigmForms": 30,
       "gaps": {
         "perf.mp.3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"
@@ -415,9 +428,10 @@
         "aor.act",
         "aor.pas",
         "perf.act",
-        "perf.mp"
+        "perf.mp",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 12,
+      "attestedForms": 13,
       "paradigmForms": 29,
       "gaps": {
         "perf.mp.3pl": "inapplicable: after a consonant stem the 3rd plural is expressed with a participle and εἰσί(ν), which this course does not teach"
@@ -434,9 +448,10 @@
         "fut.pas",
         "aor.act",
         "aor.pas",
-        "perf.act"
+        "perf.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 24,
+      "attestedForms": 26,
       "paradigmForms": 30
     },
     "histemi": {
@@ -499,9 +514,10 @@
         "impf.act",
         "fut.mid",
         "aor.act",
-        "perf.act"
+        "perf.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 8,
+      "attestedForms": 18,
       "paradigmForms": 22,
       "attestedNotTaught": {
         "fut.pas.2sg": [
@@ -521,9 +537,10 @@
         "aor.pas",
         "perf.act",
         "perf.mp",
-        "plup.act"
+        "plup.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 23,
+      "attestedForms": 27,
       "paradigmForms": 37,
       "ignoredVariants": {
         "fut.act.1sg:κρίνω": "Luke 19:22: the SBLGNT prints κρίνω (present accent) while the MACULA analysis tags the token future. A text/analysis disagreement, flagged for the reviewer; not a form to teach."
@@ -551,9 +568,10 @@
         "impf.act",
         "fut.mid",
         "aor.act",
-        "perf.act"
+        "perf.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 20,
+      "attestedForms": 22,
       "paradigmForms": 10
     },
     "lego": {
@@ -566,9 +584,10 @@
         "aor.act",
         "perf.act",
         "perf.mp",
-        "plup.act"
+        "plup.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 29,
+      "attestedForms": 43,
       "paradigmForms": 19,
       "attestedNotTaught": {
         "aor.pas.3pl": [
@@ -586,9 +605,10 @@
         "fut.pas",
         "aor.act",
         "aor.pas",
-        "perf.mp"
+        "perf.mp",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 11,
+      "attestedForms": 13,
       "paradigmForms": 37
     },
     "martyreo": {
@@ -614,9 +634,10 @@
         "impf.act",
         "fut.act",
         "aor.act",
-        "plup.act"
+        "plup.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 15,
+      "attestedForms": 21,
       "paradigmForms": 15
     },
     "oida": {
@@ -660,9 +681,10 @@
         "pres.act",
         "fut.act",
         "aor.act",
-        "aor.pas"
+        "aor.pas",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 10,
+      "attestedForms": 11,
       "paradigmForms": 14
     },
     "peripateo": {
@@ -684,9 +706,10 @@
         "impf.mp",
         "fut.act",
         "aor.act",
-        "aor.pas"
+        "aor.pas",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 13,
+      "attestedForms": 18,
       "paradigmForms": 23
     },
     "pino": {
@@ -695,9 +718,10 @@
         "pres.act",
         "impf.act",
         "fut.mid",
-        "aor.act"
+        "aor.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 11,
+      "attestedForms": 13,
       "paradigmForms": 13,
       "attestedNotTaught": {
         "perf.act.3pl": [
@@ -716,9 +740,10 @@
         "aor.pas",
         "perf.act",
         "perf.mp",
-        "plup.act"
+        "plup.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 30,
+      "attestedForms": 37,
       "paradigmForms": 24
     },
     "pleroo": {
@@ -841,9 +866,10 @@
       "paradigms": [
         "pres.act",
         "impf.act",
-        "aor.act"
+        "aor.act",
+        "ptcp.pres.act"
       ],
-      "attestedForms": 16,
+      "attestedForms": 23,
       "paradigmForms": 2
     },
     "tithemi": {
@@ -877,15 +903,16 @@
     }
   },
   "totals": {
-    "forms": 2194,
-    "forms.attested": 986,
-    "forms.paradigm": 1208,
+    "forms": 2326,
+    "forms.attested": 1111,
+    "forms.paradigm": 1215,
     "forms.tense.aor": 536,
     "forms.tense.fut": 456,
     "forms.tense.impf": 331,
     "forms.tense.perf": 313,
     "forms.tense.plup": 96,
-    "forms.tense.pres": 462
+    "forms.tense.pres": 462,
+    "forms.tense.ptcp.pres": 132
   },
   "exactHeadwordIntros": [
     "ago",

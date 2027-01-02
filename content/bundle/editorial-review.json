@@ -2147,6 +2147,136 @@
       "status": "unreviewed"
     },
     {
+      "id": "paradigm:pisteuo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lyo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:akouo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:grapho.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:blepo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pempo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:meno.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:echo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:thelo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:doxazo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:didasko.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lego.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:lambano.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:krino.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:egeiro.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ginosko.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:heurisko.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ballo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:esthio.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:pino.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:apothnesko.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:phero.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:ago.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anoigo.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:anabaino.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
+      "id": "paradigm:katabaino.ptcp.pres.act",
+      "kind": "paradigm",
+      "status": "unreviewed"
+    },
+    {
       "id": "passage:intro-pisteuo",
       "kind": "passage",
       "status": "unreviewed"
@@ -17827,6 +17957,326 @@
       "status": "unreviewed"
     },
     {
+      "id": "passage:nt-mat-2-17-9",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-3-16-19",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-5-2-8",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-8-25-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-13-13-8",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-13-13-12",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-15-25-6",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-15-31-15",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-21-22-9",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-21-23-9",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-22-12-9",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-25-11-8",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-25-29-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-26-7-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mat-26-21-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mrk-1-32-14",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mrk-2-3-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mrk-8-18-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-mrk-11-13-6",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-2-20-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-4-41-9",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-7-33-7",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-7-33-10",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-7-42-2",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-15-9-8",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-18-43-7",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-19-26-12",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-19-48-13",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-luk-24-34-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-jhn-1-32-9",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-jhn-3-18-10",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-jhn-6-56-7",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-jhn-8-20-8",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-jhn-8-50-12",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-jhn-11-17-10",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-jhn-14-25-6",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-jhn-15-5-9",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-act-1-11-8",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-act-2-44-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-act-8-7-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-act-10-43-15",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-act-12-10-14",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-act-13-48-1",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-act-20-23-11",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rom-7-1-4",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rom-14-6-9",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-1co-11-29-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-1co-11-29-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-1th-2-10-14",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-1ti-4-16-16",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-heb-7-8-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-heb-13-14-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-1pe-2-7-6",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-1pe-2-23-11",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-2pe-1-20-3",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-1jn-5-13-11",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rev-2-2-21",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rev-3-7-21",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rev-6-3-12",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rev-8-3-10",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rev-8-9-12",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rev-14-13-7",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rev-14-13-15",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
+      "id": "passage:nt-rev-22-18-5",
+      "kind": "passage",
+      "status": "unreviewed"
+    },
+    {
       "id": "concept:orient:verb",
       "kind": "concept",
       "status": "unreviewed"
@@ -18258,6 +18708,56 @@
     },
     {
       "id": "concept:pat:impf.mi.mp:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:mood:participle",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:ptcp.pres.act:m",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:gram:gender",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:ptcp.pres.act:fn",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:ptcp.pres.act:pl",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:gram:case",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:ptcp.pres.act:acc",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:gram:gen-dat",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:pat:ptcp.pres.act:gendat",
+      "kind": "concept",
+      "status": "unreviewed"
+    },
+    {
+      "id": "concept:gram:agreement",
       "kind": "concept",
       "status": "unreviewed"
     },
@@ -19000,6 +19500,41 @@
       "id": "lesson:s6-challenge",
       "kind": "lesson",
       "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s7-nom-1",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s7-nom-2",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s7-nom-3",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s7-nom-4",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s7-nom-5",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s7-nom-6",
+      "kind": "lesson",
+      "status": "unreviewed"
+    },
+    {
+      "id": "lesson:s7-nom-7",
+      "kind": "lesson",
+      "status": "unreviewed"
     }
   ],
   "openQuestions": [
@@ -19139,6 +19674,12 @@
       "id": "q-pools-flagged-forms",
       "subject": "Passage pools: forms and verses to check",
       "question": "The passage pools (ADR 0012) now hold 3,136 verses with a highlighted verb, on 2,366 newly translated verses or excerpts. In drafting them the following were noticed; the corpus is unchanged and each is recorded here rather than decided. (1) Second-person plural presents spelled alike as indicative and imperative, tagged indicative by MACULA and, independently, by MorphGNT, and used as indicatives although often read as imperatives: Hebrews 13:23 γινώσκετε, 1 Corinthians 1:26 βλέπετε, Matthew 27:65 ἔχετε, John 15:27 μαρτυρεῖτε. (2) Romans 11:14 σώσω, future indicative or aorist subjunctive after εἴ πως; both corpora parse it as a future. (3) Passive forms with an intransitive sense are translated actively, usually with a one-line note: ἠγέρθη and ἐγερθήσεται “rose”, “will rise”; ἐστάθη and σταθήσεται “stood”, “will stand”; ὤφθη “appeared”. Confirm the renderings; no contextual reading was added to any of them. (4) Eight verses in which εἰμί is construed with a participle are left out of the pools of εἰμί, with their reasons in pools/policy.json (Luke 24:38; Mark 14:49; Acts 10:30; 11:5; 22:19; 22:20; Galatians 1:22; 4:3); Mark 14:49 and Acts 11:5 are only arguably periphrastic. (5) No verse of the two passages the edition prints in double brackets, John 7:53–8:11 and the longer ending of Mark (16:9–20), is used. (6) The new translations are drafts in the style of the existing ones; the translators' own doubts were about, among others, Luke 23:43 (where “today” attaches), James 4:5, 1 John 3:20, Acts 19:40, Colossians 2:18, John 10:29 and Revelation 18:17.",
+      "status": "open"
+    },
+    {
+      "id": "q-participles-foundations",
+      "subject": "The foundations of the participle (section 7, draft)",
+      "question": "Section 7 opens with seven lessons on gender, case and number, taught through the present active participle (ADR 0019). All of it is a draft. Please check: (1) How the endings are divided. The course shows -οντ- and -ουσ- as the participle marker with a case ending after it (ἔχ-οντ-ος, ἐχ-ούσ-ης), and -ων, -ον and the dative plural -ουσι(ν) as one piece, marker and ending together, because the ντ is no longer visible there. The ο is not shown as a connecting vowel of its own. (2) The forms of the model verb ἔχω that do not occur in the pinned text are marked as regular forms of the paradigm; confirm their spelling and accents (ἔχοντι neuter; ἐχουσῶν; ἐχόντων neuter; ἔχουσι(ν) masculine and neuter dative; ἐχούσας; ἔχοντα neuter accusative). (3) The corpus tags a participle by its use in the verse: a vocative is counted here as the nominative form it is spelled as, and a spelling that serves two genders or cases (ἔχοντος, ἔχοντι, ἔχοντα) is accepted under either in a parse. Confirm that this is what a learner should be told. (4) The texts of the new explanations, guided questions and summaries, and in particular the description of a participle as a word that “describes someone or something”, which passes over its adverbial use until section 10. (5) The choice of verses for the pools of the present participle, whose translations are those already in the course.",
       "status": "open"
     }
   ]

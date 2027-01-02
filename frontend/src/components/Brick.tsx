@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { Greek } from "./Greek";
 
-const KNOWN_KINDS = new Set(["preverb", "augment", "reduplication", "stem", "tense", "vowel", "ending", "whole"]);
+export const KNOWN_KINDS = new Set(["preverb", "augment", "reduplication", "stem", "tense", "vowel", "ending", "participle", "case", "whole"]);
 
 /**
  * One LEGO-like piece of a verb form. The kind is shown three ways at once:

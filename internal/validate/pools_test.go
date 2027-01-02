@@ -127,7 +127,7 @@ func TestPassagePoolsAgainstThePinnedText(t *testing.T) {
 		ps := b.Pool("meno|plup|act")[0]
 		ps.Token(ps.TargetTokenIDs[0]).ID = "n40001001001"
 		ps.TargetTokenIDs[0] = "n40001001001"
-	}, "is not an attested indicative token")
+	}, "is not an attested indicative token or participle")
 }
 
 func first(s []string) string {

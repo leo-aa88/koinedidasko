@@ -26,7 +26,7 @@ bug reports and pull requests are welcome: see [Contributing](#contributing).
 
 | | |
 | --- | --- |
-| Curriculum | 6 sections (present, imperfect, future, aorist, perfect, pluperfect indicative), 10 new verbs each, 89 lessons, each voice subsection ending in a New Testament parsing capstone |
+| Curriculum | 6 sections (present, imperfect, future, aorist, perfect, pluperfect indicative), 10 new verbs each, 89 lessons, each voice subsection ending in a New Testament parsing capstone. Section 7, present participles, is a draft: 7 lessons on gender, case and number ([ADR 0019](docs/adr/0019-participles.md)) |
 | Content | 60 lexical cards with computed NT and LXX lemma counts, 2,194 verb forms with brick decompositions, 146 concept explanations, 3,136 NT passages with original teaching translations, in pools by verb, tense and voice (up to twenty verses a pool) |
 | Practice | 12 exercise kinds, server-graded, with diagnostic feedback and parallel remedial items |
 | Review | due/weak targets on a six-step ladder (same day, 1, 3, 7, 14, 30 days), filters by tense, voice and verb |
@@ -108,7 +108,7 @@ in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 | `make test-go` | Go unit tests and the PostgreSQL integration suite with the race detector. It applies the committed migration SQL to an empty `koinedidasko_test` database (which it wipes) |
 | `make test-frontend` | TypeScript typecheck, ESLint, Vitest |
 | `make content-validate` | strict validation of the content bundle against the corpus extracts, including an exhaustive sweep of every exercise item the engine can generate |
-| `make build && make e2e` | Playwright against `bin/server` and a fresh `koinedidasko_e2e` database: the learner journey, all six sections, sign-in security, answer-key leakage, keyboard-only use, axe accessibility scan, phone and 320 px layouts, and the OpenAPI/client drift check |
+| `make build && make e2e` | Playwright against `bin/server` and a fresh `koinedidasko_e2e` database: the learner journey, every section, sign-in security, answer-key leakage, keyboard-only use, axe accessibility scan, phone and 320 px layouts, and the OpenAPI/client drift check |
 | `make lint` | gofmt, `go vet`, ESLint |
 | `make docker` | builds the production image |
 
@@ -191,7 +191,7 @@ docs/             ADRs, security notes, deployment runbook, release checklist, a
 | Area | State |
 | --- | --- |
 | Software | complete for the MVP scope; all automated suites pass locally |
-| Content | complete as a **candidate**: 60 verbs, 89 lessons, all capstones; 0 validation errors |
+| Content | the indicative complete as a **candidate**: 60 verbs, 89 lessons, all capstones; participles begun (7 draft lessons); 0 validation errors |
 | Linguistic review | **not done.** 3,800 review units are unapproved and 23 linguistic questions are open; `make content-release-gate` fails and lists them |
 | Deployment | live at <https://koinedidasko.com>, in preview mode: the Fly app and database run in São Paulo and every push to `main` deploys automatically ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)) |
 | Notices and licence | privacy notice and terms are on the site (`/privacy`, `/terms`); the code is under the AGPL-3.0 ([`LICENSE`](LICENSE)) |

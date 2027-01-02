@@ -1,6 +1,7 @@
 package validate
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/leo-aa88/koinedidasko/internal/content"
@@ -48,6 +49,20 @@ func (v *validator) models() {
 				continue
 			}
 			tables++
+			if strings.HasPrefix(c.ID, "pat:"+content.PtcpPrefix) {
+				// A participle pattern shows the one verb that has all its
+				// forms; those of this concept must be taught here.
+				here := 0
+				for _, f := range forms {
+					if slices.Contains(f.ConceptIDs, c.ID) && at.Eligible(f) {
+						here++
+					}
+				}
+				if here == 0 || len(forms) != len(content.NominalCells) {
+					v.err("models", ref.Lesson.ID, "%s: %s has %d forms, %d of them taught by this concept; want the whole paradigm", c.ID, c.ModelParadigmID, len(forms), here)
+				}
+				continue
+			}
 			singular, all := map[int]bool{}, map[string]bool{}
 			for _, f := range forms {
 				if !at.Eligible(f) {

@@ -102,6 +102,7 @@ type builder struct {
 	cand       map[string]corpus.Candidate
 	verses     map[string]corpus.Verse
 	pronouns   []content.Pronoun
+	articles   []content.Article
 	pools      content.PoolPolicy
 	lexemes    []content.Lexeme
 	lexByID    map[string]*content.Lexeme
@@ -213,6 +214,9 @@ func (b *builder) load() error {
 		return r + map[string]int{"": 0, "masculine": 1, "feminine": 2, "neuter": 3}[p.Gender]
 	}
 	sort.SliceStable(b.pronouns, func(i, j int) bool { return rank(b.pronouns[i]) < rank(b.pronouns[j]) })
+	if err := b.loadArticle(); err != nil {
+		return err
+	}
 	files, err := filepath.Glob(filepath.Join(b.opt.AuthoringDir, "verbs", "*.json"))
 	if err != nil {
 		return err
@@ -637,6 +641,7 @@ func (b *builder) buildForms() {
 		}
 		b.lexemes = append(b.lexemes, lx)
 	}
+	b.buildParticiples()
 	for i := range b.lexemes {
 		b.lexByID[b.lexemes[i].ID] = &b.lexemes[i]
 		b.lexByLemma[b.lexemes[i].Lemma] = b.lexemes[i].ID
@@ -706,6 +711,18 @@ func (b *builder) buildConcepts() {
 			}
 		}
 		cs.Examples = examples
+		if p, g, ok := patternGroup(cs.ID); ok {
+			// The last line lists the forms, as a finite pattern's lists its
+			// endings; the lesson shows the table instead.
+			var ends []string
+			for _, c := range g.Cells {
+				n, _ := content.ParseNominal(c)
+				ends = append(ends, "-"+p.Cells[c].tail()+" ("+n.Describe()+")")
+			}
+			b.addConcept(content.Concept{ID: cs.ID, Type: cs.Type, Title: cs.Title, Prereqs: cs.Prereqs,
+				Explanation: append(append([]string{}, cs.Explanation...), "Endings: "+strings.Join(ends, ", ")+"."), ExampleFormIDs: cs.Examples, ReviewEligible: true})
+			continue
+		}
 		if cs.Type == "pattern" {
 			p, ok := patterns[strings.TrimPrefix(cs.ID, "pat:")]
 			if !ok {
@@ -883,7 +900,7 @@ func (b *builder) buildPassages() {
 			t := all[i]
 			pt := content.PassageToken{ID: t.ID, Surface: t.Surface, After: t.After, Verse: t.Ref, Gloss: glossAt[i]}
 			if t.Class == "verb" {
-				pt.Analysis = &content.Analysis{Lemma: t.Lemma, Tense: t.TenseCode(), Voice: t.VoiceCode(), Mood: t.Mood, Person: personNum[t.Person], Number: t.Number}
+				pt.Analysis = &content.Analysis{Lemma: t.Lemma, Tense: t.TenseCode(), Voice: t.VoiceCode(), Mood: t.Mood, Person: personNum[t.Person], Number: t.Number, Gender: t.Gender, Case: t.Case}
 			}
 			if i == ti {
 				p.TargetTokenIDs = []string{t.ID}
@@ -947,7 +964,7 @@ func (b *builder) contextReading(p *content.Passage, rs *ReadingSpec) {
 //
 // It also requires a regular lesson to declare which verbs it practises
 // (ADR 0018). There is no default.
-func (b *builder) checkScope(tense string, l *content.Lesson) {
+func (b *builder) checkScope(sec *content.Section, l *content.Lesson) {
 	switch v := l.Practice.Verbs; {
 	case l.Kind != content.LessonOrdinary && v != "":
 		b.errf("lesson %s: \"verbs\" is for regular lessons; the scope of a reading lesson or a challenge is its focus", l.ID)
@@ -963,13 +980,13 @@ func (b *builder) checkScope(tense string, l *content.Lesson) {
 		switch {
 		case !focus[k]:
 			b.errf("lesson %s: compares %s, which is not in its focus", l.ID, k)
-		case strings.HasPrefix(k, tense+"."):
+		case sec.Owns(k):
 			b.errf("lesson %s: %s is the lesson's own tense, not a comparison", l.ID, k)
 		}
 	}
 	introduces := l.Kind == content.LessonOrdinary && len(l.IntroLexemeIDs) > 0
 	for _, k := range l.Practice.FocusParadigms {
-		if !strings.HasPrefix(k, tense+".") && !compare[k] && !introduces {
+		if !sec.Owns(k) && !compare[k] && !introduces {
 			b.errf("lesson %s: focus reaches into another tense (%s) without declaring the comparison; list it under \"compare\" if the lesson teaches it, or remove it", l.ID, k)
 		}
 	}
@@ -980,12 +997,15 @@ func (b *builder) checkScope(tense string, l *content.Lesson) {
 // same spelling. It returns "" when the inventory has no such form.
 func (b *builder) formForToken(t corpus.Token) string {
 	lexID, ok := b.lexByLemma[t.Lemma]
-	if !ok || t.Mood != "indicative" {
+	if ok && t.Mood == content.MoodParticiple {
+		return b.participleForToken(lexID, t)
+	}
+	if !ok || t.Mood != content.MoodIndicative {
 		return ""
 	}
 	for i := range b.forms {
 		f := &b.forms[i]
-		if f.LexemeID != lexID || f.Features.Tense != t.TenseCode() || f.Features.PN() != t.PersonNumber() {
+		if f.LexemeID != lexID || f.Features.IsParticiple() || f.Features.Tense != t.TenseCode() || f.Features.PN() != t.PersonNumber() {
 			continue
 		}
 		for _, ps := range b.specs[lexID].Paradigms {
@@ -1088,10 +1108,13 @@ func (b *builder) buildSections() {
 	for i := range b.concepts {
 		conceptByID[b.concepts[i].ID] = &b.concepts[i]
 	}
-	for n := 1; n <= 6; n++ {
+	for n := 1; ; n++ {
 		var ss SectionSpec
 		path := filepath.Join(b.opt.AuthoringDir, "curriculum", fmt.Sprintf("s%d.json", n))
 		if _, err := os.Stat(path); os.IsNotExist(err) {
+			if n > len(content.Tenses) {
+				break // the sections after the six are written one by one
+			}
 			b.warns = append(b.warns, fmt.Sprintf("section %d has no curriculum file yet", n))
 			continue
 		}
@@ -1099,7 +1122,15 @@ func (b *builder) buildSections() {
 			b.errf("%v", err)
 			continue
 		}
-		sec := content.Section{ID: ss.ID, Order: n, Tense: content.Tenses[n-1], Title: ss.Title, Summary: ss.Summary}
+		sec := content.Section{ID: ss.ID, Order: n, Tense: ss.Tense, Mood: ss.Mood, Draft: ss.Draft, Title: ss.Title, Summary: ss.Summary}
+		switch {
+		case n <= len(content.Tenses) && (ss.Tense != "" || ss.Mood != "" || ss.Draft):
+			b.errf("section %d: tense, mood and draft are for the sections after the six of the indicative", n)
+		case n <= len(content.Tenses):
+			sec.Tense = content.Tenses[n-1]
+		case ss.Mood != content.MoodParticiple || content.TenseNames[ss.Tense] == "":
+			b.errf("section %d: declare its mood (%q) and tense", n, content.MoodParticiple)
+		}
 		for _, le := range b.lexicon {
 			if le.Section == n {
 				sec.IntroLexemeIDs = append(sec.IntroLexemeIDs, le.ID)
@@ -1113,7 +1144,7 @@ func (b *builder) buildSections() {
 				l := content.Lesson{ID: ls.ID, Position: pos, Kind: content.LessonOrdinary, Title: ls.Title, Summary: ls.Summary,
 					IntroLexemeIDs: ls.Lexemes, TeachesConceptIDs: ls.Teaches}
 				switch {
-				case sub.Voice == "challenge":
+				case sub.Voice == content.SubChallenge:
 					l.Kind = content.LessonChallenge
 				case len(ls.Capstones) > 0 && len(ls.Teaches) == 0 && len(ls.Lexemes) == 0:
 					// A lesson that teaches nothing new and has verses is the
@@ -1152,8 +1183,12 @@ func (b *builder) buildSections() {
 						b.errf("lesson %s: unknown worked form %q", ls.ID, id)
 						continue
 					}
+					body := f.Surface + " — “" + f.English[0] + "”"
+					if f.Features.IsParticiple() {
+						body += ", " + describeForm(f)
+					}
 					l.Steps = append(l.Steps, content.LessonStep{ID: fmt.Sprintf("%s:worked:%d", ls.ID, wi), Kind: content.StepWorked,
-						Title: "Worked example: " + f.Surface, FormID: id, Body: []string{f.Surface + " — “" + f.English[0] + "”"}})
+						Title: "Worked example: " + f.Surface, FormID: id, Body: []string{body}})
 					if g := autoGuided(f); g != nil && wi < 2 {
 						l.Steps = append(l.Steps, content.LessonStep{ID: fmt.Sprintf("%s:guided:auto%d", ls.ID, wi), Kind: content.StepGuided, Title: "Try it", FormID: id, Guided: g})
 					}
@@ -1176,7 +1211,7 @@ func (b *builder) buildSections() {
 				l.Practice.FocusParadigms = ls.Focus
 				l.Practice.CompareParadigms = ls.Compare
 				l.Practice.Verbs = ls.Verbs
-				b.checkScope(sec.Tense, &l)
+				b.checkScope(&sec, &l)
 				for _, c := range ls.Capstones {
 					p := b.passByID[c.Passage]
 					if p == nil {
@@ -1212,6 +1247,9 @@ func autoGuided(f *content.Form) *content.Guided {
 	}
 	g.Answer = len(g.Options) - 1
 	g.Why = fmt.Sprintf("%s is the %s; with it the form means “%s”.", last.Text, last.Label, f.English[0])
+	if f.Features.IsParticiple() {
+		g.Why = fmt.Sprintf("%s is the %s; it makes the form %s.", last.Text, last.Label, describeForm(f))
+	}
 	return g
 }
 
@@ -1246,7 +1284,7 @@ func (b *builder) write() error {
 	for _, f := range b.forms {
 		b.audit.Totals["forms"]++
 		b.audit.Totals["forms."+f.Provenance.Kind]++
-		b.audit.Totals["forms.tense."+f.Features.Tense]++
+		b.audit.Totals["forms.tense."+content.PoolTense(f.Features.Mood, f.Features.Tense)]++
 	}
 	lessons := 0
 	for _, s := range b.sections {
@@ -1261,7 +1299,7 @@ func (b *builder) write() error {
 	files := map[string]any{
 		"lexemes.json": b.lexemes, "forms.json": b.forms, "concepts.json": b.concepts, "passages.json": b.passages,
 		"templates.json": templates, "editorial-review.json": review, "build-audit.json": b.audit,
-		"pronouns.json": b.pronouns, "pools.json": b.pools,
+		"pronouns.json": b.pronouns, "pools.json": b.pools, "article.json": b.articles,
 	}
 	for _, s := range b.sections {
 		files[fmt.Sprintf("sections/s%02d.json", s.Order)] = s

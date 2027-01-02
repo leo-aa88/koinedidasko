@@ -331,7 +331,7 @@ func (a *API) Register(api huma.API) {
 		Body struct {
 			Kind     string `json:"kind" enum:"lesson,review,practice"`
 			LessonID string `json:"lessonId,omitempty" maxLength:"64"`
-			Tense    string `json:"tense,omitempty" maxLength:"8" doc:"Review filter: tense code"`
+			Tense    string `json:"tense,omitempty" maxLength:"12" doc:"Review filter: tense code, “ptcp.” before it for participles"`
 			VerbID   string `json:"verbId,omitempty" maxLength:"64" doc:"Review filter: verb id"`
 		}
 	}
@@ -394,7 +394,7 @@ func (a *API) Register(api huma.API) {
 
 	// --- review and progress ---
 	type reviewIn struct {
-		Tense string `query:"tense" maxLength:"8"`
+		Tense string `query:"tense" maxLength:"12"`
 		Verb  string `query:"verb" maxLength:"64"`
 	}
 	huma.Register(api, private("get-review", http.MethodGet, "/review", "Due and weak targets with filters", "Review"), func(ctx context.Context, in *reviewIn) (*data[*learning.ReviewView], error) {

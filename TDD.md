@@ -34,6 +34,8 @@ Target learners know or are learning the Greek alphabet; no prior verb morpholog
 
 PostgreSQL (Fly Managed Postgres), Resend, same-origin modular monolith, immutable versioned content bundles, deterministic server-side selection, DB-backed opaque sessions, simple transparent review scheduler (not FSRS in v1), native accessible controls, authored teaching translations, conservative accent-tolerant typing. These choices are reversible; changes require a documented rationale. Pin dependency versions after inspecting the actual Gombit release/repository.
 
+*Amended 2027-01-01, ADR 0019.* The course is being extended to one hundred verbs in ten sections; sections 7–10 teach participles. The requirements above describe the indicative course (sections 1–6) and hold for it unchanged. Of the non-goals below, participle instruction is lifted, and noun declension and syntax only as far as reading participles needs them.
+
 ### Non-goals
 
 Subjunctive, imperative, optative, infinitive and participle instruction; noun declensions; general syntax; full Bible translation; LXX exercises; universal conjugation generation; AI tutor/runtime LLM; payments, ads, leaderboards, multiplayer, push notifications, native apps, public profiles, content CMS, offline syncing, microservices, Redis, queues. Non-indicative forms may appear in authentic quotations but cannot be tested or required for advancement. Do not build future mood teaching infrastructure beyond a straightforward extensible data representation.
@@ -50,6 +52,8 @@ Subjunctive, imperative, optative, infinitive and participle instruction; noun d
 | S4 Aorist indicative | 10 | 40 | Sigmatic, second and other aorist patterns; augment; active/middle/passive; contrast with imperfect and future |
 | S5 Perfect indicative | 10 | 50 | Reduplication, perfect stems, kappa and other patterns, perfect middle/passive, aspect in context |
 | S6 Pluperfect indicative | 10 | 60 | Past-state/result contexts, perfect stem and secondary forms, variation; cumulative indicative mastery |
+
+*Added 2027-01-01, ADR 0019.* Sections 7 (present participles), 8 (aorist), 9 (perfect) and 10 (participles in context) follow. Section 7 is a draft: its foundations subsection, seven lessons on gender, case and number taught through the present active participle, is written; its ten verbs are not.
 
 Subsections: active, middle, passive (combine middle/passive morphology where forms are shared, particularly present/imperfect and perfect/pluperfect; explain distinct contextual interpretations); cumulative challenge. Do not create a fictional independent passive paradigm where morphology is shared. A subsection is a sequence of short lessons, not one giant paradigm table. Each applicable voice subsection requires an NT contextual capstone. Mixed-form challenges also occur at section end.
 

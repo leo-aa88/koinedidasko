@@ -27,6 +27,7 @@ func BenchmarkPlanReadingEarly(bm *testing.B)  { benchLesson(bm, "s2-mp-3") }
 func BenchmarkPlanReadingLate(bm *testing.B)   { benchLesson(bm, "s6-mp-4") }
 func BenchmarkPlanChallenge(bm *testing.B)     { benchLesson(bm, "s6-challenge") }
 func BenchmarkPlanRegularLesson(bm *testing.B) { benchLesson(bm, "s4-act-3") }
+func BenchmarkPlanParticiples(bm *testing.B)   { benchLesson(bm, "s7-nom-5") }
 
 func BenchmarkPlanReview(bm *testing.B) {
 	load(&testing.T{})

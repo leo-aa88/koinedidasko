@@ -1380,11 +1380,63 @@ a.lesson-node:hover {
   font-size: 0.925rem;
 }
 
+/* Gender, case and number: a participle's forms, or the article. */
+.nominal__gender,
+.nominal__table tbody th {
+  text-transform: capitalize;
+}
+
+/* On a verb's page the table is titled like the tables of persons beside it. */
+.paradigm .nominal__table caption {
+  text-transform: capitalize;
+}
+
+.nominal__table .nominal__number {
+  background: var(--c-sand);
+  color: var(--c-aegean-deep);
+  font-size: 0.9rem;
+}
+
+.nominal__cell {
+  vertical-align: top;
+}
+
+.nominal__form {
+  display: block;
+  font-size: 1.3rem;
+  white-space: nowrap;
+}
+
+.nominal__form .greek {
+  font-size: 1em;
+}
+
+.nominal__pieces {
+  display: block;
+  margin-top: 0.15rem;
+  white-space: nowrap;
+}
+
+.nominal__pieces .formation__piece {
+  min-width: 1.4rem;
+  padding: 0 0.35rem 0.08rem;
+  font-size: 1rem;
+}
+
+.nominal__cell--new {
+  background: var(--c-terracotta-tint);
+}
+
+.nominal__new {
+  display: block;
+  margin-left: 0;
+}
+
 /* Too narrow for five columns: the meaning moves under the form and the
    person's name may wrap. */
 @container (max-width: 46rem) {
   .formation__meaning,
-  .formation__table thead th:last-child {
+  .formation__table:not(.nominal__table) thead th:last-child {
     display: none;
   }
 
@@ -1451,7 +1503,8 @@ a.lesson-node:hover {
     font-size: 1.05rem;
   }
 
-  .formation__form {
+  .formation__form,
+  .nominal__form {
     font-size: 1.15rem;
   }
 }

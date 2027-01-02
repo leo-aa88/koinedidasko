@@ -16,6 +16,13 @@
       "pluperfect": 88,
       "present": 5527
     },
+    "participleTokens": 6657,
+    "participleByTense": {
+      "aorist": 2284,
+      "future": 12,
+      "perfect": 673,
+      "present": 3688
+    },
     "nonNfcTokensNormalized": 105,
     "nonNfcVerses": [
       "LUK 14:29",

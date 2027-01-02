@@ -648,6 +648,28 @@ export interface components {
             stats: components["schemas"]["Stats"];
             user: components["schemas"]["UserView"];
         };
+        NominalCellView: {
+            attested: boolean;
+            formId?: string;
+            gender: string;
+            new: boolean;
+            pieces: components["schemas"]["BlockView"][] | null;
+            surface: string;
+        };
+        NominalGroup: {
+            /** @enum {string} */
+            number: "singular" | "plural";
+            rows: components["schemas"]["NominalRow"][] | null;
+        };
+        NominalRow: {
+            case: string;
+            cells: components["schemas"]["NominalCellView"][] | null;
+        };
+        NominalTable: {
+            genders: string[] | null;
+            groups: components["schemas"]["NominalGroup"][] | null;
+            title: string;
+        };
         OK: {
             ok: boolean;
         };
@@ -660,6 +682,7 @@ export interface components {
         ParadigmView: {
             forms: components["schemas"]["FormRow"][] | null;
             key: string;
+            nominal?: components["schemas"]["NominalTable"];
             note?: string;
             title: string;
         };
@@ -797,11 +820,14 @@ export interface components {
             weak: number;
         };
         SectionView: {
+            draft?: boolean;
             id: string;
             /** Format: int64 */
             lessonsCompleted: number;
             /** Format: int64 */
             lessonsTotal: number;
+            /** @enum {string} */
+            mood?: "participle";
             /** Format: int64 */
             order: number;
             /** @enum {string} */
@@ -862,7 +888,7 @@ export interface components {
             /** @enum {string} */
             kind: "lesson" | "review" | "practice";
             lessonId?: string;
-            /** @description Review filter: tense code */
+            /** @description Review filter: tense code, “ptcp.” before it for participles */
             tense?: string;
             /** @description Review filter: verb id */
             verbId?: string;
@@ -892,6 +918,7 @@ export interface components {
             /** @enum {string} */
             kind: "lexeme" | "explain" | "worked" | "guided";
             lexeme?: components["schemas"]["LexemeCard"];
+            nominal?: components["schemas"]["NominalTable"];
             seen: boolean;
             table?: components["schemas"]["FormationTable"];
             title: string;

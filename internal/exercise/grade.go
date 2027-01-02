@@ -38,8 +38,6 @@ type Result struct {
 // ErrFormat marks a response whose shape does not fit the item (HTTP 422).
 var ErrFormat = errors.New("response does not match the question format")
 
-var parseFieldNames = []string{"lemma", "tense", "voice", "person", "number"}
-
 // Validate checks that the response has exactly the shape the item allows:
 // only ids that were offered, no extra members, bounded text.
 func Validate(it *Item, r Response) error {
@@ -141,7 +139,8 @@ func Grade(it *Item, r Response) Result {
 		best, bestN := map[string]bool{}, -1
 		for _, a := range it.Answer.Analyses {
 			m, n := map[string]bool{}, 0
-			for _, name := range parseFieldNames {
+			for _, fd := range it.Prompt.Fields {
+				name := fd.Name
 				m[name] = r.Fields[name] == a[name]
 				if m[name] {
 					n++
@@ -152,7 +151,7 @@ func Grade(it *Item, r Response) Result {
 			}
 		}
 		res.Fields = best
-		res.Correct = bestN == len(parseFieldNames)
+		res.Correct = bestN == len(it.Prompt.Fields)
 		// The server, not the page, decides what may be chosen: a voice that
 		// is not on offer with the verb and tense chosen is wrong (ADR 0016).
 		if !voiceOnOffer(it.Prompt, r.Fields) {
@@ -183,12 +182,15 @@ func Grade(it *Item, r Response) Result {
 	for _, ev := range it.Evidence {
 		ok, record := res.Correct, true
 		switch {
-		case ev.Field == "lemma", ev.Field == "tense", ev.Field == "voice":
+		case ev.Field == "lemma", ev.Field == "tense", ev.Field == "voice", ev.Field == dimGender, ev.Field == dimCase, ev.Field == dimNumber:
 			ok = res.Fields[ev.Field]
 		case ev.Field == "pn":
 			ok = res.Fields["person"] && res.Fields["number"]
 		case ev.Field == OnCell:
-			ok = res.Fields["tense"] && res.Fields["voice"] && res.Fields["person"] && res.Fields["number"]
+			ok = true
+			for name, right := range res.Fields {
+				ok = ok && (right || name == "lemma")
+			}
 		case ev.Field == OnPositive:
 			record = res.Correct
 		case ev.Field == OnBlame:

@@ -368,6 +368,217 @@
           "tokenId": "n45010010003"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "πιστεύσασα",
+          "count": 1,
+          "refs": [
+            "LUK 1:45"
+          ],
+          "tokenId": "n42001045004"
+        }
+      ],
+      "aor.act.m.acc.pl": [
+        {
+          "surface": "πιστεύσαντασ",
+          "count": 1,
+          "refs": [
+            "JUD 1:5"
+          ],
+          "tokenId": "n65001005020"
+        }
+      ],
+      "aor.act.m.dat.pl": [
+        {
+          "surface": "πιστεύσασιν",
+          "count": 3,
+          "refs": [
+            "MRK 16:17",
+            "ACT 11:17",
+            "2TH 1:10"
+          ],
+          "tokenId": "n41016017004"
+        }
+      ],
+      "aor.act.m.gen.pl": [
+        {
+          "surface": "πιστευσάντων",
+          "count": 1,
+          "refs": [
+            "ACT 4:32"
+          ],
+          "tokenId": "n44004032005"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "πιστεύσαντεσ",
+          "count": 7,
+          "refs": [
+            "LUK 8:12",
+            "JHN 7:39",
+            "JHN 20:29"
+          ],
+          "tokenId": "n42008012023"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "πιστεύσασ",
+          "count": 2,
+          "refs": [
+            "MRK 16:16",
+            "ACT 11:21"
+          ],
+          "tokenId": "n41016016002"
+        }
+      ],
+      "perf.act.m.acc.pl": [
+        {
+          "surface": "πεπιστευκότασ",
+          "count": 1,
+          "refs": [
+            "JHN 8:31"
+          ],
+          "tokenId": "n43008031007"
+        }
+      ],
+      "perf.act.m.dat.pl": [
+        {
+          "surface": "πεπιστευκόσιν",
+          "count": 1,
+          "refs": [
+            "ACT 18:27"
+          ],
+          "tokenId": "n44018027021"
+        }
+      ],
+      "perf.act.m.gen.pl": [
+        {
+          "surface": "πεπιστευκότων",
+          "count": 2,
+          "refs": [
+            "ACT 19:18",
+            "ACT 21:20"
+          ],
+          "tokenId": "n44019018004"
+        }
+      ],
+      "perf.act.m.nom.pl": [
+        {
+          "surface": "πεπιστευκότεσ",
+          "count": 2,
+          "refs": [
+            "ACT 15:5",
+            "TIT 3:8"
+          ],
+          "tokenId": "n44015005010"
+        }
+      ],
+      "perf.act.m.nom.sg": [
+        {
+          "surface": "πεπιστευκώσ",
+          "count": 1,
+          "refs": [
+            "ACT 16:34"
+          ],
+          "tokenId": "n44016034012"
+        }
+      ],
+      "perf.act.n.gen.pl": [
+        {
+          "surface": "πεπιστευκότων",
+          "count": 1,
+          "refs": [
+            "ACT 21:25"
+          ],
+          "tokenId": "n44021025004"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "πιστεύοντασ",
+          "count": 4,
+          "refs": [
+            "ACT 22:19",
+            "ROM 3:22",
+            "1CO 1:21"
+          ],
+          "tokenId": "n44022019016"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "πιστεύοντα",
+          "count": 1,
+          "refs": [
+            "ACT 10:43"
+          ],
+          "tokenId": "n44010043015"
+        }
+      ],
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "πιστεύουσιν",
+          "count": 10,
+          "refs": [
+            "JHN 1:12",
+            "ROM 4:24",
+            "1CO 14:22"
+          ],
+          "tokenId": "n43001012012"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "πιστεύοντι",
+          "count": 4,
+          "refs": [
+            "MRK 9:23",
+            "ROM 1:16",
+            "ROM 4:5"
+          ],
+          "tokenId": "n41009023012"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "πιστευόντων",
+          "count": 4,
+          "refs": [
+            "MAT 18:6",
+            "MRK 9:42",
+            "JHN 17:20"
+          ],
+          "tokenId": "n40018006010"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "πιστεύοντεσ",
+          "count": 7,
+          "refs": [
+            "MAT 21:22",
+            "JHN 6:64",
+            "JHN 20:31"
+          ],
+          "tokenId": "n40021022009"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "πιστεύων",
+          "count": 24,
+          "refs": [
+            "JHN 3:15",
+            "JHN 3:16",
+            "JHN 3:18"
+          ],
+          "tokenId": "n43003015004"
+        }
+      ]
     }
   },
   {
@@ -485,6 +696,100 @@
             "LUK 13:15"
           ],
           "tokenId": "n42013015014"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.dat.sg": [
+        {
+          "surface": "λύσαντι",
+          "count": 1,
+          "refs": [
+            "REV 1:5"
+          ],
+          "tokenId": "n66001005024"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "λύσαντεσ",
+          "count": 2,
+          "refs": [
+            "MAT 21:2",
+            "LUK 19:30"
+          ],
+          "tokenId": "n40021002019"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "λύσασ",
+          "count": 2,
+          "refs": [
+            "ACT 2:24",
+            "EPH 2:14"
+          ],
+          "tokenId": "n44002024005"
+        }
+      ],
+      "aor.pas.f.gen.sg": [
+        {
+          "surface": "λυθείσησ",
+          "count": 1,
+          "refs": [
+            "ACT 13:43"
+          ],
+          "tokenId": "n44013043001"
+        }
+      ],
+      "perf.pas.n.nom.pl": [
+        {
+          "surface": "λελυμένα",
+          "count": 1,
+          "refs": [
+            "MAT 18:18"
+          ],
+          "tokenId": "n40018018022"
+        }
+      ],
+      "perf.pas.n.nom.sg": [
+        {
+          "surface": "λελυμένον",
+          "count": 1,
+          "refs": [
+            "MAT 16:19"
+          ],
+          "tokenId": "n40016019029"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "λυόντων",
+          "count": 1,
+          "refs": [
+            "LUK 19:33"
+          ],
+          "tokenId": "n42019033001"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "λύοντεσ",
+          "count": 1,
+          "refs": [
+            "MRK 11:5"
+          ],
+          "tokenId": "n41011005010"
+        }
+      ],
+      "pres.pas.n.gen.pl": [
+        {
+          "surface": "λυομένων",
+          "count": 1,
+          "refs": [
+            "2PE 3:11"
+          ],
+          "tokenId": "n61003011004"
         }
       ]
     }
@@ -855,6 +1160,193 @@
           "tokenId": "n46005001002"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "ἀκούσασα",
+          "count": 2,
+          "refs": [
+            "MRK 5:27",
+            "MRK 7:25"
+          ],
+          "tokenId": "n41005027001"
+        }
+      ],
+      "aor.act.m.dat.pl": [
+        {
+          "surface": "ἀκούσασιν",
+          "count": 1,
+          "refs": [
+            "HEB 4:2"
+          ],
+          "tokenId": "n58004002020"
+        }
+      ],
+      "aor.act.m.gen.pl": [
+        {
+          "surface": "ἀκουσάντων",
+          "count": 3,
+          "refs": [
+            "JHN 1:40",
+            "ACT 4:4",
+            "HEB 2:3"
+          ],
+          "tokenId": "n43001040012"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἀκούσαντεσ",
+          "count": 52,
+          "refs": [
+            "MAT 2:9",
+            "MAT 12:24",
+            "MAT 14:13"
+          ],
+          "tokenId": "n40002009003"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἀκούσασ",
+          "count": 33,
+          "refs": [
+            "MAT 2:3",
+            "MAT 2:22",
+            "MAT 4:12"
+          ],
+          "tokenId": "n40002003001"
+        }
+      ],
+      "aor.pas.n.dat.pl": [
+        {
+          "surface": "ἀκουσθεῖσιν",
+          "count": 1,
+          "refs": [
+            "HEB 2:1"
+          ],
+          "tokenId": "n58002001008"
+        }
+      ],
+      "perf.act.m.acc.pl": [
+        {
+          "surface": "ἀκηκοότασ",
+          "count": 1,
+          "refs": [
+            "JHN 18:21"
+          ],
+          "tokenId": "n43018021006"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "ἀκούοντασ",
+          "count": 4,
+          "refs": [
+            "ACT 5:5",
+            "ACT 5:11",
+            "ACT 10:44"
+          ],
+          "tokenId": "n44005005017"
+        },
+        {
+          "surface": "ἀκούοντάσ",
+          "count": 2,
+          "refs": [
+            "ACT 26:29",
+            "1TI 4:16"
+          ],
+          "tokenId": "n44026029021"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "ἀκούοντα",
+          "count": 1,
+          "refs": [
+            "LUK 2:46"
+          ],
+          "tokenId": "n42002046017"
+        }
+      ],
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "ἀκούουσιν",
+          "count": 2,
+          "refs": [
+            "LUK 6:27",
+            "EPH 4:29"
+          ],
+          "tokenId": "n42006027005"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "ἀκούοντι",
+          "count": 1,
+          "refs": [
+            "REV 22:18"
+          ],
+          "tokenId": "n66022018005"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "ἀκουόντων",
+          "count": 2,
+          "refs": [
+            "LUK 19:11",
+            "2TI 2:14"
+          ],
+          "tokenId": "n42019011001"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "ἀκούοντοσ",
+          "count": 2,
+          "refs": [
+            "MAT 13:19",
+            "LUK 20:45"
+          ],
+          "tokenId": "n40013019002"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ἀκούοντεσ",
+          "count": 15,
+          "refs": [
+            "MAT 13:13",
+            "MRK 3:8",
+            "MRK 4:12"
+          ],
+          "tokenId": "n40013013012"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ἀκούων",
+          "count": 13,
+          "refs": [
+            "MAT 7:26",
+            "MAT 13:20",
+            "MAT 13:22"
+          ],
+          "tokenId": "n40007026004"
+        }
+      ],
+      "pres.act.n.nom.pl": [
+        {
+          "surface": "ἀκούοντα",
+          "count": 1,
+          "refs": [
+            "ACT 13:48"
+          ],
+          "tokenId": "n44013048001"
+        }
+      ]
     }
   },
   {
@@ -1083,6 +1575,171 @@
           "tokenId": "n45010005003"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "γράψαντεσ",
+          "count": 1,
+          "refs": [
+            "ACT 15:23"
+          ],
+          "tokenId": "n44015023001"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "γράψασ",
+          "count": 3,
+          "refs": [
+            "JHN 21:24",
+            "ACT 23:25",
+            "ROM 16:22"
+          ],
+          "tokenId": "n43021024011"
+        }
+      ],
+      "perf.pas.f.acc.pl": [
+        {
+          "surface": "γεγραμμένασ",
+          "count": 1,
+          "refs": [
+            "REV 22:18"
+          ],
+          "tokenId": "n66022018026"
+        }
+      ],
+      "perf.pas.f.acc.sg": [
+        {
+          "surface": "γεγραμμένην",
+          "count": 1,
+          "refs": [
+            "MAT 27:37"
+          ],
+          "tokenId": "n40027037010"
+        }
+      ],
+      "perf.pas.m.gen.pl": [
+        {
+          "surface": "γεγραμμένων",
+          "count": 1,
+          "refs": [
+            "REV 22:19"
+          ],
+          "tokenId": "n66022019031"
+        }
+      ],
+      "perf.pas.m.nom.pl": [
+        {
+          "surface": "γεγραμμένοι",
+          "count": 1,
+          "refs": [
+            "REV 21:27"
+          ],
+          "tokenId": "n66021027017"
+        }
+      ],
+      "perf.pas.m.nom.sg": [
+        {
+          "surface": "γεγραμμένοσ",
+          "count": 3,
+          "refs": [
+            "JHN 15:25",
+            "1CO 15:54",
+            "REV 20:15"
+          ],
+          "tokenId": "n43015025011"
+        }
+      ],
+      "perf.pas.n.acc.pl": [
+        {
+          "surface": "γεγραμμένα",
+          "count": 4,
+          "refs": [
+            "LUK 21:22",
+            "LUK 24:44",
+            "ACT 13:29"
+          ],
+          "tokenId": "n42021022010"
+        }
+      ],
+      "perf.pas.n.acc.sg": [
+        {
+          "surface": "γεγραμμένον",
+          "count": 7,
+          "refs": [
+            "LUK 22:37",
+            "2CO 4:13",
+            "REV 2:17"
+          ],
+          "tokenId": "n42022037007"
+        }
+      ],
+      "perf.pas.n.dat.pl": [
+        {
+          "surface": "γεγραμμένοισ",
+          "count": 2,
+          "refs": [
+            "ACT 24:14",
+            "GAL 3:10"
+          ],
+          "tokenId": "n44024014028"
+        }
+      ],
+      "perf.pas.n.gen.pl": [
+        {
+          "surface": "γεγραμμένων",
+          "count": 1,
+          "refs": [
+            "REV 20:12"
+          ],
+          "tokenId": "n66020012031"
+        }
+      ],
+      "perf.pas.n.nom.pl": [
+        {
+          "surface": "γεγραμμένα",
+          "count": 3,
+          "refs": [
+            "LUK 18:31",
+            "JHN 12:16",
+            "JHN 20:30"
+          ],
+          "tokenId": "n42018031016"
+        }
+      ],
+      "perf.pas.n.nom.sg": [
+        {
+          "surface": "γεγραμμένον",
+          "count": 10,
+          "refs": [
+            "LUK 4:17",
+            "LUK 20:17",
+            "JHN 2:17"
+          ],
+          "tokenId": "n42004017017"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "γράφων",
+          "count": 1,
+          "refs": [
+            "2JN 1:5"
+          ],
+          "tokenId": "n63001005010"
+        }
+      ],
+      "pres.pas.n.acc.pl": [
+        {
+          "surface": "γραφόμενα",
+          "count": 1,
+          "refs": [
+            "JHN 21:25"
+          ],
+          "tokenId": "n43021025022"
+        }
+      ]
     }
   },
   {
@@ -1242,6 +1899,117 @@
           "tokenId": "n42024012011"
         }
       ]
+    },
+    "participle": {
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "βλέποντασ",
+          "count": 2,
+          "refs": [
+            "MAT 15:31",
+            "MAT 15:31"
+          ],
+          "tokenId": "n40015031005"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "βλέποντα",
+          "count": 1,
+          "refs": [
+            "ACT 27:12"
+          ],
+          "tokenId": "n44027012024"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "βλεπόντων",
+          "count": 2,
+          "refs": [
+            "ACT 1:9",
+            "REV 17:8"
+          ],
+          "tokenId": "n44001009004"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "βλέποντεσ",
+          "count": 12,
+          "refs": [
+            "MAT 13:13",
+            "MAT 13:14",
+            "MRK 4:12"
+          ],
+          "tokenId": "n40013013008"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "βλέπων",
+          "count": 12,
+          "refs": [
+            "MAT 5:28",
+            "MAT 6:4",
+            "MAT 6:6"
+          ],
+          "tokenId": "n40005028008"
+        }
+      ],
+      "pres.pas.f.nom.sg": [
+        {
+          "surface": "βλεπομένη",
+          "count": 1,
+          "refs": [
+            "ROM 8:24"
+          ],
+          "tokenId": "n45008024007"
+        }
+      ],
+      "pres.pas.n.acc.pl": [
+        {
+          "surface": "βλεπόμενα",
+          "count": 2,
+          "refs": [
+            "2CO 4:18",
+            "2CO 4:18"
+          ],
+          "tokenId": "n47004018005"
+        }
+      ],
+      "pres.pas.n.acc.sg": [
+        {
+          "surface": "βλεπόμενον",
+          "count": 1,
+          "refs": [
+            "HEB 11:3"
+          ],
+          "tokenId": "n58011003014"
+        }
+      ],
+      "pres.pas.n.gen.pl": [
+        {
+          "surface": "βλεπομένων",
+          "count": 2,
+          "refs": [
+            "HEB 11:1",
+            "HEB 11:7"
+          ],
+          "tokenId": "n58011001009"
+        }
+      ],
+      "pres.pas.n.nom.pl": [
+        {
+          "surface": "βλεπόμενα",
+          "count": 2,
+          "refs": [
+            "2CO 4:18",
+            "2CO 4:18"
+          ],
+          "tokenId": "n47004018012"
+        }
+      ]
     }
   },
   {
@@ -1360,6 +2128,121 @@
             "2TH 2:11"
           ],
           "tokenId": "n53002011004"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "πέμψαντά",
+          "count": 6,
+          "refs": [
+            "JHN 7:33",
+            "JHN 12:44",
+            "JHN 12:45"
+          ],
+          "tokenId": "n43007033015"
+        },
+        {
+          "surface": "πέμψαντα",
+          "count": 1,
+          "refs": [
+            "JHN 5:23"
+          ],
+          "tokenId": "n43005023020"
+        }
+      ],
+      "aor.act.m.dat.pl": [
+        {
+          "surface": "πέμψασιν",
+          "count": 1,
+          "refs": [
+            "JHN 1:22"
+          ],
+          "tokenId": "n43001022010"
+        }
+      ],
+      "aor.act.m.dat.sg": [
+        {
+          "surface": "πέμψαντί",
+          "count": 1,
+          "refs": [
+            "JHN 5:24"
+          ],
+          "tokenId": "n43005024014"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "πέμψαντόσ",
+          "count": 7,
+          "refs": [
+            "JHN 4:34",
+            "JHN 5:30",
+            "JHN 6:38"
+          ],
+          "tokenId": "n43004034013"
+        },
+        {
+          "surface": "πέμψαντοσ",
+          "count": 2,
+          "refs": [
+            "JHN 7:18",
+            "JHN 13:16"
+          ],
+          "tokenId": "n43007018016"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "πέμψαντεσ",
+          "count": 1,
+          "refs": [
+            "ACT 19:31"
+          ],
+          "tokenId": "n44019031009"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "πέμψασ",
+          "count": 15,
+          "refs": [
+            "MAT 2:8",
+            "MAT 11:2",
+            "MAT 14:10"
+          ],
+          "tokenId": "n40002008002"
+        }
+      ],
+      "aor.pas.m.nom.pl": [
+        {
+          "surface": "πεμφθέντεσ",
+          "count": 1,
+          "refs": [
+            "LUK 7:10"
+          ],
+          "tokenId": "n42007010007"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "πέμποντα",
+          "count": 1,
+          "refs": [
+            "ACT 25:27"
+          ],
+          "tokenId": "n44025027005"
+        }
+      ],
+      "pres.pas.m.dat.pl": [
+        {
+          "surface": "πεμπομένοισ",
+          "count": 1,
+          "refs": [
+            "1PE 2:14"
+          ],
+          "tokenId": "n60002014006"
         }
       ]
     }
@@ -1534,6 +2417,73 @@
             "JHN 6:56"
           ],
           "tokenId": "n43001039011"
+        }
+      ]
+    },
+    "participle": {
+      "pres.act.f.acc.sg": [
+        {
+          "surface": "μένουσαν",
+          "count": 5,
+          "refs": [
+            "JHN 6:27",
+            "HEB 10:34",
+            "HEB 13:14"
+          ],
+          "tokenId": "n43006027011"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "μένοντα",
+          "count": 1,
+          "refs": [
+            "JHN 5:38"
+          ],
+          "tokenId": "n43005038009"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "μένοντοσ",
+          "count": 1,
+          "refs": [
+            "1PE 1:23"
+          ],
+          "tokenId": "n60001023013"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "μένων",
+          "count": 7,
+          "refs": [
+            "JHN 14:10",
+            "JHN 14:25",
+            "JHN 15:5"
+          ],
+          "tokenId": "n43014010029"
+        }
+      ],
+      "pres.act.n.acc.sg": [
+        {
+          "surface": "μένον",
+          "count": 1,
+          "refs": [
+            "JHN 1:33"
+          ],
+          "tokenId": "n43001033023"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "μένον",
+          "count": 2,
+          "refs": [
+            "ACT 5:4",
+            "2CO 3:11"
+          ],
+          "tokenId": "n44005004002"
         }
       ]
     }
@@ -1819,6 +2769,260 @@
           "tokenId": "n40012034017"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "λαλήσαντεσ",
+          "count": 2,
+          "refs": [
+            "ACT 8:25",
+            "ACT 14:25"
+          ],
+          "tokenId": "n44008025006"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "λαλήσασ",
+          "count": 2,
+          "refs": [
+            "HEB 1:1",
+            "HEB 5:5"
+          ],
+          "tokenId": "n58001001007"
+        }
+      ],
+      "aor.pas.f.gen.sg": [
+        {
+          "surface": "λαληθείσησ",
+          "count": 1,
+          "refs": [
+            "HEB 9:19"
+          ],
+          "tokenId": "n58009019001"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "λαληθείσ",
+          "count": 1,
+          "refs": [
+            "HEB 2:2"
+          ],
+          "tokenId": "n58002002006"
+        }
+      ],
+      "aor.pas.n.gen.pl": [
+        {
+          "surface": "λαληθέντων",
+          "count": 1,
+          "refs": [
+            "LUK 2:18"
+          ],
+          "tokenId": "n42002018008"
+        }
+      ],
+      "aor.pas.n.gen.sg": [
+        {
+          "surface": "λαληθέντοσ",
+          "count": 1,
+          "refs": [
+            "LUK 2:17"
+          ],
+          "tokenId": "n42002017008"
+        }
+      ],
+      "fut.pas.n.gen.pl": [
+        {
+          "surface": "λαληθησομένων",
+          "count": 1,
+          "refs": [
+            "HEB 3:5"
+          ],
+          "tokenId": "n58003005015"
+        }
+      ],
+      "perf.pas.n.dat.pl": [
+        {
+          "surface": "λελαλημένοισ",
+          "count": 1,
+          "refs": [
+            "LUK 1:45"
+          ],
+          "tokenId": "n42001045009"
+        }
+      ],
+      "pres.act.f.acc.sg": [
+        {
+          "surface": "λαλοῦσαν",
+          "count": 1,
+          "refs": [
+            "REV 10:8"
+          ],
+          "tokenId": "n66010008010"
+        }
+      ],
+      "pres.act.f.gen.sg": [
+        {
+          "surface": "λαλούσησ",
+          "count": 1,
+          "refs": [
+            "REV 4:1"
+          ],
+          "tokenId": "n66004001020"
+        }
+      ],
+      "pres.act.f.nom.pl": [
+        {
+          "surface": "λαλοῦσαι",
+          "count": 1,
+          "refs": [
+            "1TI 5:13"
+          ],
+          "tokenId": "n54005013018"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "λαλοῦντασ",
+          "count": 1,
+          "refs": [
+            "MAT 15:31"
+          ],
+          "tokenId": "n40015031007"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "λαλοῦντα",
+          "count": 1,
+          "refs": [
+            "HEB 12:25"
+          ],
+          "tokenId": "n58012025005"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "λαλοῦντι",
+          "count": 2,
+          "refs": [
+            "1CO 14:11",
+            "HEB 12:24"
+          ],
+          "tokenId": "n46014011011"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "λαλούντων",
+          "count": 5,
+          "refs": [
+            "LUK 24:36",
+            "ACT 2:6",
+            "ACT 2:11"
+          ],
+          "tokenId": "n42024036004"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "λαλοῦντοσ",
+          "count": 17,
+          "refs": [
+            "MAT 9:18",
+            "MAT 12:46",
+            "MAT 17:5"
+          ],
+          "tokenId": "n40009018003"
+        },
+        {
+          "surface": "λαλοῦντόσ",
+          "count": 1,
+          "refs": [
+            "ACT 22:9"
+          ],
+          "tokenId": "n44022009016"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "λαλοῦντεσ",
+          "count": 7,
+          "refs": [
+            "MAT 10:20",
+            "MRK 13:11",
+            "ACT 2:7"
+          ],
+          "tokenId": "n40010020006"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "λαλῶν",
+          "count": 16,
+          "refs": [
+            "LUK 5:4",
+            "JHN 4:26",
+            "JHN 7:18"
+          ],
+          "tokenId": "n42005004004"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "λαλοῦν",
+          "count": 2,
+          "refs": [
+            "MAT 10:20",
+            "REV 13:5"
+          ],
+          "tokenId": "n40010020014"
+        }
+      ],
+      "pres.pas.f.nom.sg": [
+        {
+          "surface": "λαλουμένη",
+          "count": 1,
+          "refs": [
+            "ACT 17:19"
+          ],
+          "tokenId": "n44017019019"
+        }
+      ],
+      "pres.pas.m.acc.sg": [
+        {
+          "surface": "λαλούμενον",
+          "count": 1,
+          "refs": [
+            "MRK 5:36"
+          ],
+          "tokenId": "n41005036007"
+        }
+      ],
+      "pres.pas.n.dat.pl": [
+        {
+          "surface": "λαλουμένοισ",
+          "count": 3,
+          "refs": [
+            "LUK 2:33",
+            "ACT 13:45",
+            "ACT 16:14"
+          ],
+          "tokenId": "n42002033012"
+        }
+      ],
+      "pres.pas.n.nom.sg": [
+        {
+          "surface": "λαλούμενον",
+          "count": 1,
+          "refs": [
+            "1CO 14:9"
+          ],
+          "tokenId": "n46014009015"
+        }
+      ]
     }
   },
   {
@@ -2060,6 +3264,165 @@
             "2CO 12:15"
           ],
           "tokenId": "n47012015016"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "ἀγαπήσαντοσ",
+          "count": 1,
+          "refs": [
+            "ROM 8:37"
+          ],
+          "tokenId": "n45008037008"
+        },
+        {
+          "surface": "ἀγαπήσαντόσ",
+          "count": 1,
+          "refs": [
+            "GAL 2:20"
+          ],
+          "tokenId": "n48002020025"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἀγαπήσασ",
+          "count": 3,
+          "refs": [
+            "JHN 13:1",
+            "2TH 2:16",
+            "2TI 4:10"
+          ],
+          "tokenId": "n43013001024"
+        }
+      ],
+      "perf.act.m.dat.pl": [
+        {
+          "surface": "ἠγαπηκόσι",
+          "count": 1,
+          "refs": [
+            "2TI 4:8"
+          ],
+          "tokenId": "n55004008028"
+        }
+      ],
+      "perf.pas.f.acc.sg": [
+        {
+          "surface": "ἠγαπημένην",
+          "count": 3,
+          "refs": [
+            "ROM 9:25",
+            "ROM 9:25",
+            "REV 20:9"
+          ],
+          "tokenId": "n45009025017"
+        }
+      ],
+      "perf.pas.m.dat.pl": [
+        {
+          "surface": "ἠγαπημένοισ",
+          "count": 1,
+          "refs": [
+            "JUD 1:1"
+          ],
+          "tokenId": "n65001001012"
+        }
+      ],
+      "perf.pas.m.dat.sg": [
+        {
+          "surface": "ἠγαπημένῳ",
+          "count": 1,
+          "refs": [
+            "EPH 1:6"
+          ],
+          "tokenId": "n49001006012"
+        }
+      ],
+      "perf.pas.m.nom.pl": [
+        {
+          "surface": "ἠγαπημένοι",
+          "count": 1,
+          "refs": [
+            "COL 3:12"
+          ],
+          "tokenId": "n51003012009"
+        }
+      ],
+      "perf.pas.m.voc.pl": [
+        {
+          "surface": "ἠγαπημένοι",
+          "count": 2,
+          "refs": [
+            "1TH 1:4",
+            "2TH 2:13"
+          ],
+          "tokenId": "n52001004003"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "ἀγαπῶντασ",
+          "count": 3,
+          "refs": [
+            "MAT 5:46",
+            "LUK 6:32",
+            "LUK 6:32"
+          ],
+          "tokenId": "n40005046005"
+        }
+      ],
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "ἀγαπῶσιν",
+          "count": 3,
+          "refs": [
+            "1CO 2:9",
+            "JAS 1:12",
+            "JAS 2:5"
+          ],
+          "tokenId": "n46002009023"
+        },
+        {
+          "surface": "ἀγαπῶσι",
+          "count": 1,
+          "refs": [
+            "ROM 8:28"
+          ],
+          "tokenId": "n45008028005"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "ἀγαπῶντι",
+          "count": 1,
+          "refs": [
+            "REV 1:5"
+          ],
+          "tokenId": "n66001005021"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "ἀγαπώντων",
+          "count": 1,
+          "refs": [
+            "EPH 6:24"
+          ],
+          "tokenId": "n49006024006"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ἀγαπῶν",
+          "count": 14,
+          "refs": [
+            "JHN 14:21",
+            "JHN 14:21",
+            "JHN 14:24"
+          ],
+          "tokenId": "n43014021012"
         }
       ]
     }
@@ -2692,6 +4055,255 @@
           "tokenId": "n58002014027"
         }
       ]
+    },
+    "participle": {
+      "fut.mid.n.acc.sg": [
+        {
+          "surface": "ἐσόμενον",
+          "count": 1,
+          "refs": [
+            "LUK 22:49"
+          ],
+          "tokenId": "n42022049007"
+        }
+      ],
+      "pres.act.f.acc.sg": [
+        {
+          "surface": "οὖσαν",
+          "count": 6,
+          "refs": [
+            "LUK 13:16",
+            "ACT 13:1",
+            "ACT 17:16"
+          ],
+          "tokenId": "n42013016005"
+        }
+      ],
+      "pres.act.f.dat.sg": [
+        {
+          "surface": "οὔσῃ",
+          "count": 4,
+          "refs": [
+            "LUK 2:5",
+            "ACT 24:24",
+            "1CO 1:2"
+          ],
+          "tokenId": "n42002005007"
+        }
+      ],
+      "pres.act.f.gen.pl": [
+        {
+          "surface": "οὐσῶν",
+          "count": 1,
+          "refs": [
+            "1TH 2:14"
+          ],
+          "tokenId": "n52002014011"
+        }
+      ],
+      "pres.act.f.gen.sg": [
+        {
+          "surface": "οὔσησ",
+          "count": 6,
+          "refs": [
+            "MRK 11:11",
+            "JHN 4:9",
+            "JHN 20:1"
+          ],
+          "tokenId": "n41011011013"
+        }
+      ],
+      "pres.act.f.nom.pl": [
+        {
+          "surface": "οὖσαι",
+          "count": 1,
+          "refs": [
+            "ROM 13:1"
+          ],
+          "tokenId": "n45013001016"
+        }
+      ],
+      "pres.act.f.nom.sg": [
+        {
+          "surface": "οὖσα",
+          "count": 6,
+          "refs": [
+            "MRK 5:25",
+            "LUK 8:43",
+            "JHN 8:9"
+          ],
+          "tokenId": "n41005025003"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "ὄντασ",
+          "count": 11,
+          "refs": [
+            "ACT 9:2",
+            "ACT 16:3",
+            "ACT 22:5"
+          ],
+          "tokenId": "n44009002016"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "ὄντα",
+          "count": 11,
+          "refs": [
+            "MAT 6:30",
+            "LUK 12:28",
+            "LUK 22:3"
+          ],
+          "tokenId": "n40006030008"
+        }
+      ],
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "οὖσιν",
+          "count": 7,
+          "refs": [
+            "MRK 2:26",
+            "ACT 16:21",
+            "ROM 1:7"
+          ],
+          "tokenId": "n41002026031"
+        },
+        {
+          "surface": "οὖσι",
+          "count": 2,
+          "refs": [
+            "ACT 20:34",
+            "GAL 4:8"
+          ],
+          "tokenId": "n44020034009"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "ὄντι",
+          "count": 4,
+          "refs": [
+            "ACT 7:2",
+            "ROM 4:10",
+            "ROM 7:23"
+          ],
+          "tokenId": "n44007002018"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "ὄντων",
+          "count": 5,
+          "refs": [
+            "JHN 21:11",
+            "ROM 5:6",
+            "ROM 5:8"
+          ],
+          "tokenId": "n43021011020"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "ὄντοσ",
+          "count": 14,
+          "refs": [
+            "MRK 8:1",
+            "MRK 14:3",
+            "MRK 14:66"
+          ],
+          "tokenId": "n41008001008"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ὄντεσ",
+          "count": 26,
+          "refs": [
+            "MAT 7:11",
+            "MAT 12:34",
+            "LUK 6:3"
+          ],
+          "tokenId": "n40007011005"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ὤν",
+          "count": 42,
+          "refs": [
+            "MAT 1:19",
+            "MAT 12:30",
+            "LUK 3:23"
+          ],
+          "tokenId": "n40001019007"
+        }
+      ],
+      "pres.act.m.voc.sg": [
+        {
+          "surface": "ὤν",
+          "count": 2,
+          "refs": [
+            "REV 11:17",
+            "REV 16:5"
+          ],
+          "tokenId": "n66011017010"
+        }
+      ],
+      "pres.act.n.acc.pl": [
+        {
+          "surface": "ὄντα",
+          "count": 5,
+          "refs": [
+            "ACT 7:12",
+            "ROM 4:17",
+            "ROM 4:17"
+          ],
+          "tokenId": "n44007012004"
+        }
+      ],
+      "pres.act.n.gen.pl": [
+        {
+          "surface": "ὄντων",
+          "count": 1,
+          "refs": [
+            "ACT 19:36"
+          ],
+          "tokenId": "n44019036003"
+        }
+      ],
+      "pres.act.n.gen.sg": [
+        {
+          "surface": "ὄντοσ",
+          "count": 1,
+          "refs": [
+            "ACT 7:5"
+          ],
+          "tokenId": "n44007005025"
+        }
+      ],
+      "pres.act.n.nom.pl": [
+        {
+          "surface": "ὄντα",
+          "count": 2,
+          "refs": [
+            "1CO 12:12",
+            "JAS 3:4"
+          ],
+          "tokenId": "n46012012018"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "ὄν",
+          "count": 1,
+          "refs": [
+            "MRK 4:31"
+          ],
+          "tokenId": "n41004031011"
+        }
+      ]
     }
   },
   {
@@ -3302,6 +4914,255 @@
           "tokenId": "n40005023016"
         }
       ]
+    },
+    "participle": {
+      "perf.act.m.acc.sg": [
+        {
+          "surface": "ἐσχηκότα",
+          "count": 1,
+          "refs": [
+            "MRK 5:15"
+          ],
+          "tokenId": "n41005015015"
+        }
+      ],
+      "pres.act.f.acc.sg": [
+        {
+          "surface": "ἔχουσαν",
+          "count": 6,
+          "refs": [
+            "MRK 11:13",
+            "ACT 16:16",
+            "ACT 23:25"
+          ],
+          "tokenId": "n41011013006"
+        }
+      ],
+      "pres.act.f.dat.pl": [
+        {
+          "surface": "ἐχούσαισ",
+          "count": 3,
+          "refs": [
+            "MAT 24:19",
+            "MRK 13:17",
+            "LUK 21:23"
+          ],
+          "tokenId": "n40024019006"
+        }
+      ],
+      "pres.act.f.dat.sg": [
+        {
+          "surface": "ἐχούσῃ",
+          "count": 1,
+          "refs": [
+            "1TH 5:3"
+          ],
+          "tokenId": "n52005003017"
+        }
+      ],
+      "pres.act.f.gen.sg": [
+        {
+          "surface": "ἐχούσησ",
+          "count": 2,
+          "refs": [
+            "GAL 4:27",
+            "HEB 9:8"
+          ],
+          "tokenId": "n48004027023"
+        }
+      ],
+      "pres.act.f.nom.pl": [
+        {
+          "surface": "ἔχουσαι",
+          "count": 3,
+          "refs": [
+            "1TI 5:12",
+            "REV 9:19",
+            "REV 14:1"
+          ],
+          "tokenId": "n54005012001"
+        }
+      ],
+      "pres.act.f.nom.sg": [
+        {
+          "surface": "ἔχουσα",
+          "count": 15,
+          "refs": [
+            "MAT 1:18",
+            "MAT 26:7",
+            "MRK 14:3"
+          ],
+          "tokenId": "n40001018023"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "ἔχοντασ",
+          "count": 16,
+          "refs": [
+            "MAT 4:24",
+            "MAT 8:16",
+            "MAT 14:35"
+          ],
+          "tokenId": "n40004024016"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "ἔχοντα",
+          "count": 21,
+          "refs": [
+            "MAT 18:8",
+            "MAT 18:9",
+            "MRK 9:17"
+          ],
+          "tokenId": "n40018008034"
+        },
+        {
+          "surface": "ἔχοντά",
+          "count": 1,
+          "refs": [
+            "ACT 23:18"
+          ],
+          "tokenId": "n44023018024"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "ἔχοντι",
+          "count": 10,
+          "refs": [
+            "MAT 25:28",
+            "MAT 25:29",
+            "MRK 3:3"
+          ],
+          "tokenId": "n40025028010"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "ἐχόντων",
+          "count": 9,
+          "refs": [
+            "MRK 8:1",
+            "LUK 7:42",
+            "LUK 12:4"
+          ],
+          "tokenId": "n41008001011"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "ἔχοντοσ",
+          "count": 4,
+          "refs": [
+            "MAT 18:25",
+            "MAT 25:29",
+            "LUK 19:26"
+          ],
+          "tokenId": "n40018025002"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ἔχοντεσ",
+          "count": 46,
+          "refs": [
+            "MAT 9:12",
+            "MAT 15:30",
+            "MRK 2:17"
+          ],
+          "tokenId": "n40009012014"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ἔχων",
+          "count": 86,
+          "refs": [
+            "MAT 7:29",
+            "MAT 8:9",
+            "MAT 11:15"
+          ],
+          "tokenId": "n40007029007"
+        }
+      ],
+      "pres.act.n.acc.sg": [
+        {
+          "surface": "ἔχον",
+          "count": 2,
+          "refs": [
+            "ACT 24:25",
+            "REV 13:1"
+          ],
+          "tokenId": "n44024025020"
+        }
+      ],
+      "pres.act.n.gen.sg": [
+        {
+          "surface": "ἔχοντοσ",
+          "count": 1,
+          "refs": [
+            "REV 17:7"
+          ],
+          "tokenId": "n66017007023"
+        }
+      ],
+      "pres.act.n.nom.pl": [
+        {
+          "surface": "ἔχοντα",
+          "count": 6,
+          "refs": [
+            "MAT 9:36",
+            "MRK 6:34",
+            "ROM 2:14"
+          ],
+          "tokenId": "n40009036016"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "ἔχον",
+          "count": 2,
+          "refs": [
+            "LUK 11:36",
+            "ACT 1:12"
+          ],
+          "tokenId": "n42011036009"
+        }
+      ],
+      "pres.mid.f.acc.pl": [
+        {
+          "surface": "ἐχομένασ",
+          "count": 1,
+          "refs": [
+            "MRK 1:38"
+          ],
+          "tokenId": "n41001038008"
+        }
+      ],
+      "pres.mid.f.dat.sg": [
+        {
+          "surface": "ἐχομένῃ",
+          "count": 3,
+          "refs": [
+            "LUK 13:33",
+            "ACT 20:15",
+            "ACT 21:26"
+          ],
+          "tokenId": "n42013033009"
+        }
+      ],
+      "pres.mid.n.acc.pl": [
+        {
+          "surface": "ἐχόμενα",
+          "count": 1,
+          "refs": [
+            "HEB 6:9"
+          ],
+          "tokenId": "n58006009009"
+        }
+      ]
     }
   },
   {
@@ -3731,6 +5592,121 @@
           "tokenId": "n40016024010"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.acc.pl": [
+        {
+          "surface": "θελήσαντάσ",
+          "count": 1,
+          "refs": [
+            "LUK 19:27"
+          ],
+          "tokenId": "n42019027008"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "θέλοντασ",
+          "count": 1,
+          "refs": [
+            "2PE 3:5"
+          ],
+          "tokenId": "n61003005005"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "θέλοντα",
+          "count": 1,
+          "refs": [
+            "MAT 5:42"
+          ],
+          "tokenId": "n40005042007"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "θέλοντί",
+          "count": 1,
+          "refs": [
+            "MAT 5:40"
+          ],
+          "tokenId": "n40005040003"
+        },
+        {
+          "surface": "θέλοντι",
+          "count": 1,
+          "refs": [
+            "ROM 7:21"
+          ],
+          "tokenId": "n45007021006"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "θελόντων",
+          "count": 3,
+          "refs": [
+            "MRK 12:38",
+            "LUK 20:46",
+            "2CO 11:12"
+          ],
+          "tokenId": "n41012038012"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "θέλοντοσ",
+          "count": 2,
+          "refs": [
+            "ACT 18:21",
+            "ROM 9:16"
+          ],
+          "tokenId": "n44018021011"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "θέλοντεσ",
+          "count": 5,
+          "refs": [
+            "LUK 16:26",
+            "GAL 1:7",
+            "1TI 1:7"
+          ],
+          "tokenId": "n42016026014"
+        },
+        {
+          "surface": "θέλοντέσ",
+          "count": 1,
+          "refs": [
+            "LUK 8:20"
+          ],
+          "tokenId": "n42008020015"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "θέλων",
+          "count": 13,
+          "refs": [
+            "MAT 1:19",
+            "MAT 14:5",
+            "LUK 10:29"
+          ],
+          "tokenId": "n40001019010"
+        }
+      ],
+      "pres.act.m.voc.pl": [
+        {
+          "surface": "θέλοντεσ",
+          "count": 1,
+          "refs": [
+            "GAL 4:21"
+          ],
+          "tokenId": "n48004021006"
+        }
+      ]
     }
   },
   {
@@ -4110,6 +6086,278 @@
           "tokenId": "n49004016025"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.acc.sg": [
+        {
+          "surface": "ποιήσασαν",
+          "count": 1,
+          "refs": [
+            "MRK 5:32"
+          ],
+          "tokenId": "n41005032006"
+        }
+      ],
+      "aor.act.m.dat.sg": [
+        {
+          "surface": "ποιήσαντι",
+          "count": 3,
+          "refs": [
+            "HEB 3:2",
+            "JAS 2:13",
+            "REV 14:7"
+          ],
+          "tokenId": "n58003002004"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ποιήσαντεσ",
+          "count": 7,
+          "refs": [
+            "MAT 21:6",
+            "MRK 15:1",
+            "LUK 5:6"
+          ],
+          "tokenId": "n40021006006"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ποιήσασ",
+          "count": 21,
+          "refs": [
+            "LUK 6:49",
+            "LUK 10:25",
+            "LUK 10:37"
+          ],
+          "tokenId": "n42006049006"
+        }
+      ],
+      "aor.mid.m.nom.pl": [
+        {
+          "surface": "ποιησάμενοι",
+          "count": 1,
+          "refs": [
+            "ACT 23:13"
+          ],
+          "tokenId": "n44023013009"
+        }
+      ],
+      "aor.mid.m.nom.sg": [
+        {
+          "surface": "ποιησάμενοσ",
+          "count": 2,
+          "refs": [
+            "ACT 25:17",
+            "HEB 1:3"
+          ],
+          "tokenId": "n44025017006"
+        }
+      ],
+      "fut.act.m.nom.sg": [
+        {
+          "surface": "ποιήσων",
+          "count": 1,
+          "refs": [
+            "ACT 24:17"
+          ],
+          "tokenId": "n44024017006"
+        }
+      ],
+      "perf.act.m.dat.pl": [
+        {
+          "surface": "πεποιηκόσιν",
+          "count": 1,
+          "refs": [
+            "ACT 3:12"
+          ],
+          "tokenId": "n44003012024"
+        }
+      ],
+      "perf.act.m.gen.sg": [
+        {
+          "surface": "πεποιηκότοσ",
+          "count": 1,
+          "refs": [
+            "JHN 12:37"
+          ],
+          "tokenId": "n43012037005"
+        }
+      ],
+      "perf.act.m.nom.pl": [
+        {
+          "surface": "πεποιηκότεσ",
+          "count": 1,
+          "refs": [
+            "JHN 18:18"
+          ],
+          "tokenId": "n43018018009"
+        }
+      ],
+      "perf.act.m.nom.sg": [
+        {
+          "surface": "πεποιηκώσ",
+          "count": 2,
+          "refs": [
+            "ACT 21:33",
+            "JAS 5:15"
+          ],
+          "tokenId": "n44021033019"
+        }
+      ],
+      "perf.pas.n.gen.pl": [
+        {
+          "surface": "πεποιημένων",
+          "count": 1,
+          "refs": [
+            "HEB 12:27"
+          ],
+          "tokenId": "n58012027010"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "ποιοῦντασ",
+          "count": 3,
+          "refs": [
+            "MAT 13:41",
+            "ROM 16:17",
+            "1PE 3:12"
+          ],
+          "tokenId": "n40013041020"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "ποιοῦντα",
+          "count": 4,
+          "refs": [
+            "MAT 24:46",
+            "LUK 12:43",
+            "JHN 5:19"
+          ],
+          "tokenId": "n40024046012"
+        }
+      ],
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "ποιοῦσιν",
+          "count": 1,
+          "refs": [
+            "JAS 3:18"
+          ],
+          "tokenId": "n59003018008"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "ποιοῦντι",
+          "count": 1,
+          "refs": [
+            "JAS 4:17"
+          ],
+          "tokenId": "n59004017007"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "ποιοῦντοσ",
+          "count": 1,
+          "refs": [
+            "MAT 6:3"
+          ],
+          "tokenId": "n40006003003"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ποιοῦντεσ",
+          "count": 7,
+          "refs": [
+            "LUK 8:21",
+            "ACT 19:14",
+            "ACT 25:3"
+          ],
+          "tokenId": "n42008021021"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ποιῶν",
+          "count": 26,
+          "refs": [
+            "MAT 7:21",
+            "MAT 7:26",
+            "LUK 6:47"
+          ],
+          "tokenId": "n40007021016"
+        }
+      ],
+      "pres.act.m.voc.sg": [
+        {
+          "surface": "ποιῶν",
+          "count": 1,
+          "refs": [
+            "ROM 2:3"
+          ],
+          "tokenId": "n45002003013"
+        }
+      ],
+      "pres.act.n.dat.sg": [
+        {
+          "surface": "ποιοῦντι",
+          "count": 1,
+          "refs": [
+            "MAT 21:43"
+          ],
+          "tokenId": "n40021043016"
+        }
+      ],
+      "pres.act.n.nom.pl": [
+        {
+          "surface": "ποιοῦντα",
+          "count": 1,
+          "refs": [
+            "REV 16:14"
+          ],
+          "tokenId": "n66016014005"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "ποιοῦν",
+          "count": 6,
+          "refs": [
+            "MAT 3:10",
+            "MAT 7:19",
+            "LUK 3:9"
+          ],
+          "tokenId": "n40003010015"
+        }
+      ],
+      "pres.mid.m.nom.pl": [
+        {
+          "surface": "ποιούμενοι",
+          "count": 1,
+          "refs": [
+            "1TH 1:2"
+          ],
+          "tokenId": "n52001002009"
+        }
+      ],
+      "pres.mid.m.nom.sg": [
+        {
+          "surface": "ποιούμενοσ",
+          "count": 5,
+          "refs": [
+            "LUK 13:22",
+            "EPH 1:16",
+            "PHP 1:4"
+          ],
+          "tokenId": "n42013022010"
+        }
+      ]
     }
   },
   {
@@ -4322,6 +6570,84 @@
           "tokenId": "n46004002003"
         }
       ]
+    },
+    "participle": {
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "ζητοῦσιν",
+          "count": 2,
+          "refs": [
+            "ROM 2:7",
+            "ROM 10:20"
+          ],
+          "tokenId": "n45002007012"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "ζητοῦντι",
+          "count": 1,
+          "refs": [
+            "MAT 13:45"
+          ],
+          "tokenId": "n40013045010"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "ζητούντων",
+          "count": 2,
+          "refs": [
+            "ACT 21:31",
+            "ACT 27:30"
+          ],
+          "tokenId": "n44021031001"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ζητοῦντεσ",
+          "count": 8,
+          "refs": [
+            "MAT 2:20",
+            "MAT 12:46",
+            "MAT 21:46"
+          ],
+          "tokenId": "n40002020018"
+        },
+        {
+          "surface": "ζητοῦντέσ",
+          "count": 2,
+          "refs": [
+            "MAT 12:47",
+            "ACT 10:19"
+          ],
+          "tokenId": "n40012047015"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ζητῶν",
+          "count": 9,
+          "refs": [
+            "MAT 7:8",
+            "LUK 11:10",
+            "LUK 13:6"
+          ],
+          "tokenId": "n40007008008"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "ζητοῦν",
+          "count": 2,
+          "refs": [
+            "MAT 12:43",
+            "LUK 11:24"
+          ],
+          "tokenId": "n40012043014"
+        }
+      ]
     }
   },
   {
@@ -4457,6 +6783,101 @@
             "JHN 10:4"
           ],
           "tokenId": "n40010038009"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.gen.pl": [
+        {
+          "surface": "ἀκολουθησάντων",
+          "count": 1,
+          "refs": [
+            "JHN 1:40"
+          ],
+          "tokenId": "n43001040016"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἀκολουθήσαντέσ",
+          "count": 1,
+          "refs": [
+            "MAT 19:28"
+          ],
+          "tokenId": "n40019028012"
+        }
+      ],
+      "pres.act.f.gen.sg": [
+        {
+          "surface": "ἀκολουθούσησ",
+          "count": 1,
+          "refs": [
+            "1CO 10:4"
+          ],
+          "tokenId": "n46010004012"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "ἀκολουθοῦντασ",
+          "count": 1,
+          "refs": [
+            "JHN 1:38"
+          ],
+          "tokenId": "n43001038008"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "ἀκολουθοῦντα",
+          "count": 1,
+          "refs": [
+            "JHN 21:20"
+          ],
+          "tokenId": "n43021020011"
+        }
+      ],
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "ἀκολουθοῦσιν",
+          "count": 1,
+          "refs": [
+            "MAT 8:10"
+          ],
+          "tokenId": "n40008010009"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "ἀκολουθοῦντι",
+          "count": 1,
+          "refs": [
+            "LUK 7:9"
+          ],
+          "tokenId": "n42007009011"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ἀκολουθοῦντεσ",
+          "count": 4,
+          "refs": [
+            "MAT 21:9",
+            "MRK 10:32",
+            "MRK 11:9"
+          ],
+          "tokenId": "n40021009009"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ἀκολουθῶν",
+          "count": 2,
+          "refs": [
+            "JHN 8:12",
+            "JHN 20:6"
+          ],
+          "tokenId": "n43008012015"
         }
       ]
     }
@@ -4660,6 +7081,93 @@
           "tokenId": "n43009016018"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.acc.pl": [
+        {
+          "surface": "τηρήσαντασ",
+          "count": 1,
+          "refs": [
+            "JUD 1:6"
+          ],
+          "tokenId": "n65001006005"
+        }
+      ],
+      "perf.pas.f.acc.sg": [
+        {
+          "surface": "τετηρημένην",
+          "count": 1,
+          "refs": [
+            "1PE 1:4"
+          ],
+          "tokenId": "n60001004008"
+        }
+      ],
+      "perf.pas.m.dat.pl": [
+        {
+          "surface": "τετηρημένοισ",
+          "count": 1,
+          "refs": [
+            "JUD 1:1"
+          ],
+          "tokenId": "n65001001016"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "τηρούντων",
+          "count": 2,
+          "refs": [
+            "REV 12:17",
+            "REV 22:9"
+          ],
+          "tokenId": "n66012017019"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "τηροῦντεσ",
+          "count": 4,
+          "refs": [
+            "MAT 27:54",
+            "MAT 28:4",
+            "REV 1:3"
+          ],
+          "tokenId": "n40027054008"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "τηρῶν",
+          "count": 6,
+          "refs": [
+            "JHN 14:21",
+            "1JN 2:4",
+            "1JN 3:24"
+          ],
+          "tokenId": "n43014021007"
+        }
+      ],
+      "pres.pas.m.acc.pl": [
+        {
+          "surface": "τηρουμένουσ",
+          "count": 1,
+          "refs": [
+            "2PE 2:4"
+          ],
+          "tokenId": "n61002004016"
+        }
+      ],
+      "pres.pas.m.nom.pl": [
+        {
+          "surface": "τηρούμενοι",
+          "count": 1,
+          "refs": [
+            "2PE 3:7"
+          ],
+          "tokenId": "n61003007014"
+        }
+      ]
     }
   },
   {
@@ -4804,6 +7312,61 @@
             "1CO 12:26"
           ],
           "tokenId": "n46012026011"
+        }
+      ]
+    },
+    "participle": {
+      "perf.pas.f.dat.sg": [
+        {
+          "surface": "δεδοξασμένῃ",
+          "count": 1,
+          "refs": [
+            "1PE 1:8"
+          ],
+          "tokenId": "n60001008016"
+        }
+      ],
+      "perf.pas.n.nom.sg": [
+        {
+          "surface": "δεδοξασμένον",
+          "count": 1,
+          "refs": [
+            "2CO 3:10"
+          ],
+          "tokenId": "n47003010006"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "δοξάζοντεσ",
+          "count": 2,
+          "refs": [
+            "LUK 2:20",
+            "2CO 9:13"
+          ],
+          "tokenId": "n42002020005"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "δοξάζων",
+          "count": 4,
+          "refs": [
+            "LUK 5:25",
+            "LUK 17:15",
+            "LUK 18:43"
+          ],
+          "tokenId": "n42005025015"
+        }
+      ],
+      "pres.pas.m.nom.sg": [
+        {
+          "surface": "δοξαζόμενοσ",
+          "count": 1,
+          "refs": [
+            "LUK 4:15"
+          ],
+          "tokenId": "n42004015008"
         }
       ]
     }
@@ -5029,6 +7592,301 @@
           "tokenId": "n42001061013"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "καλέσαντα",
+          "count": 1,
+          "refs": [
+            "1PE 1:15"
+          ],
+          "tokenId": "n60001015004"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "καλέσαντοσ",
+          "count": 4,
+          "refs": [
+            "GAL 1:6",
+            "2TI 1:9",
+            "1PE 2:9"
+          ],
+          "tokenId": "n48001006008"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "καλέσαντεσ",
+          "count": 1,
+          "refs": [
+            "ACT 4:18"
+          ],
+          "tokenId": "n44004018002"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "καλέσασ",
+          "count": 6,
+          "refs": [
+            "MAT 2:7",
+            "LUK 7:39",
+            "LUK 14:9"
+          ],
+          "tokenId": "n40002007004"
+        }
+      ],
+      "aor.pas.m.gen.sg": [
+        {
+          "surface": "κληθέντοσ",
+          "count": 1,
+          "refs": [
+            "ACT 24:2"
+          ],
+          "tokenId": "n44024002001"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "κληθείσ",
+          "count": 2,
+          "refs": [
+            "1CO 7:22",
+            "1CO 7:22"
+          ],
+          "tokenId": "n46007022005"
+        }
+      ],
+      "aor.pas.n.nom.sg": [
+        {
+          "surface": "κληθέν",
+          "count": 1,
+          "refs": [
+            "LUK 2:21"
+          ],
+          "tokenId": "n42002021016"
+        }
+      ],
+      "perf.act.m.dat.sg": [
+        {
+          "surface": "κεκληκότι",
+          "count": 1,
+          "refs": [
+            "LUK 14:12"
+          ],
+          "tokenId": "n42014012005"
+        }
+      ],
+      "perf.act.m.nom.sg": [
+        {
+          "surface": "κεκληκώσ",
+          "count": 1,
+          "refs": [
+            "LUK 14:10"
+          ],
+          "tokenId": "n42014010014"
+        }
+      ],
+      "perf.pas.m.acc.pl": [
+        {
+          "surface": "κεκλημένουσ",
+          "count": 2,
+          "refs": [
+            "MAT 22:3",
+            "LUK 14:7"
+          ],
+          "tokenId": "n40022003008"
+        }
+      ],
+      "perf.pas.m.dat.pl": [
+        {
+          "surface": "κεκλημένοισ",
+          "count": 2,
+          "refs": [
+            "MAT 22:4",
+            "LUK 14:17"
+          ],
+          "tokenId": "n40022004008"
+        }
+      ],
+      "perf.pas.m.gen.pl": [
+        {
+          "surface": "κεκλημένων",
+          "count": 1,
+          "refs": [
+            "LUK 14:24"
+          ],
+          "tokenId": "n42014024010"
+        }
+      ],
+      "perf.pas.m.nom.pl": [
+        {
+          "surface": "κεκλημένοι",
+          "count": 3,
+          "refs": [
+            "MAT 22:8",
+            "HEB 9:15",
+            "REV 19:9"
+          ],
+          "tokenId": "n40022008013"
+        }
+      ],
+      "perf.pas.m.nom.sg": [
+        {
+          "surface": "κεκλημένοσ",
+          "count": 1,
+          "refs": [
+            "LUK 14:8"
+          ],
+          "tokenId": "n42014008016"
+        }
+      ],
+      "pres.act.f.nom.sg": [
+        {
+          "surface": "καλοῦσα",
+          "count": 1,
+          "refs": [
+            "1PE 3:6"
+          ],
+          "tokenId": "n60003006008"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "καλοῦντοσ",
+          "count": 4,
+          "refs": [
+            "ROM 4:17",
+            "ROM 9:12",
+            "GAL 5:8"
+          ],
+          "tokenId": "n45004017018"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "καλοῦντεσ",
+          "count": 1,
+          "refs": [
+            "MRK 3:31"
+          ],
+          "tokenId": "n41003031016"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "καλῶν",
+          "count": 1,
+          "refs": [
+            "1TH 5:24"
+          ],
+          "tokenId": "n52005024003"
+        }
+      ],
+      "pres.pas.f.acc.sg": [
+        {
+          "surface": "καλουμένην",
+          "count": 3,
+          "refs": [
+            "LUK 7:11",
+            "LUK 9:10",
+            "ACT 9:11"
+          ],
+          "tokenId": "n42007011009"
+        }
+      ],
+      "pres.pas.f.dat.sg": [
+        {
+          "surface": "καλουμένῃ",
+          "count": 3,
+          "refs": [
+            "LUK 1:36",
+            "ACT 3:11",
+            "REV 1:9"
+          ],
+          "tokenId": "n42001036021"
+        }
+      ],
+      "pres.pas.f.gen.sg": [
+        {
+          "surface": "καλουμένησ",
+          "count": 1,
+          "refs": [
+            "ACT 10:1"
+          ],
+          "tokenId": "n44010001012"
+        }
+      ],
+      "pres.pas.f.nom.sg": [
+        {
+          "surface": "καλουμένη",
+          "count": 3,
+          "refs": [
+            "LUK 8:2",
+            "LUK 10:39",
+            "ACT 8:10"
+          ],
+          "tokenId": "n42008002014"
+        }
+      ],
+      "pres.pas.m.acc.sg": [
+        {
+          "surface": "καλούμενον",
+          "count": 8,
+          "refs": [
+            "LUK 6:15",
+            "LUK 22:3",
+            "LUK 23:33"
+          ],
+          "tokenId": "n42006015011"
+        }
+      ],
+      "pres.pas.m.gen.sg": [
+        {
+          "surface": "καλουμένου",
+          "count": 1,
+          "refs": [
+            "ACT 7:58"
+          ],
+          "tokenId": "n44007058018"
+        }
+      ],
+      "pres.pas.m.nom.sg": [
+        {
+          "surface": "καλούμενοσ",
+          "count": 7,
+          "refs": [
+            "LUK 19:2",
+            "ACT 13:1",
+            "ACT 27:14"
+          ],
+          "tokenId": "n42019002005"
+        }
+      ],
+      "pres.pas.n.acc.sg": [
+        {
+          "surface": "καλούμενον",
+          "count": 3,
+          "refs": [
+            "LUK 19:29",
+            "LUK 21:37",
+            "ACT 27:16"
+          ],
+          "tokenId": "n42019029013"
+        }
+      ],
+      "pres.pas.n.gen.sg": [
+        {
+          "surface": "καλουμένου",
+          "count": 1,
+          "refs": [
+            "ACT 1:12"
+          ],
+          "tokenId": "n44001012008"
+        }
+      ]
     }
   },
   {
@@ -5174,6 +8032,98 @@
             "1JN 2:11"
           ],
           "tokenId": "n49004017015"
+        }
+      ]
+    },
+    "participle": {
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "περιπατοῦντασ",
+          "count": 6,
+          "refs": [
+            "MAT 15:31",
+            "MRK 8:24",
+            "2CO 10:2"
+          ],
+          "tokenId": "n40015031012"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "περιπατοῦντα",
+          "count": 4,
+          "refs": [
+            "MAT 14:26",
+            "MRK 6:49",
+            "JHN 6:19"
+          ],
+          "tokenId": "n40014026009"
+        }
+      ],
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "περιπατοῦσιν",
+          "count": 2,
+          "refs": [
+            "MRK 16:12",
+            "ROM 8:4"
+          ],
+          "tokenId": "n41016012007"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "περιπατοῦντι",
+          "count": 1,
+          "refs": [
+            "JHN 1:36"
+          ],
+          "tokenId": "n43001036005"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "περιπατοῦντοσ",
+          "count": 2,
+          "refs": [
+            "MRK 11:27",
+            "2TH 3:6"
+          ],
+          "tokenId": "n41011027010"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "περιπατοῦντεσ",
+          "count": 5,
+          "refs": [
+            "LUK 11:44",
+            "LUK 24:17",
+            "2CO 4:2"
+          ],
+          "tokenId": "n42011044014"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "περιπατῶν",
+          "count": 6,
+          "refs": [
+            "MAT 4:18",
+            "MAT 14:25",
+            "MRK 6:48"
+          ],
+          "tokenId": "n40004018001"
+        }
+      ],
+      "pres.act.n.acc.pl": [
+        {
+          "surface": "περιπατοῦντα",
+          "count": 1,
+          "refs": [
+            "3JN 1:4"
+          ],
+          "tokenId": "n64001004014"
         }
       ]
     }
@@ -5337,6 +8287,62 @@
             "REV 2:20"
           ],
           "tokenId": "n46011014005"
+        }
+      ]
+    },
+    "participle": {
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "διδάσκοντι",
+          "count": 1,
+          "refs": [
+            "MAT 21:23"
+          ],
+          "tokenId": "n40021023009"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "διδάσκοντοσ",
+          "count": 1,
+          "refs": [
+            "LUK 20:1"
+          ],
+          "tokenId": "n42020001007"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "διδάσκοντεσ",
+          "count": 9,
+          "refs": [
+            "MAT 15:9",
+            "MAT 28:20",
+            "MRK 7:7"
+          ],
+          "tokenId": "n40015009005"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "διδάσκων",
+          "count": 22,
+          "refs": [
+            "MAT 4:23",
+            "MAT 7:29",
+            "MAT 9:35"
+          ],
+          "tokenId": "n40004023007"
+        }
+      ],
+      "pres.act.m.voc.sg": [
+        {
+          "surface": "διδάσκων",
+          "count": 1,
+          "refs": [
+            "ROM 2:21"
+          ],
+          "tokenId": "n45002021003"
         }
       ]
     }
@@ -7083,6 +10089,446 @@
           "tokenId": "n40013055012"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "εἰποῦσα",
+          "count": 3,
+          "refs": [
+            "JHN 11:28",
+            "JHN 11:28",
+            "JHN 20:14"
+          ],
+          "tokenId": "n43011028003"
+        }
+      ],
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "εἰπόντα",
+          "count": 3,
+          "refs": [
+            "ACT 10:3",
+            "ACT 11:13",
+            "HEB 10:30"
+          ],
+          "tokenId": "n44010003018"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "εἰπόντοσ",
+          "count": 3,
+          "refs": [
+            "MAT 17:26",
+            "JHN 18:22",
+            "ACT 28:25"
+          ],
+          "tokenId": "n40017026001"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "εἰπόντεσ",
+          "count": 3,
+          "refs": [
+            "ACT 7:35",
+            "ACT 7:40",
+            "ACT 21:14"
+          ],
+          "tokenId": "n44007035006"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "εἰπών",
+          "count": 30,
+          "refs": [
+            "MAT 26:44",
+            "MRK 14:39",
+            "LUK 5:13"
+          ],
+          "tokenId": "n40026044012"
+        },
+        {
+          "surface": "εἴπασ",
+          "count": 4,
+          "refs": [
+            "ACT 7:37",
+            "ACT 22:24",
+            "ACT 24:22"
+          ],
+          "tokenId": "n44007037006"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "ῥηθείσ",
+          "count": 1,
+          "refs": [
+            "MAT 3:3"
+          ],
+          "tokenId": "n40003003005"
+        }
+      ],
+      "aor.pas.n.acc.sg": [
+        {
+          "surface": "ῥηθέν",
+          "count": 2,
+          "refs": [
+            "MAT 22:31",
+            "MAT 24:15"
+          ],
+          "tokenId": "n40022031010"
+        }
+      ],
+      "aor.pas.n.nom.sg": [
+        {
+          "surface": "ῥηθέν",
+          "count": 10,
+          "refs": [
+            "MAT 1:22",
+            "MAT 2:15",
+            "MAT 2:17"
+          ],
+          "tokenId": "n40001022008"
+        }
+      ],
+      "perf.act.m.gen.sg": [
+        {
+          "surface": "εἰρηκότοσ",
+          "count": 1,
+          "refs": [
+            "MAT 26:75"
+          ],
+          "tokenId": "n40026075008"
+        }
+      ],
+      "perf.pas.n.acc.sg": [
+        {
+          "surface": "εἰρημένον",
+          "count": 2,
+          "refs": [
+            "LUK 2:24",
+            "ROM 4:18"
+          ],
+          "tokenId": "n42002024007"
+        }
+      ],
+      "perf.pas.n.nom.sg": [
+        {
+          "surface": "εἰρημένον",
+          "count": 2,
+          "refs": [
+            "ACT 2:16",
+            "ACT 13:40"
+          ],
+          "tokenId": "n44002016005"
+        }
+      ],
+      "pres.act.f.acc.sg": [
+        {
+          "surface": "λέγουσαν",
+          "count": 7,
+          "refs": [
+            "ACT 9:4",
+            "ACT 26:14",
+            "REV 6:6"
+          ],
+          "tokenId": "n44009004008"
+        }
+      ],
+      "pres.act.f.gen.sg": [
+        {
+          "surface": "λεγούσησ",
+          "count": 7,
+          "refs": [
+            "ACT 11:7",
+            "ACT 22:7",
+            "REV 1:11"
+          ],
+          "tokenId": "n44011007005"
+        }
+      ],
+      "pres.act.f.nom.pl": [
+        {
+          "surface": "λέγουσαι",
+          "count": 4,
+          "refs": [
+            "MAT 25:9",
+            "MAT 25:11",
+            "LUK 24:23"
+          ],
+          "tokenId": "n40025009005"
+        }
+      ],
+      "pres.act.f.nom.sg": [
+        {
+          "surface": "λέγουσα",
+          "count": 21,
+          "refs": [
+            "MAT 3:17",
+            "MAT 13:14",
+            "MAT 15:22"
+          ],
+          "tokenId": "n40003017007"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "λέγοντασ",
+          "count": 8,
+          "refs": [
+            "MAT 21:15",
+            "MRK 1:27",
+            "MRK 2:12"
+          ],
+          "tokenId": "n40021015021"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "λέγοντα",
+          "count": 3,
+          "refs": [
+            "LUK 23:2",
+            "ACT 7:59",
+            "REV 9:14"
+          ],
+          "tokenId": "n42023002018"
+        },
+        {
+          "surface": "λέγοντά",
+          "count": 1,
+          "refs": [
+            "ACT 22:18"
+          ],
+          "tokenId": "n44022018004"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "λέγοντι",
+          "count": 1,
+          "refs": [
+            "MAT 12:48"
+          ],
+          "tokenId": "n40012048006"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "λεγόντων",
+          "count": 6,
+          "refs": [
+            "LUK 2:13",
+            "LUK 21:5",
+            "REV 2:9"
+          ],
+          "tokenId": "n42002013014"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "λέγοντοσ",
+          "count": 18,
+          "refs": [
+            "MAT 1:22",
+            "MAT 2:15",
+            "MAT 2:17"
+          ],
+          "tokenId": "n40001022014"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "λέγοντεσ",
+          "count": 148,
+          "refs": [
+            "MAT 2:2",
+            "MAT 6:31",
+            "MAT 8:25"
+          ],
+          "tokenId": "n40002002001"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "λέγων",
+          "count": 177,
+          "refs": [
+            "MAT 1:20",
+            "MAT 2:13",
+            "MAT 2:20"
+          ],
+          "tokenId": "n40001020012"
+        }
+      ],
+      "pres.act.m.voc.pl": [
+        {
+          "surface": "λέγοντεσ",
+          "count": 2,
+          "refs": [
+            "MAT 23:16",
+            "JAS 4:13"
+          ],
+          "tokenId": "n40023016006"
+        }
+      ],
+      "pres.act.m.voc.sg": [
+        {
+          "surface": "λέγων",
+          "count": 1,
+          "refs": [
+            "ROM 2:22"
+          ],
+          "tokenId": "n45002022002"
+        }
+      ],
+      "pres.act.n.gen.sg": [
+        {
+          "surface": "λέγοντοσ",
+          "count": 5,
+          "refs": [
+            "REV 6:1",
+            "REV 6:3",
+            "REV 6:5"
+          ],
+          "tokenId": "n66006001019"
+        }
+      ],
+      "pres.act.n.nom.pl": [
+        {
+          "surface": "λέγοντα",
+          "count": 2,
+          "refs": [
+            "MRK 3:11",
+            "LUK 4:41"
+          ],
+          "tokenId": "n41003011013"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "λέγον",
+          "count": 1,
+          "refs": [
+            "ACT 20:23"
+          ],
+          "tokenId": "n44020023011"
+        }
+      ],
+      "pres.pas.f.acc.sg": [
+        {
+          "surface": "λεγομένην",
+          "count": 4,
+          "refs": [
+            "MAT 2:23",
+            "JHN 4:5",
+            "JHN 11:54"
+          ],
+          "tokenId": "n40002023006"
+        }
+      ],
+      "pres.pas.f.gen.sg": [
+        {
+          "surface": "λεγομένησ",
+          "count": 2,
+          "refs": [
+            "ACT 6:9",
+            "EPH 2:11"
+          ],
+          "tokenId": "n44006009009"
+        }
+      ],
+      "pres.pas.f.nom.sg": [
+        {
+          "surface": "λεγομένη",
+          "count": 2,
+          "refs": [
+            "LUK 22:1",
+            "HEB 9:3"
+          ],
+          "tokenId": "n42022001008"
+        }
+      ],
+      "pres.pas.m.acc.sg": [
+        {
+          "surface": "λεγόμενον",
+          "count": 9,
+          "refs": [
+            "MAT 4:18",
+            "MAT 9:9",
+            "MAT 27:16"
+          ],
+          "tokenId": "n40004018013"
+        }
+      ],
+      "pres.pas.m.gen.sg": [
+        {
+          "surface": "λεγομένου",
+          "count": 1,
+          "refs": [
+            "MAT 26:3"
+          ],
+          "tokenId": "n40026003016"
+        }
+      ],
+      "pres.pas.m.nom.pl": [
+        {
+          "surface": "λεγόμενοι",
+          "count": 2,
+          "refs": [
+            "1CO 8:5",
+            "EPH 2:11"
+          ],
+          "tokenId": "n46008005005"
+        }
+      ],
+      "pres.pas.m.nom.sg": [
+        {
+          "surface": "λεγόμενοσ",
+          "count": 12,
+          "refs": [
+            "MAT 1:16",
+            "MAT 10:2",
+            "MAT 26:14"
+          ],
+          "tokenId": "n40001016014"
+        }
+      ],
+      "pres.pas.n.acc.pl": [
+        {
+          "surface": "λεγόμενα",
+          "count": 1,
+          "refs": [
+            "LUK 18:34"
+          ],
+          "tokenId": "n42018034018"
+        }
+      ],
+      "pres.pas.n.acc.sg": [
+        {
+          "surface": "λεγόμενον",
+          "count": 1,
+          "refs": [
+            "MAT 26:36"
+          ],
+          "tokenId": "n40026036009"
+        }
+      ],
+      "pres.pas.n.dat.pl": [
+        {
+          "surface": "λεγομένοισ",
+          "count": 4,
+          "refs": [
+            "ACT 8:6",
+            "ACT 27:11",
+            "ACT 28:24"
+          ],
+          "tokenId": "n44008006006"
+        }
+      ]
     }
   },
   {
@@ -7506,6 +10952,302 @@
           "tokenId": "n40021005009"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.gen.sg": [
+        {
+          "surface": "ἐλθούσησ",
+          "count": 2,
+          "refs": [
+            "ROM 7:9",
+            "GAL 3:25"
+          ],
+          "tokenId": "n45007009007"
+        }
+      ],
+      "aor.act.f.nom.pl": [
+        {
+          "surface": "ἐλθοῦσαι",
+          "count": 1,
+          "refs": [
+            "MRK 16:1"
+          ],
+          "tokenId": "n41016001018"
+        }
+      ],
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "ἐλθοῦσα",
+          "count": 5,
+          "refs": [
+            "MAT 15:25",
+            "MRK 5:26",
+            "MRK 5:27"
+          ],
+          "tokenId": "n40015025003"
+        }
+      ],
+      "aor.act.m.acc.pl": [
+        {
+          "surface": "ἐλθόντασ",
+          "count": 1,
+          "refs": [
+            "LUK 5:7"
+          ],
+          "tokenId": "n42005007010"
+        }
+      ],
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "ἐλθόντα",
+          "count": 1,
+          "refs": [
+            "MAT 17:25"
+          ],
+          "tokenId": "n40017025004"
+        }
+      ],
+      "aor.act.m.dat.sg": [
+        {
+          "surface": "ἐλθόντι",
+          "count": 1,
+          "refs": [
+            "MAT 9:28"
+          ],
+          "tokenId": "n40009028001"
+        }
+      ],
+      "aor.act.m.gen.pl": [
+        {
+          "surface": "ἐλθόντων",
+          "count": 3,
+          "refs": [
+            "MAT 17:14",
+            "MAT 17:24",
+            "2CO 7:5"
+          ],
+          "tokenId": "n40017014002"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "ἐλθόντοσ",
+          "count": 6,
+          "refs": [
+            "MAT 8:28",
+            "MAT 21:23",
+            "LUK 12:36"
+          ],
+          "tokenId": "n40008028002"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἐλθόντεσ",
+          "count": 21,
+          "refs": [
+            "MAT 2:11",
+            "MAT 9:10",
+            "MAT 14:12"
+          ],
+          "tokenId": "n40002011002"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἐλθών",
+          "count": 50,
+          "refs": [
+            "MAT 2:8",
+            "MAT 2:9",
+            "MAT 2:23"
+          ],
+          "tokenId": "n40002008020"
+        }
+      ],
+      "aor.act.n.nom.pl": [
+        {
+          "surface": "ἐλθόντα",
+          "count": 1,
+          "refs": [
+            "MAT 13:4"
+          ],
+          "tokenId": "n40013004013"
+        }
+      ],
+      "aor.act.n.nom.sg": [
+        {
+          "surface": "ἐλθόν",
+          "count": 2,
+          "refs": [
+            "MAT 12:44",
+            "LUK 11:25"
+          ],
+          "tokenId": "n40012044011"
+        }
+      ],
+      "perf.act.f.acc.sg": [
+        {
+          "surface": "ἐληλυθυῖαν",
+          "count": 1,
+          "refs": [
+            "MRK 9:1"
+          ],
+          "tokenId": "n41009001025"
+        }
+      ],
+      "perf.act.m.acc.sg": [
+        {
+          "surface": "ἐληλυθότα",
+          "count": 2,
+          "refs": [
+            "ACT 18:2",
+            "1JN 4:2"
+          ],
+          "tokenId": "n44018002011"
+        }
+      ],
+      "perf.act.m.nom.pl": [
+        {
+          "surface": "ἐληλυθότεσ",
+          "count": 1,
+          "refs": [
+            "LUK 5:17"
+          ],
+          "tokenId": "n42005017019"
+        }
+      ],
+      "pres.mid.f.gen.sg": [
+        {
+          "surface": "ἐρχομένησ",
+          "count": 1,
+          "refs": [
+            "1TH 1:10"
+          ],
+          "tokenId": "n52001010022"
+        }
+      ],
+      "pres.mid.f.nom.sg": [
+        {
+          "surface": "ἐρχομένη",
+          "count": 2,
+          "refs": [
+            "MRK 11:10",
+            "LUK 18:5"
+          ],
+          "tokenId": "n41011010003"
+        }
+      ],
+      "pres.mid.m.acc.pl": [
+        {
+          "surface": "ἐρχομένουσ",
+          "count": 1,
+          "refs": [
+            "MAT 3:7"
+          ],
+          "tokenId": "n40003007008"
+        }
+      ],
+      "pres.mid.m.acc.sg": [
+        {
+          "surface": "ἐρχόμενον",
+          "count": 16,
+          "refs": [
+            "MAT 16:28",
+            "MAT 24:30",
+            "MAT 26:64"
+          ],
+          "tokenId": "n40016028022"
+        }
+      ],
+      "pres.mid.m.dat.sg": [
+        {
+          "surface": "ἐρχομένῳ",
+          "count": 3,
+          "refs": [
+            "MRK 10:30",
+            "LUK 14:31",
+            "LUK 18:30"
+          ],
+          "tokenId": "n41010030028"
+        }
+      ],
+      "pres.mid.m.gen.pl": [
+        {
+          "surface": "ἐρχομένων",
+          "count": 1,
+          "refs": [
+            "3JN 1:3"
+          ],
+          "tokenId": "n64001003004"
+        }
+      ],
+      "pres.mid.m.gen.sg": [
+        {
+          "surface": "ἐρχομένου",
+          "count": 2,
+          "refs": [
+            "ACT 5:15",
+            "1CO 4:18"
+          ],
+          "tokenId": "n44005015016"
+        }
+      ],
+      "pres.mid.m.nom.pl": [
+        {
+          "surface": "ἐρχόμενοι",
+          "count": 4,
+          "refs": [
+            "MRK 6:31",
+            "LUK 13:14",
+            "LUK 16:21"
+          ],
+          "tokenId": "n41006031018"
+        }
+      ],
+      "pres.mid.m.nom.sg": [
+        {
+          "surface": "ἐρχόμενοσ",
+          "count": 26,
+          "refs": [
+            "MAT 3:11",
+            "MAT 11:3",
+            "MAT 21:9"
+          ],
+          "tokenId": "n40003011013"
+        }
+      ],
+      "pres.mid.n.acc.pl": [
+        {
+          "surface": "ἐρχόμενα",
+          "count": 2,
+          "refs": [
+            "JHN 16:13",
+            "JHN 18:4"
+          ],
+          "tokenId": "n43016013026"
+        }
+      ],
+      "pres.mid.n.acc.sg": [
+        {
+          "surface": "ἐρχόμενον",
+          "count": 1,
+          "refs": [
+            "MAT 3:16"
+          ],
+          "tokenId": "n40003016022"
+        }
+      ],
+      "pres.mid.n.dat.sg": [
+        {
+          "surface": "ἐρχομένῳ",
+          "count": 1,
+          "refs": [
+            "ACT 13:44"
+          ],
+          "tokenId": "n44013044003"
+        }
+      ]
     }
   },
   {
@@ -7797,6 +11539,434 @@
           "tokenId": "n40009016021"
         }
       ]
+    },
+    "participle": {
+      "aor.mid.f.acc.sg": [
+        {
+          "surface": "γενομένην",
+          "count": 4,
+          "refs": [
+            "LUK 23:19",
+            "ACT 13:32",
+            "ACT 26:4"
+          ],
+          "tokenId": "n42023019006"
+        }
+      ],
+      "aor.mid.f.gen.pl": [
+        {
+          "surface": "γενομένων",
+          "count": 1,
+          "refs": [
+            "LUK 24:5"
+          ],
+          "tokenId": "n42024005003"
+        }
+      ],
+      "aor.mid.f.gen.sg": [
+        {
+          "surface": "γενομένησ",
+          "count": 33,
+          "refs": [
+            "MAT 8:16",
+            "MAT 13:21",
+            "MAT 14:15"
+          ],
+          "tokenId": "n40008016003"
+        }
+      ],
+      "aor.mid.f.nom.pl": [
+        {
+          "surface": "γενόμεναι",
+          "count": 4,
+          "refs": [
+            "MAT 11:21",
+            "MAT 11:23",
+            "LUK 10:13"
+          ],
+          "tokenId": "n40011021017"
+        }
+      ],
+      "aor.mid.m.acc.sg": [
+        {
+          "surface": "γενόμενον",
+          "count": 2,
+          "refs": [
+            "GAL 4:4",
+            "GAL 4:4"
+          ],
+          "tokenId": "n48004004014"
+        }
+      ],
+      "aor.mid.m.dat.pl": [
+        {
+          "surface": "γενομένοισ",
+          "count": 2,
+          "refs": [
+            "MRK 16:10",
+            "ACT 15:25"
+          ],
+          "tokenId": "n41016010007"
+        }
+      ],
+      "aor.mid.m.gen.pl": [
+        {
+          "surface": "γενομένων",
+          "count": 1,
+          "refs": [
+            "ACT 21:17"
+          ],
+          "tokenId": "n44021017001"
+        }
+      ],
+      "aor.mid.m.gen.sg": [
+        {
+          "surface": "γενομένου",
+          "count": 5,
+          "refs": [
+            "MAT 26:6",
+            "ACT 1:16",
+            "ACT 25:15"
+          ],
+          "tokenId": "n40026006004"
+        }
+      ],
+      "aor.mid.m.nom.pl": [
+        {
+          "surface": "γενόμενοι",
+          "count": 6,
+          "refs": [
+            "LUK 1:2",
+            "LUK 24:37",
+            "ACT 13:5"
+          ],
+          "tokenId": "n42001002010"
+        }
+      ],
+      "aor.mid.m.nom.sg": [
+        {
+          "surface": "γενόμενοσ",
+          "count": 25,
+          "refs": [
+            "MRK 6:26",
+            "MRK 9:33",
+            "LUK 22:40"
+          ],
+          "tokenId": "n41006026003"
+        }
+      ],
+      "aor.mid.n.acc.pl": [
+        {
+          "surface": "γενόμενα",
+          "count": 7,
+          "refs": [
+            "MAT 18:31",
+            "MAT 18:31",
+            "MAT 27:54"
+          ],
+          "tokenId": "n40018031007"
+        }
+      ],
+      "aor.mid.n.acc.sg": [
+        {
+          "surface": "γενόμενον",
+          "count": 2,
+          "refs": [
+            "LUK 23:47",
+            "ACT 10:37"
+          ],
+          "tokenId": "n42023047006"
+        }
+      ],
+      "aor.mid.n.dat.pl": [
+        {
+          "surface": "γενομένοισ",
+          "count": 1,
+          "refs": [
+            "MAT 14:6"
+          ],
+          "tokenId": "n40014006003"
+        }
+      ],
+      "aor.mid.n.gen.pl": [
+        {
+          "surface": "γενομένων",
+          "count": 1,
+          "refs": [
+            "HEB 9:11"
+          ],
+          "tokenId": "n58009011006"
+        }
+      ],
+      "aor.mid.n.gen.sg": [
+        {
+          "surface": "γενομένου",
+          "count": 2,
+          "refs": [
+            "MRK 6:2",
+            "ACT 28:9"
+          ],
+          "tokenId": "n41006002002"
+        }
+      ],
+      "aor.pas.m.acc.pl": [
+        {
+          "surface": "γενηθέντασ",
+          "count": 1,
+          "refs": [
+            "HEB 6:4"
+          ],
+          "tokenId": "n58006004014"
+        }
+      ],
+      "aor.pas.m.nom.pl": [
+        {
+          "surface": "γενηθέντεσ",
+          "count": 2,
+          "refs": [
+            "HEB 10:33",
+            "2PE 1:16"
+          ],
+          "tokenId": "n58010033014"
+        }
+      ],
+      "aor.pas.n.gen.pl": [
+        {
+          "surface": "γενηθέντων",
+          "count": 1,
+          "refs": [
+            "HEB 4:3"
+          ],
+          "tokenId": "n58004003027"
+        }
+      ],
+      "fut.mid.n.acc.sg": [
+        {
+          "surface": "γενησόμενον",
+          "count": 1,
+          "refs": [
+            "1CO 15:37"
+          ],
+          "tokenId": "n46015037008"
+        }
+      ],
+      "perf.act.f.nom.sg": [
+        {
+          "surface": "γεγονυῖα",
+          "count": 1,
+          "refs": [
+            "1TI 5:9"
+          ],
+          "tokenId": "n54005009007"
+        }
+      ],
+      "perf.act.m.acc.pl": [
+        {
+          "surface": "γεγονότασ",
+          "count": 1,
+          "refs": [
+            "JAS 3:9"
+          ],
+          "tokenId": "n59003009018"
+        }
+      ],
+      "perf.act.m.nom.pl": [
+        {
+          "surface": "γεγονότεσ",
+          "count": 2,
+          "refs": [
+            "HEB 7:20",
+            "HEB 7:23"
+          ],
+          "tokenId": "n58007020014"
+        }
+      ],
+      "perf.act.m.nom.sg": [
+        {
+          "surface": "γεγονώσ",
+          "count": 1,
+          "refs": [
+            "GAL 3:17"
+          ],
+          "tokenId": "n48003017015"
+        }
+      ],
+      "perf.act.n.acc.sg": [
+        {
+          "surface": "γεγονόσ",
+          "count": 7,
+          "refs": [
+            "LUK 2:15",
+            "LUK 8:34",
+            "LUK 8:35"
+          ],
+          "tokenId": "n42002015027"
+        }
+      ],
+      "perf.act.n.dat.sg": [
+        {
+          "surface": "γεγονότι",
+          "count": 1,
+          "refs": [
+            "ACT 4:21"
+          ],
+          "tokenId": "n44004021022"
+        }
+      ],
+      "perf.act.n.nom.sg": [
+        {
+          "surface": "γεγονόσ",
+          "count": 1,
+          "refs": [
+            "MRK 5:14"
+          ],
+          "tokenId": "n41005014021"
+        }
+      ],
+      "perf.pas.n.acc.sg": [
+        {
+          "surface": "γεγενημένον",
+          "count": 1,
+          "refs": [
+            "JHN 2:9"
+          ],
+          "tokenId": "n43002009009"
+        }
+      ],
+      "pres.mid.f.acc.pl": [
+        {
+          "surface": "γινομένασ",
+          "count": 1,
+          "refs": [
+            "ACT 8:13"
+          ],
+          "tokenId": "n44008013019"
+        }
+      ],
+      "pres.mid.f.dat.sg": [
+        {
+          "surface": "γινομένῃ",
+          "count": 1,
+          "refs": [
+            "1PE 4:12"
+          ],
+          "tokenId": "n60004012011"
+        }
+      ],
+      "pres.mid.f.gen.sg": [
+        {
+          "surface": "γινομένησ",
+          "count": 1,
+          "refs": [
+            "ACT 23:10"
+          ],
+          "tokenId": "n44023010003"
+        }
+      ],
+      "pres.mid.f.nom.pl": [
+        {
+          "surface": "γινόμεναι",
+          "count": 1,
+          "refs": [
+            "MRK 6:2"
+          ],
+          "tokenId": "n41006002033"
+        }
+      ],
+      "pres.mid.f.nom.sg": [
+        {
+          "surface": "γινομένη",
+          "count": 1,
+          "refs": [
+            "ACT 12:5"
+          ],
+          "tokenId": "n44012005013"
+        }
+      ],
+      "pres.mid.m.acc.sg": [
+        {
+          "surface": "γινόμενον",
+          "count": 1,
+          "refs": [
+            "JHN 6:19"
+          ],
+          "tokenId": "n43006019020"
+        }
+      ],
+      "pres.mid.m.nom.pl": [
+        {
+          "surface": "γινόμενοι",
+          "count": 2,
+          "refs": [
+            "ACT 19:26",
+            "1PE 5:3"
+          ],
+          "tokenId": "n44019026029"
+        }
+      ],
+      "pres.mid.n.acc.pl": [
+        {
+          "surface": "γινόμενα",
+          "count": 4,
+          "refs": [
+            "MRK 13:29",
+            "LUK 9:7",
+            "LUK 21:31"
+          ],
+          "tokenId": "n41013029007"
+        }
+      ],
+      "pres.mid.n.acc.sg": [
+        {
+          "surface": "γινόμενον",
+          "count": 2,
+          "refs": [
+            "LUK 23:8",
+            "ACT 28:6"
+          ],
+          "tokenId": "n42023008029"
+        }
+      ],
+      "pres.mid.n.dat.pl": [
+        {
+          "surface": "γινομένοισ",
+          "count": 1,
+          "refs": [
+            "LUK 13:17"
+          ],
+          "tokenId": "n42013017020"
+        }
+      ],
+      "pres.mid.n.gen.pl": [
+        {
+          "surface": "γινομένων",
+          "count": 1,
+          "refs": [
+            "ACT 24:2"
+          ],
+          "tokenId": "n44024002016"
+        }
+      ],
+      "pres.mid.n.gen.sg": [
+        {
+          "surface": "γινομένου",
+          "count": 1,
+          "refs": [
+            "JHN 13:2"
+          ],
+          "tokenId": "n43013002003"
+        }
+      ],
+      "pres.mid.n.nom.sg": [
+        {
+          "surface": "γινόμενον",
+          "count": 1,
+          "refs": [
+            "ACT 12:9"
+          ],
+          "tokenId": "n44012009011"
+        }
+      ]
     }
   },
   {
@@ -8067,6 +12237,129 @@
             "LUK 9:39"
           ],
           "tokenId": "n40007008005"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.f.nom.pl": [
+        {
+          "surface": "λαβοῦσαι",
+          "count": 2,
+          "refs": [
+            "MAT 25:1",
+            "MAT 25:3"
+          ],
+          "tokenId": "n40025001010"
+        }
+      ],
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "λαβοῦσα",
+          "count": 6,
+          "refs": [
+            "MAT 13:33",
+            "LUK 13:21",
+            "JHN 12:3"
+          ],
+          "tokenId": "n40013033013"
+        }
+      ],
+      "aor.act.m.acc.pl": [
+        {
+          "surface": "λαβόντασ",
+          "count": 1,
+          "refs": [
+            "REV 19:20"
+          ],
+          "tokenId": "n66019020020"
+        }
+      ],
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "λαβόντα",
+          "count": 1,
+          "refs": [
+            "LUK 19:15"
+          ],
+          "tokenId": "n42019015007"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "λαβόντεσ",
+          "count": 15,
+          "refs": [
+            "MAT 20:11",
+            "MAT 21:35",
+            "MAT 21:39"
+          ],
+          "tokenId": "n40020011001"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "λαβών",
+          "count": 40,
+          "refs": [
+            "MAT 13:31",
+            "MAT 14:19",
+            "MAT 17:27"
+          ],
+          "tokenId": "n40013031015"
+        }
+      ],
+      "perf.act.m.nom.sg": [
+        {
+          "surface": "εἰληφώσ",
+          "count": 1,
+          "refs": [
+            "MAT 25:24"
+          ],
+          "tokenId": "n40025024008"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "λαμβάνοντεσ",
+          "count": 5,
+          "refs": [
+            "MAT 17:24",
+            "JHN 5:44",
+            "ROM 5:17"
+          ],
+          "tokenId": "n40017024010"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "λαμβάνων",
+          "count": 6,
+          "refs": [
+            "MAT 13:20",
+            "JHN 12:48",
+            "JHN 13:20"
+          ],
+          "tokenId": "n40013020017"
+        }
+      ],
+      "pres.pas.m.nom.sg": [
+        {
+          "surface": "λαμβανόμενοσ",
+          "count": 1,
+          "refs": [
+            "HEB 5:1"
+          ],
+          "tokenId": "n58005001006"
+        }
+      ],
+      "pres.pas.n.nom.sg": [
+        {
+          "surface": "λαμβανόμενον",
+          "count": 1,
+          "refs": [
+            "1TI 4:4"
+          ],
+          "tokenId": "n54004004011"
         }
       ]
     }
@@ -8499,6 +12792,146 @@
           "tokenId": "n42016023012"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "ἰδοῦσα",
+          "count": 6,
+          "refs": [
+            "MRK 14:67",
+            "MRK 14:69",
+            "LUK 8:47"
+          ],
+          "tokenId": "n41014067002"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἰδόντεσ",
+          "count": 41,
+          "refs": [
+            "MAT 2:10",
+            "MAT 8:34",
+            "MAT 9:8"
+          ],
+          "tokenId": "n40002010001"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἰδών",
+          "count": 60,
+          "refs": [
+            "MAT 2:16",
+            "MAT 3:7",
+            "MAT 5:1"
+          ],
+          "tokenId": "n40002016003"
+        }
+      ],
+      "aor.pas.m.gen.sg": [
+        {
+          "surface": "ὀφθέντοσ",
+          "count": 1,
+          "refs": [
+            "ACT 7:35"
+          ],
+          "tokenId": "n44007035025"
+        }
+      ],
+      "aor.pas.m.nom.pl": [
+        {
+          "surface": "ὀφθέντεσ",
+          "count": 1,
+          "refs": [
+            "LUK 9:31"
+          ],
+          "tokenId": "n42009031002"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "ὀφθείσ",
+          "count": 1,
+          "refs": [
+            "ACT 9:17"
+          ],
+          "tokenId": "n44009017024"
+        }
+      ],
+      "perf.act.m.acc.pl": [
+        {
+          "surface": "εἰδότασ",
+          "count": 2,
+          "refs": [
+            "2PE 1:12",
+            "JUD 1:5"
+          ],
+          "tokenId": "n61001012009"
+        }
+      ],
+      "perf.act.m.nom.pl": [
+        {
+          "surface": "ἑωρακότεσ",
+          "count": 1,
+          "refs": [
+            "JHN 4:45"
+          ],
+          "tokenId": "n43004045012"
+        }
+      ],
+      "perf.act.m.nom.sg": [
+        {
+          "surface": "εἰδώσ",
+          "count": 22,
+          "refs": [
+            "MAT 9:4",
+            "MAT 12:25",
+            "MRK 6:20"
+          ],
+          "tokenId": "n40009004002"
+        },
+        {
+          "surface": "ἑωρακώσ",
+          "count": 2,
+          "refs": [
+            "JHN 14:9",
+            "JHN 19:35"
+          ],
+          "tokenId": "n43014009016"
+        }
+      ],
+      "pres.act.f.nom.pl": [
+        {
+          "surface": "ὁρῶσαι",
+          "count": 1,
+          "refs": [
+            "LUK 23:49"
+          ],
+          "tokenId": "n42023049016"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ὁρῶντεσ",
+          "count": 1,
+          "refs": [
+            "1PE 1:8"
+          ],
+          "tokenId": "n60001008009"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ὁρῶν",
+          "count": 1,
+          "refs": [
+            "HEB 11:27"
+          ],
+          "tokenId": "n58011027014"
+        }
+      ]
     }
   },
   {
@@ -8914,6 +13347,204 @@
           "tokenId": "n44008018013"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "δόντα",
+          "count": 2,
+          "refs": [
+            "MAT 9:8",
+            "1PE 1:21"
+          ],
+          "tokenId": "n40009008011"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "δόντοσ",
+          "count": 2,
+          "refs": [
+            "2CO 5:18",
+            "GAL 1:4"
+          ],
+          "tokenId": "n47005018014"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "δούσ",
+          "count": 11,
+          "refs": [
+            "MAT 26:26",
+            "MRK 13:34",
+            "LUK 20:2"
+          ],
+          "tokenId": "n40026026012"
+        }
+      ],
+      "aor.pas.f.acc.sg": [
+        {
+          "surface": "δοθεῖσάν",
+          "count": 4,
+          "refs": [
+            "ROM 15:15",
+            "1CO 3:10",
+            "GAL 2:9"
+          ],
+          "tokenId": "n45015015014"
+        },
+        {
+          "surface": "δοθεῖσαν",
+          "count": 3,
+          "refs": [
+            "ROM 12:6",
+            "2TI 1:9",
+            "2PE 3:15"
+          ],
+          "tokenId": "n45012006008"
+        }
+      ],
+      "aor.pas.f.dat.sg": [
+        {
+          "surface": "δοθείσῃ",
+          "count": 1,
+          "refs": [
+            "1CO 1:4"
+          ],
+          "tokenId": "n46001004014"
+        }
+      ],
+      "aor.pas.f.gen.sg": [
+        {
+          "surface": "δοθείσησ",
+          "count": 3,
+          "refs": [
+            "ROM 12:3",
+            "EPH 3:2",
+            "EPH 3:7"
+          ],
+          "tokenId": "n45012003007"
+        }
+      ],
+      "aor.pas.f.nom.sg": [
+        {
+          "surface": "δοθεῖσα",
+          "count": 1,
+          "refs": [
+            "MRK 6:2"
+          ],
+          "tokenId": "n41006002023"
+        }
+      ],
+      "aor.pas.n.gen.sg": [
+        {
+          "surface": "δοθέντοσ",
+          "count": 1,
+          "refs": [
+            "ROM 5:5"
+          ],
+          "tokenId": "n45005005020"
+        }
+      ],
+      "perf.pas.f.acc.sg": [
+        {
+          "surface": "δεδομένην",
+          "count": 1,
+          "refs": [
+            "2CO 8:1"
+          ],
+          "tokenId": "n47008001010"
+        }
+      ],
+      "perf.pas.n.nom.sg": [
+        {
+          "surface": "δεδομένον",
+          "count": 4,
+          "refs": [
+            "JHN 3:27",
+            "JHN 6:65",
+            "JHN 19:11"
+          ],
+          "tokenId": "n43003027014"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "διδόντα",
+          "count": 1,
+          "refs": [
+            "1TH 4:8"
+          ],
+          "tokenId": "n52004008012"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "διδόντι",
+          "count": 3,
+          "refs": [
+            "ACT 14:3",
+            "1CO 15:57",
+            "2CO 8:16"
+          ],
+          "tokenId": "n44014003017"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "διδόντοσ",
+          "count": 2,
+          "refs": [
+            "2TH 1:8",
+            "JAS 1:5"
+          ],
+          "tokenId": "n53001008004"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "διδόντεσ",
+          "count": 2,
+          "refs": [
+            "2CO 5:12",
+            "2CO 6:3"
+          ],
+          "tokenId": "n47005012008"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "διδούσ",
+          "count": 5,
+          "refs": [
+            "JHN 6:33",
+            "ACT 14:17",
+            "ACT 17:25"
+          ],
+          "tokenId": "n43006033014"
+        }
+      ],
+      "pres.act.n.nom.pl": [
+        {
+          "surface": "διδόντα",
+          "count": 1,
+          "refs": [
+            "1CO 14:7"
+          ],
+          "tokenId": "n46014007005"
+        }
+      ],
+      "pres.pas.n.nom.sg": [
+        {
+          "surface": "διδόμενον",
+          "count": 1,
+          "refs": [
+            "LUK 22:19"
+          ],
+          "tokenId": "n42022019018"
+        }
+      ]
     }
   },
   {
@@ -9095,6 +13726,80 @@
             "1PE 4:18"
           ],
           "tokenId": "n60004018006"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "σώσαντοσ",
+          "count": 1,
+          "refs": [
+            "2TI 1:9"
+          ],
+          "tokenId": "n55001009002"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "σώσασ",
+          "count": 1,
+          "refs": [
+            "JUD 1:5"
+          ],
+          "tokenId": "n65001005015"
+        }
+      ],
+      "fut.act.m.nom.sg": [
+        {
+          "surface": "σώσων",
+          "count": 1,
+          "refs": [
+            "MAT 27:49"
+          ],
+          "tokenId": "n40027049010"
+        }
+      ],
+      "perf.pas.m.nom.pl": [
+        {
+          "surface": "σεσῳσμένοι",
+          "count": 2,
+          "refs": [
+            "EPH 2:5",
+            "EPH 2:8"
+          ],
+          "tokenId": "n49002005012"
+        }
+      ],
+      "pres.pas.m.acc.pl": [
+        {
+          "surface": "σῳζομένουσ",
+          "count": 1,
+          "refs": [
+            "ACT 2:47"
+          ],
+          "tokenId": "n44002047016"
+        }
+      ],
+      "pres.pas.m.dat.pl": [
+        {
+          "surface": "σῳζομένοισ",
+          "count": 2,
+          "refs": [
+            "1CO 1:18",
+            "2CO 2:15"
+          ],
+          "tokenId": "n46001018014"
+        }
+      ],
+      "pres.pas.m.nom.pl": [
+        {
+          "surface": "σῳζόμενοι",
+          "count": 1,
+          "refs": [
+            "LUK 13:23"
+          ],
+          "tokenId": "n42013023009"
         }
       ]
     }
@@ -9419,6 +14124,135 @@
           "tokenId": "n43003018006"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.acc.pl": [
+        {
+          "surface": "κρίναντασ",
+          "count": 1,
+          "refs": [
+            "2CO 5:14"
+          ],
+          "tokenId": "n47005014008"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "κρίναντοσ",
+          "count": 1,
+          "refs": [
+            "ACT 3:13"
+          ],
+          "tokenId": "n44003013027"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "κρίναντεσ",
+          "count": 2,
+          "refs": [
+            "ACT 13:27",
+            "ACT 21:25"
+          ],
+          "tokenId": "n44013027022"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "κρίνασ",
+          "count": 1,
+          "refs": [
+            "REV 18:8"
+          ],
+          "tokenId": "n66018008025"
+        }
+      ],
+      "perf.pas.n.acc.pl": [
+        {
+          "surface": "κεκριμένα",
+          "count": 1,
+          "refs": [
+            "ACT 16:4"
+          ],
+          "tokenId": "n44016004012"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "κρίνοντα",
+          "count": 2,
+          "refs": [
+            "JHN 12:48",
+            "1PE 1:17"
+          ],
+          "tokenId": "n43012048012"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "κρίνοντι",
+          "count": 1,
+          "refs": [
+            "1PE 2:23"
+          ],
+          "tokenId": "n60002023011"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "κρίνοντεσ",
+          "count": 2,
+          "refs": [
+            "MAT 19:28",
+            "LUK 22:30"
+          ],
+          "tokenId": "n40019028033"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "κρίνων",
+          "count": 6,
+          "refs": [
+            "JHN 8:50",
+            "ACT 23:3",
+            "ROM 2:1"
+          ],
+          "tokenId": "n43008050012"
+        }
+      ],
+      "pres.act.m.voc.sg": [
+        {
+          "surface": "κρίνων",
+          "count": 3,
+          "refs": [
+            "ROM 2:1",
+            "ROM 2:3",
+            "JAS 4:12"
+          ],
+          "tokenId": "n45002001008"
+        }
+      ],
+      "pres.pas.m.nom.pl": [
+        {
+          "surface": "κρινόμενοι",
+          "count": 1,
+          "refs": [
+            "1CO 11:32"
+          ],
+          "tokenId": "n46011032001"
+        }
+      ],
+      "pres.pas.m.nom.sg": [
+        {
+          "surface": "κρινόμενοσ",
+          "count": 1,
+          "refs": [
+            "ACT 26:6"
+          ],
+          "tokenId": "n44026006016"
+        }
+      ]
     }
   },
   {
@@ -9592,6 +14426,87 @@
             "1CO 15:42"
           ],
           "tokenId": "n43007052021"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "ἐγείραντα",
+          "count": 2,
+          "refs": [
+            "ROM 4:24",
+            "1PE 1:21"
+          ],
+          "tokenId": "n45004024012"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "ἐγείραντοσ",
+          "count": 3,
+          "refs": [
+            "ROM 8:11",
+            "GAL 1:1",
+            "COL 2:12"
+          ],
+          "tokenId": "n45008011006"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἐγείρασ",
+          "count": 3,
+          "refs": [
+            "ROM 8:11",
+            "2CO 4:14",
+            "EPH 1:20"
+          ],
+          "tokenId": "n45008011015"
+        }
+      ],
+      "aor.pas.m.dat.sg": [
+        {
+          "surface": "ἐγερθέντι",
+          "count": 2,
+          "refs": [
+            "ROM 7:4",
+            "2CO 5:15"
+          ],
+          "tokenId": "n45007004022"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "ἐγερθείσ",
+          "count": 13,
+          "refs": [
+            "MAT 1:24",
+            "MAT 2:13",
+            "MAT 2:14"
+          ],
+          "tokenId": "n40001024001"
+        }
+      ],
+      "perf.pas.m.acc.sg": [
+        {
+          "surface": "ἐγηγερμένον",
+          "count": 2,
+          "refs": [
+            "MRK 16:14",
+            "2TI 2:8"
+          ],
+          "tokenId": "n41016014019"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "ἐγείροντι",
+          "count": 1,
+          "refs": [
+            "2CO 1:9"
+          ],
+          "tokenId": "n47001009021"
         }
       ]
     }
@@ -9852,6 +14767,107 @@
             "MRK 11:3"
           ],
           "tokenId": "n41004029007"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.acc.pl": [
+        {
+          "surface": "ἀποστείλαντασ",
+          "count": 1,
+          "refs": [
+            "ACT 15:33"
+          ],
+          "tokenId": "n44015033012"
+        }
+      ],
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "ἀποστείλαντά",
+          "count": 4,
+          "refs": [
+            "MAT 10:40",
+            "MRK 9:37",
+            "LUK 9:48"
+          ],
+          "tokenId": "n40010040012"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἀποστείλαντεσ",
+          "count": 1,
+          "refs": [
+            "ACT 11:30"
+          ],
+          "tokenId": "n44011030004"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἀποστείλασ",
+          "count": 7,
+          "refs": [
+            "MAT 2:16",
+            "MRK 6:17",
+            "MRK 6:27"
+          ],
+          "tokenId": "n40002016012"
+        }
+      ],
+      "aor.pas.n.dat.sg": [
+        {
+          "surface": "ἀποσταλέντι",
+          "count": 1,
+          "refs": [
+            "1PE 1:12"
+          ],
+          "tokenId": "n60001012020"
+        }
+      ],
+      "perf.pas.m.acc.pl": [
+        {
+          "surface": "ἀπεσταλμένουσ",
+          "count": 2,
+          "refs": [
+            "MAT 23:37",
+            "LUK 13:34"
+          ],
+          "tokenId": "n40023037010"
+        }
+      ],
+      "perf.pas.m.nom.pl": [
+        {
+          "surface": "ἀπεσταλμένοι",
+          "count": 5,
+          "refs": [
+            "LUK 19:32",
+            "JHN 1:24",
+            "ACT 10:17"
+          ],
+          "tokenId": "n42019032004"
+        }
+      ],
+      "perf.pas.m.nom.sg": [
+        {
+          "surface": "ἀπεσταλμένοσ",
+          "count": 3,
+          "refs": [
+            "JHN 1:6",
+            "JHN 3:28",
+            "JHN 9:7"
+          ],
+          "tokenId": "n43001006003"
+        }
+      ],
+      "pres.pas.n.nom.pl": [
+        {
+          "surface": "ἀποστελλόμενα",
+          "count": 1,
+          "refs": [
+            "HEB 1:14"
+          ],
+          "tokenId": "n58001014008"
         }
       ]
     }
@@ -10238,6 +15254,105 @@
           "tokenId": "n40012033027"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "γνόντα",
+          "count": 1,
+          "refs": [
+            "2CO 5:21"
+          ],
+          "tokenId": "n47005021003"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "γνόντεσ",
+          "count": 5,
+          "refs": [
+            "MRK 6:38",
+            "LUK 9:11",
+            "ROM 1:21"
+          ],
+          "tokenId": "n41006038011"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "γνούσ",
+          "count": 12,
+          "refs": [
+            "MAT 12:15",
+            "MAT 16:8",
+            "MAT 22:18"
+          ],
+          "tokenId": "n40012015004"
+        }
+      ],
+      "aor.pas.m.nom.pl": [
+        {
+          "surface": "γνωσθέντεσ",
+          "count": 1,
+          "refs": [
+            "GAL 4:9"
+          ],
+          "tokenId": "n48004009007"
+        }
+      ],
+      "perf.act.m.nom.pl": [
+        {
+          "surface": "ἐγνωκότεσ",
+          "count": 1,
+          "refs": [
+            "2JN 1:1"
+          ],
+          "tokenId": "n63001001022"
+        }
+      ],
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "γινώσκουσιν",
+          "count": 1,
+          "refs": [
+            "ROM 7:1"
+          ],
+          "tokenId": "n45007001004"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "γινώσκοντεσ",
+          "count": 6,
+          "refs": [
+            "ROM 6:6",
+            "EPH 5:5",
+            "HEB 10:34"
+          ],
+          "tokenId": "n45006006002"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "γινώσκων",
+          "count": 2,
+          "refs": [
+            "JHN 7:49",
+            "1JN 4:6"
+          ],
+          "tokenId": "n43007049007"
+        }
+      ],
+      "pres.pas.f.nom.sg": [
+        {
+          "surface": "γινωσκομένη",
+          "count": 1,
+          "refs": [
+            "2CO 3:2"
+          ],
+          "tokenId": "n47003002011"
+        }
+      ]
     }
   },
   {
@@ -10586,6 +15701,93 @@
           "tokenId": "n46015015001"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.nom.pl": [
+        {
+          "surface": "εὑροῦσαι",
+          "count": 1,
+          "refs": [
+            "LUK 24:23"
+          ],
+          "tokenId": "n42024023003"
+        }
+      ],
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "εὑροῦσα",
+          "count": 1,
+          "refs": [
+            "LUK 15:9"
+          ],
+          "tokenId": "n42015009002"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "εὑρόντεσ",
+          "count": 8,
+          "refs": [
+            "LUK 2:45",
+            "LUK 5:19",
+            "JHN 6:25"
+          ],
+          "tokenId": "n42002045003"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "εὑρών",
+          "count": 10,
+          "refs": [
+            "MAT 10:39",
+            "MAT 13:44",
+            "MAT 13:46"
+          ],
+          "tokenId": "n40010039002"
+        }
+      ],
+      "aor.mid.m.nom.sg": [
+        {
+          "surface": "εὑράμενοσ",
+          "count": 1,
+          "refs": [
+            "HEB 9:12"
+          ],
+          "tokenId": "n58009012019"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "εὑρεθείσ",
+          "count": 1,
+          "refs": [
+            "PHP 2:7"
+          ],
+          "tokenId": "n50002007013"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "εὑρίσκοντεσ",
+          "count": 2,
+          "refs": [
+            "MAT 7:14",
+            "ACT 4:21"
+          ],
+          "tokenId": "n40007014018"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "εὑρίσκον",
+          "count": 1,
+          "refs": [
+            "LUK 11:24"
+          ],
+          "tokenId": "n42011024017"
+        }
+      ]
     }
   },
   {
@@ -10792,6 +15994,163 @@
           "tokenId": "n40003010022"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "βαλοῦσα",
+          "count": 1,
+          "refs": [
+            "MAT 26:12"
+          ],
+          "tokenId": "n40026012001"
+        }
+      ],
+      "aor.pas.f.dat.sg": [
+        {
+          "surface": "βληθείσῃ",
+          "count": 1,
+          "refs": [
+            "MAT 13:47"
+          ],
+          "tokenId": "n40013047009"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "βληθείσ",
+          "count": 1,
+          "refs": [
+            "LUK 23:19"
+          ],
+          "tokenId": "n42023019012"
+        }
+      ],
+      "aor.pas.n.nom.sg": [
+        {
+          "surface": "βληθέν",
+          "count": 1,
+          "refs": [
+            "MAT 5:13"
+          ],
+          "tokenId": "n40005013021"
+        }
+      ],
+      "perf.act.m.gen.sg": [
+        {
+          "surface": "βεβληκότοσ",
+          "count": 1,
+          "refs": [
+            "JHN 13:2"
+          ],
+          "tokenId": "n43013002007"
+        }
+      ],
+      "perf.pas.f.acc.sg": [
+        {
+          "surface": "βεβλημένην",
+          "count": 1,
+          "refs": [
+            "MAT 8:14"
+          ],
+          "tokenId": "n40008014013"
+        }
+      ],
+      "perf.pas.m.acc.sg": [
+        {
+          "surface": "βεβλημένον",
+          "count": 2,
+          "refs": [
+            "MAT 9:2",
+            "LUK 23:25"
+          ],
+          "tokenId": "n40009002008"
+        }
+      ],
+      "perf.pas.m.nom.sg": [
+        {
+          "surface": "βεβλημένοσ",
+          "count": 1,
+          "refs": [
+            "JHN 3:24"
+          ],
+          "tokenId": "n43003024004"
+        }
+      ],
+      "perf.pas.n.acc.sg": [
+        {
+          "surface": "βεβλημένον",
+          "count": 1,
+          "refs": [
+            "MRK 7:30"
+          ],
+          "tokenId": "n41007030010"
+        }
+      ],
+      "pres.act.f.acc.sg": [
+        {
+          "surface": "βάλλουσαν",
+          "count": 1,
+          "refs": [
+            "LUK 21:2"
+          ],
+          "tokenId": "n42021002006"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "βάλλοντασ",
+          "count": 2,
+          "refs": [
+            "MAT 4:18",
+            "LUK 21:1"
+          ],
+          "tokenId": "n40004018020"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "βαλλόντων",
+          "count": 2,
+          "refs": [
+            "MRK 12:43",
+            "ACT 22:23"
+          ],
+          "tokenId": "n41012043021"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "βάλλοντεσ",
+          "count": 2,
+          "refs": [
+            "MAT 27:35",
+            "MRK 15:24"
+          ],
+          "tokenId": "n40027035008"
+        }
+      ],
+      "pres.pas.m.acc.sg": [
+        {
+          "surface": "βαλλόμενον",
+          "count": 2,
+          "refs": [
+            "MAT 6:30",
+            "LUK 12:28"
+          ],
+          "tokenId": "n40006030013"
+        }
+      ],
+      "pres.pas.n.acc.pl": [
+        {
+          "surface": "βαλλόμενα",
+          "count": 1,
+          "refs": [
+            "JHN 12:6"
+          ],
+          "tokenId": "n43012006020"
+        }
+      ]
     }
   },
   {
@@ -10931,6 +16290,76 @@
             "MRK 2:16"
           ],
           "tokenId": "n40009011016"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "φαγόντεσ",
+          "count": 2,
+          "refs": [
+            "MRK 6:44",
+            "LUK 15:23"
+          ],
+          "tokenId": "n41006044004"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "ἐσθίοντα",
+          "count": 2,
+          "refs": [
+            "ROM 14:3",
+            "ROM 14:3"
+          ],
+          "tokenId": "n45014003005"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "ἐσθίοντι",
+          "count": 1,
+          "refs": [
+            "ROM 14:20"
+          ],
+          "tokenId": "n45014020019"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "ἐσθιόντων",
+          "count": 4,
+          "refs": [
+            "MAT 26:21",
+            "MAT 26:26",
+            "MRK 14:18"
+          ],
+          "tokenId": "n40026021002"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ἐσθίοντεσ",
+          "count": 4,
+          "refs": [
+            "MAT 14:21",
+            "MAT 15:38",
+            "LUK 10:7"
+          ],
+          "tokenId": "n40014021003"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ἐσθίων",
+          "count": 10,
+          "refs": [
+            "MAT 11:18",
+            "MAT 11:19",
+            "MRK 14:18"
+          ],
+          "tokenId": "n40011018005"
         }
       ]
     }
@@ -11092,6 +16521,51 @@
           "tokenId": "n46011029010"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "πιοῦσα",
+          "count": 1,
+          "refs": [
+            "HEB 6:7"
+          ],
+          "tokenId": "n58006007004"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "πιών",
+          "count": 1,
+          "refs": [
+            "LUK 5:39"
+          ],
+          "tokenId": "n42005039003"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "πίνοντεσ",
+          "count": 2,
+          "refs": [
+            "MAT 24:38",
+            "LUK 10:7"
+          ],
+          "tokenId": "n40024038013"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "πίνων",
+          "count": 8,
+          "refs": [
+            "MAT 11:18",
+            "MAT 11:19",
+            "LUK 7:33"
+          ],
+          "tokenId": "n40011018007"
+        }
+      ]
     }
   },
   {
@@ -11246,6 +16720,83 @@
           "tokenId": "n43021023014"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.dat.sg": [
+        {
+          "surface": "ἀποθανόντι",
+          "count": 1,
+          "refs": [
+            "2CO 5:15"
+          ],
+          "tokenId": "n47005015015"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "ἀποθανόντοσ",
+          "count": 1,
+          "refs": [
+            "1TH 5:10"
+          ],
+          "tokenId": "n52005010002"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἀποθανόντεσ",
+          "count": 1,
+          "refs": [
+            "ROM 7:6"
+          ],
+          "tokenId": "n45007006007"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἀποθανών",
+          "count": 3,
+          "refs": [
+            "ROM 6:7",
+            "ROM 8:34",
+            "HEB 11:4"
+          ],
+          "tokenId": "n45006007003"
+        }
+      ],
+      "aor.act.n.nom.pl": [
+        {
+          "surface": "ἀποθανόντα",
+          "count": 1,
+          "refs": [
+            "JUD 1:12"
+          ],
+          "tokenId": "n65001012022"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ἀποθνῄσκοντεσ",
+          "count": 3,
+          "refs": [
+            "2CO 6:9",
+            "HEB 7:8",
+            "REV 14:13"
+          ],
+          "tokenId": "n47006009006"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ἀποθνῄσκων",
+          "count": 2,
+          "refs": [
+            "MRK 12:20",
+            "HEB 11:21"
+          ],
+          "tokenId": "n41012020010"
+        }
+      ]
     }
   },
   {
@@ -11392,6 +16943,123 @@
             "2JN 1:10"
           ],
           "tokenId": "n43012024024"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἐνέγκασ",
+          "count": 2,
+          "refs": [
+            "ACT 5:2",
+            "ACT 14:13"
+          ],
+          "tokenId": "n44005002011"
+        }
+      ],
+      "aor.pas.f.acc.sg": [
+        {
+          "surface": "ἐνεχθεῖσαν",
+          "count": 1,
+          "refs": [
+            "2PE 1:18"
+          ],
+          "tokenId": "n61001018009"
+        }
+      ],
+      "aor.pas.f.gen.sg": [
+        {
+          "surface": "ἐνεχθείσησ",
+          "count": 1,
+          "refs": [
+            "2PE 1:17"
+          ],
+          "tokenId": "n61001017010"
+        }
+      ],
+      "pres.act.f.acc.sg": [
+        {
+          "surface": "φέρουσαν",
+          "count": 1,
+          "refs": [
+            "ACT 12:10"
+          ],
+          "tokenId": "n44012010014"
+        }
+      ],
+      "pres.act.f.nom.pl": [
+        {
+          "surface": "φέρουσαι",
+          "count": 1,
+          "refs": [
+            "LUK 24:1"
+          ],
+          "tokenId": "n42024001012"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "φέροντεσ",
+          "count": 4,
+          "refs": [
+            "MRK 2:3",
+            "LUK 5:18",
+            "ACT 5:16"
+          ],
+          "tokenId": "n41002003003"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "φέρων",
+          "count": 2,
+          "refs": [
+            "JHN 19:39",
+            "HEB 1:3"
+          ],
+          "tokenId": "n43019039012"
+        }
+      ],
+      "pres.act.n.acc.sg": [
+        {
+          "surface": "φέρον",
+          "count": 2,
+          "refs": [
+            "JHN 15:2",
+            "JHN 15:2"
+          ],
+          "tokenId": "n43015002006"
+        }
+      ],
+      "pres.pas.f.acc.sg": [
+        {
+          "surface": "φερομένην",
+          "count": 1,
+          "refs": [
+            "1PE 1:13"
+          ],
+          "tokenId": "n60001013013"
+        }
+      ],
+      "pres.pas.f.gen.sg": [
+        {
+          "surface": "φερομένησ",
+          "count": 1,
+          "refs": [
+            "ACT 2:2"
+          ],
+          "tokenId": "n44002002009"
+        }
+      ],
+      "pres.pas.m.nom.pl": [
+        {
+          "surface": "φερόμενοι",
+          "count": 1,
+          "refs": [
+            "2PE 1:21"
+          ],
+          "tokenId": "n61001021012"
         }
       ]
     }
@@ -11558,6 +17226,58 @@
           "tokenId": "n44019038015"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "ἀγαγόντα",
+          "count": 1,
+          "refs": [
+            "HEB 2:10"
+          ],
+          "tokenId": "n58002010017"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἀγαγόντεσ",
+          "count": 1,
+          "refs": [
+            "ACT 5:27"
+          ],
+          "tokenId": "n44005027001"
+        }
+      ],
+      "fut.act.m.nom.sg": [
+        {
+          "surface": "ἄξων",
+          "count": 1,
+          "refs": [
+            "ACT 22:5"
+          ],
+          "tokenId": "n44022005022"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ἄγοντεσ",
+          "count": 1,
+          "refs": [
+            "ACT 21:16"
+          ],
+          "tokenId": "n44021016010"
+        }
+      ],
+      "pres.pas.n.acc.pl": [
+        {
+          "surface": "ἀγόμενα",
+          "count": 1,
+          "refs": [
+            "2TI 3:6"
+          ],
+          "tokenId": "n55003006015"
+        }
+      ]
     }
   },
   {
@@ -11665,6 +17385,52 @@
             "JHN 13:38"
           ],
           "tokenId": "n43012023004"
+        }
+      ]
+    },
+    "participle": {
+      "aor.pas.f.nom.sg": [
+        {
+          "surface": "ἀποκριθεῖσα",
+          "count": 1,
+          "refs": [
+            "LUK 1:60"
+          ],
+          "tokenId": "n42001060002"
+        }
+      ],
+      "aor.pas.m.nom.pl": [
+        {
+          "surface": "ἀποκριθέντεσ",
+          "count": 8,
+          "refs": [
+            "MAT 21:27",
+            "MAT 26:66",
+            "MRK 11:33"
+          ],
+          "tokenId": "n40021027002"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "ἀποκριθείσ",
+          "count": 94,
+          "refs": [
+            "MAT 3:15",
+            "MAT 4:4",
+            "MAT 8:8"
+          ],
+          "tokenId": "n40003015001"
+        }
+      ],
+      "aor.pas.n.nom.sg": [
+        {
+          "surface": "ἀποκριθέν",
+          "count": 1,
+          "refs": [
+            "ACT 19:15"
+          ],
+          "tokenId": "n44019015001"
         }
       ]
     }
@@ -11952,6 +17718,32 @@
             "MAT 24:41"
           ],
           "tokenId": "n40023038002"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἀφέντεσ",
+          "count": 15,
+          "refs": [
+            "MAT 4:20",
+            "MAT 4:22",
+            "MAT 22:22"
+          ],
+          "tokenId": "n40004020004"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἀφείσ",
+          "count": 5,
+          "refs": [
+            "MAT 13:36",
+            "MAT 26:44",
+            "MRK 8:13"
+          ],
+          "tokenId": "n40013036002"
         }
       ]
     }
@@ -12432,6 +18224,61 @@
           "tokenId": "n40024043006"
         }
       ]
+    },
+    "participle": {
+      "perf.act.f.nom.sg": [
+        {
+          "surface": "εἰδυῖα",
+          "count": 2,
+          "refs": [
+            "MRK 5:33",
+            "ACT 5:7"
+          ],
+          "tokenId": "n41005033007"
+        }
+      ],
+      "perf.act.m.dat.pl": [
+        {
+          "surface": "εἰδόσι",
+          "count": 1,
+          "refs": [
+            "2TH 1:8"
+          ],
+          "tokenId": "n53001008008"
+        }
+      ],
+      "perf.act.m.dat.sg": [
+        {
+          "surface": "εἰδότι",
+          "count": 1,
+          "refs": [
+            "JAS 4:17"
+          ],
+          "tokenId": "n59004017001"
+        }
+      ],
+      "perf.act.m.nom.pl": [
+        {
+          "surface": "εἰδότεσ",
+          "count": 23,
+          "refs": [
+            "MAT 22:29",
+            "MRK 12:24",
+            "LUK 8:53"
+          ],
+          "tokenId": "n40022029009"
+        }
+      ],
+      "perf.act.n.nom.pl": [
+        {
+          "surface": "εἰδότα",
+          "count": 1,
+          "refs": [
+            "1TH 4:5"
+          ],
+          "tokenId": "n52004005011"
+        }
+      ]
     }
   },
   {
@@ -12656,6 +18503,225 @@
             "ROM 3:31"
           ],
           "tokenId": "n45003031011"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "στᾶσα",
+          "count": 1,
+          "refs": [
+            "LUK 7:38"
+          ],
+          "tokenId": "n42007038002"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "στάντοσ",
+          "count": 1,
+          "refs": [
+            "ACT 24:20"
+          ],
+          "tokenId": "n44024020008"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "στήσαντεσ",
+          "count": 2,
+          "refs": [
+            "JHN 8:3",
+            "ACT 4:7"
+          ],
+          "tokenId": "n43008003015"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "στάσ",
+          "count": 2,
+          "refs": [
+            "MAT 20:32",
+            "MRK 10:49"
+          ],
+          "tokenId": "n40020032002"
+        }
+      ],
+      "aor.pas.m.acc.sg": [
+        {
+          "surface": "σταθέντα",
+          "count": 1,
+          "refs": [
+            "ACT 11:13"
+          ],
+          "tokenId": "n44011013012"
+        }
+      ],
+      "aor.pas.m.nom.pl": [
+        {
+          "surface": "σταθέντεσ",
+          "count": 2,
+          "refs": [
+            "ACT 5:20",
+            "ACT 25:18"
+          ],
+          "tokenId": "n44005020003"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "σταθείσ",
+          "count": 6,
+          "refs": [
+            "LUK 18:11",
+            "LUK 18:40",
+            "LUK 19:8"
+          ],
+          "tokenId": "n42018011003"
+        }
+      ],
+      "perf.act.m.acc.pl": [
+        {
+          "surface": "ἑστῶτασ",
+          "count": 6,
+          "refs": [
+            "MAT 20:3",
+            "MAT 20:6",
+            "ACT 5:23"
+          ],
+          "tokenId": "n40020003008"
+        }
+      ],
+      "perf.act.m.acc.sg": [
+        {
+          "surface": "ἑστῶτα",
+          "count": 7,
+          "refs": [
+            "JHN 20:14",
+            "ACT 4:14",
+            "ACT 7:55"
+          ],
+          "tokenId": "n43020014011"
+        },
+        {
+          "surface": "ἑστηκότα",
+          "count": 1,
+          "refs": [
+            "MRK 13:14"
+          ],
+          "tokenId": "n41013014008"
+        }
+      ],
+      "perf.act.m.gen.pl": [
+        {
+          "surface": "ἑστηκότων",
+          "count": 4,
+          "refs": [
+            "MAT 27:47",
+            "MRK 9:1",
+            "MRK 11:5"
+          ],
+          "tokenId": "n40027047005"
+        },
+        {
+          "surface": "ἑστώτων",
+          "count": 1,
+          "refs": [
+            "MAT 16:28"
+          ],
+          "tokenId": "n40016028009"
+        }
+      ],
+      "perf.act.m.gen.sg": [
+        {
+          "surface": "ἑστῶτοσ",
+          "count": 1,
+          "refs": [
+            "REV 10:8"
+          ],
+          "tokenId": "n66010008027"
+        }
+      ],
+      "perf.act.m.nom.pl": [
+        {
+          "surface": "ἑστῶτεσ",
+          "count": 5,
+          "refs": [
+            "MAT 6:5",
+            "MAT 26:73",
+            "ACT 5:25"
+          ],
+          "tokenId": "n40006005020"
+        },
+        {
+          "surface": "ἑστηκότεσ",
+          "count": 2,
+          "refs": [
+            "JHN 11:56",
+            "REV 18:10"
+          ],
+          "tokenId": "n43011056012"
+        }
+      ],
+      "perf.act.m.nom.sg": [
+        {
+          "surface": "ἑστώσ",
+          "count": 10,
+          "refs": [
+            "LUK 1:11",
+            "LUK 5:1",
+            "LUK 18:13"
+          ],
+          "tokenId": "n42001011006"
+        },
+        {
+          "surface": "ἑστηκώσ",
+          "count": 2,
+          "refs": [
+            "JHN 3:29",
+            "JHN 6:22"
+          ],
+          "tokenId": "n43003029013"
+        }
+      ],
+      "perf.act.n.acc.pl": [
+        {
+          "surface": "ἑστῶτα",
+          "count": 1,
+          "refs": [
+            "LUK 5:2"
+          ],
+          "tokenId": "n42005002005"
+        }
+      ],
+      "perf.act.n.acc.sg": [
+        {
+          "surface": "ἑστόσ",
+          "count": 1,
+          "refs": [
+            "MAT 24:15"
+          ],
+          "tokenId": "n40024015014"
+        }
+      ],
+      "perf.act.n.nom.sg": [
+        {
+          "surface": "ἑστηκόσ",
+          "count": 1,
+          "refs": [
+            "REV 5:6"
+          ],
+          "tokenId": "n66005006017"
+        },
+        {
+          "surface": "ἑστόσ",
+          "count": 1,
+          "refs": [
+            "REV 14:1"
+          ],
+          "tokenId": "n66014001007"
         }
       ]
     }
@@ -12945,6 +19011,91 @@
           "tokenId": "n42008016011"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "θέντοσ",
+          "count": 1,
+          "refs": [
+            "LUK 14:29"
+          ],
+          "tokenId": "n42014029003"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "θέντεσ",
+          "count": 1,
+          "refs": [
+            "ACT 21:5"
+          ],
+          "tokenId": "n44021005022"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "θείσ",
+          "count": 4,
+          "refs": [
+            "LUK 22:41",
+            "ACT 7:60",
+            "ACT 9:40"
+          ],
+          "tokenId": "n42022041010"
+        }
+      ],
+      "aor.mid.m.nom.sg": [
+        {
+          "surface": "θέμενοσ",
+          "count": 2,
+          "refs": [
+            "2CO 5:19",
+            "1TI 1:12"
+          ],
+          "tokenId": "n47005019017"
+        }
+      ],
+      "perf.act.m.nom.sg": [
+        {
+          "surface": "τεθεικώσ",
+          "count": 1,
+          "refs": [
+            "2PE 2:6"
+          ],
+          "tokenId": "n61002006012"
+        }
+      ],
+      "perf.pas.m.nom.sg": [
+        {
+          "surface": "τεθειμένοσ",
+          "count": 1,
+          "refs": [
+            "JHN 19:41"
+          ],
+          "tokenId": "n43019041020"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "τιθέντεσ",
+          "count": 1,
+          "refs": [
+            "MRK 15:19"
+          ],
+          "tokenId": "n41015019011"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "τιθείσ",
+          "count": 1,
+          "refs": [
+            "MRK 10:16"
+          ],
+          "tokenId": "n41010016005"
+        }
+      ]
     }
   },
   {
@@ -13100,6 +19251,112 @@
             "JHN 3:29"
           ],
           "tokenId": "n41001015004"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "πληρώσαντεσ",
+          "count": 1,
+          "refs": [
+            "ACT 12:25"
+          ],
+          "tokenId": "n44012025008"
+        }
+      ],
+      "aor.pas.f.gen.sg": [
+        {
+          "surface": "πληρωθείσησ",
+          "count": 1,
+          "refs": [
+            "ACT 24:27"
+          ],
+          "tokenId": "n44024027003"
+        }
+      ],
+      "aor.pas.n.gen.pl": [
+        {
+          "surface": "πληρωθέντων",
+          "count": 1,
+          "refs": [
+            "ACT 7:30"
+          ],
+          "tokenId": "n44007030002"
+        }
+      ],
+      "perf.pas.f.acc.sg": [
+        {
+          "surface": "πεπληρωμένην",
+          "count": 1,
+          "refs": [
+            "JHN 17:13"
+          ],
+          "tokenId": "n43017013018"
+        }
+      ],
+      "perf.pas.f.nom.sg": [
+        {
+          "surface": "πεπληρωμένη",
+          "count": 3,
+          "refs": [
+            "JHN 16:24",
+            "1JN 1:4",
+            "2JN 1:12"
+          ],
+          "tokenId": "n43016024018"
+        }
+      ],
+      "perf.pas.m.acc.pl": [
+        {
+          "surface": "πεπληρωμένουσ",
+          "count": 1,
+          "refs": [
+            "ROM 1:29"
+          ],
+          "tokenId": "n45001029001"
+        }
+      ],
+      "perf.pas.m.nom.pl": [
+        {
+          "surface": "πεπληρωμένοι",
+          "count": 3,
+          "refs": [
+            "ROM 15:14",
+            "PHP 1:11",
+            "COL 2:10"
+          ],
+          "tokenId": "n45015014016"
+        }
+      ],
+      "perf.pas.n.acc.pl": [
+        {
+          "surface": "πεπληρωμένα",
+          "count": 1,
+          "refs": [
+            "REV 3:2"
+          ],
+          "tokenId": "n66003002016"
+        }
+      ],
+      "pres.mid.m.gen.sg": [
+        {
+          "surface": "πληρουμένου",
+          "count": 1,
+          "refs": [
+            "EPH 1:23"
+          ],
+          "tokenId": "n49001023013"
+        }
+      ],
+      "pres.pas.n.nom.sg": [
+        {
+          "surface": "πληρούμενον",
+          "count": 1,
+          "refs": [
+            "LUK 2:40"
+          ],
+          "tokenId": "n42002040007"
         }
       ]
     }
@@ -13259,6 +19516,134 @@
             "MAT 2:4"
           ],
           "tokenId": "n40002004016"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "γεννήσαντα",
+          "count": 1,
+          "refs": [
+            "1JN 5:1"
+          ],
+          "tokenId": "n62005001018"
+        }
+      ],
+      "aor.pas.m.gen.pl": [
+        {
+          "surface": "γεννηθέντων",
+          "count": 1,
+          "refs": [
+            "ROM 9:11"
+          ],
+          "tokenId": "n45009011003"
+        }
+      ],
+      "aor.pas.m.gen.sg": [
+        {
+          "surface": "γεννηθέντοσ",
+          "count": 1,
+          "refs": [
+            "MAT 2:1"
+          ],
+          "tokenId": "n40002001004"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "γεννηθείσ",
+          "count": 3,
+          "refs": [
+            "GAL 4:29",
+            "HEB 11:23",
+            "1JN 5:18"
+          ],
+          "tokenId": "n48004029007"
+        }
+      ],
+      "aor.pas.n.nom.sg": [
+        {
+          "surface": "γεννηθέν",
+          "count": 1,
+          "refs": [
+            "MAT 1:20"
+          ],
+          "tokenId": "n40001020027"
+        }
+      ],
+      "perf.pas.m.acc.sg": [
+        {
+          "surface": "γεγεννημένον",
+          "count": 1,
+          "refs": [
+            "1JN 5:1"
+          ],
+          "tokenId": "n62005001022"
+        }
+      ],
+      "perf.pas.m.gen.sg": [
+        {
+          "surface": "γεγεννημένου",
+          "count": 1,
+          "refs": [
+            "JHN 9:32"
+          ],
+          "tokenId": "n43009032011"
+        }
+      ],
+      "perf.pas.m.nom.sg": [
+        {
+          "surface": "γεγεννημένοσ",
+          "count": 4,
+          "refs": [
+            "JHN 3:8",
+            "ACT 22:3",
+            "1JN 3:9"
+          ],
+          "tokenId": "n43003008023"
+        }
+      ],
+      "perf.pas.n.nom.pl": [
+        {
+          "surface": "γεγεννημένα",
+          "count": 1,
+          "refs": [
+            "2PE 2:12"
+          ],
+          "tokenId": "n61002012006"
+        }
+      ],
+      "perf.pas.n.nom.sg": [
+        {
+          "surface": "γεγεννημένον",
+          "count": 3,
+          "refs": [
+            "JHN 3:6",
+            "JHN 3:6",
+            "1JN 5:4"
+          ],
+          "tokenId": "n43003006002"
+        }
+      ],
+      "pres.act.f.nom.sg": [
+        {
+          "surface": "γεννῶσα",
+          "count": 1,
+          "refs": [
+            "GAL 4:24"
+          ],
+          "tokenId": "n48004024016"
+        }
+      ],
+      "pres.pas.n.nom.sg": [
+        {
+          "surface": "γεννώμενον",
+          "count": 1,
+          "refs": [
+            "LUK 1:35"
+          ],
+          "tokenId": "n42001035020"
         }
       ]
     }
@@ -13489,6 +19874,160 @@
           "tokenId": "n58007017001"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "μαρτυρήσαντοσ",
+          "count": 1,
+          "refs": [
+            "1TI 6:13"
+          ],
+          "tokenId": "n54006013014"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "μαρτυρήσασ",
+          "count": 1,
+          "refs": [
+            "ACT 13:22"
+          ],
+          "tokenId": "n44013022013"
+        }
+      ],
+      "aor.pas.m.nom.pl": [
+        {
+          "surface": "μαρτυρηθέντεσ",
+          "count": 1,
+          "refs": [
+            "HEB 11:39"
+          ],
+          "tokenId": "n58011039003"
+        }
+      ],
+      "pres.act.f.gen.sg": [
+        {
+          "surface": "μαρτυρούσησ",
+          "count": 1,
+          "refs": [
+            "JHN 4:39"
+          ],
+          "tokenId": "n43004039017"
+        }
+      ],
+      "pres.act.f.nom.pl": [
+        {
+          "surface": "μαρτυροῦσαι",
+          "count": 1,
+          "refs": [
+            "JHN 5:39"
+          ],
+          "tokenId": "n43005039016"
+        }
+      ],
+      "pres.act.m.dat.sg": [
+        {
+          "surface": "μαρτυροῦντι",
+          "count": 1,
+          "refs": [
+            "ACT 14:3"
+          ],
+          "tokenId": "n44014003011"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "μαρτυρούντων",
+          "count": 1,
+          "refs": [
+            "3JN 1:3"
+          ],
+          "tokenId": "n64001003007"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "μαρτυροῦντοσ",
+          "count": 1,
+          "refs": [
+            "HEB 11:4"
+          ],
+          "tokenId": "n58011004015"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "μαρτυροῦντεσ",
+          "count": 1,
+          "refs": [
+            "1JN 5:7"
+          ],
+          "tokenId": "n62005007005"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "μαρτυρῶν",
+          "count": 4,
+          "refs": [
+            "JHN 5:32",
+            "JHN 8:18",
+            "JHN 21:24"
+          ],
+          "tokenId": "n43005032004"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "μαρτυροῦν",
+          "count": 1,
+          "refs": [
+            "1JN 5:6"
+          ],
+          "tokenId": "n62005006029"
+        }
+      ],
+      "pres.pas.f.nom.sg": [
+        {
+          "surface": "μαρτυρουμένη",
+          "count": 2,
+          "refs": [
+            "ROM 3:21",
+            "1TI 5:10"
+          ],
+          "tokenId": "n45003021008"
+        }
+      ],
+      "pres.pas.m.acc.pl": [
+        {
+          "surface": "μαρτυρουμένουσ",
+          "count": 1,
+          "refs": [
+            "ACT 6:3"
+          ],
+          "tokenId": "n44006003007"
+        }
+      ],
+      "pres.pas.m.nom.sg": [
+        {
+          "surface": "μαρτυρούμενοσ",
+          "count": 2,
+          "refs": [
+            "ACT 22:12",
+            "HEB 7:8"
+          ],
+          "tokenId": "n44022012009"
+        },
+        {
+          "surface": "μαρτυρούμενόσ",
+          "count": 1,
+          "refs": [
+            "ACT 10:22"
+          ],
+          "tokenId": "n44010022012"
+        }
+      ]
     }
   },
   {
@@ -13580,6 +20119,52 @@
             "MAT 18:5"
           ],
           "tokenId": "n40010040005"
+        }
+      ]
+    },
+    "participle": {
+      "aor.mid.f.nom.sg": [
+        {
+          "surface": "δεξαμένη",
+          "count": 1,
+          "refs": [
+            "HEB 11:31"
+          ],
+          "tokenId": "n58011031009"
+        }
+      ],
+      "aor.mid.m.nom.pl": [
+        {
+          "surface": "δεξάμενοι",
+          "count": 1,
+          "refs": [
+            "1TH 1:6"
+          ],
+          "tokenId": "n52001006009"
+        }
+      ],
+      "aor.mid.m.nom.sg": [
+        {
+          "surface": "δεξάμενοσ",
+          "count": 3,
+          "refs": [
+            "LUK 22:17",
+            "ACT 22:5",
+            "PHP 4:18"
+          ],
+          "tokenId": "n42022017002"
+        }
+      ],
+      "pres.mid.m.nom.sg": [
+        {
+          "surface": "δεχόμενοσ",
+          "count": 4,
+          "refs": [
+            "MAT 10:40",
+            "MAT 10:40",
+            "MAT 10:41"
+          ],
+          "tokenId": "n40010040002"
         }
       ]
     }
@@ -13714,6 +20299,91 @@
             "MAT 21:28"
           ],
           "tokenId": "n40017025015"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "δόξαντεσ",
+          "count": 2,
+          "refs": [
+            "JHN 11:31",
+            "ACT 27:13"
+          ],
+          "tokenId": "n43011031024"
+        }
+      ],
+      "pres.act.f.nom.sg": [
+        {
+          "surface": "δοκοῦσα",
+          "count": 1,
+          "refs": [
+            "JHN 20:15"
+          ],
+          "tokenId": "n43020015010"
+        }
+      ],
+      "pres.act.m.dat.pl": [
+        {
+          "surface": "δοκοῦσιν",
+          "count": 1,
+          "refs": [
+            "GAL 2:2"
+          ],
+          "tokenId": "n48002002019"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "δοκούντων",
+          "count": 1,
+          "refs": [
+            "GAL 2:6"
+          ],
+          "tokenId": "n48002006004"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "δοκοῦντεσ",
+          "count": 3,
+          "refs": [
+            "MRK 10:42",
+            "GAL 2:6",
+            "GAL 2:9"
+          ],
+          "tokenId": "n41010042011"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "δοκῶν",
+          "count": 1,
+          "refs": [
+            "1CO 10:12"
+          ],
+          "tokenId": "n46010012003"
+        }
+      ],
+      "pres.act.n.acc.sg": [
+        {
+          "surface": "δοκοῦν",
+          "count": 1,
+          "refs": [
+            "HEB 12:10"
+          ],
+          "tokenId": "n58012010009"
+        }
+      ],
+      "pres.act.n.nom.pl": [
+        {
+          "surface": "δοκοῦντα",
+          "count": 1,
+          "refs": [
+            "1CO 12:22"
+          ],
+          "tokenId": "n46012022005"
         }
       ]
     }
@@ -13986,6 +20656,133 @@
           "tokenId": "n40026002014"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "παραδόντοσ",
+          "count": 1,
+          "refs": [
+            "GAL 2:20"
+          ],
+          "tokenId": "n48002020028"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "παραδούσ",
+          "count": 4,
+          "refs": [
+            "MAT 10:4",
+            "MAT 27:4",
+            "JHN 19:11"
+          ],
+          "tokenId": "n40010004010"
+        }
+      ],
+      "aor.pas.f.dat.sg": [
+        {
+          "surface": "παραδοθείσῃ",
+          "count": 1,
+          "refs": [
+            "JUD 1:3"
+          ],
+          "tokenId": "n65001003020"
+        }
+      ],
+      "aor.pas.f.gen.sg": [
+        {
+          "surface": "παραδοθείσησ",
+          "count": 1,
+          "refs": [
+            "2PE 2:21"
+          ],
+          "tokenId": "n61002021016"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "παραδοθείσ",
+          "count": 1,
+          "refs": [
+            "ACT 15:40"
+          ],
+          "tokenId": "n44015040006"
+        }
+      ],
+      "fut.act.m.nom.sg": [
+        {
+          "surface": "παραδώσων",
+          "count": 1,
+          "refs": [
+            "JHN 6:64"
+          ],
+          "tokenId": "n43006064024"
+        }
+      ],
+      "perf.act.m.dat.pl": [
+        {
+          "surface": "παραδεδωκόσι",
+          "count": 1,
+          "refs": [
+            "ACT 15:26"
+          ],
+          "tokenId": "n44015026002"
+        }
+      ],
+      "perf.pas.m.nom.pl": [
+        {
+          "surface": "παραδεδομένοι",
+          "count": 1,
+          "refs": [
+            "ACT 14:26"
+          ],
+          "tokenId": "n44014026007"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "παραδιδόντα",
+          "count": 1,
+          "refs": [
+            "JHN 13:11"
+          ],
+          "tokenId": "n43013011004"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "παραδιδόντοσ",
+          "count": 1,
+          "refs": [
+            "LUK 22:21"
+          ],
+          "tokenId": "n42022021006"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "παραδιδόντεσ",
+          "count": 2,
+          "refs": [
+            "MRK 13:11",
+            "LUK 21:12"
+          ],
+          "tokenId": "n41013011005"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "παραδιδούσ",
+          "count": 10,
+          "refs": [
+            "MAT 26:25",
+            "MAT 26:46",
+            "MAT 26:48"
+          ],
+          "tokenId": "n40026025005"
+        }
+      ]
     }
   },
   {
@@ -14158,6 +20955,141 @@
           "tokenId": "n43010003004"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἀνοίξαντεσ",
+          "count": 3,
+          "refs": [
+            "MAT 2:11",
+            "ACT 5:23",
+            "ACT 12:16"
+          ],
+          "tokenId": "n40002011019"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἀνοίξασ",
+          "count": 5,
+          "refs": [
+            "MAT 5:2",
+            "MAT 17:27",
+            "JHN 11:37"
+          ],
+          "tokenId": "n40005002002"
+        }
+      ],
+      "perf.act.m.acc.sg": [
+        {
+          "surface": "ἀνεῳγότα",
+          "count": 1,
+          "refs": [
+            "JHN 1:51"
+          ],
+          "tokenId": "n43001051011"
+        }
+      ],
+      "perf.pas.f.acc.pl": [
+        {
+          "surface": "ἀνεῳγμένασ",
+          "count": 1,
+          "refs": [
+            "ACT 16:27"
+          ],
+          "tokenId": "n44016027008"
+        }
+      ],
+      "perf.pas.f.acc.sg": [
+        {
+          "surface": "ἠνεῳγμένην",
+          "count": 1,
+          "refs": [
+            "REV 3:8"
+          ],
+          "tokenId": "n66003008010"
+        }
+      ],
+      "perf.pas.f.gen.sg": [
+        {
+          "surface": "ἀνεῳγμένησ",
+          "count": 1,
+          "refs": [
+            "2CO 2:12"
+          ],
+          "tokenId": "n47002012014"
+        }
+      ],
+      "perf.pas.f.nom.sg": [
+        {
+          "surface": "ἠνεῳγμένη",
+          "count": 1,
+          "refs": [
+            "REV 4:1"
+          ],
+          "tokenId": "n66004001007"
+        }
+      ],
+      "perf.pas.m.acc.sg": [
+        {
+          "surface": "ἀνεῳγμένον",
+          "count": 1,
+          "refs": [
+            "ACT 10:11"
+          ],
+          "tokenId": "n44010011005"
+        },
+        {
+          "surface": "ἠνεῳγμένον",
+          "count": 1,
+          "refs": [
+            "REV 19:11"
+          ],
+          "tokenId": "n66019011005"
+        }
+      ],
+      "perf.pas.m.gen.pl": [
+        {
+          "surface": "ἀνεῳγμένων",
+          "count": 1,
+          "refs": [
+            "ACT 9:8"
+          ],
+          "tokenId": "n44009008007"
+        }
+      ],
+      "perf.pas.m.nom.sg": [
+        {
+          "surface": "ἀνεῳγμένοσ",
+          "count": 1,
+          "refs": [
+            "ROM 3:13"
+          ],
+          "tokenId": "n45003013002"
+        }
+      ],
+      "perf.pas.n.acc.sg": [
+        {
+          "surface": "ἠνεῳγμένον",
+          "count": 2,
+          "refs": [
+            "REV 10:2",
+            "REV 10:8"
+          ],
+          "tokenId": "n66010002008"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ἀνοίγων",
+          "count": 1,
+          "refs": [
+            "REV 3:7"
+          ],
+          "tokenId": "n66003007021"
+        }
+      ]
     }
   },
   {
@@ -14309,6 +21241,136 @@
           "tokenId": "n41003013002"
         }
       ]
+    },
+    "participle": {
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "ἀναβάντα",
+          "count": 2,
+          "refs": [
+            "MAT 17:27",
+            "ACT 8:31"
+          ],
+          "tokenId": "n40017027013"
+        }
+      ],
+      "aor.act.m.gen.pl": [
+        {
+          "surface": "ἀναβάντων",
+          "count": 1,
+          "refs": [
+            "MAT 14:32"
+          ],
+          "tokenId": "n40014032002"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἀναβάντεσ",
+          "count": 1,
+          "refs": [
+            "LUK 5:19"
+          ],
+          "tokenId": "n42005019010"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἀναβάσ",
+          "count": 7,
+          "refs": [
+            "MAT 15:29",
+            "MRK 15:8",
+            "ACT 18:22"
+          ],
+          "tokenId": "n40015029013"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "ἀναβαίνοντασ",
+          "count": 1,
+          "refs": [
+            "JHN 1:51"
+          ],
+          "tokenId": "n43001051017"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "ἀναβαίνοντα",
+          "count": 2,
+          "refs": [
+            "JHN 6:62",
+            "REV 7:2"
+          ],
+          "tokenId": "n43006062008"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "ἀναβαινόντων",
+          "count": 2,
+          "refs": [
+            "LUK 2:42",
+            "JHN 12:20"
+          ],
+          "tokenId": "n42002042006"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "ἀναβαίνοντεσ",
+          "count": 1,
+          "refs": [
+            "MRK 10:32"
+          ],
+          "tokenId": "n41010032006"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "ἀναβαίνων",
+          "count": 4,
+          "refs": [
+            "MAT 20:17",
+            "MRK 1:10",
+            "LUK 19:28"
+          ],
+          "tokenId": "n40020017002"
+        }
+      ],
+      "pres.act.n.acc.sg": [
+        {
+          "surface": "ἀναβαῖνον",
+          "count": 2,
+          "refs": [
+            "REV 13:1",
+            "REV 13:11"
+          ],
+          "tokenId": "n66013001007"
+        }
+      ],
+      "pres.act.n.nom.pl": [
+        {
+          "surface": "ἀναβαίνοντα",
+          "count": 1,
+          "refs": [
+            "MRK 4:8"
+          ],
+          "tokenId": "n41004008012"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "ἀναβαῖνον",
+          "count": 1,
+          "refs": [
+            "REV 11:7"
+          ],
+          "tokenId": "n66011007010"
+        }
+      ]
     }
   },
   {
@@ -14412,6 +21474,169 @@
             "REV 16:21"
           ],
           "tokenId": "n43005007027"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "καταβάντοσ",
+          "count": 1,
+          "refs": [
+            "MAT 8:1"
+          ],
+          "tokenId": "n40008001001"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "καταβάντεσ",
+          "count": 2,
+          "refs": [
+            "MRK 3:22",
+            "ACT 8:15"
+          ],
+          "tokenId": "n41003022007"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "καταβάσ",
+          "count": 12,
+          "refs": [
+            "MAT 14:29",
+            "MAT 28:2",
+            "MRK 15:30"
+          ],
+          "tokenId": "n40014029006"
+        }
+      ],
+      "aor.act.n.acc.sg": [
+        {
+          "surface": "καταβάν",
+          "count": 1,
+          "refs": [
+            "ACT 23:10"
+          ],
+          "tokenId": "n44023010017"
+        }
+      ],
+      "perf.act.m.nom.pl": [
+        {
+          "surface": "καταβεβηκότεσ",
+          "count": 1,
+          "refs": [
+            "ACT 25:7"
+          ],
+          "tokenId": "n44025007009"
+        }
+      ],
+      "pres.act.f.acc.sg": [
+        {
+          "surface": "καταβαίνουσαν",
+          "count": 3,
+          "refs": [
+            "ACT 8:26",
+            "REV 21:2",
+            "REV 21:10"
+          ],
+          "tokenId": "n44008026017"
+        }
+      ],
+      "pres.act.f.nom.sg": [
+        {
+          "surface": "καταβαίνουσα",
+          "count": 1,
+          "refs": [
+            "REV 3:12"
+          ],
+          "tokenId": "n66003012039"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "καταβαίνοντασ",
+          "count": 1,
+          "refs": [
+            "JHN 1:51"
+          ],
+          "tokenId": "n43001051019"
+        }
+      ],
+      "pres.act.m.acc.sg": [
+        {
+          "surface": "καταβαίνοντα",
+          "count": 3,
+          "refs": [
+            "REV 10:1",
+            "REV 18:1",
+            "REV 20:1"
+          ],
+          "tokenId": "n66010001006"
+        }
+      ],
+      "pres.act.m.gen.pl": [
+        {
+          "surface": "καταβαινόντων",
+          "count": 2,
+          "refs": [
+            "MAT 17:9",
+            "MRK 9:9"
+          ],
+          "tokenId": "n40017009002"
+        }
+      ],
+      "pres.act.m.gen.sg": [
+        {
+          "surface": "καταβαίνοντοσ",
+          "count": 1,
+          "refs": [
+            "JHN 4:51"
+          ],
+          "tokenId": "n43004051004"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "καταβαίνοντεσ",
+          "count": 1,
+          "refs": [
+            "LUK 22:44"
+          ],
+          "tokenId": "n42022044015"
+        }
+      ],
+      "pres.act.m.nom.sg": [
+        {
+          "surface": "καταβαίνων",
+          "count": 2,
+          "refs": [
+            "JHN 6:33",
+            "JHN 6:50"
+          ],
+          "tokenId": "n43006033008"
+        }
+      ],
+      "pres.act.n.acc.sg": [
+        {
+          "surface": "καταβαῖνον",
+          "count": 6,
+          "refs": [
+            "MAT 3:16",
+            "MRK 1:10",
+            "JHN 1:32"
+          ],
+          "tokenId": "n40003016019"
+        }
+      ],
+      "pres.act.n.nom.sg": [
+        {
+          "surface": "καταβαῖνον",
+          "count": 1,
+          "refs": [
+            "JAS 1:17"
+          ],
+          "tokenId": "n59001017010"
         }
       ]
     }
@@ -14577,6 +21802,182 @@
             "HEB 9:25"
           ],
           "tokenId": "n58009025009"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.f.gen.sg": [
+        {
+          "surface": "εἰσελθούσησ",
+          "count": 1,
+          "refs": [
+            "MRK 6:22"
+          ],
+          "tokenId": "n41006022002"
+        }
+      ],
+      "aor.act.f.nom.pl": [
+        {
+          "surface": "εἰσελθοῦσαι",
+          "count": 2,
+          "refs": [
+            "MRK 16:5",
+            "LUK 24:3"
+          ],
+          "tokenId": "n41016005002"
+        }
+      ],
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "εἰσελθοῦσα",
+          "count": 1,
+          "refs": [
+            "MRK 6:25"
+          ],
+          "tokenId": "n41006025002"
+        }
+      ],
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "εἰσελθόντα",
+          "count": 2,
+          "refs": [
+            "ACT 9:12",
+            "ACT 10:3"
+          ],
+          "tokenId": "n44009012008"
+        }
+      ],
+      "aor.act.m.dat.sg": [
+        {
+          "surface": "εἰσελθόντι",
+          "count": 1,
+          "refs": [
+            "LUK 17:7"
+          ],
+          "tokenId": "n42017007011"
+        }
+      ],
+      "aor.act.m.gen.pl": [
+        {
+          "surface": "εἰσελθόντων",
+          "count": 2,
+          "refs": [
+            "LUK 22:10",
+            "ACT 25:23"
+          ],
+          "tokenId": "n42022010006"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "εἰσελθόντοσ",
+          "count": 3,
+          "refs": [
+            "MAT 8:5",
+            "MAT 21:10",
+            "MRK 9:28"
+          ],
+          "tokenId": "n40008005001"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "εἰσελθόντεσ",
+          "count": 5,
+          "refs": [
+            "ACT 5:10",
+            "ACT 13:14",
+            "ACT 16:15"
+          ],
+          "tokenId": "n44005010010"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "εἰσελθών",
+          "count": 19,
+          "refs": [
+            "MAT 9:25",
+            "MAT 22:11",
+            "MAT 26:58"
+          ],
+          "tokenId": "n40009025006"
+        }
+      ],
+      "aor.act.n.nom.pl": [
+        {
+          "surface": "εἰσελθόντα",
+          "count": 2,
+          "refs": [
+            "MAT 12:45",
+            "LUK 11:26"
+          ],
+          "tokenId": "n40012045013"
+        }
+      ],
+      "pres.mid.f.acc.sg": [
+        {
+          "surface": "εἰσερχομένην",
+          "count": 1,
+          "refs": [
+            "HEB 6:19"
+          ],
+          "tokenId": "n58006019012"
+        }
+      ],
+      "pres.mid.m.acc.pl": [
+        {
+          "surface": "εἰσερχομένουσ",
+          "count": 2,
+          "refs": [
+            "MAT 23:13",
+            "LUK 11:52"
+          ],
+          "tokenId": "n40023013023"
+        }
+      ],
+      "pres.mid.m.gen.sg": [
+        {
+          "surface": "εἰσερχομένου",
+          "count": 1,
+          "refs": [
+            "LUK 17:12"
+          ],
+          "tokenId": "n42017012002"
+        }
+      ],
+      "pres.mid.m.nom.pl": [
+        {
+          "surface": "εἰσερχόμενοι",
+          "count": 2,
+          "refs": [
+            "MAT 7:13",
+            "MAT 10:12"
+          ],
+          "tokenId": "n40007013023"
+        }
+      ],
+      "pres.mid.m.nom.sg": [
+        {
+          "surface": "εἰσερχόμενοσ",
+          "count": 3,
+          "refs": [
+            "JHN 10:1",
+            "JHN 10:2",
+            "HEB 10:5"
+          ],
+          "tokenId": "n43010001007"
+        }
+      ],
+      "pres.mid.n.nom.sg": [
+        {
+          "surface": "εἰσερχόμενον",
+          "count": 1,
+          "refs": [
+            "MAT 15:11"
+          ],
+          "tokenId": "n40015011003"
         }
       ]
     }
@@ -14772,6 +22173,199 @@
           "tokenId": "n40015018010"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.acc.sg": [
+        {
+          "surface": "ἐξελθοῦσαν",
+          "count": 1,
+          "refs": [
+            "MRK 5:30"
+          ],
+          "tokenId": "n41005030012"
+        }
+      ],
+      "aor.act.f.dat.sg": [
+        {
+          "surface": "ἐξελθούσῃ",
+          "count": 1,
+          "refs": [
+            "REV 19:21"
+          ],
+          "tokenId": "n66019021014"
+        }
+      ],
+      "aor.act.f.nom.pl": [
+        {
+          "surface": "ἐξελθοῦσαι",
+          "count": 1,
+          "refs": [
+            "MRK 16:8"
+          ],
+          "tokenId": "n41016008002"
+        }
+      ],
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "ἐξελθοῦσα",
+          "count": 3,
+          "refs": [
+            "MAT 15:22",
+            "MRK 6:24",
+            "ACT 28:3"
+          ],
+          "tokenId": "n40015022009"
+        }
+      ],
+      "aor.act.m.acc.sg": [
+        {
+          "surface": "ἐξελθόντα",
+          "count": 1,
+          "refs": [
+            "MAT 26:71"
+          ],
+          "tokenId": "n40026071001"
+        }
+      ],
+      "aor.act.m.dat.sg": [
+        {
+          "surface": "ἐξελθόντι",
+          "count": 1,
+          "refs": [
+            "LUK 8:27"
+          ],
+          "tokenId": "n42008027001"
+        }
+      ],
+      "aor.act.m.gen.pl": [
+        {
+          "surface": "ἐξελθόντων",
+          "count": 2,
+          "refs": [
+            "MRK 6:54",
+            "MRK 11:12"
+          ],
+          "tokenId": "n41006054002"
+        }
+      ],
+      "aor.act.m.gen.sg": [
+        {
+          "surface": "ἐξελθόντοσ",
+          "count": 2,
+          "refs": [
+            "MRK 5:2",
+            "LUK 11:53"
+          ],
+          "tokenId": "n41005002002"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἐξελθόντεσ",
+          "count": 18,
+          "refs": [
+            "MAT 8:32",
+            "MAT 9:31",
+            "MAT 12:14"
+          ],
+          "tokenId": "n40008032007"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἐξελθών",
+          "count": 21,
+          "refs": [
+            "MAT 13:1",
+            "MAT 14:14",
+            "MAT 15:21"
+          ],
+          "tokenId": "n40013001005"
+        }
+      ],
+      "aor.act.n.gen.sg": [
+        {
+          "surface": "ἐξελθόντοσ",
+          "count": 1,
+          "refs": [
+            "LUK 11:14"
+          ],
+          "tokenId": "n42011014010"
+        }
+      ],
+      "aor.act.n.nom.pl": [
+        {
+          "surface": "ἐξελθόντα",
+          "count": 2,
+          "refs": [
+            "MRK 5:13",
+            "LUK 8:33"
+          ],
+          "tokenId": "n41005013005"
+        }
+      ],
+      "perf.act.f.acc.sg": [
+        {
+          "surface": "ἐξεληλυθυῖαν",
+          "count": 1,
+          "refs": [
+            "LUK 8:46"
+          ],
+          "tokenId": "n42008046012"
+        }
+      ],
+      "perf.act.m.acc.pl": [
+        {
+          "surface": "ἐξεληλυθότασ",
+          "count": 1,
+          "refs": [
+            "HEB 7:5"
+          ],
+          "tokenId": "n58007005025"
+        }
+      ],
+      "perf.act.n.acc.sg": [
+        {
+          "surface": "ἐξεληλυθόσ",
+          "count": 1,
+          "refs": [
+            "MRK 7:30"
+          ],
+          "tokenId": "n41007030017"
+        }
+      ],
+      "pres.mid.m.gen.pl": [
+        {
+          "surface": "ἐξερχομένων",
+          "count": 1,
+          "refs": [
+            "MAT 9:32"
+          ],
+          "tokenId": "n40009032003"
+        }
+      ],
+      "pres.mid.m.nom.pl": [
+        {
+          "surface": "ἐξερχόμενοι",
+          "count": 5,
+          "refs": [
+            "MAT 8:28",
+            "MAT 10:14",
+            "MAT 27:32"
+          ],
+          "tokenId": "n40008028019"
+        }
+      ],
+      "pres.mid.m.nom.sg": [
+        {
+          "surface": "ἐξερχόμενοσ",
+          "count": 1,
+          "refs": [
+            "LUK 21:37"
+          ],
+          "tokenId": "n42021037012"
+        }
+      ]
     }
   },
   {
@@ -14889,6 +22483,83 @@
           "tokenId": "n43004008005"
         }
       ]
+    },
+    "participle": {
+      "aor.act.f.nom.pl": [
+        {
+          "surface": "ἀπελθοῦσαι",
+          "count": 2,
+          "refs": [
+            "MAT 28:8",
+            "JUD 1:7"
+          ],
+          "tokenId": "n40028008002"
+        }
+      ],
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "ἀπελθοῦσα",
+          "count": 1,
+          "refs": [
+            "MRK 7:30"
+          ],
+          "tokenId": "n41007030002"
+        }
+      ],
+      "aor.act.m.dat.sg": [
+        {
+          "surface": "ἀπελθόντι",
+          "count": 1,
+          "refs": [
+            "LUK 9:59"
+          ],
+          "tokenId": "n42009059013"
+        }
+      ],
+      "aor.act.m.gen.pl": [
+        {
+          "surface": "ἀπελθόντων",
+          "count": 1,
+          "refs": [
+            "LUK 7:24"
+          ],
+          "tokenId": "n42007024001"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "ἀπελθόντεσ",
+          "count": 9,
+          "refs": [
+            "MAT 8:33",
+            "MAT 13:28",
+            "MAT 14:15"
+          ],
+          "tokenId": "n40008033006"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "ἀπελθών",
+          "count": 16,
+          "refs": [
+            "MAT 13:46",
+            "MAT 18:30",
+            "MAT 25:18"
+          ],
+          "tokenId": "n40013046006"
+        }
+      ],
+      "pres.mid.f.gen.pl": [
+        {
+          "surface": "ἀπερχομένων",
+          "count": 1,
+          "refs": [
+            "MAT 25:10"
+          ],
+          "tokenId": "n40025010001"
+        }
+      ]
     }
   },
   {
@@ -14984,6 +22655,106 @@
             "1TI 6:3"
           ],
           "tokenId": "n54006003006"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.f.nom.pl": [
+        {
+          "surface": "προσελθοῦσαι",
+          "count": 1,
+          "refs": [
+            "MAT 28:9"
+          ],
+          "tokenId": "n40028009010"
+        }
+      ],
+      "aor.act.f.nom.sg": [
+        {
+          "surface": "προσελθοῦσα",
+          "count": 2,
+          "refs": [
+            "MAT 9:20",
+            "LUK 8:44"
+          ],
+          "tokenId": "n40009020007"
+        }
+      ],
+      "aor.act.m.gen.pl": [
+        {
+          "surface": "προσελθόντων",
+          "count": 1,
+          "refs": [
+            "MAT 26:60"
+          ],
+          "tokenId": "n40026060005"
+        }
+      ],
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "προσελθόντεσ",
+          "count": 17,
+          "refs": [
+            "MAT 8:25",
+            "MAT 13:10",
+            "MAT 13:27"
+          ],
+          "tokenId": "n40008025002"
+        }
+      ],
+      "aor.act.m.nom.sg": [
+        {
+          "surface": "προσελθών",
+          "count": 23,
+          "refs": [
+            "MAT 4:3",
+            "MAT 8:2",
+            "MAT 8:19"
+          ],
+          "tokenId": "n40004003002"
+        }
+      ],
+      "pres.mid.m.acc.pl": [
+        {
+          "surface": "προσερχομένουσ",
+          "count": 2,
+          "refs": [
+            "HEB 7:25",
+            "HEB 10:1"
+          ],
+          "tokenId": "n58007025009"
+        }
+      ],
+      "pres.mid.m.acc.sg": [
+        {
+          "surface": "προσερχόμενον",
+          "count": 1,
+          "refs": [
+            "HEB 11:6"
+          ],
+          "tokenId": "n58011006010"
+        }
+      ],
+      "pres.mid.m.gen.sg": [
+        {
+          "surface": "προσερχομένου",
+          "count": 2,
+          "refs": [
+            "LUK 9:42",
+            "ACT 7:31"
+          ],
+          "tokenId": "n42009042003"
+        }
+      ],
+      "pres.mid.m.nom.pl": [
+        {
+          "surface": "προσερχόμενοι",
+          "count": 2,
+          "refs": [
+            "LUK 23:36",
+            "1PE 2:4"
+          ],
+          "tokenId": "n42023036007"
         }
       ]
     }
@@ -15183,6 +22954,180 @@
             "LUK 7:8"
           ],
           "tokenId": "n40008009017"
+        }
+      ]
+    },
+    "participle": {
+      "aor.pas.f.nom.pl": [
+        {
+          "surface": "πορευθεῖσαι",
+          "count": 1,
+          "refs": [
+            "MAT 28:7"
+          ],
+          "tokenId": "n40028007003"
+        }
+      ],
+      "aor.pas.f.nom.sg": [
+        {
+          "surface": "πορευθεῖσα",
+          "count": 1,
+          "refs": [
+            "MRK 16:10"
+          ],
+          "tokenId": "n41016010002"
+        }
+      ],
+      "aor.pas.m.dat.sg": [
+        {
+          "surface": "πορευθέντι",
+          "count": 1,
+          "refs": [
+            "ACT 27:3"
+          ],
+          "tokenId": "n44027003018"
+        }
+      ],
+      "aor.pas.m.nom.pl": [
+        {
+          "surface": "πορευθέντεσ",
+          "count": 15,
+          "refs": [
+            "MAT 2:8",
+            "MAT 9:13",
+            "MAT 11:4"
+          ],
+          "tokenId": "n40002008007"
+        }
+      ],
+      "aor.pas.m.nom.sg": [
+        {
+          "surface": "πορευθείσ",
+          "count": 8,
+          "refs": [
+            "MAT 17:27",
+            "MAT 18:12",
+            "MAT 25:16"
+          ],
+          "tokenId": "n40017027006"
+        }
+      ],
+      "perf.mid.m.acc.pl": [
+        {
+          "surface": "πεπορευμένουσ",
+          "count": 1,
+          "refs": [
+            "1PE 4:3"
+          ],
+          "tokenId": "n60004003011"
+        }
+      ],
+      "pres.mid.f.nom.sg": [
+        {
+          "surface": "πορευομένη",
+          "count": 1,
+          "refs": [
+            "ACT 9:31"
+          ],
+          "tokenId": "n44009031017"
+        }
+      ],
+      "pres.mid.m.acc.pl": [
+        {
+          "surface": "πορευομένουσ",
+          "count": 2,
+          "refs": [
+            "ACT 26:13",
+            "2PE 2:10"
+          ],
+          "tokenId": "n44026013021"
+        }
+      ],
+      "pres.mid.m.acc.sg": [
+        {
+          "surface": "πορευόμενον",
+          "count": 1,
+          "refs": [
+            "ACT 1:11"
+          ],
+          "tokenId": "n44001011028"
+        }
+      ],
+      "pres.mid.m.dat.pl": [
+        {
+          "surface": "πορευομένοισ",
+          "count": 1,
+          "refs": [
+            "MRK 16:12"
+          ],
+          "tokenId": "n41016012012"
+        }
+      ],
+      "pres.mid.m.dat.sg": [
+        {
+          "surface": "πορευομένῳ",
+          "count": 1,
+          "refs": [
+            "ACT 22:6"
+          ],
+          "tokenId": "n44022006004"
+        }
+      ],
+      "pres.mid.m.gen.pl": [
+        {
+          "surface": "πορευομένων",
+          "count": 4,
+          "refs": [
+            "MAT 11:7",
+            "MAT 28:11",
+            "LUK 9:57"
+          ],
+          "tokenId": "n40011007003"
+        }
+      ],
+      "pres.mid.m.gen.sg": [
+        {
+          "surface": "πορευομένου",
+          "count": 2,
+          "refs": [
+            "LUK 19:36",
+            "ACT 1:10"
+          ],
+          "tokenId": "n42019036001"
+        }
+      ],
+      "pres.mid.m.nom.pl": [
+        {
+          "surface": "πορευόμενοι",
+          "count": 7,
+          "refs": [
+            "MAT 10:7",
+            "LUK 1:6",
+            "LUK 8:14"
+          ],
+          "tokenId": "n40010007001"
+        }
+      ],
+      "pres.mid.m.nom.sg": [
+        {
+          "surface": "πορευόμενοσ",
+          "count": 3,
+          "refs": [
+            "LUK 14:31",
+            "ACT 26:12",
+            "1TI 1:3"
+          ],
+          "tokenId": "n42014031004"
+        }
+      ],
+      "pres.mid.n.nom.sg": [
+        {
+          "surface": "πορευόμενον",
+          "count": 1,
+          "refs": [
+            "LUK 9:53"
+          ],
+          "tokenId": "n42009053010"
         }
       ]
     }
@@ -15512,6 +23457,135 @@
           "tokenId": "n40012029003"
         }
       ]
+    },
+    "participle": {
+      "pres.mid.f.nom.pl": [
+        {
+          "surface": "δυνάμεναι",
+          "count": 1,
+          "refs": [
+            "HEB 9:9"
+          ],
+          "tokenId": "n58009009016"
+        }
+      ],
+      "pres.mid.f.nom.sg": [
+        {
+          "surface": "δυναμένη",
+          "count": 1,
+          "refs": [
+            "LUK 13:11"
+          ],
+          "tokenId": "n42013011014"
+        }
+      ],
+      "pres.mid.m.acc.pl": [
+        {
+          "surface": "δυναμένουσ",
+          "count": 1,
+          "refs": [
+            "ACT 27:43"
+          ],
+          "tokenId": "n44027043015"
+        }
+      ],
+      "pres.mid.m.acc.sg": [
+        {
+          "surface": "δυνάμενον",
+          "count": 4,
+          "refs": [
+            "MAT 10:28",
+            "HEB 4:15",
+            "HEB 5:7"
+          ],
+          "tokenId": "n40010028019"
+        }
+      ],
+      "pres.mid.m.dat.sg": [
+        {
+          "surface": "δυναμένῳ",
+          "count": 3,
+          "refs": [
+            "ACT 20:32",
+            "EPH 3:20",
+            "JUD 1:24"
+          ],
+          "tokenId": "n44020032015"
+        }
+      ],
+      "pres.mid.m.gen.pl": [
+        {
+          "surface": "δυναμένων",
+          "count": 1,
+          "refs": [
+            "MAT 10:28"
+          ],
+          "tokenId": "n40010028013"
+        }
+      ],
+      "pres.mid.m.gen.sg": [
+        {
+          "surface": "δυναμένου",
+          "count": 2,
+          "refs": [
+            "ACT 21:34",
+            "ACT 24:11"
+          ],
+          "tokenId": "n44021034010"
+        }
+      ],
+      "pres.mid.m.nom.pl": [
+        {
+          "surface": "δυνάμενοι",
+          "count": 3,
+          "refs": [
+            "MRK 2:4",
+            "ROM 15:14",
+            "1TH 2:7"
+          ],
+          "tokenId": "n41002004003"
+        }
+      ],
+      "pres.mid.m.nom.sg": [
+        {
+          "surface": "δυνάμενοσ",
+          "count": 5,
+          "refs": [
+            "MAT 19:12",
+            "LUK 1:20",
+            "GAL 3:21"
+          ],
+          "tokenId": "n40019012030"
+        }
+      ],
+      "pres.mid.n.acc.pl": [
+        {
+          "surface": "δυνάμενά",
+          "count": 1,
+          "refs": [
+            "2TI 3:15"
+          ],
+          "tokenId": "n55003015009"
+        },
+        {
+          "surface": "δυνάμενα",
+          "count": 1,
+          "refs": [
+            "2TI 3:7"
+          ],
+          "tokenId": "n55003007009"
+        }
+      ],
+      "pres.mid.n.gen.sg": [
+        {
+          "surface": "δυναμένου",
+          "count": 1,
+          "refs": [
+            "ACT 27:15"
+          ],
+          "tokenId": "n44027015007"
+        }
+      ]
     }
   },
   {
@@ -15620,6 +23694,96 @@
             "1CO 14:14"
           ],
           "tokenId": "n44009011024"
+        }
+      ]
+    },
+    "participle": {
+      "aor.mid.m.nom.pl": [
+        {
+          "surface": "προσευξάμενοι",
+          "count": 5,
+          "refs": [
+            "ACT 1:24",
+            "ACT 6:6",
+            "ACT 13:3"
+          ],
+          "tokenId": "n44001024002"
+        }
+      ],
+      "aor.mid.m.nom.sg": [
+        {
+          "surface": "προσευξάμενοσ",
+          "count": 1,
+          "refs": [
+            "ACT 28:8"
+          ],
+          "tokenId": "n44028008018"
+        }
+      ],
+      "pres.mid.f.nom.sg": [
+        {
+          "surface": "προσευχομένη",
+          "count": 1,
+          "refs": [
+            "1CO 11:5"
+          ],
+          "tokenId": "n46011005004"
+        }
+      ],
+      "pres.mid.m.acc.sg": [
+        {
+          "surface": "προσευχόμενον",
+          "count": 2,
+          "refs": [
+            "LUK 9:18",
+            "LUK 11:1"
+          ],
+          "tokenId": "n42009018007"
+        }
+      ],
+      "pres.mid.m.gen.sg": [
+        {
+          "surface": "προσευχομένου",
+          "count": 2,
+          "refs": [
+            "LUK 3:21",
+            "ACT 22:17"
+          ],
+          "tokenId": "n42003021013"
+        }
+      ],
+      "pres.mid.m.nom.pl": [
+        {
+          "surface": "προσευχόμενοι",
+          "count": 10,
+          "refs": [
+            "MAT 6:7",
+            "MRK 11:25",
+            "MRK 12:40"
+          ],
+          "tokenId": "n40006007001"
+        }
+      ],
+      "pres.mid.m.nom.sg": [
+        {
+          "surface": "προσευχόμενοσ",
+          "count": 5,
+          "refs": [
+            "MAT 26:39",
+            "LUK 5:16",
+            "ACT 10:30"
+          ],
+          "tokenId": "n40026039008"
+        }
+      ],
+      "pres.mid.n.nom.sg": [
+        {
+          "surface": "προσευχόμενον",
+          "count": 1,
+          "refs": [
+            "LUK 1:10"
+          ],
+          "tokenId": "n42001010008"
         }
       ]
     }
@@ -15746,6 +23910,61 @@
             "REV 14:9"
           ],
           "tokenId": "n66014009013"
+        }
+      ]
+    },
+    "participle": {
+      "aor.act.m.nom.pl": [
+        {
+          "surface": "προσκυνήσαντεσ",
+          "count": 1,
+          "refs": [
+            "LUK 24:52"
+          ],
+          "tokenId": "n42024052003"
+        }
+      ],
+      "fut.act.m.nom.sg": [
+        {
+          "surface": "προσκυνήσων",
+          "count": 2,
+          "refs": [
+            "ACT 8:27",
+            "ACT 24:11"
+          ],
+          "tokenId": "n44008027022"
+        }
+      ],
+      "pres.act.f.nom.sg": [
+        {
+          "surface": "προσκυνοῦσα",
+          "count": 1,
+          "refs": [
+            "MAT 20:20"
+          ],
+          "tokenId": "n40020020013"
+        }
+      ],
+      "pres.act.m.acc.pl": [
+        {
+          "surface": "προσκυνοῦντασ",
+          "count": 5,
+          "refs": [
+            "JHN 4:23",
+            "JHN 4:24",
+            "REV 11:1"
+          ],
+          "tokenId": "n43004023025"
+        }
+      ],
+      "pres.act.m.nom.pl": [
+        {
+          "surface": "προσκυνοῦντεσ",
+          "count": 1,
+          "refs": [
+            "REV 14:11"
+          ],
+          "tokenId": "n66014011019"
         }
       ]
     }

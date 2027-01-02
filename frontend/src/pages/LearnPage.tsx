@@ -103,6 +103,7 @@ function Section({ section }: { section: SectionView }) {
       <header className="path-section__head">
         <p className="path-section__eyebrow">
           Section {section.order}
+          {section.draft ? <span className="status status--locked">Draft</span> : null}
           {section.status === "locked" ? (
             <span className="status status--locked">
               <LockIcon size={14} /> Locked
@@ -127,12 +128,14 @@ function Section({ section }: { section: SectionView }) {
               {section.lessonsCompleted} of {section.lessonsTotal}
             </dd>
           </div>
-          <div>
-            <dt>Verbs introduced</dt>
-            <dd>
-              {section.verbsIntroduced} of {section.verbsTotal}
-            </dd>
-          </div>
+          {section.verbsTotal > 0 ? (
+            <div>
+              <dt>Verbs introduced</dt>
+              <dd>
+                {section.verbsIntroduced} of {section.verbsTotal}
+              </dd>
+            </div>
+          ) : null}
         </dl>
         <progress
           className="bar"

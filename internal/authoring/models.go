@@ -149,6 +149,32 @@ func (b *builder) assignModels() {
 		if !taught {
 			continue
 		}
+		if _, g, ok := patternGroup(c.ID); ok {
+			// A participle pattern shows its one complete paradigm, the model
+			// verb's, as far as the lesson has taught it.
+			for _, p := range carries[c.ID] {
+				have := map[string]bool{}
+				for _, f := range byParadigm[p] {
+					if eligible(f, k) {
+						have[f.Features.Cell()] = true
+					}
+				}
+				if len(byParadigm[p]) != len(content.NominalCells) {
+					continue
+				}
+				whole := true
+				for _, cell := range g.Cells {
+					whole = whole && have[cell]
+				}
+				if whole {
+					c.ModelParadigmID = p
+				}
+			}
+			if c.ModelParadigmID == "" {
+				b.errf("concept %s: the model verb's forms are not taught by the lesson that teaches it, so its table cannot be shown", c.ID)
+			}
+			continue
+		}
 		switch {
 		case c.Type == "pattern" && strings.HasSuffix(c.ID, ":sg"):
 			// One verb for both halves: its singular taught by the singular

@@ -36,6 +36,13 @@ func TestEveryEndingStepHasItsTable(t *testing.T) {
 			}
 			c := b.Concept(st.ConceptID)
 			tb := s.FormationTable(ref, st.ConceptID)
+			if strings.HasPrefix(c.ID, "pat:"+content.PtcpPrefix) {
+				// A participle has a table of its own kind (nominal_test.go).
+				if tb != nil {
+					t.Errorf("%s: %s has a table of persons", ref.Lesson.ID, c.ID)
+				}
+				continue
+			}
 			pattern, irregular, contraction := c.Type == "pattern", strings.HasPrefix(c.ID, "irr:"), strings.HasPrefix(c.ID, "rule:contract-") && c.ID != "rule:contract-lengthening"
 			if !pattern && !irregular && !contraction {
 				if tb != nil {
