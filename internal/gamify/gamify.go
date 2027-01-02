@@ -4,6 +4,7 @@ package gamify
 
 import (
 	"sort"
+	"strconv"
 	"time"
 )
 
@@ -25,8 +26,8 @@ const (
 	AchStreak7     = "streak-7"
 )
 
-// AchSection is the achievement for completing a section (1–6).
-func AchSection(order int) string { return "section-" + string(rune('0'+order)) }
+// AchSection is the achievement for completing a section.
+func AchSection(order int) string { return "section-" + strconv.Itoa(order) }
 
 // AchievementTitles are the learner-facing names.
 var AchievementTitles = map[string]string{
@@ -35,6 +36,7 @@ var AchievementTitles = map[string]string{
 	"section-1": "Present indicative complete", "section-2": "Imperfect indicative complete",
 	"section-3": "Future indicative complete", "section-4": "Aorist indicative complete",
 	"section-5": "Perfect indicative complete", "section-6": "Pluperfect indicative complete",
+	"section-7": "Present participles complete",
 }
 
 const dateLayout = "2006-01-02"

@@ -3,12 +3,12 @@ import { Link, useParams } from "react-router";
 
 import { describeError, errorStatus, unwrapData } from "../api/call";
 import { useApiClient } from "../api/client";
-import type { FormRow, ParadigmView, WorkedView } from "../api/types";
+import type { ParadigmView, WorkedView } from "../api/types";
 import { useLoad } from "../api/useLoad";
 import { Greek, RichText } from "../components/Greek";
 import { ArrowLeftIcon, CrossIcon } from "../components/Icons";
 import { LexemeCardView } from "../components/LexemeCardView";
-import { ParadigmTable, PronounCell } from "../components/ParadigmTable";
+import { NominalTable, ParadigmTable, PronounCell } from "../components/ParadigmTable";
 import { ErrorState, InlineAlert, Loading } from "../components/States";
 import { WorkedExample } from "../components/WorkedExample";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -23,62 +23,69 @@ function Paradigm({ paradigm }: { paradigm: ParadigmView }) {
   const forms = paradigm.forms ?? [];
   const [breakdown, setBreakdown] = useState<Breakdown | null>(null);
 
-  async function open(form: FormRow) {
-    if (breakdown?.formId === form.formId) {
+  async function open(formId: string) {
+    if (breakdown?.formId === formId) {
       setBreakdown(null);
       return;
     }
-    setBreakdown({ formId: form.formId, status: "loading" });
+    setBreakdown({ formId, status: "loading" });
     try {
-      const worked = await unwrapData(client.GET("/api/v1/forms/{id}", { params: { path: { id: form.formId } } }));
-      setBreakdown((current) => (current?.formId === form.formId ? { formId: form.formId, status: "ready", worked } : current));
+      const worked = await unwrapData(client.GET("/api/v1/forms/{id}", { params: { path: { id: formId } } }));
+      setBreakdown((current) => (current?.formId === formId ? { formId, status: "ready", worked } : current));
     } catch (failure) {
       setBreakdown((current) =>
-        current?.formId === form.formId ? { formId: form.formId, status: "error", message: describeError(failure) } : current,
+        current?.formId === formId ? { formId, status: "error", message: describeError(failure) } : current,
       );
     }
   }
 
   const panelId = `breakdown-${paradigm.key}`;
+  const button = (formId: string, surface: string) => (
+    <button
+      type="button"
+      className="form-btn"
+      aria-expanded={breakdown?.formId === formId}
+      aria-controls={panelId}
+      onClick={() => void open(formId)}
+      data-testid="form-breakdown"
+      data-form-id={formId}
+    >
+      <Greek>{surface}</Greek>
+      <span className="sr-only"> — show how it is built</span>
+    </button>
+  );
   return (
     <section className="paradigm">
-      <ParadigmTable
-        caption={paradigm.title}
-        label={`${paradigm.title} forms (scrolls sideways on small screens)`}
-        columns={["Person", "Pronoun", "Greek", "English", "In the NT?"]}
-      >
-        {forms.map((form) => (
-          <tr key={form.formId}>
-            <th scope="row">{form.person}</th>
-            <PronounCell pronouns={form.pronouns} />
-            <td>
-              <button
-                type="button"
-                className="form-btn"
-                aria-expanded={breakdown?.formId === form.formId}
-                aria-controls={panelId}
-                onClick={() => void open(form)}
-                data-testid="form-breakdown"
-                data-form-id={form.formId}
-              >
-                <Greek>{form.surface}</Greek>
-                <span className="sr-only"> — show how it is built</span>
-              </button>
-              {form.voiceNote ? <span className="tag tag--plain paradigm__voice">{form.voiceNote}</span> : null}
-            </td>
-            <td>{form.english}</td>
-            <td>
-              {form.attested ? (
-                "yes"
-              ) : (
-                <>
-                  no<span className="sr-only"> (a regular form of the pattern)</span>
-                </>
-              )}
-            </td>
-          </tr>
-        ))}
-      </ParadigmTable>
+      {paradigm.nominal ? (
+        <NominalTable table={paradigm.nominal} renderForm={(cell) => button(cell.formId ?? "", cell.surface)} />
+      ) : (
+        <ParadigmTable
+          caption={paradigm.title}
+          label={`${paradigm.title} forms (scrolls sideways on small screens)`}
+          columns={["Person", "Pronoun", "Greek", "English", "In the NT?"]}
+        >
+          {forms.map((form) => (
+            <tr key={form.formId}>
+              <th scope="row">{form.person}</th>
+              <PronounCell pronouns={form.pronouns} />
+              <td>
+                {button(form.formId, form.surface)}
+                {form.voiceNote ? <span className="tag tag--plain paradigm__voice">{form.voiceNote}</span> : null}
+              </td>
+              <td>{form.english}</td>
+              <td>
+                {form.attested ? (
+                  "yes"
+                ) : (
+                  <>
+                    no<span className="sr-only"> (a regular form of the pattern)</span>
+                  </>
+                )}
+              </td>
+            </tr>
+          ))}
+        </ParadigmTable>
+      )}
       {paradigm.note ? (
         <p className="paradigm__note">
           <RichText text={paradigm.note} />

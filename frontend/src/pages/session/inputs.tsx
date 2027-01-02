@@ -14,6 +14,8 @@ import { settleParse, voiceOptionIds } from "./draft";
  */
 function kindOfLabel(label: string | undefined): string | undefined {
   const name = (label ?? "").toLowerCase();
+  if (name.includes("participle")) return "participle";
+  if (name.includes("case")) return "case";
   if (name.includes("stem")) return "stem";
   if (name.includes("ending")) return "ending";
   if (name.includes("vowel")) return "vowel";
@@ -296,7 +298,7 @@ export function TypedInput({
   );
 }
 
-/** Full parsing: one radio group per dimension, mood fixed and visible. */
+/** Full parsing: one radio group per dimension. What kind of form it is, finite or participle, is given. */
 export function ParseInput({
   name,
   prompt,
@@ -353,7 +355,15 @@ export function ParseInput({
       })}
       {prompt.mood ? (
         <p className="parse__mood">
-          Mood: <strong>{prompt.mood}</strong> <span className="muted">(every form in this course)</span>
+          {prompt.mood === "participle" ? (
+            <>
+              Form: <strong>participle</strong>
+            </>
+          ) : (
+            <>
+              Mood: <strong>{prompt.mood}</strong> <span className="muted">(every finite verb in this course)</span>
+            </>
+          )}
         </p>
       ) : null}
     </div>

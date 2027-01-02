@@ -55,6 +55,9 @@ func TestAFormThatOnlyTheAccentTellsApartIsNotAccepted(t *testing.T) {
 		if !ok {
 			continue // the dictionary form is never asked back (μένω)
 		}
+		if p.twin.Features.IsParticiple() {
+			continue // not taught at this point: see TestTheOtherMoodCountsOnceItIsTaught
+		}
 		checked++
 		sawMenei = sawMenei || (p.asked.ID == "meno.pres.act.3sg" && p.typed == "μενεῖ")
 		res := exercise.Grade(it, exercise.Response{Text: p.typed})

@@ -7,7 +7,8 @@ repository. Read this first; then [`README.md`](README.md) for the overview and
 ## What this is
 
 Koine Didasko teaches the indicative verbs of New Testament Greek: 60 verbs,
-6 tense sections, 89 lessons. **It is a teaching engine, not a conjugation
+6 tense sections, 89 lessons. Participles (sections 7–10, ADR 0019) have
+begun: section 7 has its first 7 lessons. **It is a teaching engine, not a conjugation
 engine.** When pedagogy and implementation convenience conflict, pedagogy wins;
 after that, prefer the simpler implementation.
 
@@ -91,6 +92,12 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   editor. Never change the id of an existing passage. An indicative token of
   a course verb that is no studied form must be classified in
   `pools/policy.json`; do not add a paradigm to make it fit.
+- A participle is not a tense of the indicative (ADR 0019). Its keys begin
+  with `ptcp.` (`ptcp.pres.act`); it has gender, case and number and no
+  person. Author only cells the text attests, except for the pattern's one
+  model verb. The other cells a spelling can be (`alsoCells`) are derived,
+  never typed. Use `Features.Cell()`, `content.SplitKey` and
+  `Section.Owns`, not string surgery on keys.
 - Edit only `content/authoring/`. After any change run `make content-build
   content-validate` and commit the regenerated `content/bundle/` with it; CI
   fails if the committed bundle differs from a rebuild.
@@ -121,6 +128,12 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
   is evidence about `ctx:voice` alone. Never derive a reading, a
   gloss or a question from a corpus tag, and never record a disputed verse as
   `either` yourself: leave it without a reading and add an open question.
+- A participle's mastery is `mood:`, `gender:`, `case:`, `num:` and one cell
+  for the pattern (`cell:ptcp.pres.act`), never a target per cell. `num:` is
+  not `pn:`. A parse offers a dimension only once two of its values are
+  taught and states the rest. Every analysis the spelling allows is right, in
+  a verse too, and a dimension is evidence only where the spelling settles it
+  (ADR 0019). Never score agreement or syntax from a corpus tag.
 - The cell (`cell:<tense>.<voice>.<pn>`) is credited by a parse only when
   tense, voice, person and number are all right.
 - Accents are forgiven in a typed answer unless they spell another real form
@@ -220,7 +233,8 @@ docs/                 ADRs, DEPLOYMENT, SECURITY, CONTENT_AUTHORING, RELEASE_CHE
 ### Scope
 
 No microservices, Redis, queues, runtime LLM calls, plugin systems or a
-universal conjugator. Indicative mood only. Static content stays separate from
+universal conjugator. The indicative, and participles as ADR 0019 sets out;
+no other mood, no infinitive, no noun exercises. Static content stays separate from
 learner state.
 
 ## Deployment

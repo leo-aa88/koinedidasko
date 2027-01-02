@@ -54,7 +54,16 @@ type ReviewView struct {
 var pieceTargetNames = map[string]string{
 	content.BlockPreverb: "The prefix", content.BlockAugment: "The augment", content.BlockReduplication: "Reduplication",
 	content.BlockStem: "Finding the stem", content.BlockTense: "The tense marker", content.BlockVowel: "The connecting vowel",
-	content.BlockEnding: "The personal ending",
+	content.BlockEnding: "The personal ending", content.BlockParticiple: "The participle marker", content.BlockCase: "The case ending",
+}
+
+// tenseLabel names a tense of a review filter: "present", "present participle".
+func tenseLabel(t string) string {
+	bare, participle := strings.CutPrefix(t, content.PtcpPrefix)
+	if participle {
+		return content.TenseNames[bare] + " participle"
+	}
+	return content.TenseNames[bare]
 }
 
 func (s *Service) describeTarget(id string) (label, tense, lexeme string) {
@@ -65,12 +74,23 @@ func (s *Service) describeTarget(id string) (label, tense, lexeme string) {
 			return "Meaning of " + lx.Lemma, "", rest
 		}
 	case "cell":
+		if mood, t, _, ok := content.SplitKey(rest); ok && mood == content.MoodParticiple {
+			return content.ParadigmTitle(rest) + " — gender, case and number together", content.PoolTense(mood, t), ""
+		}
 		p := strings.Split(rest, ".")
 		if len(p) == 3 {
 			return content.TenseNames[p[0]] + " " + content.VoiceNames[p[1]] + " — " + content.PersonNumberNames[p[2]], p[0], ""
 		}
 	case "tense":
 		return "Recognising the " + content.TenseNames[rest], rest, ""
+	case "mood":
+		if name := content.MoodNames[rest]; name != "" {
+			return "Recognising a " + name, "", ""
+		}
+	case "gender", "case":
+		return "Recognising the " + rest + " of a participle", "", ""
+	case "num":
+		return "Recognising the " + rest + " of a participle", "", ""
 	case "voice":
 		return "Recognising the " + content.VoiceNames[rest] + " voice", "", ""
 	case "ctx":
@@ -150,7 +170,7 @@ func (s *Service) Review(ctx context.Context, userID uuid.UUID, f exercise.Filte
 		}
 	}
 	for _, t := range s.Eng.Tenses(sc) {
-		v.Tenses = append(v.Tenses, FilterOption{ID: t, Label: content.TenseNames[t], Count: byTense[t]})
+		v.Tenses = append(v.Tenses, FilterOption{ID: t, Label: tenseLabel(t), Count: byTense[t]})
 	}
 	for i := range s.B.Lexemes {
 		if lx := &s.B.Lexemes[i]; sc.Lexemes[lx.ID] {
@@ -224,7 +244,7 @@ type Stats struct {
 }
 
 // pieceOrder is the order of the pieces in a Greek verb, left to right.
-var pieceOrder = []string{"preverb", "augment", "reduplication", "stem", "tense", "vowel", "ending"}
+var pieceOrder = []string{"preverb", "augment", "reduplication", "stem", "tense", "vowel", "ending", "participle", "case"}
 
 // pieceKinds returns the kinds of piece taught through the learner's current
 // lesson: the first lesson not yet completed, or the last one when the course
@@ -322,7 +342,7 @@ func (s *Service) Progress(ctx context.Context, user store.User) (*ProgressView,
 		v.LessonsTotal += sec.LessonsTotal
 		v.Sections = append(v.Sections, SectionProgress{ID: sec.ID, Title: sec.Title, LessonsCompleted: sec.LessonsCompleted, LessonsTotal: sec.LessonsTotal,
 			VerbsIntroduced: sec.VerbsIntroduced, VerbsTotal: sec.VerbsTotal})
-		tenseSection[sec.Tense] = sec.ID
+		tenseSection[content.PoolTense(sec.Mood, sec.Tense)] = sec.ID
 	}
 	for i := range v.Sections {
 		bySection[v.Sections[i].ID] = &v.Sections[i]
@@ -418,6 +438,9 @@ type ParadigmView struct {
 	Title string    `json:"title"`
 	Note  string    `json:"note,omitempty"`
 	Forms []FormRow `json:"forms"`
+	// Nominal holds the forms of a participle, which have no persons; Forms
+	// is then empty.
+	Nominal *NominalTable `json:"nominal,omitempty"`
 }
 
 // VerbDetail is a verb's card with the forms taught so far, and only those.
@@ -476,6 +499,7 @@ func (s *Service) Verb(ctx context.Context, userID uuid.UUID, id string) (*VerbD
 	d := &VerbDetail{Card: s.Card(lx), Paradigms: []ParadigmView{}}
 	seen := map[string]int{}
 	hidden := map[string]bool{}
+	participles := map[int]map[content.Nominal]NominalCellView{}
 	for _, f := range s.B.FormsOf(id) {
 		if !sc.Eligible(f) {
 			hidden[f.ParadigmID] = true
@@ -487,9 +511,16 @@ func (s *Service) Verb(ctx context.Context, userID uuid.UUID, id string) (*VerbD
 			seen[f.ParadigmID] = idx
 			// A paradigm is one table under its own tense and voice, even when a
 			// form or two inside it has a voice of its own (εἰμί's imperfect).
-			_, pv, _ := strings.Cut(f.ParadigmKey(), ".")
-			d.Paradigms = append(d.Paradigms, ParadigmView{Key: f.ParadigmKey(), Title: content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[pv],
+			d.Paradigms = append(d.Paradigms, ParadigmView{Key: f.ParadigmKey(), Title: content.ParadigmTitle(f.ParadigmKey()),
 				Note: f.Decomposition.Note, Forms: []FormRow{}})
+		}
+		if f.Features.IsParticiple() {
+			if participles[idx] == nil {
+				participles[idx] = map[content.Nominal]NominalCellView{}
+			}
+			n, cell := nominalCell(f)
+			participles[idx][n] = cell
+			continue
 		}
 		row := FormRow{PN: f.Features.PN(), Person: content.PersonNumberNames[f.Features.PN()], Pronouns: s.pronounViews(f.Features.PN()), Surface: f.Citation,
 			English: f.English[0], Attested: f.Provenance.Kind == "attested", FormID: f.ID}
@@ -498,6 +529,9 @@ func (s *Service) Verb(ctx context.Context, userID uuid.UUID, id string) (*VerbD
 			row.VoiceNote = content.VoiceNames[f.Features.Voice] + " in form"
 		}
 		d.Paradigms[idx].Forms = append(d.Paradigms[idx].Forms, row)
+	}
+	for idx, cells := range participles {
+		d.Paradigms[idx].Nominal = newNominalTable(d.Paradigms[idx].Title, cells)
 	}
 	for p := range hidden {
 		if _, ok := seen[p]; !ok {

@@ -191,7 +191,11 @@ type ReadingSpec struct {
 
 // SectionSpec is content/authoring/curriculum/sN.json.
 type SectionSpec struct {
-	ID          string           `json:"id"`
+	ID string `json:"id"`
+	// Tense and Mood belong to the sections after the six of the
+	// indicative, whose tense is their place in the course (ADR 0019).
+	Tense       string           `json:"tense,omitempty"`
+	Mood        string           `json:"mood,omitempty"`
 	Title       string           `json:"title"`
 	Summary     string           `json:"summary"`
 	Subsections []SubsectionSpec `json:"subsections"`

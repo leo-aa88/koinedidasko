@@ -159,17 +159,24 @@ type HeadwordException struct {
 	Explanation   string `json:"explanation"`
 }
 
-// Features are the grammatical features of a form. Mood is always indicative.
+// Features are the grammatical features of a form: person and number of a
+// finite verb, gender, case and number of a participle (see Valid).
 type Features struct {
 	Tense  string `json:"tense"`
 	Mood   string `json:"mood"`
 	Voice  string `json:"voice"`
-	Person int    `json:"person"`
+	Person int    `json:"person,omitempty"`
 	Number string `json:"number"`
+	Gender string `json:"gender,omitempty"`
+	Case   string `json:"case,omitempty"`
 }
 
-// PN is the compact person/number code, e.g. "3pl".
+// PN is the compact person/number code, e.g. "3pl". A participle has no
+// person, so it has none: "".
 func (f Features) PN() string {
+	if f.IsParticiple() {
+		return ""
+	}
 	n := "sg"
 	if f.Number == "plural" {
 		n = "pl"
@@ -177,7 +184,7 @@ func (f Features) PN() string {
 	return string(rune('0'+f.Person)) + n
 }
 
-// Form is one reviewed finite indicative form record.
+// Form is one reviewed form record: a finite indicative or a participle.
 type Form struct {
 	ID         string `json:"id"`
 	LexemeID   string `json:"lexemeId"`
@@ -188,6 +195,10 @@ type Form struct {
 	// Aliases are other accepted real spellings (movable nu, attested variant).
 	Aliases  []string `json:"aliases,omitempty"`
 	Features Features `json:"features"`
+	// AlsoCells are the other cells a participle's spelling can be, by its
+	// endings: -οντος is masculine and neuter. They are analyses, not forms
+	// the course teaches (ADR 0019).
+	AlsoCells []string `json:"alsoCells,omitempty"`
 	// Sense is how the form is rendered in English: "active", "passive" or
 	// "middle". A middle/passive form with sense "active" is a deponent use.
 	Sense string `json:"sense"`
@@ -252,6 +263,9 @@ const (
 	BlockVowel         = "vowel"
 	BlockEnding        = "ending"
 	BlockWhole         = "whole"
+	// Of a participle.
+	BlockParticiple = "participle"
+	BlockCase       = "case"
 )
 
 // BlockLabels are the learner-facing names of block kinds.
@@ -259,6 +273,7 @@ var BlockLabels = map[string]string{
 	BlockPreverb: "prefix", BlockAugment: "augment", BlockReduplication: "reduplication",
 	BlockStem: "stem", BlockTense: "tense marker", BlockVowel: "connecting vowel",
 	BlockEnding: "personal ending", BlockWhole: "whole form",
+	BlockParticiple: "participle marker", BlockCase: "case ending",
 }
 
 // Step is one visible transformation from underlying pieces toward the
@@ -323,6 +338,9 @@ type Analysis struct {
 	Mood   string `json:"mood"`
 	Person int    `json:"person,omitempty"`
 	Number string `json:"number,omitempty"`
+	// Gender and Case are a participle's.
+	Gender string `json:"gender,omitempty"`
+	Case   string `json:"case,omitempty"`
 }
 
 // Passage is an authentic NT verse or marked contiguous excerpt.
@@ -413,11 +431,14 @@ type UnlinkedToken struct {
 	Note    string `json:"note"`
 }
 
-// Section is one of the six tense sections.
+// Section is one section of the course. The first six each teach a tense of
+// the indicative; later ones teach participles (ADR 0019).
 type Section struct {
-	ID             string       `json:"id"`
-	Order          int          `json:"order"`
-	Tense          string       `json:"tense"`
+	ID    string `json:"id"`
+	Order int    `json:"order"`
+	Tense string `json:"tense"`
+	// Mood is empty for the indicative.
+	Mood           string       `json:"mood,omitempty"`
 	Title          string       `json:"title"`
 	Summary        string       `json:"summary"`
 	IntroLexemeIDs []string     `json:"introLexemeIds"`
@@ -428,12 +449,19 @@ type Section struct {
 type Subsection struct {
 	ID    string `json:"id"`
 	Title string `json:"title"`
-	// Voice is act, mp, mid, pas, or "challenge".
+	// Voice is act, mp, mid, pas, "challenge", or "foundations" for lessons
+	// on what every participle has in common.
 	Voice string `json:"voice"`
 	// SharedNote explains why middle and passive are taught together here.
 	SharedNote string   `json:"sharedNote,omitempty"`
 	Lessons    []Lesson `json:"lessons"`
 }
+
+// Subsections that are not about a voice.
+const (
+	SubChallenge   = "challenge"
+	SubFoundations = "foundations"
+)
 
 // Lesson kinds.
 const (

@@ -21,31 +21,55 @@ type Eligibility struct {
 	Verses   map[string]map[string][]corpus.Token // pool -> canonical verse -> linked tokens
 	Form     map[string]*content.Form             // token id -> studied form
 	Unlinked []corpus.Token
-	Tokens   int
+	Tokens   int // indicative
+	// Participles counts the participle tokens of the course's verbs, and
+	// NotTaught those of a verb, tense and voice the course has no
+	// participles of (yet); these need no classification.
+	Participles, NotTaught int
 }
 
 // Eligible recounts, from the token extract, which verses each pool may draw
-// on. A verse is eligible for a pool when it has an indicative token of the
-// verb that links to a studied form of that tense and voice
-// (Bundle.FormForToken). The two bracketed passages are left out (Bracketed).
+// on. A verse is eligible for a pool when it has an indicative token or a
+// participle of the verb that links to a studied form of that tense and voice
+// (Bundle.FormForToken, ParticipleForToken). A participle used as an address
+// (vocative) links to the nominative form but is not drawn. The two bracketed passages are left out (Bracketed).
 func Eligible(b *content.Bundle, corpusDir string) (*Eligibility, error) {
 	toks, err := corpus.ReadVerbTokens(filepath.Join(corpusDir, "nt-verb-tokens.tsv"))
 	if err != nil {
 		return nil, err
 	}
 	e := &Eligibility{Verses: map[string]map[string][]corpus.Token{}, Form: map[string]*content.Form{}}
+	taught := map[string]bool{} // lemma|tense|voice with participles in the course
+	for i := range b.Forms {
+		if f := &b.Forms[i]; f.Features.IsParticiple() {
+			if lx := b.Lexeme(f.LexemeID); lx != nil {
+				taught[lx.Lemma+"|"+f.Features.Tense+"|"+f.Features.Voice] = true
+			}
+		}
+	}
 	for _, t := range toks {
-		if t.Mood != content.MoodIndicative {
+		var f *content.Form
+		switch t.Mood {
+		case content.MoodIndicative:
+			e.Tokens++
+			f = b.FormForToken(t.Lemma, t.TenseCode(), t.VoiceCode(), corpusPerson[t.Person], t.Number, t.Surface)
+		case content.MoodParticiple:
+			e.Participles++
+			f = b.ParticipleForToken(t.Lemma, t.TenseCode(), t.VoiceCode(), t.Gender, t.Case, t.Number, t.Surface)
+			shared := t.VoiceCode() != content.VoiceActive && taught[t.Lemma+"|"+t.TenseCode()+"|"+content.VoiceMP]
+			if f == nil && !shared && !taught[t.Lemma+"|"+t.TenseCode()+"|"+t.VoiceCode()] {
+				e.NotTaught++
+				continue
+			}
+		default:
 			continue
 		}
-		e.Tokens++
-		f := b.FormForToken(t.Lemma, t.TenseCode(), t.VoiceCode(), corpusPerson[t.Person], t.Number, t.Surface)
 		if f == nil {
 			e.Unlinked = append(e.Unlinked, t)
 			continue
 		}
 		e.Form[t.ID] = f
-		if Bracketed(t.Ref) {
+		if Bracketed(t.Ref) || t.Case == "vocative" {
 			continue
 		}
 		k := f.PoolKey()
@@ -81,6 +105,7 @@ func (v *validator) pools(opt Options) {
 		return
 	}
 	v.rep.Stats["pools.tokens.indicative"], v.rep.Stats["pools.tokens.unlinked"] = el.Tokens, len(el.Unlinked)
+	v.rep.Stats["pools.tokens.participles"], v.rep.Stats["pools.tokens.participlesNotTaught"] = el.Participles, el.NotTaught
 
 	// Every indicative token that is no studied form is accounted for: a
 	// real variant the course does not list, a question about the corpus, or
@@ -103,7 +128,7 @@ func (v *validator) pools(opt Options) {
 		u, ok := known[t.ID]
 		switch {
 		case !ok:
-			v.err("pools", t.ID, "%s (%s, %s %s %s) is an indicative token of %s that is no studied form and is not classified in pools/policy.json", t.Surface, t.Ref, t.Tense, t.Voice, t.Person+" "+t.Number, t.Lemma)
+			v.err("pools", t.ID, "%s (%s, %s %s %s) is an %s token of %s that is no studied form and is not classified in pools/policy.json", t.Surface, t.Ref, t.Tense, t.Voice, strings.TrimSpace(strings.Join([]string{t.Person, t.Gender, t.Case, t.Number}, " ")), t.Mood, t.Lemma)
 		case u.Ref != t.Ref || u.Surface != t.Surface:
 			v.err("pools", t.ID, "policy records %s (%s); the corpus has %s (%s)", u.Surface, u.Ref, t.Surface, t.Ref)
 		default:
@@ -142,7 +167,7 @@ func (v *validator) pools(opt Options) {
 			f := b.TargetForm(ps)
 			switch linked := el.Form[tok.ID]; {
 			case linked == nil:
-				v.err("pools", ps.ID, "the highlighted %s is not an attested indicative token of a studied form in the pinned text", tok.Surface)
+				v.err("pools", ps.ID, "the highlighted %s is not an attested indicative token or participle of a studied form in the pinned text", tok.Surface)
 			case linked != f:
 				v.err("pools", ps.ID, "the highlighted %s is recorded as %s; the pinned text makes it %s", tok.Surface, f.ID, linked.ID)
 			}
@@ -170,7 +195,7 @@ func (v *validator) pools(opt Options) {
 	// for the tenses the policy declares complete and reported for the rest.
 	complete := map[string]bool{}
 	for _, t := range b.Pools.Complete {
-		if content.TenseNames[t] == "" {
+		if !content.KnownPoolTense(t) {
 			v.err("pools", t, "policy declares an unknown tense complete")
 		}
 		complete[t] = true
@@ -231,7 +256,7 @@ func (v *validator) pools(opt Options) {
 		}
 		v.rep.Stats["items.checked"]++
 		v.checkItem(it, "pool")
-		for _, variant := range []string{"pn", "tense", "voice"} {
+		for _, variant := range []string{"pn", "tense", "voice", "gender", "case", "number"} {
 			if it, ok := view.Generate(exercise.Request{Kind: exercise.KindGrammar, Variant: variant, PassageID: ps.ID, TokenID: tok}, rand.New(rand.NewSource(1))); ok {
 				v.rep.Stats["items.checked"]++
 				v.checkItem(it, "pool")

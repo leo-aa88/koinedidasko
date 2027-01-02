@@ -86,6 +86,9 @@ type Candidate struct {
 	// Indicative maps "tense.voice.pn" (contextual voice) to the attested
 	// spellings of that cell.
 	Indicative map[string][]Attestation `json:"indicative"`
+	// Participle maps "tense.voice.gender.case.number" ("pres.act.m.nom.sg",
+	// contextual voice, vocatives under "voc") to the attested spellings.
+	Participle map[string][]Attestation `json:"participle"`
 }
 
 // HeadwordHit is one exact dictionary-form occurrence.
@@ -122,6 +125,8 @@ type NTAudit struct {
 	VerbTokens     int            `json:"verbTokens"`
 	Indicative     int            `json:"indicativeTokens"`
 	ByTense        map[string]int `json:"indicativeByTense"`
+	Participles    int            `json:"participleTokens"`
+	PtcpByTense    map[string]int `json:"participleByTense"`
 	NonNFCTokens   int            `json:"nonNfcTokensNormalized"`
 	NonNFCVerses   []string       `json:"nonNfcVerses"`
 	PericopeTokens int            `json:"pericopeAdulteraeTokens"`
@@ -152,6 +157,7 @@ type Result struct {
 	Verses      []Verse
 	VerbTokens  []Token
 	Pronouns    []Pronoun
+	Articles    []Article
 	Audit       Audit
 }
 
@@ -183,9 +189,9 @@ func Import(lock *Lock, cacheDir string, lexemes []LexemeQuery, verseRefs []stri
 		return nil, err
 	}
 	logf("NT: %d tokens", len(nt.Tokens))
-	res.Pronouns = nt.Pronouns()
+	res.Pronouns, res.Articles = nt.Pronouns(), nt.Articles()
 	na := NTAudit{SourceID: SourceNT, Revision: ntSrc.Revision, Tokens: len(nt.Tokens), Verses: len(nt.ByVerse),
-		ByTense: map[string]int{}, NonNFCTokens: nt.NonNFC, NonNFCVerses: nt.NonNFCRefs}
+		ByTense: map[string]int{}, PtcpByTense: map[string]int{}, NonNFCTokens: nt.NonNFC, NonNFCVerses: nt.NonNFCRefs}
 	books := map[string]bool{}
 	lemmaTokens := map[string][]int{}
 	strongLemma := map[string]map[string]int{} // strong -> lemma -> count (verbs)
@@ -201,6 +207,13 @@ func Import(lock *Lock, cacheDir string, lexemes []LexemeQuery, verseRefs []stri
 		if t.Mood == "indicative" {
 			na.Indicative++
 			na.ByTense[t.Tense]++
+		}
+		if t.Mood == "participle" {
+			if t.NominalCell() == "" || t.Person != "" || t.TenseCode() == "" || t.VoiceCode() == "" {
+				return nil, fmt.Errorf("%s %s: a participle tagged tense %q, voice %q, gender %q, case %q, number %q, person %q", t.Ref, t.Surface, t.Tense, t.Voice, t.Gender, t.Case, t.Number, t.Person)
+			}
+			na.Participles++
+			na.PtcpByTense[t.Tense]++
 		}
 		lemmaTokens[t.Lemma] = append(lemmaTokens[t.Lemma], i)
 		if strongLemma[t.Strong] == nil {
@@ -268,9 +281,9 @@ func Import(lock *Lock, cacheDir string, lexemes []LexemeQuery, verseRefs []stri
 			return nil, fmt.Errorf("lexeme %s: NT lemma %q has no verb tokens in %s; a missing count is an error, not zero", lx.ID, lx.NTLemma, SourceNT)
 		}
 		fr.NT = NTFreq{SourceID: SourceNT, Lemma: lx.NTLemma, Count: len(idx), ByMood: map[string]int{}, StrongNumbers: map[string]int{}, Complete: true}
-		cand := Candidate{LexemeID: lx.ID, Lemma: lx.Lemma, Headword: []HeadwordHit{}, Indicative: map[string][]Attestation{}}
+		cand := Candidate{LexemeID: lx.ID, Lemma: lx.Lemma, Headword: []HeadwordHit{}, Indicative: map[string][]Attestation{}, Participle: map[string][]Attestation{}}
 		headKey := greek.AccentKey(lx.Lemma)
-		att := map[string]map[string]*Attestation{}
+		att, ptcp := map[string]map[string]*Attestation{}, map[string]map[string]*Attestation{}
 		for _, i := range idx {
 			t := nt.Tokens[i]
 			fr.NT.ByMood[t.Mood]++
@@ -280,37 +293,45 @@ func Import(lock *Lock, cacheDir string, lexemes []LexemeQuery, verseRefs []stri
 				cand.Headword = append(cand.Headword, HeadwordHit{TokenID: t.ID, Ref: t.Ref, Surface: t.Surface,
 					Analysis: strings.TrimSpace(strings.Join([]string{t.Tense, t.Voice, t.Mood, t.Person, t.Number}, " "))})
 			}
-			if t.Mood != "indicative" {
+			into, key := att, t.TenseCode()+"."+t.VoiceCode()+"."+t.PersonNumber()
+			switch t.Mood {
+			case "indicative":
+			case "participle":
+				into, key = ptcp, t.TenseCode()+"."+t.VoiceCode()+"."+t.NominalCell()
+			default:
 				continue
 			}
-			key := t.TenseCode() + "." + t.VoiceCode() + "." + t.PersonNumber()
-			if att[key] == nil {
-				att[key] = map[string]*Attestation{}
+			if into[key] == nil {
+				into[key] = map[string]*Attestation{}
 			}
 			sk := greek.AccentKey(t.Surface)
-			a := att[key][sk]
+			a := into[key][sk]
 			if a == nil {
 				a = &Attestation{Surface: strings.ToLower(greek.NFC(t.Surface)), TokenID: t.ID}
 				a.Surface = greek.AccentKey(t.Surface)
-				att[key][sk] = a
+				into[key][sk] = a
 			}
 			a.Count++
 			if len(a.Refs) < 3 {
 				a.Refs = append(a.Refs, t.Ref)
 			}
 		}
-		for key, m := range att {
-			for _, a := range m {
-				cand.Indicative[key] = append(cand.Indicative[key], *a)
-			}
-			sort.Slice(cand.Indicative[key], func(i, j int) bool {
-				x, y := cand.Indicative[key][i], cand.Indicative[key][j]
-				if x.Count != y.Count {
-					return x.Count > y.Count
+		collect := func(from map[string]map[string]*Attestation, to map[string][]Attestation) {
+			for key, m := range from {
+				for _, a := range m {
+					to[key] = append(to[key], *a)
 				}
-				return x.Surface < y.Surface
-			})
+				sort.Slice(to[key], func(i, j int) bool {
+					x, y := to[key][i], to[key][j]
+					if x.Count != y.Count {
+						return x.Count > y.Count
+					}
+					return x.Surface < y.Surface
+				})
+			}
 		}
+		collect(att, cand.Indicative)
+		collect(ptcp, cand.Participle)
 		// Independent recount through Strong's grouping.
 		for s := range fr.NT.StrongNumbers {
 			for lemma, n := range strongLemma[s] {
@@ -408,6 +429,9 @@ func Import(lock *Lock, cacheDir string, lexemes []LexemeQuery, verseRefs []stri
 		if len(toks) == 0 {
 			return nil, fmt.Errorf("passage verse %q does not exist in %s", r, SourceNT)
 		}
+		for i := range toks {
+			toks[i] = toks[i].extracted()
+		}
 		res.Verses = append(res.Verses, Verse{Ref: r, Tokens: toks, SHA256: VerseSHA(toks)})
 	}
 	sort.Strings(res.Audit.Flags)
@@ -454,9 +478,10 @@ func inPericope(ref string) bool {
 // WriteVerbTokens writes the per-lexeme token extract as TSV.
 func WriteVerbTokens(path string, toks []Token) error {
 	var b strings.Builder
-	b.WriteString("id\tref\tpos\tsurface\tlemma\ttense\tvoice\tmood\tperson\tnumber\n")
+	b.WriteString("id\tref\tpos\tsurface\tlemma\ttense\tvoice\tmood\tperson\tnumber\tgender\tcase\n")
 	for _, t := range toks {
-		fmt.Fprintf(&b, "%s\t%s\t%d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", t.ID, t.Ref, t.Pos, t.Surface, t.Lemma, t.Tense, t.Voice, t.Mood, t.Person, t.Number)
+		t = t.extracted()
+		fmt.Fprintf(&b, "%s\t%s\t%d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", t.ID, t.Ref, t.Pos, t.Surface, t.Lemma, t.Tense, t.Voice, t.Mood, t.Person, t.Number, t.Gender, t.Case)
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
@@ -472,20 +497,20 @@ func ReadVerbTokens(path string) ([]Token, error) {
 		return nil, err
 	}
 	lines := strings.Split(strings.TrimRight(string(raw), "\n"), "\n")
-	if len(lines) == 0 || lines[0] != "id\tref\tpos\tsurface\tlemma\ttense\tvoice\tmood\tperson\tnumber" {
+	if len(lines) == 0 || lines[0] != "id\tref\tpos\tsurface\tlemma\ttense\tvoice\tmood\tperson\tnumber\tgender\tcase" {
 		return nil, fmt.Errorf("%s: unexpected header", path)
 	}
 	out := make([]Token, 0, len(lines)-1)
 	for i, line := range lines[1:] {
 		f := strings.Split(line, "\t")
-		if len(f) != 10 {
+		if len(f) != 12 {
 			return nil, fmt.Errorf("%s: line %d has %d fields", path, i+2, len(f))
 		}
 		pos, err := strconv.Atoi(f[2])
 		if err != nil {
 			return nil, fmt.Errorf("%s: line %d: %v", path, i+2, err)
 		}
-		out = append(out, Token{ID: f[0], Ref: f[1], Pos: pos, Surface: f[3], Lemma: f[4], Class: "verb", Tense: f[5], Voice: f[6], Mood: f[7], Person: f[8], Number: f[9]})
+		out = append(out, Token{ID: f[0], Ref: f[1], Pos: pos, Surface: f[3], Lemma: f[4], Class: "verb", Tense: f[5], Voice: f[6], Mood: f[7], Person: f[8], Number: f[9], Gender: f[10], Case: f[11]})
 	}
 	return out, nil
 }

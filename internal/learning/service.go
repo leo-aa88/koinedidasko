@@ -181,12 +181,14 @@ type SubsectionView struct {
 	Lessons    []LessonSummary `json:"lessons"`
 }
 
-// SectionView is one tense section on the path.
+// SectionView is one section on the path.
 type SectionView struct {
-	ID               string           `json:"id"`
-	Order            int              `json:"order"`
-	Title            string           `json:"title"`
-	Tense            string           `json:"tense"`
+	ID    string `json:"id"`
+	Order int    `json:"order"`
+	Title string `json:"title"`
+	Tense string `json:"tense"`
+	// Mood is empty for a section on the indicative.
+	Mood             string           `json:"mood,omitempty" enum:"participle"`
 	Summary          string           `json:"summary"`
 	Status           string           `json:"status" enum:"locked,available,completed"`
 	LessonsCompleted int              `json:"lessonsCompleted"`
@@ -233,7 +235,7 @@ func (s *Service) Curriculum(ctx context.Context, userID uuid.UUID) (*Curriculum
 	}
 	for si := range s.B.Sections {
 		sec := &s.B.Sections[si]
-		sv := SectionView{ID: sec.ID, Order: sec.Order, Title: sec.Title, Tense: sec.Tense, Summary: sec.Summary, VerbsTotal: len(sec.IntroLexemeIDs), Status: LessonLocked}
+		sv := SectionView{ID: sec.ID, Order: sec.Order, Title: sec.Title, Tense: sec.Tense, Mood: sec.Mood, Summary: sec.Summary, VerbsTotal: len(sec.IntroLexemeIDs), Status: LessonLocked}
 		for _, id := range sec.IntroLexemeIDs {
 			if sc.Lexemes[id] {
 				sv.VerbsIntroduced++
@@ -399,6 +401,8 @@ type StepView struct {
 	// Table is the paradigm shown with an explanation that introduces
 	// endings, an irregular paradigm or a contraction.
 	Table *FormationTable `json:"table,omitempty"`
+	// Nominal is the same for a participle, or the article as a reference.
+	Nominal *NominalTable `json:"nominal,omitempty"`
 }
 
 // FormationTable is a model paradigm shown in a lesson step (ADR 0014). It
@@ -523,8 +527,19 @@ func pieceRole(f *content.Form, b content.Block, lx *content.Lexeme, hasPreverb 
 			return ""
 		}
 		return whoOf[fmt.Sprintf("%d%s", f.Features.Person, f.Features.Number)]
+	case content.BlockParticiple:
+		if b.Label == content.LabelParticipleEnding {
+			return "marks a participle: " + describeCell(f)
+		}
+		return "marks a participle"
+	case content.BlockCase:
+		return describeCell(f)
 	}
 	return ""
+}
+
+func describeCell(f *content.Form) string {
+	return content.Nominal{Gender: f.Features.Gender, Case: f.Features.Case, Number: f.Features.Number}.Describe()
 }
 
 func passageCard(p *content.Passage, target string) PassageCard {
@@ -648,6 +663,7 @@ func (s *Service) Lesson(ctx context.Context, userID uuid.UUID, lessonID string)
 			sv.Guided = &GuidedView{Prompt: st.Guided.Prompt, Options: st.Guided.Options, Answer: st.Guided.Answer, Why: st.Guided.Why}
 		case content.StepExplain:
 			sv.Table = s.FormationTable(ref, st.ConceptID)
+			sv.Nominal = s.NominalTable(ref, st.ConceptID)
 		}
 		v.PracticeReady = v.PracticeReady && sv.Seen
 		v.Steps = append(v.Steps, sv)
@@ -746,7 +762,7 @@ func (s *Service) FormationTable(ref *content.LessonRef, conceptID string) *Form
 	t := &FormationTable{Lemma: lx.Lemma, Rows: []FormationRow{}}
 	endingsOnly := true
 	for _, f := range s.B.FormsOf(lexemeID) {
-		if f.ParadigmID != c.ModelParadigmID || !at.Eligible(f) || (singularOnly && f.Features.Number != "singular") {
+		if f.ParadigmID != c.ModelParadigmID || f.Features.IsParticiple() || !at.Eligible(f) || (singularOnly && f.Features.Number != "singular") {
 			continue
 		}
 		if t.Title == "" {

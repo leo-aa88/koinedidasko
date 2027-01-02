@@ -59,7 +59,7 @@
                 "An English verb needs helpers: “we are writing” takes three words. A Greek verb packs the same information into one word, γράφομεν, by snapping pieces together like LEGO bricks.",
                 "The dictionary form of a verb is called its lemma (γράφω, “I write”). Take off the ending and you have the stem (γραφ-), the brick that carries the meaning.",
                 "The ending tells you the person (who: I/we = 1st, you = 2nd, he/she/it/they = 3rd) and the number (singular = one, plural = more than one). Greek rarely needs a separate word for “I” or “we”.",
-                "Other bricks tell you the tense (the time and the way the action is viewed) and the voice (whether the subject does the action or receives it). The mood says how the statement is meant; in this course every form is indicative, the mood of plain statements and questions."
+                "Other bricks tell you the tense (the time and the way the action is viewed) and the voice (whether the subject does the action or receives it). The mood says how the statement is meant; in the six sections on tenses every form is indicative, the mood of plain statements and questions."
               ],
               "conceptId": "orient:verb"
             },

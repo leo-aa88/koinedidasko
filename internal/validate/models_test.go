@@ -15,8 +15,8 @@ func TestModelParadigmsAreTaughtWhereTheyAreShown(t *testing.T) {
 	if errs, _ := problems(rep, "models"); len(errs) != 0 {
 		t.Fatalf("model errors: %v", errs)
 	}
-	if rep.Stats["formationTables"] != 67 {
-		t.Errorf("tables: %d, want 67", rep.Stats["formationTables"])
+	if rep.Stats["formationTables"] != 72 {
+		t.Errorf("tables: %d, want 72 (67 of the indicative, 5 of the present active participle)", rep.Stats["formationTables"])
 	}
 
 	refused := func(name string, mutate func(b *content.Bundle), fragment string) {

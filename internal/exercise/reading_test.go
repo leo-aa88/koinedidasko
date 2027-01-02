@@ -100,8 +100,8 @@ func TestReadingLessonsUseOnlyNewTestamentVerses(t *testing.T) {
 			firstVerses[attempt] = strings.Join(refs, "|")
 		}
 	}
-	if reading != 14 {
-		t.Fatalf("%d reading lessons, want 14", reading)
+	if reading != 15 {
+		t.Fatalf("%d reading lessons, want 15", reading)
 	}
 	// An ordinary lesson still mixes bare forms.
 	ref := b.Lesson("s1-act-2")

@@ -42,6 +42,10 @@
   --c-sage-tint: #d3e8d3; /* stem: sage */
   --c-rose: #9a3d36;
   --c-rose-tint: #f8d6d3; /* ending: rose */
+  --c-clay: #7d4a2c;
+  --c-clay-tint: #ecd9c6; /* participle marker: clay */
+  --c-fern: #55661a;
+  --c-fern-tint: #e6ecc0; /* case ending: fern */
 
   --c-ok: #1d6842;
   --c-ok-tint: #e1f1e6;

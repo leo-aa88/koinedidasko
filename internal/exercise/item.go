@@ -129,8 +129,8 @@ type Answer struct {
 //
 //	""            the whole item: right or wrong with it
 //	lemma, tense, voice, pn   one field of a parse
-//	cell          a parse: right only when tense, voice, person and number
-//	              are all right
+//	gender, case, number      one field of a participle's parse
+//	cell          a parse: right only when every field but the verb is right
 //	pieces:<kinds>  a built form: right when every piece of those kinds
 //	              (comma-separated) is in its place
 //	blame         a choice among real forms: credited when the item is right;
@@ -207,8 +207,24 @@ func (sc Scope) Eligible(f *content.Form) bool {
 // EligibleForms returns every form the scope may be tested on, in stable order.
 func (e *Engine) EligibleForms(sc Scope) []*content.Form { return e.View(sc).eligible }
 
-// Tenses returns the tenses with at least one eligible form, in course order.
-func (e *Engine) Tenses(sc Scope) []string { return e.View(sc).tenses }
+// Tenses returns what a review can be narrowed to (Filter.Tense): the tenses
+// with at least one eligible form, in course order, those of the indicative
+// first and then those of the participle ("ptcp.pres").
+func (e *Engine) Tenses(sc Scope) []string {
+	seen := map[string]bool{}
+	for _, f := range e.EligibleForms(sc) {
+		seen[content.PoolTense(f.Features.Mood, f.Features.Tense)] = true
+	}
+	var out []string
+	for _, mood := range content.Moods {
+		for _, t := range content.Tenses {
+			if key := content.PoolTense(mood, t); seen[key] {
+				out = append(out, key)
+			}
+		}
+	}
+	return out
+}
 
 // ---- helpers ---------------------------------------------------------------
 
@@ -238,6 +254,8 @@ type View struct {
 	// voiceNames are the voices the learner has been taught to name: the
 	// voices of the forms known whose voice is taught.
 	voiceNames map[string]bool
+	// nominal are the genders, cases and numbers of the participles known.
+	nominal map[string]bool
 }
 
 // View indexes everything a learner has been taught: the scope of a review.
@@ -246,7 +264,7 @@ func (e *Engine) View(sc Scope) *View { return e.ViewWithin(sc, nil) }
 // ViewWithin indexes a session: of what the learner has been taught, the
 // forms that allow admits. allow == nil admits everything.
 func (e *Engine) ViewWithin(sc Scope, allow func(*content.Form) bool) *View {
-	v := &View{e: e, sc: sc, in: map[string]bool{}, byLexeme: map[string][]*content.Form{}, byCell: map[string][]*content.Form{}, shared: map[string]bool{}}
+	v := &View{e: e, sc: sc, in: map[string]bool{}, byLexeme: map[string][]*content.Form{}, byCell: map[string][]*content.Form{}, shared: map[string]bool{}, nominal: map[string]bool{}}
 	seen := map[string]bool{}
 	for i := range e.B.Forms {
 		f := &e.B.Forms[i]
@@ -257,6 +275,9 @@ func (e *Engine) ViewWithin(sc Scope, allow func(*content.Form) bool) *View {
 			continue
 		}
 		v.known = append(v.known, f)
+		if f.Features.IsParticiple() {
+			v.nominal[f.Features.Gender], v.nominal[f.Features.Case], v.nominal[f.Features.Number] = true, true, true
+		}
 		seen[f.Features.Tense] = true
 		if allow != nil && !allow(f) {
 			continue
@@ -343,7 +364,6 @@ func (e *Engine) LessonScope(sc Scope, ref *content.LessonRef) LessonScope {
 		return m
 	}
 	focus, compare, intro, teaches := set(l.Practice.FocusParadigms), set(l.Practice.CompareParadigms), set(l.IntroLexemeIDs), set(l.TeachesConceptIDs)
-	tense := ref.Section.Tense
 	carries := func(f *content.Form) bool {
 		if f.VoiceConceptID != "" && teaches[f.VoiceConceptID] {
 			return true
@@ -384,7 +404,7 @@ func (e *Engine) LessonScope(sc Scope, ref *content.LessonRef) LessonScope {
 		}
 		switch l.Practice.Verbs {
 		case content.VerbsTaught:
-			return f.Features.Tense == tense || compare[key] || intro[f.LexemeID] || carries(f)
+			return ref.Section.Owns(key) || compare[key] || intro[f.LexemeID] || carries(f)
 		case content.VerbsOwn:
 			if compare[key] {
 				return verbs[f.LexemeID]
@@ -425,7 +445,11 @@ func (g *gen) shuffle(o []Option) {
 }
 
 // Describe names a form's grammar for learners: "present active, 1st person plural".
+// A participle is a "present active participle, masculine nominative singular".
 func Describe(f *content.Form) string {
+	if f.Features.IsParticiple() {
+		return paradigmName(f) + ", " + nominal(f).Describe()
+	}
 	return content.TenseNames[f.Features.Tense] + " " + content.VoiceNames[f.Features.Voice] + ", " + content.PersonNumberNames[f.Features.PN()]
 }
 
@@ -454,11 +478,14 @@ const TargetContextVoice = "ctx:voice"
 
 // PieceKinds are the piece kinds that have a mastery target, in word order.
 var PieceKinds = []string{content.BlockPreverb, content.BlockAugment, content.BlockReduplication, content.BlockStem,
-	content.BlockTense, content.BlockVowel, content.BlockEnding}
+	content.BlockTense, content.BlockVowel, content.BlockEnding, content.BlockParticiple, content.BlockCase}
 
 // blame lists the targets of f that choosing d instead of f shows confusion
 // about: every dimension in which d differs.
 func blame(f, d *content.Form) []string {
+	if f.Features.IsParticiple() || d.Features.IsParticiple() {
+		return blameAcross(f, d)
+	}
 	out := []string{}
 	if d.LexemeID != f.LexemeID {
 		out = append(out, TargetLex(f.LexemeID))
@@ -485,10 +512,10 @@ func blame(f, d *content.Form) []string {
 	return out
 }
 
-// sameAnalysis reports whether two forms of a verb share tense, voice, person
-// and number.
+// sameAnalysis reports whether two forms of a verb share mood, tense, voice
+// and cell.
 func sameAnalysis(f, d *content.Form) bool {
-	return f.LexemeID == d.LexemeID && f.Features.Tense == d.Features.Tense && f.Features.Voice == d.Features.Voice && f.Features.PN() == d.Features.PN()
+	return f.LexemeID == d.LexemeID && f.Features.Mood == d.Features.Mood && f.Features.Tense == d.Features.Tense && f.Features.Voice == d.Features.Voice && f.Features.Cell() == d.Features.Cell()
 }
 
 // discriminated turns the blame of an item's wrong choices into its evidence:
@@ -502,7 +529,7 @@ func discriminated(f *content.Form, blames map[string][]string) []Evidence {
 		}
 	}
 	var out []Evidence
-	for _, t := range []string{TargetLex(f.LexemeID), TargetTense(f.Features.Tense), TargetVoice(f.Features.Voice), TargetPN(f.Features.PN()), TargetCell(f)} {
+	for _, t := range formTargets(f) {
 		if has[t] {
 			out = append(out, Evidence{Target: t, Field: OnBlame})
 		}
@@ -614,7 +641,7 @@ func (g *gen) voiceEvidence(f *content.Form, it *Item) {
 func (g *gen) ruleTargets(f *content.Form) []Evidence {
 	var out []Evidence
 	for _, c := range f.ConceptIDs {
-		if !strings.HasPrefix(c, "pat:") {
+		if !strings.HasPrefix(c, "pat:") && !strings.HasPrefix(c, "mood:") {
 			out = append(out, Evidence{Target: c, Field: OnPositive})
 		}
 	}
@@ -660,6 +687,12 @@ func distance(a, b *content.Form) int {
 	if a.Features.Number != b.Features.Number {
 		d++
 	}
+	if a.Features.Gender != b.Features.Gender {
+		d++
+	}
+	if a.Features.Case != b.Features.Case {
+		d++
+	}
 	if a.LexemeID != b.LexemeID {
 		d += 2
 	}
@@ -679,11 +712,12 @@ func sameSpelling(a, b *content.Form) bool {
 }
 
 // neighbours returns eligible forms other than f, nearest first: same verb
-// with one feature changed, then two, …, then the same cell of other verbs.
+// with one feature changed, then two, …, then the same cell of other verbs
+// (for a participle, its pattern). They are all of the form's own mood.
 func (g *gen) neighbours(f *content.Form) []*content.Form {
 	var out []*content.Form
 	for _, c := range g.byLexeme[f.LexemeID] {
-		if c.ID != f.ID {
+		if c.ID != f.ID && c.Features.Mood == f.Features.Mood {
 			out = append(out, c)
 		}
 	}
@@ -725,6 +759,9 @@ func (g *gen) explain(f *content.Form) string {
 	s := fmt.Sprintf("%s = %s: “%s”.", f.Surface, g.describe(f), f.English[0])
 	if f.Applicability == "deponent" {
 		s += " The form is " + content.VoiceNames[f.Features.Voice] + ", but this verb uses it with an active meaning."
+	}
+	if f.Features.IsParticiple() {
+		return s + g.otherReadings(f)
 	}
 	if f.Features.Voice == content.VoiceMP {
 		switch f.Sense {

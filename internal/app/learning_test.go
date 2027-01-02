@@ -637,12 +637,12 @@ func TestWholeCourse(t *testing.T) {
 			t.Fatalf("lesson %s did not end with its New Testament capstone (ended with %s)", ref.Lesson.ID, last)
 		}
 	}
-	if readingLessons != 14 {
-		t.Errorf("%d New Testament reading lessons were checked, want 14 (one per voice subsection)", readingLessons)
+	if readingLessons != 15 {
+		t.Errorf("%d New Testament reading lessons were checked, want 15 (one per voice subsection, one for the foundations of the participle)", readingLessons)
 	}
 	cur := decode[learning.CurriculumView](t, c.do("GET", "/api/v1/curriculum", nil))
 	for _, s := range cur.Sections {
-		if s.Status != "completed" || s.VerbsIntroduced != 10 {
+		if s.Status != "completed" || s.VerbsIntroduced != s.VerbsTotal || (s.VerbsTotal != 10 && s.Mood == "") {
 			t.Errorf("section %s: status %s, %d verbs", s.ID, s.Status, s.VerbsIntroduced)
 		}
 	}
@@ -656,8 +656,35 @@ func TestWholeCourse(t *testing.T) {
 	}
 	// At the end of the course every kind of piece has been met.
 	me := decode[api.MeView](t, want(t, c.do("GET", "/api/v1/me", nil), 200))
-	if got := strings.Join(me.Stats.PieceKinds, " "); got != "preverb augment reduplication stem tense vowel ending" {
+	if got := strings.Join(me.Stats.PieceKinds, " "); got != "preverb augment reduplication stem tense vowel ending participle case" {
 		t.Errorf("piece kinds at the end of the course: %q", got)
+	}
+	// The participles can be reviewed by themselves, and the present
+	// indicative without them.
+	env.app.Clock.Advance(16 * time.Minute)
+	labels := map[string]string{}
+	for _, o := range decode[learning.ReviewView](t, want(t, c.do("GET", "/api/v1/review?tense=ptcp.pres", nil), 200)).Tenses {
+		labels[o.ID] = o.Label
+	}
+	if labels["pres"] != "present" || labels["ptcp.pres"] != "present participle" {
+		t.Errorf("review filters: %v", labels)
+	}
+	for tense, participle := range map[string]bool{"ptcp.pres": true, "pres": false} {
+		sv := decode[learning.SessionView](t, want(t, c.do("POST", "/api/v1/sessions", map[string]any{"kind": "practice", "tense": tense}), 200))
+		var items []store.SessionItem
+		if err := env.db.Where("session_id = ?", sv.ID).Find(&items).Error; err != nil || len(items) == 0 {
+			t.Fatalf("practice of %s: %d questions, %v", tense, len(items), err)
+		}
+		for _, row := range items {
+			var it exercise.Item
+			if err := json.Unmarshal(row.Snapshot, &it); err != nil {
+				t.Fatal(err)
+			}
+			if f := bundle.Form(it.FormID); f != nil && (f.Features.Tense != "pres" || f.Features.IsParticiple() != participle) {
+				t.Errorf("practice of %s asks about %s", tense, f.ID)
+			}
+		}
+		want(t, c.do("POST", "/api/v1/sessions/"+sv.ID+"/abandon", nil), 200)
 	}
 	t.Logf("walked %d lessons, %d sections, %d verbs", len(bundle.Lessons()), len(cur.Sections), cur.VerbsIntroduced)
 }

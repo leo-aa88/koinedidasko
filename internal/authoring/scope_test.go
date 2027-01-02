@@ -24,7 +24,7 @@ func TestTheBuildRequiresTheVerbsOfARegularLesson(t *testing.T) {
 		{content.LessonChallenge, content.VerbsOwn, "is for regular lessons"},
 	} {
 		b := &builder{}
-		b.checkScope("pres", &content.Lesson{ID: "x", Kind: c.kind, IntroLexemeIDs: []string{"lyo"},
+		b.checkScope(&content.Section{Tense: "pres"}, &content.Lesson{ID: "x", Kind: c.kind, IntroLexemeIDs: []string{"lyo"},
 			Practice: content.Practice{Verbs: c.verbs, FocusParadigms: []string{"pres.act"}}})
 		got := strings.Join(b.errs, "; ")
 		if (c.want == "") != (got == "") || !strings.Contains(got, c.want) {

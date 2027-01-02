@@ -50,6 +50,19 @@ the rest. Requirement-level traceability is in
 - [x] Two-way corpus cross-check clean; validator: 0 errors.
 - [x] Corpus/analysis disagreements recorded as open questions, not hidden.
 
+## P5 — Participles ([ADR 0019](adr/0019-participles.md))
+
+- [x] Model, corpus import, build, validator, engine, service and interface for
+      participles, proved on the present active.
+- [x] Section 7 foundations: 7 lessons, 26 familiar verbs, 132 forms,
+      a pool of 60 verses for the present participle.
+- [ ] Corpus audit and the choice of the forty new verbs.
+- [ ] Section 7: contract verbs, εἰμί and the μι-verbs, middle/passive, the ten
+      new verbs, its challenge.
+- [ ] A parse that asks finite or participle; paradigm-level exclusions; sourced
+      principal parts; the agreement annotation.
+- [ ] Sections 8 (aorist), 9 (perfect), 10 (participles in context).
+
 ## P4 — Verification and delivery
 
 - [x] Unit, integration (PostgreSQL) and browser suites; results recorded in
@@ -69,7 +82,7 @@ the rest. Requirement-level traceability is in
 
 | Kind | Blocker | Who can clear it |
 | --- | --- | --- |
-| Linguistic review | 3,800 review units unapproved; 23 open questions | a qualified Koine Greek reviewer, appointed by the owner |
+| Linguistic review | 3,907 review units unapproved; 24 open questions | a qualified Koine Greek reviewer, appointed by the owner |
 | Owner step | make `contact@koinedidasko.com` receive mail; have the privacy notice and terms read by a lawyer if the site grows | owner |
 | External access | Resend account and API key; Cloudflare DNS records | owner |
 | Verification still owed | no real email sent; no restore drill; no screen-reader pass; no learner trial | after the first deploy |
@@ -78,6 +91,7 @@ the rest. Requirement-level traceability is in
 
 | Decision | Record |
 | --- | --- |
+| Participles: four more sections, forty more verbs, gender, case and number | [ADR 0019](adr/0019-participles.md) |
 | Framework envelope, health paths, env aliases, one `cmd/content` tool | ADR 0001 |
 | Own magic-link adapter; framework CSRF reused; no JWT | ADR 0002 |
 | Authored paradigms proven by assembly; a paradigm is included only if at least one of its cells is attested in the NT (one flagged exception: λύω present middle/passive) | ADR 0003 |

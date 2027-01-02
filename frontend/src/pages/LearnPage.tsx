@@ -127,12 +127,14 @@ function Section({ section }: { section: SectionView }) {
               {section.lessonsCompleted} of {section.lessonsTotal}
             </dd>
           </div>
-          <div>
-            <dt>Verbs introduced</dt>
-            <dd>
-              {section.verbsIntroduced} of {section.verbsTotal}
-            </dd>
-          </div>
+          {section.verbsTotal > 0 ? (
+            <div>
+              <dt>Verbs introduced</dt>
+              <dd>
+                {section.verbsIntroduced} of {section.verbsTotal}
+              </dd>
+            </div>
+          ) : null}
         </dl>
         <progress
           className="bar"

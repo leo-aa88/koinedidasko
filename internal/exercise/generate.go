@@ -20,7 +20,8 @@ type Request struct {
 	PassageID string
 	TokenID   string
 	// Variant selects a sub-type: lexical "g2e"/"e2g"; grammar "pn"/"tense"/"voice",
-	// and for a verse also "use" (the contextual reading of a shared form).
+	// and for a verse also "use" (the contextual reading of a shared form);
+	// "mood", and for a participle "gender"/"case"/"number".
 	Variant string
 }
 
@@ -178,12 +179,12 @@ func (g *gen) lexical(lx *content.Lexeme, variant string) *Item {
 
 // ---- translation -----------------------------------------------------------
 
-// englishOf returns every English gloss that is correct for the spelling of
-// f: glosses of every eligible form spelled like it.
+// homographs are the forms of the inventory spelled like f, f included. A
+// form of a mood the learner has not met is left out (ADR 0019).
 func (g *gen) homographs(f *content.Form) []*content.Form {
 	var out []*content.Form
 	for _, h := range g.e.B.Homographs(f.Surface) {
-		if sameSpelling(f, h) {
+		if sameSpelling(f, h) && g.moodTaught(h.Features.Mood) {
 			out = append(out, h)
 		}
 	}
@@ -191,6 +192,9 @@ func (g *gen) homographs(f *content.Form) []*content.Form {
 }
 
 func (g *gen) g2e(f *content.Form) *Item {
+	if f.Features.IsParticiple() {
+		return nil // “having” names no cell
+	}
 	valid := map[string]bool{}
 	for _, h := range g.homographs(f) {
 		for _, en := range h.English {
@@ -229,6 +233,9 @@ func (g *gen) g2e(f *content.Form) *Item {
 }
 
 func (g *gen) e2g(f *content.Form) *Item {
+	if f.Features.IsParticiple() {
+		return nil
+	}
 	correct := Option{ID: g.id(), Text: f.Surface, Lang: "grc"}
 	lx := g.lexeme(f)
 	it := &Item{Kind: KindE2G, Key: "e2g:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
@@ -314,6 +321,9 @@ func (g *gen) paradigm(f *content.Form) []*content.Form {
 }
 
 func (g *gen) ending(f *content.Form) *Item {
+	if f.Features.IsParticiple() {
+		return g.participleEnding(f)
+	}
 	if f.Decomposition.WholeForm || endingOf(f) == "" || endingOf(f) == "–" {
 		return nil
 	}
@@ -389,6 +399,15 @@ func (g *gen) voices(tense string) []string {
 }
 
 func (g *gen) grammar(f *content.Form, variant string) *Item {
+	switch {
+	case variant == VariantMood:
+		return g.mood(f)
+	case f.Features.IsParticiple():
+		if dimValues[variant] == nil {
+			return nil
+		}
+		return g.nominalChoice(f, variant)
+	}
 	it := &Item{Kind: KindGrammar, Key: "grammar:" + variant + ":" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
 		Prompt:   Prompt{Greek: f.Surface},
 		Answer:   Answer{Diagnostics: map[string]string{}},
@@ -483,6 +502,9 @@ func (g *gen) grammar(f *content.Form, variant string) *Item {
 // decompose asks what one highlighted piece is. want names the kind of piece
 // to ask about (a review of that piece); "" picks any piece.
 func (g *gen) decompose(f *content.Form, want string) *Item {
+	if f.Features.IsParticiple() {
+		return g.participlePiece(f, want)
+	}
 	d := f.Decomposition
 	if d.WholeForm || len(d.Blocks) < 2 {
 		return nil
@@ -617,15 +639,18 @@ func (g *gen) assemble(f *content.Form) *Item {
 		Answer:   Answer{Diagnostics: map[string]string{}},
 		Feedback: Feedback{Correct: blocksLine(f) + " → " + f.Surface, Explanation: g.explain(f), FormID: f.ID},
 		Hint:     "Order: " + kindsLine(f) + "."}
+	if f.Features.IsParticiple() {
+		it.Prompt.Cue = joinCue(lx.Lemma, paradigmName(f), nominal(f).Describe())
+	}
 	type key struct{ kind, text string }
-	seen := map[key]bool{}
+	seen, texts := map[key]bool{}, map[string]bool{}
 	var tray []Option
 	for _, b := range d.Blocks {
 		if b.Text == "–" {
 			continue // "no ending" is not a brick to place
 		}
 		op := Option{ID: g.id(), Text: b.Text, Lang: "grc", Label: b.Label}
-		seen[key{b.Kind, b.Text}] = true
+		seen[key{b.Kind, b.Text}], texts[b.Text] = true, true
 		it.Answer.Sequence = append(it.Answer.Sequence, op.ID)
 		it.Answer.SequenceKinds = append(it.Answer.SequenceKinds, b.Kind)
 		tray = append(tray, op)
@@ -637,6 +662,9 @@ func (g *gen) assemble(f *content.Form) *Item {
 	// the connecting vowel and the ending; a rule or stem concept is graded
 	// on the pieces that show it, or credited only by a correct build.
 	it.Evidence = []Evidence{{Target: TargetCell(f), Field: OnPieces(content.BlockVowel, content.BlockEnding)}}
+	if f.Features.IsParticiple() {
+		it.Evidence[0].Field = OnPieces(content.BlockParticiple, content.BlockCase)
+	}
 	kinds := map[string]bool{}
 	for _, k := range it.Answer.SequenceKinds {
 		if !kinds[k] {
@@ -650,16 +678,27 @@ func (g *gen) assemble(f *content.Form) *Item {
 		}
 		it.Evidence = append(it.Evidence, ev)
 	}
-	// Distractor bricks from the nearest real forms of the same verb.
+	// Distractor bricks from the nearest real forms of the same verb. Most
+	// verbs have few participles in the course, so a participle also takes the
+	// markers and endings (not the stems) of its pattern on other verbs.
 	for _, n := range g.neighbours(f) {
-		if n.LexemeID != f.LexemeID || n.Decomposition.WholeForm {
+		other := n.LexemeID != f.LexemeID
+		if other && !f.Features.IsParticiple() || n.Decomposition.WholeForm {
 			continue
 		}
 		for _, b := range n.Decomposition.Blocks {
+			if other && b.Kind != content.BlockParticiple && b.Kind != content.BlockCase {
+				continue
+			}
+			// -ων is a whole participle ending and also a case ending: never
+			// two bricks that look the same.
+			if f.Features.IsParticiple() && texts[b.Text] {
+				continue
+			}
 			if len(tray) >= len(it.Answer.Sequence)+4 || seen[key{b.Kind, b.Text}] || b.Text == "–" {
 				continue
 			}
-			seen[key{b.Kind, b.Text}] = true
+			seen[key{b.Kind, b.Text}], texts[b.Text] = true, true
 			op := Option{ID: g.id(), Text: b.Text, Lang: "grc", Label: b.Label}
 			it.Answer.Diagnostics[op.ID] = fmt.Sprintf("%s (%s) belongs to %s, %s.", b.Text, b.Label, n.Surface, g.describe(n))
 			tray = append(tray, op)
@@ -682,7 +721,7 @@ func (g *gen) transform(f *content.Form) *Item {
 	for _, c := range g.neighbours(f) {
 		// A change that leaves the meaning as it was is no exercise: εἰμί's
 		// ἦμεν and ἤμεθα differ in voice and both say "we were".
-		if c.LexemeID == f.LexemeID && distance(f, c) == 1 && !sameSpelling(f, c) && g.voiceTaught(c) && c.English[0] != f.English[0] {
+		if c.LexemeID == f.LexemeID && distance(f, c) == 1 && !sameSpelling(f, c) && g.voiceTaught(c) && (c.English[0] != f.English[0] || f.Features.IsParticiple()) {
 			targets = append(targets, c)
 		}
 	}
@@ -696,6 +735,10 @@ func (g *gen) transform(f *content.Form) *Item {
 	switch {
 	case t.Features.Number != f.Features.Number:
 		feature = "number"
+	case t.Features.Gender != f.Features.Gender:
+		feature = "gender"
+	case t.Features.Case != f.Features.Case:
+		feature = "case"
 	case t.Features.Person != f.Features.Person:
 		feature = "person"
 	case t.Features.Tense != f.Features.Tense:
@@ -768,13 +811,20 @@ func (g *gen) conjugate(f *content.Form) *Item {
 	if f.Decomposition.WholeForm {
 		it.Hint = "This is an irregular form learned as a whole word."
 	}
+	if f.Features.IsParticiple() {
+		it.Evidence = []Evidence{{Target: TargetCell(f)}, {Target: TargetLex(f.LexemeID), Field: OnPositive}}
+		for _, dim := range nominalDims {
+			it.Evidence = append(it.Evidence, Evidence{Target: TargetNominal(dim, dimOf(nominal(f), dim)), Field: OnBlame})
+		}
+		it.Evidence = append(it.Evidence, g.ruleTargets(f)...)
+	}
 	// Every other real spelling of the verb, to say what a wrong answer is.
 	// A spelling this form accepts is never listed, whatever else it may be:
 	// an accepted spelling always wins. A form that differs from this one by
 	// its accent alone (μενεῖ beside μένει) is listed like any other, so that
 	// typing it is not passed off as a slip of the accent (see Grade).
 	for _, o := range g.e.B.FormsOf(f.LexemeID) {
-		if o.ID == f.ID {
+		if o.ID == f.ID || !g.moodTaught(o.Features.Mood) {
 			continue
 		}
 		for _, sp := range o.Spellings() {
@@ -846,19 +896,7 @@ func (g *gen) parseFields(correctLexeme string) *parseForm {
 		ids[field][value] = o.ID
 		return o
 	}
-	// Lemma: the right verb plus up to five other introduced verbs.
-	var lex []*content.Lexeme
-	for i := range g.e.B.Lexemes {
-		if l := &g.e.B.Lexemes[i]; g.sc.Lexemes[l.ID] && l.ID != correctLexeme {
-			lex = append(lex, l)
-		}
-	}
-	g.rng.Shuffle(len(lex), func(i, j int) { lex[i], lex[j] = lex[j], lex[i] })
-	if len(lex) > 5 {
-		lex = lex[:5]
-	}
-	lex = append(lex, g.e.B.Lexeme(correctLexeme))
-	sort.Slice(lex, func(i, j int) bool { return lex[i].Section*100+lex[i].Order < lex[j].Section*100+lex[j].Order })
+	lex := g.lemmaChoices(correctLexeme)
 	lemma := Field{Name: "lemma", Label: "Verb"}
 	for _, l := range lex {
 		lemma.Options = append(lemma.Options, mk("lemma", l.ID, l.Lemma, "grc"))
@@ -987,6 +1025,9 @@ func parseEvidence(f *content.Form) []Evidence {
 }
 
 func (g *gen) parse(f *content.Form) *Item {
+	if f.Features.IsParticiple() {
+		return g.bareParticipleParse(f)
+	}
 	if !g.voiceTaught(f) {
 		return nil // a parse asks the voice
 	}
@@ -994,7 +1035,9 @@ func (g *gen) parse(f *content.Form) *Item {
 	var readings [][5]string
 	// Only spellings with the same accents are the same word.
 	for _, h := range g.e.B.Homographs(f.Surface) {
-		readings = append(readings, readingsOf(h)...)
+		if h.Features.Mood == f.Features.Mood { // the question names the mood
+			readings = append(readings, readingsOf(h)...)
+		}
 	}
 	it := &Item{Kind: KindParse, Key: "parse:" + f.ID, Mode: ModeRecognition, FormID: f.ID, LexemeID: f.LexemeID, ConceptIDs: f.ConceptIDs,
 		Prompt:   Prompt{Instruction: "Parse this form.", Greek: f.Surface, Fields: pf.fields, VoiceChoices: pf.choices, Mood: content.MoodIndicative},
@@ -1033,6 +1076,10 @@ var ntGrammarInstruction = map[string]string{
 	"pn":    "Who is the subject of the highlighted verb?",
 	"tense": "Which tense is the highlighted verb?",
 	"voice": "Which voice is the highlighted verb?",
+
+	dimGender: "Which gender is the highlighted participle?",
+	dimCase:   "Which case is the highlighted participle?",
+	dimNumber: "Which number is the highlighted participle?",
 }
 
 // ntGrammar asks one feature (person and number, tense or voice) of a verb
@@ -1107,6 +1154,9 @@ func (g *gen) ntParse(p *content.Passage, tokenID string) *Item {
 	f, tok, view := g.verseOf(p, tokenID)
 	if f == nil || !g.voiceTaught(f) {
 		return nil
+	}
+	if f.Features.IsParticiple() {
+		return g.verseParticipleParse(p, tokenID, f, view)
 	}
 	pf := g.parseFields(f.LexemeID)
 	// A parse names the form. A shared middle/passive form is named by the

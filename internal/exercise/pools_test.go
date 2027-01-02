@@ -58,16 +58,16 @@ func TestPoolsAreIndexedByVerbTenseAndVoice(t *testing.T) {
 		for _, ps := range b.Pool(k) {
 			total++
 			f := b.TargetForm(ps)
-			if f == nil || f.PoolKey() != k || k != content.PoolKey(f.LexemeID, f.Features.Tense, f.Features.Voice) {
+			if f == nil || f.PoolKey() != k || k != content.PoolKey(f.LexemeID, content.PoolTense(f.Features.Mood, f.Features.Tense), f.Features.Voice) {
 				t.Fatalf("%s is in pool %s", ps.ID, k)
 			}
-			if f.Features.Mood != content.MoodIndicative || f.Provenance.Kind != "attested" {
-				t.Errorf("%s: %s is %s, %s; only attested indicative forms are eligible", ps.ID, f.Surface, f.Features.Mood, f.Provenance.Kind)
+			if f.Provenance.Kind != "attested" {
+				t.Errorf("%s: %s is %s, %s; only attested forms are eligible", ps.ID, f.Surface, f.Features.Mood, f.Provenance.Kind)
 			}
 			tok := ps.Token(ps.TargetTokenIDs[0])
 			// (A second accent thrown back by an enclitic, ἐγνώκειτέ με, is not part of the spelling.)
-			if tok.Analysis == nil || tok.Analysis.Mood != content.MoodIndicative || !f.Spelled(greek.DropEncliticAccent(tok.Surface)) && !f.Provenance.Enclitic {
-				t.Errorf("%s: the highlighted token %s is not an indicative token of %s", ps.ID, tok.Surface, f.ID)
+			if tok.Analysis == nil || tok.Analysis.Mood != f.Features.Mood || !f.Spelled(greek.DropEncliticAccent(tok.Surface)) && !f.Provenance.Enclitic {
+				t.Errorf("%s: the highlighted token %s is not a token of %s in its mood", ps.ID, tok.Surface, f.ID)
 			}
 			for _, ref := range ps.Verses {
 				if verses[ref] {

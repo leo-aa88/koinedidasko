@@ -1,0 +1,146 @@
+[
+  {
+    "cell": "m.nom.sg",
+    "form": "ὁ",
+    "count": 2871,
+    "ref": "MAT 1:16"
+  },
+  {
+    "cell": "f.nom.sg",
+    "form": "ἡ",
+    "count": 967,
+    "ref": "MAT 1:18"
+  },
+  {
+    "cell": "n.nom.sg",
+    "form": "τό",
+    "count": 594,
+    "ref": "MAT 1:20"
+  },
+  {
+    "cell": "m.gen.sg",
+    "form": "τοῦ",
+    "count": 1908,
+    "ref": "MAT 1:6"
+  },
+  {
+    "cell": "f.gen.sg",
+    "form": "τῆς",
+    "count": 1299,
+    "ref": "MAT 1:3"
+  },
+  {
+    "cell": "n.gen.sg",
+    "form": "τοῦ",
+    "count": 599,
+    "ref": "MAT 2:8"
+  },
+  {
+    "cell": "m.dat.sg",
+    "form": "τῷ",
+    "count": 824,
+    "ref": "MAT 1:18"
+  },
+  {
+    "cell": "f.dat.sg",
+    "form": "τῇ",
+    "count": 877,
+    "ref": "MAT 2:2"
+  },
+  {
+    "cell": "n.dat.sg",
+    "form": "τῷ",
+    "count": 411,
+    "ref": "MAT 4:21"
+  },
+  {
+    "cell": "m.acc.sg",
+    "form": "τόν",
+    "count": 1578,
+    "ref": "MAT 1:2"
+  },
+  {
+    "cell": "f.acc.sg",
+    "form": "τήν",
+    "count": 1520,
+    "ref": "MAT 1:12"
+  },
+  {
+    "cell": "n.acc.sg",
+    "form": "τό",
+    "count": 1087,
+    "ref": "MAT 1:21"
+  },
+  {
+    "cell": "m.nom.pl",
+    "form": "οἱ",
+    "count": 1077,
+    "ref": "MAT 2:5"
+  },
+  {
+    "cell": "f.nom.pl",
+    "form": "αἱ",
+    "count": 143,
+    "ref": "MAT 1:17"
+  },
+  {
+    "cell": "n.nom.pl",
+    "form": "τά",
+    "count": 215,
+    "ref": "MAT 6:32"
+  },
+  {
+    "cell": "m.gen.pl",
+    "form": "τῶν",
+    "count": 818,
+    "ref": "MAT 2:2"
+  },
+  {
+    "cell": "f.gen.pl",
+    "form": "τῶν",
+    "count": 138,
+    "ref": "MAT 1:21"
+  },
+  {
+    "cell": "n.gen.pl",
+    "form": "τῶν",
+    "count": 250,
+    "ref": "MAT 3:10"
+  },
+  {
+    "cell": "m.dat.pl",
+    "form": "τοῖς",
+    "count": 453,
+    "ref": "MAT 2:6"
+  },
+  {
+    "cell": "f.dat.pl",
+    "form": "ταῖς",
+    "count": 203,
+    "ref": "MAT 3:1"
+  },
+  {
+    "cell": "n.dat.pl",
+    "form": "τοῖς",
+    "count": 166,
+    "ref": "MAT 2:16"
+  },
+  {
+    "cell": "m.acc.pl",
+    "form": "τούς",
+    "count": 729,
+    "ref": "MAT 1:2"
+  },
+  {
+    "cell": "f.acc.pl",
+    "form": "τάς",
+    "count": 338,
+    "ref": "MAT 3:3"
+  },
+  {
+    "cell": "n.acc.pl",
+    "form": "τά",
+    "count": 612,
+    "ref": "MAT 2:18"
+  }
+]

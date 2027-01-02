@@ -83,7 +83,10 @@ export async function answerInUI(page: Page, correct: boolean): Promise<boolean>
     await page.getByTestId("greek-input").fill(a.text);
   } else if (a.fields) {
     for (const [field, option] of Object.entries(a.fields)) {
-      await page.locator(`[data-testid="field-option"][data-field="${field}"][data-option-id="${option}"]`).check({ force: true });
+      const radio = page.locator(`[data-testid="field-option"][data-field="${field}"][data-option-id="${option}"]`);
+      // On a phone the bar with the button covers the foot of the page; a forced click would land on it.
+      await radio.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await radio.check({ force: true });
     }
   }
   await page.getByTestId("submit").click();

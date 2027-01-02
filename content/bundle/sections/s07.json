@@ -1,0 +1,723 @@
+{
+  "id": "s7",
+  "order": 7,
+  "tense": "pres",
+  "mood": "participle",
+  "title": "Present participles",
+  "summary": "Verb forms that describe someone or something. Learn what a participle is, and how gender, case and number tell you whom it describes.",
+  "introLexemeIds": null,
+  "subsections": [
+    {
+      "id": "s7-nom",
+      "title": "Foundations: gender, case and number",
+      "voice": "foundations",
+      "lessons": [
+        {
+          "id": "s7-nom-1",
+          "position": 1,
+          "kind": "lesson",
+          "title": "Finite verbs and participles",
+          "summary": "πιστεύει says that someone believes. πιστεύων describes someone who does. Learn to tell the two kinds of form apart.",
+          "teachesConceptIds": [
+            "mood:participle",
+            "pat:ptcp.pres.act:m"
+          ],
+          "steps": [
+            {
+              "id": "s7-nom-1:concept:mood:participle",
+              "kind": "explain",
+              "title": "What a participle is",
+              "body": [
+                "So far every verb form you have met says who is acting: πιστεύει, “he believes”. Such a form is called finite, and it can be the main verb of a sentence.",
+                "A participle is a verb form that describes, as an adjective does. English makes one with “-ing”: “a woman having a jar”, “he came, glorifying God”. Like a verb it has tense and voice; like an adjective it has gender, case and number.",
+                "A participle has no person. πιστεύων is “believing”, and nothing in its ending says “I”, “you” or “he”.",
+                "English often needs more than “-ing”. With the article, ὁ πιστεύων is “the one who believes”; alone it may be “while believing” or “because he believes”. The sentence decides, so this course asks you to read the form first."
+              ],
+              "conceptId": "mood:participle"
+            },
+            {
+              "id": "s7-nom-1:concept:pat:ptcp.pres.act:m",
+              "kind": "explain",
+              "title": "The present active participle: -ων",
+              "body": [
+                "You already know the first half. A present participle is built on the present stem: λεγ- gives λέγει, “he says”, and λέγων, “saying”.",
+                "Then comes a piece that marks the participle. Its full shape is -οντ-. In the form you meet first it stands at the end of the word, where Greek does not allow a τ, and it becomes -ων.",
+                "This first form is called masculine nominative singular. The next lessons explain those three words one at a time."
+              ],
+              "conceptId": "pat:ptcp.pres.act:m"
+            },
+            {
+              "id": "s7-nom-1:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λέγων",
+              "body": [
+                "λέγων — “saying”, masculine nominative singular"
+              ],
+              "formId": "lego.ptcp.pres.act.m.nom.sg"
+            },
+            {
+              "id": "s7-nom-1:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lego.ptcp.pres.act.m.nom.sg",
+              "guided": {
+                "prompt": "In λέγων, which piece is the participle ending?",
+                "options": [
+                  "λεγ",
+                  "ων"
+                ],
+                "answer": 1,
+                "why": "ων is the participle ending; it makes the form masculine nominative singular."
+              }
+            },
+            {
+              "id": "s7-nom-1:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἔχων",
+              "body": [
+                "ἔχων — “having”, masculine nominative singular"
+              ],
+              "formId": "echo.ptcp.pres.act.m.nom.sg"
+            },
+            {
+              "id": "s7-nom-1:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "echo.ptcp.pres.act.m.nom.sg",
+              "guided": {
+                "prompt": "In ἔχων, which piece is the participle ending?",
+                "options": [
+                  "ἐχ",
+                  "ων"
+                ],
+                "answer": 1,
+                "why": "ων is the participle ending; it makes the form masculine nominative singular."
+              }
+            },
+            {
+              "id": "s7-nom-1:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "Which of these is a participle?",
+                "options": [
+                  "λέγει",
+                  "λέγων",
+                  "λέγουσιν"
+                ],
+                "answer": 1,
+                "why": "λέγων, “saying”, describes someone. λέγει, “he says”, and λέγουσιν, “they say”, are finite verbs: their endings tell you who is speaking."
+              }
+            }
+          ],
+          "practice": {
+            "items": 8,
+            "verbs": "taught",
+            "requiredConceptIds": [
+              "pat:ptcp.pres.act:m"
+            ],
+            "focusParadigms": [
+              "ptcp.pres.act",
+              "pres.act"
+            ],
+            "compareParadigms": [
+              "pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s7-nom-2",
+          "position": 2,
+          "kind": "lesson",
+          "title": "Masculine, feminine and neuter",
+          "summary": "A participle has three genders. Learn the three forms of the nominative singular: -ων, -ουσα, -ον.",
+          "teachesConceptIds": [
+            "gram:gender",
+            "pat:ptcp.pres.act:fn"
+          ],
+          "steps": [
+            {
+              "id": "s7-nom-2:concept:gram:gender",
+              "kind": "explain",
+              "title": "Gender",
+              "body": [
+                "Every Greek noun is masculine, feminine or neuter. A word that describes a noun takes the noun’s gender, and so does a participle.",
+                "For people, gender usually follows the person: a man is described by ἔχων, a woman by ἔχουσα. For things it belongs to the word: “city” is feminine, “spirit” is neuter. Gender here is a class of words, not a statement about what they mean."
+              ],
+              "conceptId": "gram:gender"
+            },
+            {
+              "id": "s7-nom-2:concept:pat:ptcp.pres.act:fn",
+              "kind": "explain",
+              "title": "Feminine -ουσα, neuter -ον",
+              "body": [
+                "The three genders of “having”, one person or thing: masculine ἔχων, feminine ἔχουσα, neuter ἔχον.",
+                "The feminine has a marker of its own, -ουσ-, followed by the ending -α. The neuter is the bare marker -οντ- without its τ: -ον.",
+                "Watch the vowel. ἔχων with a long ω is masculine; ἔχον with a short ο is neuter."
+              ],
+              "conceptId": "pat:ptcp.pres.act:fn"
+            },
+            {
+              "id": "s7-nom-2:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λέγουσα",
+              "body": [
+                "λέγουσα — “saying”, feminine nominative singular"
+              ],
+              "formId": "lego.ptcp.pres.act.f.nom.sg"
+            },
+            {
+              "id": "s7-nom-2:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lego.ptcp.pres.act.f.nom.sg",
+              "guided": {
+                "prompt": "In λέγουσα, which piece is the case ending?",
+                "options": [
+                  "λεγ",
+                  "ουσ",
+                  "α"
+                ],
+                "answer": 2,
+                "why": "α is the case ending; it makes the form feminine nominative singular."
+              }
+            },
+            {
+              "id": "s7-nom-2:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἔχον",
+              "body": [
+                "ἔχον — “having”, neuter nominative singular"
+              ],
+              "formId": "echo.ptcp.pres.act.n.nom.sg"
+            },
+            {
+              "id": "s7-nom-2:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "echo.ptcp.pres.act.n.nom.sg",
+              "guided": {
+                "prompt": "In ἔχον, which piece is the participle ending?",
+                "options": [
+                  "ἐχ",
+                  "ον"
+                ],
+                "answer": 1,
+                "why": "ον is the participle ending; it makes the form neuter nominative singular."
+              }
+            },
+            {
+              "id": "s7-nom-2:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "In Matthew 26:7 a woman comes to Jesus “having” a jar of perfume. Which form describes her?",
+                "options": [
+                  "ἔχων",
+                  "ἔχουσα",
+                  "ἔχον"
+                ],
+                "answer": 1,
+                "why": "γυνή, “woman”, is feminine, so the participle is feminine too: γυνὴ ἔχουσα."
+              }
+            }
+          ],
+          "practice": {
+            "items": 8,
+            "verbs": "taught",
+            "requiredConceptIds": [
+              "pat:ptcp.pres.act:fn"
+            ],
+            "focusParadigms": [
+              "ptcp.pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s7-nom-3",
+          "position": 3,
+          "kind": "lesson",
+          "title": "Singular and plural",
+          "summary": "One person believing, or several? Add the nominative plural: -οντες, -ουσαι, -οντα.",
+          "teachesConceptIds": [
+            "pat:ptcp.pres.act:pl"
+          ],
+          "steps": [
+            {
+              "id": "s7-nom-3:concept:pat:ptcp.pres.act:pl",
+              "kind": "explain",
+              "title": "Plural: -οντες, -ουσαι, -οντα",
+              "body": [
+                "A participle is plural when it describes more than one: λέγων is one person saying, λέγοντες are several.",
+                "Now the marker -οντ- shows in full, because an ending follows it: -οντ- + -ες for the masculine, -οντ- + -α for the neuter. The feminine keeps its own marker: -ουσ- + -αι.",
+                "This is number without person. -ομεν told you “we”; -οντες tells you only “more than one”.",
+                "For a group of men and women Greek uses the masculine plural."
+              ],
+              "conceptId": "pat:ptcp.pres.act:pl"
+            },
+            {
+              "id": "s7-nom-3:worked:0",
+              "kind": "worked",
+              "title": "Worked example: λέγοντες",
+              "body": [
+                "λέγοντες — “saying”, masculine nominative plural"
+              ],
+              "formId": "lego.ptcp.pres.act.m.nom.pl"
+            },
+            {
+              "id": "s7-nom-3:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lego.ptcp.pres.act.m.nom.pl",
+              "guided": {
+                "prompt": "In λέγοντες, which piece is the case ending?",
+                "options": [
+                  "λεγ",
+                  "οντ",
+                  "ες"
+                ],
+                "answer": 2,
+                "why": "ες is the case ending; it makes the form masculine nominative plural."
+              }
+            },
+            {
+              "id": "s7-nom-3:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἔχουσαι",
+              "body": [
+                "ἔχουσαι — “having”, feminine nominative plural"
+              ],
+              "formId": "echo.ptcp.pres.act.f.nom.pl"
+            },
+            {
+              "id": "s7-nom-3:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "echo.ptcp.pres.act.f.nom.pl",
+              "guided": {
+                "prompt": "In ἔχουσαι, which piece is the case ending?",
+                "options": [
+                  "ἐχ",
+                  "ουσ",
+                  "αι"
+                ],
+                "answer": 2,
+                "why": "αι is the case ending; it makes the form feminine nominative plural."
+              }
+            },
+            {
+              "id": "s7-nom-3:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "πιστεύοντες describes…",
+                "options": [
+                  "one person",
+                  "several people"
+                ],
+                "answer": 1,
+                "why": "-οντες is the masculine nominative plural. One person believing is πιστεύων."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "verbs": "taught",
+            "requiredConceptIds": [
+              "pat:ptcp.pres.act:pl"
+            ],
+            "focusParadigms": [
+              "ptcp.pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s7-nom-4",
+          "position": 4,
+          "kind": "lesson",
+          "title": "Nominative and accusative",
+          "summary": "Case shows the part a word plays in its sentence. Meet the accusative beside the nominative you know.",
+          "teachesConceptIds": [
+            "gram:case",
+            "pat:ptcp.pres.act:acc"
+          ],
+          "steps": [
+            {
+              "id": "s7-nom-4:concept:gram:case",
+              "kind": "explain",
+              "title": "Case: nominative and accusative",
+              "body": [
+                "English shows who does what by word order: “the crowd saw the man” is not “the man saw the crowd”. Greek shows it mainly by endings, and the set of endings is called case.",
+                "The nominative is the case of the subject. Every participle you have met so far was nominative.",
+                "The accusative is most often the case of the direct object, the one the action reaches. English still does this with “he” and “him”. A participle that describes the object is accusative too."
+              ],
+              "conceptId": "gram:case"
+            },
+            {
+              "id": "s7-nom-4:concept:pat:ptcp.pres.act:acc",
+              "kind": "explain",
+              "title": "Accusative: -οντα, -ουσαν, -ον",
+              "body": [
+                "Masculine: -οντα for one, -οντας for several. Feminine: -ουσαν for one, -ουσας for several.",
+                "The neuter makes no difference between nominative and accusative: ἔχον and ἔχοντα serve for both. This is so for every neuter word in Greek.",
+                "So ἔχοντα can be three things: masculine accusative singular, or neuter plural in either case. When a question leaves that open, any of the right answers counts."
+              ],
+              "conceptId": "pat:ptcp.pres.act:acc"
+            },
+            {
+              "id": "s7-nom-4:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔχοντα",
+              "body": [
+                "ἔχοντα — “having”, masculine accusative singular"
+              ],
+              "formId": "echo.ptcp.pres.act.m.acc.sg"
+            },
+            {
+              "id": "s7-nom-4:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "echo.ptcp.pres.act.m.acc.sg",
+              "guided": {
+                "prompt": "In ἔχοντα, which piece is the case ending?",
+                "options": [
+                  "ἐχ",
+                  "οντ",
+                  "α"
+                ],
+                "answer": 2,
+                "why": "α is the case ending; it makes the form masculine accusative singular."
+              }
+            },
+            {
+              "id": "s7-nom-4:worked:1",
+              "kind": "worked",
+              "title": "Worked example: λέγοντας",
+              "body": [
+                "λέγοντας — “saying”, masculine accusative plural"
+              ],
+              "formId": "lego.ptcp.pres.act.m.acc.pl"
+            },
+            {
+              "id": "s7-nom-4:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "lego.ptcp.pres.act.m.acc.pl",
+              "guided": {
+                "prompt": "In λέγοντας, which piece is the case ending?",
+                "options": [
+                  "λεγ",
+                  "οντ",
+                  "ας"
+                ],
+                "answer": 2,
+                "why": "ας is the case ending; it makes the form masculine accusative plural."
+              }
+            },
+            {
+              "id": "s7-nom-4:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "βλέποντας is accusative plural. Which form is the nominative plural?",
+                "options": [
+                  "βλέποντα",
+                  "βλέποντες",
+                  "βλέπων"
+                ],
+                "answer": 1,
+                "why": "-οντες is nominative plural, -οντας accusative plural. One letter tells them apart."
+              }
+            }
+          ],
+          "practice": {
+            "items": 10,
+            "verbs": "taught",
+            "requiredConceptIds": [
+              "pat:ptcp.pres.act:acc"
+            ],
+            "focusParadigms": [
+              "ptcp.pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s7-nom-5",
+          "position": 5,
+          "kind": "lesson",
+          "title": "Genitive and dative",
+          "summary": "The last two cases complete the paradigm: -οντος and -οντι, -ουσης and -ουσῃ, and their plurals.",
+          "teachesConceptIds": [
+            "gram:gen-dat",
+            "pat:ptcp.pres.act:gendat"
+          ],
+          "steps": [
+            {
+              "id": "s7-nom-5:concept:gram:gen-dat",
+              "kind": "explain",
+              "title": "Genitive and dative",
+              "body": [
+                "The genitive often answers “whose?” and is often translated with “of”. It also follows many prepositions, such as ἀπό, “from”, and διά, “through”.",
+                "The dative often answers “to whom?” or “for whom?”. It also follows prepositions, such as ἐν, “in”.",
+                "These are first guesses, not definitions. Each case has other uses, and a verse tells you which one you are reading."
+              ],
+              "conceptId": "gram:gen-dat"
+            },
+            {
+              "id": "s7-nom-5:concept:pat:ptcp.pres.act:gendat",
+              "kind": "explain",
+              "title": "Genitive -οντος, dative -οντι",
+              "body": [
+                "Masculine and neuter are spelled alike in these two cases. Genitive: -οντος for one, -οντων for several. Dative: -οντι for one, -ουσι(ν) for several.",
+                "The feminine has its own: genitive -ουσης and -ουσων, dative -ουσῃ and -ουσαις.",
+                "The dative plural -ουσι(ν) comes from οντ + σι, and it is spelled exactly like the ending of “they”: πιστεύουσιν is “they believe” or “to those believing”. Only the sentence can tell you which."
+              ],
+              "conceptId": "pat:ptcp.pres.act:gendat"
+            },
+            {
+              "id": "s7-nom-5:worked:0",
+              "kind": "worked",
+              "title": "Worked example: ἔχοντος",
+              "body": [
+                "ἔχοντος — “having”, masculine genitive singular"
+              ],
+              "formId": "echo.ptcp.pres.act.m.gen.sg"
+            },
+            {
+              "id": "s7-nom-5:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "echo.ptcp.pres.act.m.gen.sg",
+              "guided": {
+                "prompt": "In ἔχοντος, which piece is the case ending?",
+                "options": [
+                  "ἐχ",
+                  "οντ",
+                  "ος"
+                ],
+                "answer": 2,
+                "why": "ος is the case ending; it makes the form masculine genitive singular."
+              }
+            },
+            {
+              "id": "s7-nom-5:worked:1",
+              "kind": "worked",
+              "title": "Worked example: πιστεύουσιν",
+              "body": [
+                "πιστεύουσιν — “believing”, masculine dative plural"
+              ],
+              "formId": "pisteuo.ptcp.pres.act.m.dat.pl"
+            },
+            {
+              "id": "s7-nom-5:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.ptcp.pres.act.m.dat.pl",
+              "guided": {
+                "prompt": "In πιστεύουσιν, which piece is the participle ending?",
+                "options": [
+                  "πιστευ",
+                  "ουσι(ν)"
+                ],
+                "answer": 1,
+                "why": "ουσι(ν) is the participle ending; it makes the form masculine dative plural."
+              }
+            },
+            {
+              "id": "s7-nom-5:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "πιστεύουσιν can be “they believe”. What else can it be?",
+                "options": [
+                  "Nothing else",
+                  "A participle, dative plural",
+                  "A participle, nominative plural"
+                ],
+                "answer": 1,
+                "why": "The dative plural participle is spelled like the “they” form: τοῖς πιστεύουσιν, “to those who believe”. The words around it decide."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "verbs": "taught",
+            "requiredConceptIds": [
+              "pat:ptcp.pres.act:gendat"
+            ],
+            "focusParadigms": [
+              "ptcp.pres.act"
+            ]
+          }
+        },
+        {
+          "id": "s7-nom-6",
+          "position": 6,
+          "kind": "lesson",
+          "title": "The article and the participle",
+          "summary": "A participle agrees with the word it describes. The article in front of it is often your best clue.",
+          "teachesConceptIds": [
+            "gram:agreement"
+          ],
+          "steps": [
+            {
+              "id": "s7-nom-6:concept:gram:agreement",
+              "kind": "explain",
+              "title": "Agreement and the article",
+              "body": [
+                "A participle agrees with the word it describes: the two have the same gender, case and number. Agreement is how you find what a participle belongs to, even when other words stand between them.",
+                "The article, “the”, agrees as well. In τοῖς πιστεύουσιν the article τοῖς can only be dative plural, so πιστεύουσιν is a participle here, not “they believe”.",
+                "An article directly before a participle often turns it into “the one who…” or “those who…”: ὁ πιστεύων, “the one who believes”.",
+                "Agreement narrows the choice; it does not always settle it. Two words in one verse may both fit, and then the meaning decides. The table of the article is here to look things up: you will not be tested on it."
+              ],
+              "conceptId": "gram:agreement"
+            },
+            {
+              "id": "s7-nom-6:worked:0",
+              "kind": "worked",
+              "title": "Worked example: πιστεύων",
+              "body": [
+                "πιστεύων — “believing”, masculine nominative singular"
+              ],
+              "formId": "pisteuo.ptcp.pres.act.m.nom.sg"
+            },
+            {
+              "id": "s7-nom-6:guided:auto0",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "pisteuo.ptcp.pres.act.m.nom.sg",
+              "guided": {
+                "prompt": "In πιστεύων, which piece is the participle ending?",
+                "options": [
+                  "πιστευ",
+                  "ων"
+                ],
+                "answer": 1,
+                "why": "ων is the participle ending; it makes the form masculine nominative singular."
+              }
+            },
+            {
+              "id": "s7-nom-6:worked:1",
+              "kind": "worked",
+              "title": "Worked example: ἔχοντι",
+              "body": [
+                "ἔχοντι — “having”, masculine dative singular"
+              ],
+              "formId": "echo.ptcp.pres.act.m.dat.sg"
+            },
+            {
+              "id": "s7-nom-6:guided:auto1",
+              "kind": "guided",
+              "title": "Try it",
+              "formId": "echo.ptcp.pres.act.m.dat.sg",
+              "guided": {
+                "prompt": "In ἔχοντι, which piece is the case ending?",
+                "options": [
+                  "ἐχ",
+                  "οντ",
+                  "ι"
+                ],
+                "answer": 2,
+                "why": "ι is the case ending; it makes the form masculine dative singular."
+              }
+            },
+            {
+              "id": "s7-nom-6:guided:0",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "τῷ ἔχοντι (Matthew 25:29): what does the article τῷ tell you about ἔχοντι?",
+                "options": [
+                  "It is nominative singular",
+                  "It is dative singular",
+                  "It is accusative plural"
+                ],
+                "answer": 1,
+                "why": "τῷ is the article of the dative singular, and the participle agrees with it: “to the one who has”."
+              }
+            },
+            {
+              "id": "s7-nom-6:guided:1",
+              "kind": "guided",
+              "title": "Try it",
+              "guided": {
+                "prompt": "τὸ πνεῦμα καταβαῖνον (John 1:32). Which word does the participle describe?",
+                "options": [
+                  "The Spirit, τὸ πνεῦμα",
+                  "John, who is speaking"
+                ],
+                "answer": 0,
+                "why": "καταβαῖνον is neuter singular, like τὸ πνεῦμα: “the Spirit coming down”. John is masculine, so it cannot describe him."
+              }
+            }
+          ],
+          "practice": {
+            "items": 12,
+            "verbs": "taught",
+            "focusParadigms": [
+              "ptcp.pres.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "nt-1th-2-10-14",
+                "tokenId": "n52002010014"
+              },
+              {
+                "passageId": "nt-mat-25-29-3",
+                "tokenId": "n40025029003"
+              },
+              {
+                "passageId": "nt-rev-3-7-21",
+                "tokenId": "n66003007021"
+              },
+              {
+                "passageId": "nt-act-12-10-14",
+                "tokenId": "n44012010014"
+              },
+              {
+                "passageId": "nt-1ti-4-16-16",
+                "tokenId": "n54004016016"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s7-nom-7",
+          "position": 7,
+          "kind": "capstone",
+          "title": "Reading participles in the New Testament",
+          "summary": "Mixed practice on everything in this part: every question shows a real verse.",
+          "steps": null,
+          "practice": {
+            "items": 12,
+            "focusParadigms": [
+              "ptcp.pres.act"
+            ],
+            "capstones": [
+              {
+                "passageId": "nt-jhn-6-56-7",
+                "tokenId": "n43006056007"
+              },
+              {
+                "passageId": "nt-mat-26-7-4",
+                "tokenId": "n40026007004"
+              },
+              {
+                "passageId": "nt-jhn-1-32-9",
+                "tokenId": "n43001032009"
+              },
+              {
+                "passageId": "nt-mat-25-29-3",
+                "tokenId": "n40025029003"
+              },
+              {
+                "passageId": "nt-1th-2-10-14",
+                "tokenId": "n52002010014"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

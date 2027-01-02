@@ -9,7 +9,8 @@ import (
 	"github.com/leo-aa88/koinedidasko/internal/content"
 )
 
-// Filter narrows a review session; empty members do not filter.
+// Filter narrows a review session; empty members do not filter. Tense is a
+// tense of the indicative ("pres") or of the participle ("ptcp.pres").
 type Filter struct {
 	Tense    string `json:"tense,omitempty"`
 	LexemeID string `json:"lexemeId,omitempty"`
@@ -157,7 +158,7 @@ func (p *planner) shuffled(forms []*content.Form) []*content.Form {
 }
 
 func (f Filter) match(form *content.Form) bool {
-	return (f.Tense == "" || form.Features.Tense == f.Tense) && (f.LexemeID == "" || form.LexemeID == f.LexemeID)
+	return (f.Tense == "" || content.PoolTense(form.Features.Mood, form.Features.Tense) == f.Tense) && (f.LexemeID == "" || form.LexemeID == f.LexemeID)
 }
 
 // formKinds is the rotation of kinds used to drill a form; it alternates
@@ -180,8 +181,13 @@ func (p *planner) fill(forms []*content.Form, n int, slot string, offset int) in
 			if added >= n {
 				break
 			}
-			for k := 0; k < len(formKinds); k++ {
-				req := formKinds[(offset+fi+added+k+round)%len(formKinds)]
+			kinds := kindsFor(f)
+			turn := (offset + fi + added + round) % len(kinds)
+			kinds = append(append([]Request{}, kinds[turn:]...), kinds[:turn]...)
+			if f.Features.IsParticiple() {
+				kinds = p.varied(kinds)
+			}
+			for _, req := range kinds {
 				req.FormID = f.ID
 				if p.try(req, slot) {
 					added++
@@ -229,14 +235,14 @@ func (p *planner) forTarget(target, slot string, avoidForm string) bool {
 		reqs = []Request{{Kind: KindE2G}, {Kind: KindEnding}, {Kind: KindConjugate}, {Kind: KindParse}, {Kind: KindTransform}, {Kind: KindG2E}}
 	case "tense":
 		for _, f := range eligible {
-			if f.Features.Tense == rest {
+			if f.Features.Tense == rest && !f.Features.IsParticiple() {
 				forms = append(forms, f)
 			}
 		}
 		reqs = []Request{{Kind: KindGrammar, Variant: "tense"}, {Kind: KindParse}, {Kind: KindTransform}, {Kind: KindG2E}, {Kind: KindConjugate}}
 	case "voice":
 		for _, f := range eligible {
-			if f.Features.Voice == rest {
+			if f.Features.Voice == rest && !f.Features.IsParticiple() {
 				forms = append(forms, f)
 			}
 		}
@@ -253,6 +259,21 @@ func (p *planner) forTarget(target, slot string, avoidForm string) bool {
 			}
 		}
 		reqs = []Request{{Kind: KindGrammar, Variant: "pn"}, {Kind: KindEnding}, {Kind: KindParse}, {Kind: KindTransform}, {Kind: KindE2G}, {Kind: KindG2E}}
+	case "mood": // telling a finite verb and a participle apart
+		for _, f := range eligible {
+			if f.Features.Mood == rest {
+				forms = append(forms, f)
+			}
+		}
+		reqs = []Request{{Kind: KindGrammar, Variant: VariantMood}}
+	case "gender", "case", "num": // of a participle
+		dim := strings.Replace(kind, "num", dimNumber, 1)
+		for _, f := range eligible {
+			if f.Features.IsParticiple() && dimOf(nominal(f), dim) == rest {
+				forms = append(forms, f)
+			}
+		}
+		reqs = []Request{{Kind: KindGrammar, Variant: dim}, {Kind: KindEnding}, {Kind: KindParse}, {Kind: KindTransform}}
 	case "piece": // one kind of piece, on any verb and tense taught so far that has it
 		for _, f := range eligible {
 			for _, b := range f.Decomposition.Blocks {
@@ -397,7 +418,16 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 	if len(in.Due) == 0 && len(in.Focus) == 0 {
 		nDue = 0
 	}
+	// The lesson that introduces participles sets them beside finite verbs the
+	// learner knows; those are its contrast, not old material to drill.
+	first := teaches[TargetMood(content.MoodParticiple)]
+	if first {
+		nPrior = 0
+	}
 	nCurrent := room - nPrior - nDue - nInteg
+	if first {
+		nCurrent += nInteg // with one form taught there is nothing to parse yet
+	}
 
 	// Warm-up: what the learner is struggling with, then due or weak earlier
 	// targets, then prior grammar. It stays inside the lesson's own session.
@@ -427,6 +457,9 @@ func (e *Engine) Plan(in PlanInput) ([]Planned, error) {
 		if p.try(Request{Kind: KindLexical, LexemeID: id, Variant: "g2e"}, "current") {
 			nCurrent--
 		}
+	}
+	if first {
+		nCurrent -= p.tellApart(prior, current, 2)
 	}
 	// What such a lesson teaches is the voice of those forms: each is asked
 	// for its voice and parsed in full. (Before their voice is taught the
@@ -567,7 +600,7 @@ func (p *planner) ranked(vs []verse, pn map[string]int) []verse {
 		if si != sj {
 			return si > sj
 		}
-		return pn[out[i].f.Features.PN()] < pn[out[j].f.Features.PN()]
+		return pn[out[i].f.Features.Cell()] < pn[out[j].f.Features.Cell()]
 	})
 	return out
 }
@@ -581,9 +614,10 @@ var verseKinds = []string{"pn", "tense", "voice"}
 // highlighted verb (falling back to the parse when no feature can be asked).
 func (p *planner) tryVerse(v verse, parse bool, slot string) bool {
 	if !parse {
-		start := p.rng.Intn(len(verseKinds))
-		for k := range verseKinds {
-			if p.try(Request{Kind: KindGrammar, Variant: verseKinds[(start+k)%len(verseKinds)], PassageID: v.ps.ID, TokenID: v.tokenID()}, slot) {
+		kinds := verseKindsFor(v.f)
+		start := p.rng.Intn(len(kinds))
+		for k := range kinds {
+			if p.try(Request{Kind: KindGrammar, Variant: kinds[(start+k)%len(kinds)], PassageID: v.ps.ID, TokenID: v.tokenID()}, slot) {
 				return true
 			}
 		}
@@ -726,7 +760,7 @@ func (p *planner) reading(l *content.Lesson, n int) ([]Planned, error) {
 					singles++
 				}
 				verbShown[verb]++
-				pnShown[v.f.Features.PN()]++
+				pnShown[v.f.Features.Cell()]++
 				return true
 			}
 			// No question could be asked of any verse of this verb: leave
@@ -846,9 +880,11 @@ func onTarget(v verse, target string) bool {
 	case "cell":
 		return v.f.CellKey() == rest
 	case "tense":
-		return v.f.Features.Tense == rest
+		return v.f.Features.Tense == rest && !v.f.Features.IsParticiple()
 	case "voice":
-		return v.f.Features.Voice == rest
+		return v.f.Features.Voice == rest && !v.f.Features.IsParticiple()
+	case "gender", "case", "num":
+		return v.f.Features.IsParticiple() && dimOf(nominal(v.f), strings.Replace(kind, "num", dimNumber, 1)) == rest
 	case "pn":
 		return v.f.Features.PN() == rest
 	case "ctx":
@@ -933,8 +969,8 @@ func (p *planner) review(eligible []*content.Form) ([]Planned, error) {
 func reviewVerseGoal(n int) int { return n / 4 }
 
 // verseServes reports whether a verse question may stand in a review for a
-// due target. A verse can show a tense, a voice, a person and number, and
-// (in a full parse) the cell. It does not stand for a verb's meaning: the
+// due target. A verse can show a tense, a voice, a person and number, a
+// participle's gender, case and number, and (in a full parse) the cell. It does not stand for a verb's meaning: the
 // verb field of a parse picks a dictionary form from a few, which is not
 // recalling what the verb means, so a due lex: target keeps its meaning
 // question. Pieces, rules and stems are asked of bare forms, and the
@@ -942,7 +978,7 @@ func reviewVerseGoal(n int) int { return n / 4 }
 func verseServes(target string) bool {
 	kind, _, _ := strings.Cut(target, ":")
 	switch kind {
-	case "tense", "voice", "pn", "cell":
+	case "tense", "voice", "pn", "cell", "gender", "case", "num":
 		return true
 	}
 	return false
@@ -1149,7 +1185,7 @@ func (p *planner) reviewVerse(target string, parse bool, slot string) bool {
 		if f := p.e.B.Form(pl.Item.FormID); f != nil {
 			key[f.ParadigmKey()]++
 			verb[f.LexemeID]++
-			pn[f.Features.PN()]++
+			pn[f.Features.Cell()]++
 		}
 	}
 	// While the contextual target is due, the few verses with an editorial
@@ -1165,7 +1201,7 @@ func (p *planner) reviewVerse(target string, parse bool, slot string) bool {
 			ok = ok && onTarget(v, t)
 		}
 		if ok {
-			cs = append(cs, cand{v, key[v.f.ParadigmKey()], verb[v.f.LexemeID], p.staleness(v.ps), pn[v.f.Features.PN()]})
+			cs = append(cs, cand{v, key[v.f.ParadigmKey()], verb[v.f.LexemeID], p.staleness(v.ps), pn[v.f.Features.Cell()]})
 		}
 	}
 	p.rng.Shuffle(len(cs), func(i, j int) { cs[i], cs[j] = cs[j], cs[i] })
@@ -1181,22 +1217,24 @@ func (p *planner) reviewVerse(target string, parse bool, slot string) bool {
 		}
 		return a.pnN < b.pnN
 	})
-	var variants []string
+	variantsOf := func(verse) []string { return nil }
 	if !parse {
 		switch kind, _, _ := strings.Cut(target, ":"); kind {
-		case "tense", "voice", "pn":
-			variants = []string{kind}
+		case "tense", "voice", "pn", "gender", "case", "num":
+			one := []string{strings.Replace(kind, "num", dimNumber, 1)}
+			variantsOf = func(verse) []string { return one }
 		case "":
 			start := p.rng.Intn(len(verseKinds))
-			for k := range verseKinds {
-				variants = append(variants, verseKinds[(start+k)%len(verseKinds)])
+			variantsOf = func(v verse) []string {
+				kinds := verseKindsFor(v.f)
+				return append(append([]string{}, kinds[start:]...), kinds[:start]...)
 			}
 		}
 	}
 	p.needTarget = target
 	defer func() { p.needTarget = "" }()
 	for _, c := range cs {
-		for _, variant := range variants {
+		for _, variant := range variantsOf(c.v) {
 			if p.try(Request{Kind: KindGrammar, Variant: variant, PassageID: c.v.ps.ID, TokenID: c.v.tokenID()}, slot) {
 				return true
 			}

@@ -82,6 +82,7 @@ func Run(b *content.Bundle, opt Options) *Report {
 	v.annotation(opt)
 	v.passages(opt)
 	v.pools(opt)
+	v.participles(opt)
 	v.curriculum()
 	v.focus()
 	v.models()
@@ -100,11 +101,22 @@ func (v *validator) structure() {
 	b := v.b
 	v.rep.Stats["sections"], v.rep.Stats["lexemes"], v.rep.Stats["forms"] = len(b.Sections), len(b.Lexemes), len(b.Forms)
 	v.rep.Stats["concepts"], v.rep.Stats["passages"], v.rep.Stats["lessons"] = len(b.Concepts), len(b.Passages), len(b.Lessons())
-	if len(b.Sections) != 6 {
-		v.err("sections", "curriculum", "%d sections, want exactly 6", len(b.Sections))
+	// Six sections on the tenses of the indicative, then the sections on
+	// participles (ADR 0019). The six introduce ten verbs each; a section on
+	// participles may be taught before its verbs and its challenge are written.
+	if len(b.Sections) < len(content.Tenses) {
+		v.err("sections", "curriculum", "%d sections, want the %d of the indicative at least", len(b.Sections), len(content.Tenses))
 	}
-	if len(b.Lexemes) != 60 {
-		v.err("lexemes", "curriculum", "%d verb lemmas, want exactly 60", len(b.Lexemes))
+	want := 0
+	for _, s := range b.Sections {
+		if !s.Participial() {
+			want += 10
+		} else {
+			want += len(s.IntroLexemeIDs)
+		}
+	}
+	if len(b.Lexemes) != want {
+		v.err("lexemes", "curriculum", "%d verb lemmas, want exactly %d", len(b.Lexemes), want)
 	}
 	lemmas, ids := map[string]string{}, map[string]bool{}
 	perSection := map[int]int{}
@@ -127,10 +139,20 @@ func (v *validator) structure() {
 		}
 	}
 	for i, s := range b.Sections {
-		if s.Order != i+1 || s.Tense != content.Tenses[i] {
-			v.err("sections", s.ID, "section %d must be order %d teaching the %s", s.Order, i+1, content.TenseNames[content.Tenses[i]])
+		switch {
+		case i < len(content.Tenses):
+			if s.Order != i+1 || s.Tense != content.Tenses[i] || s.Mood != "" {
+				v.err("sections", s.ID, "section %d must be order %d teaching the %s", s.Order, i+1, content.TenseNames[content.Tenses[i]])
+			}
+		case s.Order != i+1 || !s.Participial() || content.TenseNames[s.Tense] == "":
+			v.err("sections", s.ID, "section %d must be order %d teaching the participles of a tense", s.Order, i+1)
 		}
-		if perSection[s.Order] != 10 || len(s.IntroLexemeIDs) != 10 {
+		n := len(s.IntroLexemeIDs)
+		switch {
+		case n == 10 && perSection[s.Order] == 10:
+		case s.Participial() && n < 10 && perSection[s.Order] == n:
+			v.warn("sections", s.ID, "introduces %d of its ten verbs", n)
+		default:
 			v.err("sections", s.ID, "introduces %d verbs, want exactly 10", perSection[s.Order])
 		}
 	}
@@ -199,8 +221,8 @@ func (v *validator) forms() {
 		if b.Lexeme(f.LexemeID) == nil {
 			v.err("forms", f.ID, "unknown lexeme %q", f.LexemeID)
 		}
-		if f.Features.Mood != content.MoodIndicative {
-			v.err("mood", f.ID, "only indicative forms may be practised; this one is %q", f.Features.Mood)
+		if !f.Features.Valid() {
+			v.err("mood", f.ID, "only indicative forms and participles may be practised, each with its own features; this one is %+v", f.Features)
 		}
 		for _, sp := range f.Spellings() {
 			if !greek.IsNFC(sp) || !greek.IsGreekWord(sp) {
@@ -341,9 +363,22 @@ func (v *validator) annotation(opt Options) {
 		v.err("annotation", "lexical-candidates.json", "%v", err)
 		return
 	}
-	cells := map[string]map[string][]corpus.Attestation{}
+	cells, participles := map[string]map[string][]corpus.Attestation{}, map[string]map[string][]corpus.Attestation{}
 	for _, c := range cands {
-		cells[c.LexemeID] = c.Indicative
+		cells[c.LexemeID], participles[c.LexemeID] = c.Indicative, c.Participle
+	}
+	// attested are the corpus's spellings of a form's cell under one voice. A
+	// vocative participle is counted with the nominative, whose form it is.
+	attested := func(f *content.Form, voice string) []corpus.Attestation {
+		if !f.Features.IsParticiple() {
+			return cells[f.LexemeID][f.Features.Tense+"."+voice+"."+f.Features.PN()]
+		}
+		key := f.Features.Tense + "." + voice + "." + f.Features.Cell()
+		out := append([]corpus.Attestation{}, participles[f.LexemeID][key]...)
+		if f.Features.Case == "nominative" {
+			out = append(out, participles[f.LexemeID][strings.Replace(key, ".nom.", ".voc.", 1)]...)
+		}
+		return out
 	}
 	b := v.b
 	// A spelling is compared as the build compares it: by accents, except
@@ -360,7 +395,7 @@ func (v *validator) annotation(opt Options) {
 	for i := range b.Forms {
 		f := &b.Forms[i]
 		for _, sp := range f.Spellings() {
-			k := f.LexemeID + "|" + f.Features.Tense + "|" + f.Features.PN() + "|" + matchKey(sp, f.Provenance.Enclitic)
+			k := f.LexemeID + "|" + f.Features.Tense + "|" + f.Features.Cell() + "|" + matchKey(sp, f.Provenance.Enclitic)
 			taught[k] = append(taught[k], f.Features.Voice)
 		}
 	}
@@ -369,7 +404,7 @@ func (v *validator) annotation(opt Options) {
 		agree, total := 0, 0
 		disagree := map[string]int{} // "spelling key|corpus voice" -> tokens
 		for _, cv := range []string{content.VoiceActive, content.VoiceMiddle, content.VoicePassive} {
-			for _, a := range cells[f.LexemeID][f.Features.Tense+"."+cv+"."+f.Features.PN()] {
+			for _, a := range attested(f, cv) {
 				key := matchKey(a.Surface, f.Provenance.Enclitic)
 				mine := false
 				for _, sp := range f.Spellings() {
@@ -384,7 +419,7 @@ func (v *validator) annotation(opt Options) {
 					continue
 				}
 				sister := false
-				for _, tv := range taught[f.LexemeID+"|"+f.Features.Tense+"|"+f.Features.PN()+"|"+key] {
+				for _, tv := range taught[f.LexemeID+"|"+f.Features.Tense+"|"+f.Features.Cell()+"|"+key] {
 					sister = sister || compatibleVoice(tv, cv)
 				}
 				if !sister {
@@ -540,7 +575,7 @@ func (v *validator) passages(opt Options) {
 			}
 			if (t.Analysis != nil) != (s.Class == "verb") {
 				v.err("passages", p.ID, "token %q: analysis presence disagrees with the corpus", t.Surface)
-			} else if t.Analysis != nil && (t.Analysis.Lemma != s.Lemma || t.Analysis.Tense != s.TenseCode() || t.Analysis.Voice != s.VoiceCode() || t.Analysis.Mood != s.Mood) {
+			} else if t.Analysis != nil && (t.Analysis.Lemma != s.Lemma || t.Analysis.Tense != s.TenseCode() || t.Analysis.Voice != s.VoiceCode() || t.Analysis.Mood != s.Mood || t.Analysis.Gender != s.Gender || t.Analysis.Case != s.Case) {
 				v.err("passages", p.ID, "token %q: analysis differs from the corpus", t.Surface)
 			}
 		}
@@ -587,10 +622,12 @@ func (v *validator) passages(opt Options) {
 		if p.Use == "capstone" || p.Use == content.UsePool {
 			f := v.b.Form(t.FormID)
 			switch {
-			case t.Analysis.Mood != content.MoodIndicative:
-				v.err("mood", p.ID, "capstone target %s is %s; only indicative forms are tested", t.Surface, t.Analysis.Mood)
+			case t.Analysis.Mood != content.MoodIndicative && t.Analysis.Mood != content.MoodParticiple:
+				v.err("mood", p.ID, "capstone target %s is %s; only indicative forms and participles are tested", t.Surface, t.Analysis.Mood)
 			case f == nil:
 				v.err("passages", p.ID, "capstone target %s is not a studied form", t.Surface)
+			case f.Features.Mood != t.Analysis.Mood:
+				v.err("mood", p.ID, "capstone target %s is %s in the corpus and recorded as %s", t.Surface, t.Analysis.Mood, f.Features.Mood)
 			case f.Features.Voice != t.Analysis.Voice && f.Features.Voice != content.VoiceMP:
 				v.warn("parse-disagreement", p.ID, "corpus analyses %s as %s; the course labels the form %s", t.Surface, content.VoiceNames[t.Analysis.Voice], content.VoiceNames[f.Features.Voice])
 			}
@@ -716,7 +753,7 @@ func (v *validator) curriculum() {
 				continue
 			}
 			last := sub.Lessons[len(sub.Lessons)-1]
-			if sub.Voice == "challenge" {
+			if sub.Voice == content.SubChallenge {
 				hasChallenge = true
 				continue
 			}
@@ -729,7 +766,11 @@ func (v *validator) curriculum() {
 				v.err("curriculum", sub.ID, "a shared middle/passive subsection must explain why the forms are shared (and only it)")
 			}
 		}
-		if !hasChallenge {
+		switch {
+		case hasChallenge:
+		case s.Participial():
+			v.warn("curriculum", s.ID, "section has no cumulative challenge yet")
+		default:
 			v.err("curriculum", s.ID, "section has no cumulative challenge")
 		}
 	}
@@ -765,8 +806,12 @@ func (v *validator) checkItem(it *exercise.Item, where string) {
 		correct[id] = true
 	}
 	if n := len(it.Prompt.Options); n > 0 {
-		if n < minOptions[it.Kind] {
-			bad("%d options, want at least %d", n, minOptions[it.Kind])
+		want := minOptions[it.Kind]
+		if f := v.b.Form(it.FormID); it.Kind == exercise.KindEnding && f != nil && f.Features.IsParticiple() {
+			want = 3 // the three genders are the first endings a learner meets
+		}
+		if n < want {
+			bad("%d options, want at least %d", n, want)
 		}
 		ids, texts, hit := map[string]bool{}, map[string]bool{}, 0
 		for _, o := range it.Prompt.Options {
@@ -850,8 +895,15 @@ func (v *validator) checkItem(it *exercise.Item, where string) {
 			}
 		}
 	case exercise.KindParse, exercise.KindNTParse:
-		if len(it.Answer.Analyses) == 0 || it.Prompt.Mood != content.MoodIndicative || len(it.Prompt.Fields) != 5 {
-			bad("parse item needs five fields, the fixed indicative mood and an accepted analysis")
+		switch n := len(it.Prompt.Fields); {
+		case len(it.Answer.Analyses) == 0:
+			bad("parse item without an accepted analysis")
+		case prompt == nil || it.Prompt.Mood != prompt.Features.Mood:
+			bad("parse item does not state the mood of its form")
+		case it.Prompt.Mood == content.MoodIndicative && n != 5:
+			bad("parse item needs five fields and the fixed indicative mood")
+		case it.Prompt.Mood == content.MoodParticiple && (n < 2 || n > 4 || it.Prompt.Cue == ""):
+			bad("parse of a participle needs the verb, at least one of gender, case and number, and the rest stated")
 		}
 		for _, a := range it.Answer.Analyses {
 			for _, f := range it.Prompt.Fields {
@@ -897,7 +949,8 @@ var allRequests = []exercise.Request{
 	{Kind: exercise.KindG2E}, {Kind: exercise.KindE2G}, {Kind: exercise.KindEnding}, {Kind: exercise.KindAssemble},
 	{Kind: exercise.KindDecompose}, {Kind: exercise.KindStem}, {Kind: exercise.KindTransform}, {Kind: exercise.KindConjugate},
 	{Kind: exercise.KindParse}, {Kind: exercise.KindGrammar, Variant: "pn"}, {Kind: exercise.KindGrammar, Variant: "tense"},
-	{Kind: exercise.KindGrammar, Variant: "voice"},
+	{Kind: exercise.KindGrammar, Variant: "voice"}, {Kind: exercise.KindGrammar, Variant: exercise.VariantMood},
+	{Kind: exercise.KindGrammar, Variant: "gender"}, {Kind: exercise.KindGrammar, Variant: "case"}, {Kind: exercise.KindGrammar, Variant: "number"},
 }
 
 func (v *validator) items() {
@@ -1180,21 +1233,20 @@ const minTaughtVerbs = 4
 func (v *validator) focus() {
 	for _, ref := range v.b.Lessons() {
 		l := ref.Lesson
-		tense := ref.Section.Tense
 		focus, compare := map[string]bool{}, map[string]bool{}
 		for _, k := range l.Practice.FocusParadigms {
 			focus[k] = true
 		}
 		for _, k := range l.Practice.CompareParadigms {
 			compare[k] = true
-			if !focus[k] || strings.HasPrefix(k, tense+".") {
+			if !focus[k] || ref.Section.Owns(k) {
 				v.err("scope", l.ID, "compares %s, which is not a paradigm of another tense in its focus", k)
 			}
 		}
 		introduces := l.Kind == content.LessonOrdinary && len(l.IntroLexemeIDs) > 0
 		own := false
 		for _, k := range l.Practice.FocusParadigms {
-			if strings.HasPrefix(k, tense+".") {
+			if ref.Section.Owns(k) {
 				own = true
 			} else if !compare[k] && !introduces {
 				v.err("scope", l.ID, "focus reaches into another tense (%s) without declaring the comparison", k)
@@ -1203,8 +1255,14 @@ func (v *validator) focus() {
 		if l.Kind == content.LessonChallenge && !own {
 			v.err("scope", l.ID, "a challenge without a paradigm of its own tense")
 		}
-		// Only the last challenge of the course is cumulative.
-		last := v.b.Lessons()[len(v.b.Lessons())-1].Lesson.ID
+		// Only the last challenge of the indicative, and the last of the
+		// participles, is cumulative.
+		last := ""
+		for _, r := range v.b.Lessons() {
+			if r.Lesson.Kind == content.LessonChallenge && r.Section.Mood == ref.Section.Mood {
+				last = r.Lesson.ID
+			}
+		}
 		if l.Kind == content.LessonChallenge && l.ID != last && len(compare) > 0 {
 			v.err("scope", l.ID, "a section challenge keeps to its own tense; only the course challenge is cumulative")
 		}

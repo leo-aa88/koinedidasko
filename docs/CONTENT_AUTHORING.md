@@ -15,7 +15,8 @@ content/
     concepts.json            explanations of tenses, voices, patterns, rules
     passages.json            NT passages: verse, excerpt bounds, target, translation, optional contextual reading
     pronouns.json            subject pronouns the NT lacks (αὐταί), each with a note; attested ones come from the corpus
-    curriculum/s1.json … s6  sections → voice subsections → lessons
+    curriculum/s1.json … s7  sections → voice subsections → lessons
+    participles/<key>.json   participles of a pattern, by verb: cells and spellings
     templates.json           the 12 exercise kinds
     editorial-review.json    reviewer approvals and open linguistic questions
     release.json             content version, release status, conventions
@@ -36,6 +37,27 @@ content/
 
 Adding a passage needs `content-import` (and therefore the corpus cache)
 because verse text is always taken from the corpus, never typed.
+
+## Participles
+
+ADR 0019. `content/authoring/participles/pres.act.json` lists, for each verb,
+the cells of its present active participle that the New Testament text has,
+written `gender.case.number` (`m.nom.sg`). One verb is the `model`; it alone
+has all 24 cells, the unattested ones marked as regular forms.
+
+- The stem comes from the verb's own `pres.act` paradigm. The build proves
+  each spelling from stem and ending (`nominalPatterns` in
+  `internal/authoring/participles.go`) and refuses one that does not fit.
+- Author only cells the text attests. The validator checks each against the
+  corpus; a vocative counts as the nominative it is spelled as.
+- The other cells a spelling can be (`alsoCells`) are derived from the
+  endings. Never write them.
+- In a lesson the paradigm is `ptcp.pres.act`, in `focus` and `compare`; the
+  pool file is `pools/ptcp.pres.json`.
+- A section with `"mood": "participle"` teaches participles. It may be
+  taught before its ten verbs and its challenge are written; the validator
+  warns of what is missing.
+- The article table comes from the corpus (`content/corpus/article.json`).
 
 ## Adding or changing a verb paradigm
 
@@ -252,7 +274,7 @@ differ between seeds; no item has a second correct option.
 
 `editorial-review.json` is the only place approvals live. The build enumerates
 every review unit (60 verb cards, 369 paradigms, 3,136 passages, 146 concepts,
-89 lessons) as `unreviewed`. A reviewer's entry looks like:
+96 lessons) as `unreviewed`. A reviewer's entry looks like:
 
 ```json
 {"id": "paradigm:lyo.aor.act", "status": "approved", "reviewer": "Full Name, credentials", "date": "2027-01-15", "notes": ""}

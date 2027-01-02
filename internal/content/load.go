@@ -25,6 +25,8 @@ type Bundle struct {
 	Review    Review
 	// Pronouns are the subject pronouns attested in the New Testament.
 	Pronouns []Pronoun
+	// Articles is the definite article, cell by cell, as the text has it.
+	Articles []Article
 	// Pools is the editorial policy of the passage pools (ADR 0012).
 	Pools PoolPolicy
 
@@ -78,7 +80,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	targets := map[string]any{
 		"lexemes.json": &b.Lexemes, "forms.json": &b.Forms, "concepts.json": &b.Concepts,
 		"passages.json": &b.Passages, "templates.json": &b.Templates, "editorial-review.json": &b.Review,
-		"pronouns.json": &b.Pronouns, "pools.json": &b.Pools,
+		"pronouns.json": &b.Pronouns, "pools.json": &b.Pools, "article.json": &b.Articles,
 	}
 	var names []string
 	for name := range b.Manifest.Files {
@@ -190,8 +192,14 @@ func (f *Form) Spelled(s string) bool {
 	return false
 }
 
-// CellKey is the grammatical cell "tense.voice.pn" of the form.
+// CellKey is the grammatical cell "tense.voice.pn" of the form. For a
+// participle it is its pattern, "ptcp.pres.act": gender, case and number are
+// dimensions of their own, and the 24 cells of one pattern are too rarely met
+// to be tracked one by one (ADR 0019).
 func (f *Form) CellKey() string {
+	if f.Features.IsParticiple() {
+		return PtcpPrefix + f.Features.Tense + "." + f.Features.Voice
+	}
 	return f.Features.Tense + "." + f.Features.Voice + "." + f.Features.PN()
 }
 
@@ -202,7 +210,7 @@ func (f *Form) CellKey() string {
 func (f *Form) ParadigmKey() string {
 	key := strings.TrimPrefix(f.ParadigmID, f.LexemeID+".")
 	if key == f.ParadigmID || key == "" {
-		return f.Features.Tense + "." + f.Features.Voice
+		return f.Features.keyPrefix() + f.Features.Tense + "." + f.Features.Voice
 	}
 	key, _, _ = strings.Cut(key, "~")
 	return key
@@ -210,7 +218,7 @@ func (f *Form) ParadigmKey() string {
 
 // OwnVoice reports whether the form's voice differs from its paradigm's.
 func (f *Form) OwnVoice() bool {
-	return f.ParadigmKey() != f.Features.Tense+"."+f.Features.Voice
+	return f.ParadigmKey() != f.Features.keyPrefix()+f.Features.Tense+"."+f.Features.Voice
 }
 
 // Lexeme returns the lexeme with the given id, or nil.
@@ -265,7 +273,7 @@ func (b *Bundle) FormForToken(lemma, tense, voice string, person int, number, su
 		return greek.AccentKey(greek.DropEncliticAccent(s))
 	}
 	for _, f := range b.byLexeme[lx.ID] {
-		if f.Features.Tense != tense || f.Features.Person != person || f.Features.Number != number {
+		if f.Features.IsParticiple() || f.Features.Tense != tense || f.Features.Person != person || f.Features.Number != number {
 			continue
 		}
 		enc := f.Provenance.Enclitic
@@ -289,11 +297,14 @@ func (b *Bundle) FormForToken(lemma, tense, voice string, person int, number, su
 // PoolKey names a passage pool: one verb in one tense and one morphological
 // voice ("poieo|impf|mp"). The voice is the form's own, so a shared
 // middle/passive form is in the middle/passive pool whatever it means in a
-// verse, and εἰμί's ἤμην is in a middle pool of its own.
+// verse, and εἰμί's ἤμην is in a middle pool of its own. A participle's tense
+// is written "ptcp.pres" (PoolTense).
 func PoolKey(lexemeID, tense, voice string) string { return lexemeID + "|" + tense + "|" + voice }
 
 // PoolKey is the pool a verse with this form highlighted belongs to.
-func (f *Form) PoolKey() string { return PoolKey(f.LexemeID, f.Features.Tense, f.Features.Voice) }
+func (f *Form) PoolKey() string {
+	return PoolKey(f.LexemeID, PoolTense(f.Features.Mood, f.Features.Tense), f.Features.Voice)
+}
 
 func (p *Passage) targetFormID() string {
 	if len(p.TargetTokenIDs) != 1 {

@@ -67,7 +67,7 @@ func (b *builder) poolSpecs() []PassageSpec {
 		if name == "policy" {
 			continue
 		}
-		if content.TenseNames[name] == "" {
+		if !content.KnownPoolTense(name) {
 			b.errf("pools: %s is not named after a tense", filepath.Base(path))
 			continue
 		}

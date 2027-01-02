@@ -2,23 +2,25 @@
   "schemaVersion": 1,
   "contentVersion": "0.1.0-candidate",
   "releaseStatus": "candidate",
-  "hash": "a09d00aad72c89a8f00156001a888cb71913beebf2da3759ca51cea9b18ee6b4",
+  "hash": "44a8788289bbb80d103c9b53dd8f1a1e7cc88be562897b37bb112effed4ea240",
   "files": {
-    "build-audit.json": "8689684bfc90bcf80aafddd0b71d4b91f0a944420133d99eb2b5f3fc13c5446c",
-    "concepts.json": "22dd586858738e3cd6e5ef412d4f363c8fbd2274bb6406837a3a5f1c37f76745",
-    "editorial-review.json": "1d95cf7c690af7c840acd1a3825081f2db1edaf9c051cad23a7449a7290cdd45",
-    "forms.json": "9719b801705c16fe618a0e9d6e22ac1bb5e1a02790d0cca86d70d800b406342e",
+    "article.json": "9bdcae20b2314ccf2b9f7ab312aa68c0858ca9d1348da3a7098ee73006461e38",
+    "build-audit.json": "5f5a3986db6a151aeed888dc3519bd235fbd88546560e2ae1cde5c7ba81199d8",
+    "concepts.json": "5695f0d5d193caeeab6c43d8a39a2b18acd40434142b8b532b139bb942e2f618",
+    "editorial-review.json": "737e4035c89b0353f809d0b3b7fb7550b10223447483c1e45b29d6702cf3167f",
+    "forms.json": "0c11dc9de35a0c7a56f3cc2d5e03d4646a9e4ed374383c80862b0ff5e9382634",
     "lexemes.json": "9d1caacc5f768ba3ee4642c2d987a5b76f36635a0d75d1e3858df91ddcad25c0",
-    "passages.json": "0d7a232d00cecdab2ec1ba726fd89a5e7e32ff2a20ca0de2acd1bcaf40fe056e",
+    "passages.json": "4748443964d8b1d89f5cbc761475806f7a11aed5362fdb7c63a23213e9f57663",
     "pools.json": "a5e879d33e79995d63f661723dd3934531f3bae3d9bdfa0c4c1344a56f249733",
     "pronouns.json": "a4cf23ab9ff1f00643c33139e8dc95e9c040f1dd95e6b4bd3e99337f45e53969",
-    "sections/s01.json": "e26300fc02fc9a06859740ac18c58d72a33fc43574ace1de27ea84a44b5f82c3",
+    "sections/s01.json": "c5b34f8da7b16b5f545388444efe0b442a1b948f2c07ec08e16b8ac53908237c",
     "sections/s02.json": "89827edd8c052d17f2aa3c5d8094ac7fc9b2cb8056740999a09da497cf78c897",
     "sections/s03.json": "76f8cad404faf3f2d5c31584f1bd3e6b4819e3598bac7bd470bb38b069aeb85d",
     "sections/s04.json": "9c31d438ced6553a52e53e10aa5968035b56694919ab40c95c37ee9da405513e",
     "sections/s05.json": "6ff823bdf9b53fd3fac00631867eedbb6666938b428f0e974ab42eb11a3c78f5",
     "sections/s06.json": "6a47a68c34a9a2326e67a50d8b876c58fb177efd27247f64ac64b58e8259dcb2",
-    "templates.json": "a155c66231145582b79a2e1914358b7da93038e19fecd5f64dbf4ca483b05640"
+    "sections/s07.json": "dd6c7780282720b5cb8aaf7812e891806cd8b2bb8b926a69b3de7e684b1f3776",
+    "templates.json": "0e73183f876818a21d40ffc8c00d859239819009da1006f7b6b92ad08f85f62f"
   },
   "corpora": [
     {
@@ -51,12 +53,12 @@
     }
   ],
   "counts": {
-    "concepts": 146,
-    "forms": 2194,
-    "lessons": 89,
+    "concepts": 156,
+    "forms": 2326,
+    "lessons": 96,
     "lexemes": 60,
-    "passages": 3136,
-    "sections": 6
+    "passages": 3200,
+    "sections": 7
   },
   "conventions": [
     "Segmentation: a form is shown as prefix + augment + reduplication + stem + tense marker + connecting vowel + personal ending. Where a connecting vowel and ending have fused on the surface (e.g. -ω, -εις, -ει, -ουσι(ν), -ῃ, -ου) they are shown as one piece and the underlying pair is given in a step, never as separable surface letters.",

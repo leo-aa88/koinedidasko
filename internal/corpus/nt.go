@@ -28,10 +28,11 @@ type Token struct {
 	Mood    string `json:"mood,omitempty"`
 	Person  string `json:"person,omitempty"`
 	Number  string `json:"number,omitempty"`
-	// Gender and Case are read only to find the nominative personal
-	// pronouns (Pronouns); they are not written to the verse extracts.
-	Gender string `json:"-"`
-	Case   string `json:"-"`
+	// Gender and Case are kept for participles alone. They are also read to
+	// derive the subject pronouns (Pronouns) and the article (Articles), and
+	// are not written out for any other word.
+	Gender string `json:"gender,omitempty"`
+	Case   string `json:"case,omitempty"`
 }
 
 // NT is the parsed New Testament.
@@ -131,6 +132,73 @@ func (t Token) TenseCode() string {
 // VoiceCode is the contextual voice code of the token (act, mid, pas).
 func (t Token) VoiceCode() string {
 	return map[string]string{"active": "act", "middle": "mid", "passive": "pas"}[t.Voice]
+}
+
+// NominalCell is the compact gender, case and number of a participle
+// ("m.nom.sg"), as the corpus tags it; "" when any of the three is missing.
+func (t Token) NominalCell() string {
+	g := map[string]string{"masculine": "m", "feminine": "f", "neuter": "n"}[t.Gender]
+	c := map[string]string{"nominative": "nom", "genitive": "gen", "dative": "dat", "accusative": "acc", "vocative": "voc"}[t.Case]
+	n := map[string]string{"singular": "sg", "plural": "pl"}[t.Number]
+	if g == "" || c == "" || n == "" {
+		return ""
+	}
+	return g + "." + c + "." + n
+}
+
+// extracted is the token as it is written to an extract: gender and case
+// stay on participles and are dropped from every other word.
+func (t Token) extracted() Token {
+	if t.Class != "verb" || t.Mood != "participle" {
+		t.Gender, t.Case = "", ""
+	}
+	return t
+}
+
+// Article is one cell of the definite article as the New Testament has it.
+// Like the pronouns it is derived, never typed.
+type Article struct {
+	Cell  string `json:"cell"` // "m.nom.sg"
+	Form  string `json:"form"` // citation spelling
+	Count int    `json:"count"`
+	Ref   string `json:"ref"` // first occurrence of the spelling in this cell
+}
+
+// Articles derives the article: for each gender, case and number the most
+// frequent spelling of ὁ in the text, with its count and first occurrence.
+func (nt *NT) Articles() []Article {
+	counts, first := map[string]map[string]int{}, map[string]string{}
+	for _, t := range nt.Tokens {
+		cell := t.NominalCell()
+		if t.Class != "det" || t.Lemma != "ὁ" || cell == "" || t.Case == "vocative" {
+			continue
+		}
+		form := greek.Citation(t.Surface)
+		if counts[cell] == nil {
+			counts[cell] = map[string]int{}
+		}
+		if counts[cell][form] == 0 {
+			first[cell+"/"+form] = t.Ref
+		}
+		counts[cell][form]++
+	}
+	var out []Article
+	for _, n := range []string{"sg", "pl"} {
+		for _, c := range []string{"nom", "gen", "dat", "acc"} {
+			for _, g := range []string{"m", "f", "n"} {
+				cell, best := g+"."+c+"."+n, ""
+				for form, k := range counts[cell] {
+					if best == "" || k > counts[cell][best] || (k == counts[cell][best] && form < best) {
+						best = form
+					}
+				}
+				if best != "" {
+					out = append(out, Article{Cell: cell, Form: best, Count: counts[cell][best], Ref: first[cell+"/"+best]})
+				}
+			}
+		}
+	}
+	return out
 }
 
 // Pronoun is one personal pronoun as it stands as a subject in the New
